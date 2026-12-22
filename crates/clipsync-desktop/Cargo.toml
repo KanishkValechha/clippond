@@ -1,0 +1,41 @@
+[package]
+name = "clipsync-desktop"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Clip Sync's app: the menu bar icon, the popup and the pairing screen"
+
+[dependencies]
+clipsync-core.workspace = true
+clipsync-clipboard.workspace = true
+# All GPUI crates move together. Two copies would have incompatible types.
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+lexopt = "0.3"
+libc.workspace = true
+qrcode = { version = "0.15.0", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+unicode-segmentation = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "objc2-core-foundation", "objc2-quartz-core", "NSAccessibility", "NSAccessibilityConstants", "NSAccessibilityElement", "NSAccessibilityProtocols", "NSAppearance", "NSApplication", "NSBezierPath", "NSButton", "NSCell", "NSColor", "NSColorSpace", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSImage", "NSMenu", "NSMenuItem", "NSPanel", "NSResponder", "NSScreen", "NSStatusBar", "NSStatusBarButton", "NSStatusItem", "NSView", "NSWindow", "NSWorkspace"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "block2", "objc2-core-foundation", "NSAppleEventDescriptor", "NSAppleEventManager", "NSArray", "NSBundle", "NSDictionary", "NSEnumerator", "NSGeometry", "NSNotification", "NSObject", "NSOperation", "NSPathUtilities", "NSProcessInfo", "NSString", "NSThread", "NSURL"] }
+objc2-quartz-core = { version = "0.3.2", default-features = false, features = ["std", "objc2-core-foundation", "objc2-metal", "CABase", "CALayer", "CAMetalLayer"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFRunLoop", "CFString"] }
+objc2-io-kit = { version = "0.3.2", default-features = false, features = ["std", "ps"] }
+objc2-service-management = { version = "0.3.2", default-features = false, features = ["std", "objc2", "objc2-foundation", "SMAppService"] }
+objc2-metal = { version = "0.3.2", default-features = false, features = ["std", "block2", "MTLDrawable"] }
+raw-window-handle = "0.6"
+
+[dev-dependencies]
+clipsync-clipboard = { workspace = true, features = ["testing"] }
+gpui = { version = "=0.3.0", default-features = false, features = ["test-support"] }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "test-support"] }
+# Its text system works without a window server, which pictures need.
+gpui_platform_apple = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"

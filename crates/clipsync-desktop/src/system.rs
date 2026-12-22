@@ -1,0 +1,138 @@
+//! What the popup wants from macOS itself. Runs with a test clipboard get a
+//! pretend one, so that no test can touch the login items or open a window of
+//! System Settings.
+
+use crate::{
+    mac::login::{self, RealSystem},
+    options::Which,
+};
+use clipsync_clipboard::{Access, fake::FakeClipboard, macos::MacClipboard};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    sync::Arc,
+};
+
+/// Whether the app opens at login. Only macOS knows, so nothing is stored.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum AtLogin {
+    Off,
+    On,
+    /// It is on, but the user has to allow it in System Settings.
+    NeedsApproval,
+    /// It can't be turned on, for this reason.
+    Unavailable(&'static str),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Settings {
+    LoginItems,
+    LocalNetwork,
+    Clipboard,
+}
+
+pub trait System {
+    fn at_login(&self) -> AtLogin;
+    fn set_at_login(&self, on: bool) -> Result<(), &'static str>;
+    fn open_settings(&self, page: Settings);
+    /// Has macOS ask whether the app may read the clipboard. After that it is
+    /// listed in System Settings.
+    fn ask_for_clipboard(&self);
+    /// Looks every second whether that was allowed.
+    fn watch_clipboard(&self, on: bool);
+}
+
+pub fn of(
+    which: &Which,
+    mac: Option<Arc<MacClipboard>>,
+    fake: Option<FakeClipboard>,
+) -> Rc<dyn System> {
+    match RealSystem::new(which, mac) {
+        Some(real) => Rc::new(real),
+        None => Rc::new(Pretend::new(fake)),
+    }
+}
+
+/// Does nothing and says what it was asked for. As a user would, it allows
+/// whatever it is asked to.
+pub struct Pretend {
+    pub at_login: Cell<AtLogin>,
+    pub refuses: Cell<Option<&'static str>>,
+    asked: RefCell<Vec<String>>,
+    fake: Option<FakeClipboard>,
+}
+
+impl Pretend {
+    pub fn new(fake: Option<FakeClipboard>) -> Self {
+        Self {
+            at_login: Cell::new(AtLogin::Off),
+            refuses: Cell::default(),
+            asked: RefCell::default(),
+            fake,
+        }
+    }
+    fn note(&self, what: String) {
+        self.asked.borrow_mut().push(what);
+    }
+    /// What it was asked for since the last time.
+    #[cfg(test)]
+    pub fn asked(&self) -> Vec<String> {
+        self.asked.take()
+    }
+}
+
+impl System for Pretend {
+    fn at_login(&self) -> AtLogin {
+        self.at_login.get()
+    }
+    fn set_at_login(&self, on: bool) -> Result<(), &'static str> {
+        self.note(format!("at login: {on}"));
+        if let Some(why) = self.refuses.get() {
+            return Err(why);
+        }
+        self.at_login
+            .set(if on { AtLogin::On } else { AtLogin::Off });
+        Ok(())
+    }
+    fn open_settings(&self, page: Settings) {
+        self.note(format!("settings: {page:?}"));
+        if let (Settings::Clipboard, Some(fake)) = (page, &self.fake) {
+            fake.set_access(Access::Allowed);
+        }
+    }
+    fn ask_for_clipboard(&self) {
+        self.note("ask for the clipboard".into());
+    }
+    fn watch_clipboard(&self, on: bool) {
+        self.note(format!("watch the clipboard: {on}"));
+    }
+}
+
+/// Whether the popup opens by itself when the app starts. After a login nobody
+/// has asked for it.
+pub fn opens_by_itself(launched_at_login: bool, no_devices: bool) -> bool {
+    no_devices && !launched_at_login
+}
+
+pub fn launched_at_login() -> bool {
+    login::launched_at_login()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_test_clipboard_never_gets_the_real_system() {
+        for which in [Which::Fake, Which::Private("mine".into())] {
+            assert!(RealSystem::new(&which, None).is_none(), "{which:?}");
+        }
+    }
+
+    #[test]
+    fn nothing_opens_after_a_login() {
+        assert!(opens_by_itself(false, true));
+        assert!(!opens_by_itself(true, true));
+        assert!(!opens_by_itself(false, false) && !opens_by_itself(true, false));
+    }
+}

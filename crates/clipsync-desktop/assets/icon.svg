@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The menu bar icon in colour: the same card in two places. The square is
+       where macOS expects it, 100 from each edge. -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#1f5fd6"/>
+  <rect x="286" y="250" width="318" height="372" rx="58" fill="none" stroke="#a9c8ff" stroke-width="44"/>
+  <rect x="400" y="362" width="372" height="426" rx="84" fill="#1f5fd6"/>
+  <rect x="436" y="398" width="300" height="354" rx="52" fill="#ffffff"/>
+  <rect x="500" y="492" width="172" height="34" rx="17" fill="#1f5fd6"/>
+  <rect x="500" y="562" width="172" height="34" rx="17" fill="#1f5fd6"/>
+  <rect x="500" y="632" width="104" height="34" rx="17" fill="#1f5fd6"/>
+</svg>
