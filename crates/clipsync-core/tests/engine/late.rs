@@ -1,7 +1,7 @@
 //! What comes too late, or from a connection that no longer counts, changes
 //! nothing any more.
 
-use crate::{hostile::*, *};
+use crate::{raw::*, *};
 use clipsync_core::{
     identity::Identity,
     testing::{accept_as, connect_as},

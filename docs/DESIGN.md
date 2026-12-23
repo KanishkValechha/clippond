@@ -16,18 +16,19 @@
 | File | Job |
 |---|---|
 | `api.rs` | Commands in, one complete `View` out, plus `Event`s for measuring speed |
-| `clip.rs` | Which clip wins. Pure logic, no I/O, no clock |
-| `members.rs` | Paired devices, introductions and removal records |
-| `identity.rs`, `tls.rs` | Device key, and TLS 1.3 pinned to it, with X25519 |
-| `wire.rs` | Messages and framing |
-| `net.rs` | `Net` trait: real TCP, or an in-memory network for tests |
-| `peer.rs`, `link.rs` | One supervisor task per paired device, and its connections |
-| `door.rs` | Who may take up our time before proving who they are |
-| `pairing.rs` | QR and six-digit pairing over one TLS stream |
-| `discovery.rs` | Finds devices on the local network with mDNS |
-| `engine.rs` | Ties it together. `Engine::start(Config) -> Engine` |
-| `control.rs` | JSON lines over a Unix socket in the profile folder |
-| `testing.rs` | In-memory network, controllable clock and the traffic shaper. Feature `testing` |
+| `clip/` | Which clip wins. Pure logic, no I/O, no clock of its own. `meta.rs` is what travels with a clip, `clock.rs` the clock that all devices share |
+| `members/` | Paired devices, introductions and removal records, and how two lists are merged |
+| `identity.rs`, `tls/` | Device key, and TLS 1.3 pinned to it, with X25519 |
+| `wire/` | Messages and framing |
+| `net/` | `Net` trait: real TCP, or an in-memory network for tests |
+| `connection/` | One proven connection: framing, sending without a task hop, proof of life |
+| `peer/` | One supervisor task per paired device. The supervisor, dialling, connections, sending, receiving and what the user sees have a file each |
+| `caller_limits/` | Who may take up our time before proving who they are |
+| `pairing/` | QR and six-digit pairing over one TLS stream: the offer on the screen, the link in the QR code, and the exchange between the two devices |
+| `discovery/` | Finds devices on the local network with mDNS: packets, one socket for each interface, and who is near |
+| `engine/` | Ties it together. `Engine::start(Config) -> Engine`. One file for each job: the clipboard, commands, the list of devices, pairing, listening, addresses, sleep, saving, and what the view shows |
+| `control/` | JSON lines over a Unix socket in the profile folder: the server, its client, and the lock on the profile |
+| `testing/` | In-memory network, controllable clock and the traffic shaper. Feature `testing` |
 
 ## Engine
 
@@ -234,7 +235,7 @@ Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for e
 
 ## Control socket
 
-`control.rs` serves the command line and a second launch of the app. It needs a Unix system for now.
+`control/` serves the command line and a second launch of the app. It needs a Unix system for now.
 
 - Each line is one JSON message. A `Request` gets one `Reply`: `"view"`, `{"do":{"cmd":"probe"}}`, `"show"`. `"watch"` and `"pair"` turn the connection into a stream of views and events. A client that falls behind on events is told how many it `missed`.
 - Up to 64 clients are served at once. One that asks for nothing for 2 s is hung up on, and so is one that takes no data for 5 s. `clipsync watch` connects again after that and says that it missed some news.
@@ -328,7 +329,7 @@ The app takes the options of `clipsync daemon`. As soon as there is any option, 
 
 ## Testing whole processes
 
-`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clipsync-test-proxy`, which is `testing.rs`'s shaper over real TCP. `CLIPSYNC_BIN` points it at another build, and `CLIPSYNC_RESULTS` writes the results as JSON. All variables are listed in `crates/clipsync/tests/e2e/main.rs`.
+`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clipsync-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPSYNC_BIN` points it at another build, and `CLIPSYNC_RESULTS` writes the results as JSON. All variables are listed in `crates/clipsync/tests/e2e/main.rs`.
 
 The faults are judged by the `View` and by `clipsync status`, because those are what people see. Whether speed is judged depends on what the program under test says about its own build.
 

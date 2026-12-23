@@ -2,7 +2,7 @@
 //! that has turned bad can do to us.
 
 use crate::{
-    hostile::{Raw, clip_of, key, with_raw},
+    raw::{Raw, clip_of, key, with_raw},
     *,
 };
 use clipsync_clipboard::fake::Behaviour;

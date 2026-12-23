@@ -2,18 +2,24 @@
 //! from outside: what the view says, which events come out, and what ends up
 //! on the fake clipboards.
 
+mod bad_clipboards;
 mod bench;
+mod content;
 mod discovery;
+mod false_claims;
 mod faults;
+mod fuzz;
 mod guards;
 mod hostile;
 mod images;
 mod late;
 mod limits;
+mod ordering;
 mod pairs;
+mod raw;
+mod restarts;
 mod rules;
 mod sim;
-mod sync;
 mod tcp;
 
 use bytes::Bytes;

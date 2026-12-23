@@ -1,6 +1,6 @@
 //! Sizes, intervals and files: what is promised about each of them.
 
-use crate::{hostile::*, *};
+use crate::{raw::*, *};
 use clipsync_clipboard::Format;
 use clipsync_core::{
     api::NotSent,
