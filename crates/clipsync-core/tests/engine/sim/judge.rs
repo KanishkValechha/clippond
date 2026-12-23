@@ -13,9 +13,9 @@ pub(super) fn honest(people: &[Person], routes: &[Route], wrong: &mut Vec<String
     for (i, p) in people.iter().enumerate() {
         let v = p.dev.view();
         for (j, q) in people.iter().enumerate().filter(|(j, _)| *j != i) {
-            let mut between = routes.iter().filter(|r| (r.0, r.1) == (i.min(j), i.max(j)));
+            let mut between = routes.iter().filter(|r| (r.a, r.b) == (i.min(j), i.max(j)));
             // An idle dead device may take 5 s to notice.
-            let long_gone = between.all(|r| r.3.is_some_and(|t| t.elapsed() > secs(6)))
+            let long_gone = between.all(|r| r.broken_since.is_some_and(|t| t.elapsed() > secs(6)))
                 && p.started.elapsed() > secs(6);
             let state = find(&v, q.dev.id).map(|d| d.state);
             if long_gone && state == Some(DeviceState::Connected) {

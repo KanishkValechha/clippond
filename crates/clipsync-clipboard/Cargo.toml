@@ -32,7 +32,7 @@ path = "src/bin/helper.rs"
 
 [[bin]]
 name = "clipsync-other-app"
-path = "src/bin/other_app.rs"
+path = "src/bin/other_app/main.rs"
 required-features = ["testing"]
 
 [[test]]

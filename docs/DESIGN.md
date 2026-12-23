@@ -250,7 +250,7 @@ Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for e
 
 ## The macOS clipboard
 
-macOS doesn't say when the clipboard changes, and a read can hang for as long as the app that owns the clip does. So a second program, `clipsync-clipboard-helper`, does everything that touches the pasteboard, and `MacClipboard` runs it.
+macOS doesn't say when the clipboard changes, and a read can hang for as long as the app that owns the clip does. So a second program, `clipsync-clipboard-helper`, does everything that touches the pasteboard, and `MacClipboard` runs it. The two halves are `src/macos/app/` and `src/macos/helper/`.
 
 - **Which pasteboard** is an enum that the program passes in. `generalPasteboard`, the real one, is named only in `src/bin/helper.rs` behind `--general`, and `tests/real_clipboard.rs` fails if it turns up elsewhere. Tests use private ones with unique names and release them. Names that begin with `Apple ` belong to the system, and the daemon, the library and the helper each refuse them.
 - **Pipes.** Each message is a length, then JSON, then the raw content. The helper sends `Ready`, is told how things stand, and from then on sends `Current`, `Changed`, `Access`, `Alive` and answers. When its input closes or its parent dies, it exits at once, even with a hung main thread.
@@ -261,7 +261,7 @@ macOS doesn't say when the clipboard changes, and a read can hang for as long as
 - **Time limits** don't count sleep, because nobody can answer then. How old a copy is does.
 - **The sink** runs on the thread that listens to the helper. It may call `set_activity`, but not `read` or `write`. If it panics, that event is lost and the next one arrives. Dropping `MacClipboard` waits for it for 2 s at most, so the app can always quit.
 
-**How often it looks** is a pure function in `pace.rs`:
+**How often it looks** is a pure function in `src/macos/helper/pace/`:
 
 | State | Every |
 |---|---|
@@ -294,7 +294,7 @@ macOS doesn't say when the clipboard changes, and a read can hang for as long as
 
 The helper must lie beside the program that uses it, so in the app it goes into `Contents/MacOS`.
 
-`conformance.rs` holds the behaviour that every backend shares. `clipsync-other-app` plays the apps that copy and paste, bad manners included. It can also stand in for the helper: the same code, but with a pretended user, screen and access, read from a file. So tests can lock the screen without locking it. Its notifications go to private notification centres. `tests/cost.rs` measures delay, CPU, wakeups and memory: `cargo test --release -p clipsync-clipboard --features testing --test cost -- <part>`.
+`src/conformance/` holds the behaviour that every backend shares. `clipsync-other-app` plays the apps that copy and paste, bad manners included. It can also stand in for the helper: the same code, but with a pretended user, screen and access, read from a file. So tests can lock the screen without locking it. Its notifications go to private notification centres. `tests/cost.rs` measures delay, CPU, wakeups and memory: `cargo test --release -p clipsync-clipboard --features testing --test cost -- <part>`.
 
 ## The macOS app
 

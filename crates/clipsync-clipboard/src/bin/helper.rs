@@ -1,5 +1,5 @@
 //! The process that touches the pasteboard, so that the app never has to wait
-//! for another app. See `macos/helper.rs`. Not meant to be run by hand.
+//! for another app. See `src/macos/helper/`. Not meant to be run by hand.
 
 #[cfg(target_os = "macos")]
 fn main() -> std::process::ExitCode {
