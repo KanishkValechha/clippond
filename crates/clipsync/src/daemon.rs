@@ -90,20 +90,50 @@ async fn serve(dir: &Path, o: options::Daemon, lock: &ProfileLock) -> Outcome {
             None => std::future::pending().await,
         }
     };
+    let wanted_port = o.port;
     let fake = o.fake_clipboard.then(FakeClipboard::new);
     let clipboard = match &fake {
         Some(f) => Arc::new(f.clone()),
         None => system_clipboard(&o)?,
     };
-    let engine = Engine::start(Config {
+    let engine = Engine::start(config(dir, o, clipboard))
+        .await
+        .map_err(|e| {
+            Failure::new(format!(
+                "Can't start with the folder {}: {e}",
+                dir.display()
+            ))
+        })?;
+    let app = App {
+        engine: engine.clone(),
+        pairing: PairingWindow::new(engine.clone()),
+        show: None,
+        fake,
+    };
+    let _server = control::serve(lock, app)
+        .map_err(|e| Failure::new(format!("Can't take requests from other commands: {e}")))?;
+    announce(&engine, wanted_port);
+    tokio::select! {
+        () = engine.stopped() => return Ok(()),
+        _ = terminate.recv() => {}
+        _ = interrupt.recv() => {}
+        _ = hung_up => {}
+    }
+    engine.send(Command::Shutdown);
+    let _ = timeout(GOODBYE, engine.stopped()).await;
+    Ok(())
+}
+
+fn config(dir: &Path, o: options::Daemon, clipboard: Arc<dyn Clipboard>) -> Config {
+    let platform = if cfg!(target_os = "macos") {
+        "macOS"
+    } else {
+        "Linux"
+    };
+    Config {
         dir: dir.to_path_buf(),
         name: o.name,
-        platform: if cfg!(target_os = "macos") {
-            "macOS"
-        } else {
-            "Linux"
-        }
-        .into(),
+        platform: platform.into(),
         listen: (o.bind, o.port).into(),
         advertise: Some(o.advertise).filter(|a| !a.is_empty()),
         extra_peers: o.peers,
@@ -115,23 +145,11 @@ async fn serve(dir: &Path, o: options::Daemon, lock: &ProfileLock) -> Outcome {
             skew_ms: o.clock_skew_ms,
         }),
         inline_clipboard: None,
-    })
-    .await
-    .map_err(|e| {
-        Failure::new(format!(
-            "Can't start with the folder {}: {e}",
-            dir.display()
-        ))
-    })?;
-    let app = App {
-        engine: engine.clone(),
-        pairing: PairingWindow::new(engine.clone()),
-        show: None,
-        fake,
-    };
-    let _server = control::serve(lock, app)
-        .map_err(|e| Failure::new(format!("Can't take requests from other commands: {e}")))?;
+    }
+}
 
+/// Says that it runs, and where. It runs just as well with nobody there to read this.
+fn announce(engine: &Engine, wanted_port: u16) {
     let (name, port) = {
         let view = engine.view();
         let view = view.borrow();
@@ -141,23 +159,12 @@ async fn serve(dir: &Path, o: options::Daemon, lock: &ProfileLock) -> Outcome {
         Some(p) => format!("Clip Sync is running as {name} on port {p}."),
         None => format!("Clip Sync is running as {name}, but can't listen for connections."),
     };
-    // It runs just as well with nobody there to read this.
     let _ = writeln!(std::io::stdout(), "{hello}");
-    if o.port != 0 && port.is_some_and(|p| p != o.port) {
+    if wanted_port != 0 && port.is_some_and(|p| p != wanted_port) {
         let _ = writeln!(
             std::io::stderr(),
-            "Another program is using port {}. Paired devices will find the new one, but a \
-             firewall may need to be told.",
-            o.port
+            "Another program is using port {wanted_port}. Paired devices will find the new one, \
+             but a firewall may need to be told."
         );
     }
-    tokio::select! {
-        () = engine.stopped() => return Ok(()),
-        _ = terminate.recv() => {}
-        _ = interrupt.recv() => {}
-        _ = hung_up => {}
-    }
-    engine.send(Command::Shutdown);
-    let _ = timeout(GOODBYE, engine.stopped()).await;
-    Ok(())
 }

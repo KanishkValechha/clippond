@@ -2,8 +2,8 @@
 //! names `SMAppService`, and tests/clipboard.rs sees to it.
 
 use crate::{
-    options::Which,
-    system::{AtLogin, Settings, System},
+    options::ClipboardChoice,
+    system::{AtLogin, SettingsPage, System},
 };
 use clipsync_clipboard::macos::MacClipboard;
 use objc2::{msg_send, rc::Retained};
@@ -18,8 +18,8 @@ pub struct RealSystem(Option<Arc<MacClipboard>>);
 
 impl RealSystem {
     /// None unless this runs with the clipboard that people use.
-    pub fn new(which: &Which, clipboard: Option<Arc<MacClipboard>>) -> Option<Self> {
-        (*which == Which::Real).then_some(Self(clipboard))
+    pub fn new(choice: &ClipboardChoice, clipboard: Option<Arc<MacClipboard>>) -> Option<Self> {
+        (*choice == ClipboardChoice::Real).then_some(Self(clipboard))
     }
 }
 
@@ -68,16 +68,16 @@ impl System for RealSystem {
         }
     }
 
-    fn open_settings(&self, page: Settings) {
+    fn open_settings(&self, page: SettingsPage) {
         let page = match page {
-            Settings::LoginItems => {
+            SettingsPage::LoginItems => {
                 // SAFETY: as above.
                 return unsafe { SMAppService::openSystemSettingsLoginItems() };
             }
             // There is no public name for this page. If macOS doesn't know this
             // one, it opens Privacy & Security, where the page is.
-            Settings::LocalNetwork => "Privacy_LocalNetwork",
-            Settings::Clipboard => "Privacy_Pasteboard",
+            SettingsPage::LocalNetwork => "Privacy_LocalNetwork",
+            SettingsPage::Clipboard => "Privacy_Pasteboard",
         };
         let url = format!("x-apple.systempreferences:com.apple.preference.security?{page}");
         if let Some(url) = NSURL::URLWithString(&NSString::from_str(&url)) {

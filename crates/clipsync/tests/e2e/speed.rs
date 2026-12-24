@@ -1,7 +1,10 @@
 //! How fast, and how much it costs. Times come from the daemons' own trace
 //! events, which share one clock.
 
-use crate::{Report, lab::*, limits};
+use crate::{
+    lab::*,
+    report::{Report, limits},
+};
 use clipsync_core::{
     api::{Delivery, Stage},
     control::{Client, Fake},

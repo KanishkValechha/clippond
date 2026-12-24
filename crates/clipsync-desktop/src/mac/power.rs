@@ -3,7 +3,7 @@
 //! The network, the lock screen and switching users need nothing here. The engine
 //! watches the first, and the clipboard helper the other two.
 
-use super::colours::observe;
+use super::notifications::observe;
 use objc2_app_kit::{
     NSWorkspace, NSWorkspaceDidWakeNotification, NSWorkspaceWillSleepNotification,
 };

@@ -4,7 +4,7 @@
 
 use crate::{
     mac::login::{self, RealSystem},
-    options::Which,
+    options::ClipboardChoice,
 };
 use clipsync_clipboard::{Access, fake::FakeClipboard, macos::MacClipboard};
 use std::{
@@ -25,7 +25,7 @@ pub enum AtLogin {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Settings {
+pub enum SettingsPage {
     LoginItems,
     LocalNetwork,
     Clipboard,
@@ -34,7 +34,7 @@ pub enum Settings {
 pub trait System {
     fn at_login(&self) -> AtLogin;
     fn set_at_login(&self, on: bool) -> Result<(), &'static str>;
-    fn open_settings(&self, page: Settings);
+    fn open_settings(&self, page: SettingsPage);
     /// Has macOS ask whether the app may read the clipboard. After that it is
     /// listed in System Settings.
     fn ask_for_clipboard(&self);
@@ -43,26 +43,26 @@ pub trait System {
 }
 
 pub fn of(
-    which: &Which,
+    choice: &ClipboardChoice,
     mac: Option<Arc<MacClipboard>>,
     fake: Option<FakeClipboard>,
 ) -> Rc<dyn System> {
-    match RealSystem::new(which, mac) {
+    match RealSystem::new(choice, mac) {
         Some(real) => Rc::new(real),
-        None => Rc::new(Pretend::new(fake)),
+        None => Rc::new(FakeSystem::new(fake)),
     }
 }
 
 /// Does nothing and says what it was asked for. As a user would, it allows
 /// whatever it is asked to.
-pub struct Pretend {
+pub struct FakeSystem {
     pub at_login: Cell<AtLogin>,
     pub refuses: Cell<Option<&'static str>>,
     asked: RefCell<Vec<String>>,
     fake: Option<FakeClipboard>,
 }
 
-impl Pretend {
+impl FakeSystem {
     pub fn new(fake: Option<FakeClipboard>) -> Self {
         Self {
             at_login: Cell::new(AtLogin::Off),
@@ -81,7 +81,7 @@ impl Pretend {
     }
 }
 
-impl System for Pretend {
+impl System for FakeSystem {
     fn at_login(&self) -> AtLogin {
         self.at_login.get()
     }
@@ -94,9 +94,9 @@ impl System for Pretend {
             .set(if on { AtLogin::On } else { AtLogin::Off });
         Ok(())
     }
-    fn open_settings(&self, page: Settings) {
+    fn open_settings(&self, page: SettingsPage) {
         self.note(format!("settings: {page:?}"));
-        if let (Settings::Clipboard, Some(fake)) = (page, &self.fake) {
+        if let (SettingsPage::Clipboard, Some(fake)) = (page, &self.fake) {
             fake.set_access(Access::Allowed);
         }
     }
@@ -124,8 +124,11 @@ mod tests {
 
     #[test]
     fn a_test_clipboard_never_gets_the_real_system() {
-        for which in [Which::Fake, Which::Private("mine".into())] {
-            assert!(RealSystem::new(&which, None).is_none(), "{which:?}");
+        for choice in [
+            ClipboardChoice::Fake,
+            ClipboardChoice::Private("mine".into()),
+        ] {
+            assert!(RealSystem::new(&choice, None).is_none(), "{choice:?}");
         }
     }
 

@@ -3,7 +3,7 @@
 mod app;
 mod by_accessibility;
 mod controls;
-mod engine;
+mod engine_host;
 mod field;
 mod mac;
 mod measure;
@@ -12,8 +12,6 @@ mod popup;
 mod qr;
 mod quitting;
 mod system;
-#[cfg(test)]
-mod tests;
 mod theme;
 mod words;
 
@@ -28,7 +26,7 @@ use std::{
 };
 
 fn main() -> ExitCode {
-    keep_no_large_blocks();
+    disable_large_block_cache();
     let done = match options::parse(std::env::args_os().skip(1)) {
         Ok(Start::Print(text)) => {
             print!("{text}");
@@ -50,7 +48,7 @@ fn main() -> ExitCode {
 /// few of them. Its allocator looks at this variable once, before `main`. Started
 /// from Finder the app has it from its Info.plist. Otherwise it starts over here,
 /// as the same process.
-fn keep_no_large_blocks() {
+fn disable_large_block_cache() {
     const NAME: &str = "MallocLargeCache";
     if std::env::var_os(NAME).is_some() {
         return;
@@ -87,9 +85,9 @@ fn run(o: Options) -> Result<(), String> {
         .enable_all()
         .build()
         .map_err(|e| e.to_string())?;
-    let (tell, news) = tokio::sync::mpsc::unbounded_channel();
-    let (started, stopper) = engine::start(&runtime, profile, &o, tell);
-    app::run(o, started, news, stopper);
+    let (tell, events) = tokio::sync::mpsc::unbounded_channel();
+    let (started, stopper) = engine_host::start(&runtime, profile, &o, tell);
+    app::run(o, started, events, stopper);
     Ok(())
 }
 

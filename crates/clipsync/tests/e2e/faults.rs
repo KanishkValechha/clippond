@@ -1,6 +1,9 @@
 //! What goes wrong between devices, and how soon each side is honest about it.
 
-use crate::{Limits, Report, lab::*, limits};
+use crate::{
+    lab::*,
+    report::{Limits, Report, limits},
+};
 use clipsync_core::{
     api::{Command, Delivery, DeviceState},
     net::PathClass,

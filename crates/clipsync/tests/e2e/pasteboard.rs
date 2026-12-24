@@ -1,6 +1,10 @@
 //! Two daemons, two private pasteboards, and other apps that copy and paste.
 
-use crate::{Report, lab::*, limits, speed::percentile};
+use crate::{
+    lab::*,
+    report::{Report, limits},
+    speed::percentile,
+};
 use clipsync_clipboard::conformance::{Act, Content, Did, OtherApp};
 use clipsync_core::api::{Delivery, DeviceState, NotSent, NoticeKind, Stage};
 use std::process::Command;

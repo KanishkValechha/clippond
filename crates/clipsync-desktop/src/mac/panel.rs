@@ -43,7 +43,7 @@ impl Anchor {
     }
 
     pub fn frame(&self, height: f64) -> NSRect {
-        let width = f64::from(f32::from(theme::WIDTH));
+        let width = f64::from(f32::from(theme::POPUP_WIDTH));
         let most = (self.right - EDGE - width).max(self.left + EDGE);
         let x = (self.x - width / 2.).clamp(self.left + EDGE, most).round();
         NSRect::new(

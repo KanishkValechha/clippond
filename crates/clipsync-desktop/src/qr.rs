@@ -91,7 +91,7 @@ mod tests {
         // that is 1.4 points.
         for n in [1, 2, 4, 8] {
             let qr = Qr::new(&link(n)).unwrap();
-            let points = qr.module(crate::theme::QR, 2.) / 2.;
+            let points = qr.module(crate::theme::QR_SIZE, 2.) / 2.;
             assert!(points >= 2.5, "{n} addresses: {points} points");
         }
     }

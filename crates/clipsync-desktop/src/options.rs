@@ -3,7 +3,9 @@
 
 use clipsync_core::{engine::Mdns, net::PathAddr};
 use lexopt::{Arg, Parser, ValueExt};
-use std::{ffi::OsString, net::IpAddr, path::PathBuf, time::Duration};
+use std::{
+    ffi::OsString, net::IpAddr, num::NonZeroU32, path::PathBuf, str::FromStr, time::Duration,
+};
 
 /// The port used unless told otherwise. `clipsync daemon` has the same.
 const PORT: u16 = 48653;
@@ -40,7 +42,7 @@ three has to say which clipboard to use:
 ";
 
 #[derive(Clone, PartialEq, Eq, Debug)]
-pub enum Which {
+pub enum ClipboardChoice {
     Real,
     Fake,
     Private(String),
@@ -48,7 +50,7 @@ pub enum Which {
 
 pub struct Options {
     pub profile: Option<PathBuf>,
-    pub clipboard: Which,
+    pub clipboard: ClipboardChoice,
     pub clipboard_every: Option<Duration>,
     pub name: Option<String>,
     pub port: u16,
@@ -71,101 +73,56 @@ pub enum Start {
     Print(String),
 }
 
-fn value<T: std::str::FromStr>(args: &mut Parser, option: &str) -> Result<T, String> {
-    let text = args.value().ok().and_then(|v| v.string().ok());
-    text.and_then(|t| t.parse().ok())
-        .ok_or_else(|| format!("--{option} needs a value it can use. See --help."))
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            profile: None,
+            clipboard: ClipboardChoice::Real,
+            clipboard_every: None,
+            name: None,
+            port: PORT,
+            bind: IpAddr::from([0u16; 8]),
+            advertise: Vec::new(),
+            peers: Vec::new(),
+            mdns: Mdns::On,
+            clock_skew_ms: 0,
+            window: true,
+            open: false,
+            focus: true,
+            by_accessibility: false,
+            measure: None,
+            cycles: 5,
+            rest: Duration::ZERO,
+        }
+    }
 }
 
 pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> {
     let mut args = Parser::from_args(args);
-    let mut clipboard = None;
+    let mut o = Options::default();
     let mut any = false;
-    let mut o = Options {
-        profile: None,
-        clipboard: Which::Real,
-        clipboard_every: None,
-        name: None,
-        port: PORT,
-        bind: IpAddr::from([0u16; 8]),
-        advertise: Vec::new(),
-        peers: Vec::new(),
-        mdns: Mdns::On,
-        clock_skew_ms: 0,
-        window: true,
-        open: false,
-        focus: true,
-        by_accessibility: false,
-        measure: None,
-        cycles: 5,
-        rest: Duration::ZERO,
-    };
+    let mut clipboard = None;
     while let Some(arg) = args
         .next()
         .map_err(|_| "That makes no sense. See --help.")?
     {
         any = true;
-        let mut choose = |which| match clipboard.replace(which) {
-            None => Ok(()),
-            Some(_) => Err("Choose one clipboard only.".to_string()),
-        };
-        let Arg::Long(option) = arg else {
-            return match arg {
-                Arg::Short('h') => Ok(Start::Print(HELP.into())),
-                _ => Err("That is not an option. See --help.".into()),
-            };
-        };
-        match option {
-            "help" => return Ok(Start::Print(HELP.into())),
-            "version" => {
-                return Ok(Start::Print(
-                    concat!(env!("CARGO_PKG_VERSION"), "\n").into(),
-                ));
+        let option = match arg {
+            Arg::Long("help") | Arg::Short('h') => return Ok(Start::Print(HELP.into())),
+            Arg::Long("version") => {
+                let version = concat!(env!("CARGO_PKG_VERSION"), "\n");
+                return Ok(Start::Print(version.into()));
             }
-            "fake-clipboard" => choose(Which::Fake)?,
-            "real-clipboard" => choose(Which::Real)?,
-            "pasteboard" => {
-                let name: String = value(&mut args, "pasteboard")?;
-                // One of the system's would be what people copy to.
-                if name.is_empty() || name.starts_with("Apple ") {
-                    return Err("--pasteboard takes a name of your own.".into());
+            Arg::Long(option) => option.to_string(),
+            _ => return Err("That is not an option. See --help.".into()),
+        };
+        match clipboard_choice(&option, &mut args)? {
+            Some(choice) => {
+                if clipboard.replace(choice).is_some() {
+                    return Err("Choose one clipboard only.".into());
                 }
-                choose(Which::Private(name))?;
             }
-            "clipboard-every-ms" => {
-                let n: std::num::NonZeroU32 = value(&mut args, "clipboard-every-ms")?;
-                o.clipboard_every = Some(Duration::from_millis(n.get().into()));
-            }
-            "profile" => {
-                o.profile = Some(
-                    args.value()
-                        .map_err(|_| "--profile needs a folder.")?
-                        .into(),
-                );
-            }
-            "name" => o.name = Some(value(&mut args, "name")?),
-            "port" => o.port = value(&mut args, "port")?,
-            "bind" => o.bind = value(&mut args, "bind")?,
-            "advertise" => o.advertise.push(value(&mut args, "advertise")?),
-            "peer" => o.peers.push(value(&mut args, "peer")?),
-            "mdns" => {
-                o.mdns = match value::<String>(&mut args, "mdns")?.as_str() {
-                    "network" => Mdns::On,
-                    "loopback" => Mdns::LoopbackOnly,
-                    "nowhere" => Mdns::Off,
-                    _ => return Err("--mdns takes network, loopback or nowhere.".into()),
-                };
-            }
-            "no-mdns" => o.mdns = Mdns::Off,
-            "clock-skew-ms" => o.clock_skew_ms = value(&mut args, "clock-skew-ms")?,
-            "no-window" => o.window = false,
-            "open" => o.open = true,
-            "no-focus" => o.focus = false,
-            "by-accessibility" => (o.by_accessibility, o.focus) = (true, false),
-            "measure" => o.measure = Some(value(&mut args, "measure")?),
-            "cycles" => o.cycles = value(&mut args, "cycles")?,
-            "rest" => o.rest = Duration::from_secs(value(&mut args, "rest")?),
-            _ => return Err("There is no such option. See --help.".into()),
+            None => o.set(&option, &mut args)?,
         }
     }
     // A test that forgets to choose must not end up with the real one.
@@ -173,18 +130,89 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
         o.clipboard = clipboard.ok_or(
             "Which clipboard? Add --fake-clipboard, --pasteboard <name> or --real-clipboard.",
         )?;
-        if o.profile.is_none() && o.clipboard != Which::Real {
+    }
+    o.check()?;
+    Ok(Start::Run(Box::new(o)))
+}
+
+/// None if this option is about something else.
+fn clipboard_choice(option: &str, args: &mut Parser) -> Result<Option<ClipboardChoice>, String> {
+    Ok(Some(match option {
+        "fake-clipboard" => ClipboardChoice::Fake,
+        "real-clipboard" => ClipboardChoice::Real,
+        "pasteboard" => {
+            let name: String = value(args, option)?;
+            // One of the system's would be what people copy to.
+            if name.is_empty() || name.starts_with("Apple ") {
+                return Err("--pasteboard takes a name of your own.".into());
+            }
+            ClipboardChoice::Private(name)
+        }
+        _ => return Ok(None),
+    }))
+}
+
+impl Options {
+    /// Takes the option of this name, whose value may come next.
+    fn set(&mut self, option: &str, args: &mut Parser) -> Result<(), String> {
+        match option {
+            "clipboard-every-ms" => {
+                let n: NonZeroU32 = value(args, option)?;
+                self.clipboard_every = Some(Duration::from_millis(n.get().into()));
+            }
+            "profile" => {
+                let folder = args.value().map_err(|_| "--profile needs a folder.")?;
+                self.profile = Some(folder.into());
+            }
+            "name" => self.name = Some(value(args, option)?),
+            "port" => self.port = value(args, option)?,
+            "bind" => self.bind = value(args, option)?,
+            "advertise" => self.advertise.push(value(args, option)?),
+            "peer" => self.peers.push(value(args, option)?),
+            "mdns" => {
+                self.mdns = match value::<String>(args, option)?.as_str() {
+                    "network" => Mdns::On,
+                    "loopback" => Mdns::LoopbackOnly,
+                    "nowhere" => Mdns::Off,
+                    _ => return Err("--mdns takes network, loopback or nowhere.".into()),
+                };
+            }
+            "no-mdns" => self.mdns = Mdns::Off,
+            "clock-skew-ms" => self.clock_skew_ms = value(args, option)?,
+            "no-window" => self.window = false,
+            "open" => self.open = true,
+            "no-focus" => self.focus = false,
+            "by-accessibility" => (self.by_accessibility, self.focus) = (true, false),
+            "measure" => self.measure = Some(value(args, option)?),
+            "cycles" => self.cycles = value(args, option)?,
+            "rest" => self.rest = Duration::from_secs(value(args, option)?),
+            _ => return Err("There is no such option. See --help.".into()),
+        }
+        Ok(())
+    }
+
+    /// Whether the options go together.
+    fn check(&self) -> Result<(), String> {
+        let real = self.clipboard == ClipboardChoice::Real;
+        if self.profile.is_none() && !real {
             return Err("A pretend clipboard needs a --profile of its own.".into());
         }
+        if self.clipboard_every.is_some() && !matches!(self.clipboard, ClipboardChoice::Private(_))
+        {
+            return Err("--clipboard-every-ms needs --pasteboard.".into());
+        }
+        let by_itself = self.measure.is_some() || self.by_accessibility;
+        if by_itself && (real || !self.window) {
+            return Err("To run by itself it needs a pretend clipboard and a window.".into());
+        }
+        Ok(())
     }
-    if o.clipboard_every.is_some() && !matches!(o.clipboard, Which::Private(_)) {
-        return Err("--clipboard-every-ms needs --pasteboard.".into());
-    }
-    let by_itself = o.measure.is_some() || o.by_accessibility;
-    if by_itself && (o.clipboard == Which::Real || !o.window) {
-        return Err("To run by itself it needs a pretend clipboard and a window.".into());
-    }
-    Ok(Start::Run(Box::new(o)))
+}
+
+fn value<T: FromStr>(args: &mut Parser, option: &str) -> Result<T, String> {
+    let text = args.value().ok().and_then(|v| v.string().ok());
+    text.and_then(|t| t.parse().ok())
+        .ok_or_else(|| format!("--{option} needs a value it can use. See --help."))
 }
 
 /// Where `clipsync` looks too.
@@ -211,21 +239,21 @@ mod tests {
              --fake-clipboard --port 0 --advertise 127.0.0.1:1 --advertise vpn:127.0.0.1:2",
         )
         .unwrap();
-        assert_eq!(o.clipboard, Which::Fake);
+        assert_eq!(o.clipboard, ClipboardChoice::Fake);
         assert_eq!((o.port, o.advertise.len(), o.window), (0, 2, false));
         assert!(o.bind.is_loopback() && o.mdns == Mdns::Off);
 
         let o = options("--profile /tmp/x --pasteboard mine --clipboard-every-ms 20").unwrap();
-        assert_eq!(o.clipboard, Which::Private("mine".into()));
+        assert_eq!(o.clipboard, ClipboardChoice::Private("mine".into()));
         assert_eq!(o.clipboard_every, Some(Duration::from_millis(20)));
     }
 
     #[test]
     fn the_real_clipboard_is_never_an_accident() {
-        assert_eq!(options("").unwrap().clipboard, Which::Real);
+        assert_eq!(options("").unwrap().clipboard, ClipboardChoice::Real);
         assert_eq!(
             options("--real-clipboard --open").unwrap().clipboard,
-            Which::Real
+            ClipboardChoice::Real
         );
         for line in [
             "--profile /tmp/x",

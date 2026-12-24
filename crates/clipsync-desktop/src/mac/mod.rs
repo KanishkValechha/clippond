@@ -4,6 +4,7 @@
 pub mod colours;
 pub mod icon;
 pub mod login;
+pub mod notifications;
 pub mod panel;
 pub mod power;
-pub mod reader;
+pub mod screen_reader;

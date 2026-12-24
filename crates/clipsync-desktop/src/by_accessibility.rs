@@ -4,7 +4,7 @@
 
 use crate::{
     app::Message,
-    mac::{icon::MenuBarIcon, panel::Panel, power, reader},
+    mac::{icon::MenuBarIcon, panel::Panel, power, screen_reader},
 };
 use gpui::AsyncApp;
 use serde::Deserialize;
@@ -44,12 +44,12 @@ pub async fn run(icon: &MenuBarIcon, panel: &Panel, tell: impl Fn(Message), cx: 
             Ok(Request::Read) => json!({
                 "icon": icon.spoken(),
                 "open": panel.window.isVisible(),
-                "focused": reader::focused(panel),
-                "elements": reader::read(panel),
+                "focused": screen_reader::focused(panel),
+                "elements": screen_reader::read(panel),
             }),
-            Ok(Request::Press(label)) => reader::press(panel, &label).into(),
-            Ok(Request::Focus(label)) => reader::focus(panel, &label).into(),
-            Ok(Request::Enter(label, text)) => reader::enter(panel, &label, &text).into(),
+            Ok(Request::Press(label)) => screen_reader::press(panel, &label).into(),
+            Ok(Request::Focus(label)) => screen_reader::focus(panel, &label).into(),
+            Ok(Request::Enter(label, text)) => screen_reader::enter(panel, &label, &text).into(),
             Ok(Request::OpenLink(link)) => {
                 tell(Message::Links(vec![link]));
                 Value::Null

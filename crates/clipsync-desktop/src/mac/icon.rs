@@ -18,7 +18,7 @@ use objc2_app_kit::{
 use objc2_foundation::{NSObject, NSPoint, NSProcessInfo, NSRect, NSSize, NSString};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Press {
+pub enum MenuBarEvent {
     /// The icon itself. `at` is when, in seconds since the computer started.
     Icon {
         at: f64,
@@ -31,7 +31,7 @@ pub enum Press {
 }
 
 struct Ivars {
-    pressed: Box<dyn Fn(Press)>,
+    pressed: Box<dyn Fn(MenuBarEvent)>,
     item: Retained<NSStatusItem>,
     menu: Retained<NSMenu>,
 }
@@ -61,23 +61,23 @@ define_class!(
                 return;
             }
             let at = when(event.as_deref());
-            pressed(Press::Icon { at, anchor: find_anchor(item, mtm) });
+            pressed(MenuBarEvent::Icon { at, anchor: find_anchor(item, mtm) });
         }
         #[unsafe(method(pair:))]
         fn pair(&self, _: &AnyObject) {
-            (self.ivars().pressed)(Press::Pair);
+            (self.ivars().pressed)(MenuBarEvent::Pair);
         }
         #[unsafe(method(pause:))]
         fn pause(&self, _: &AnyObject) {
-            (self.ivars().pressed)(Press::Pause);
+            (self.ivars().pressed)(MenuBarEvent::Pause);
         }
         #[unsafe(method(settings:))]
         fn settings(&self, _: &AnyObject) {
-            (self.ivars().pressed)(Press::Settings);
+            (self.ivars().pressed)(MenuBarEvent::Settings);
         }
         #[unsafe(method(quit:))]
         fn quit(&self, _: &AnyObject) {
-            (self.ivars().pressed)(Press::Quit);
+            (self.ivars().pressed)(MenuBarEvent::Quit);
         }
     }
 );
@@ -113,7 +113,7 @@ pub struct MenuBarIcon {
 
 impl MenuBarIcon {
     /// `pressed` is called on the main thread from inside AppKit.
-    pub fn new(mtm: MainThreadMarker, pressed: impl Fn(Press) + 'static) -> Self {
+    pub fn new(mtm: MainThreadMarker, pressed: impl Fn(MenuBarEvent) + 'static) -> Self {
         let item = NSStatusBar::systemStatusBar().statusItemWithLength(NSVariableStatusItemLength);
         let menu = NSMenu::new(mtm);
         let ivars = Ivars {
@@ -226,7 +226,7 @@ impl MenuBarIcon {
             .ivars()
             .item
             .button(self.mtm)
-            .map(|b| super::reader::icon(&b))
+            .map(|b| super::screen_reader::icon(&b))
     }
 
     /// Whether it has its place in the menu bar and can be seen there.

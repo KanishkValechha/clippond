@@ -4,27 +4,27 @@
 use gpui::{App, Global, Hsla, Pixels, px};
 
 /// The popup is this wide. Its height follows what is in it.
-pub const WIDTH: Pixels = px(320.);
+pub const POPUP_WIDTH: Pixels = px(320.);
 /// Four nearby computers and a bit of the fifth, so that it shows there are more.
 pub const MAX_NEARBY: Pixels = px(180.);
 /// The QR code with its quiet zone.
-pub const QR: f32 = 240.;
+pub const QR_SIZE: f32 = 240.;
 
 /// Distances. Everything is one of these.
-pub const S1: Pixels = px(4.);
-pub const S2: Pixels = px(8.);
-pub const S3: Pixels = px(12.);
-pub const S4: Pixels = px(16.);
+pub const SPACE_XS: Pixels = px(4.);
+pub const SPACE_S: Pixels = px(8.);
+pub const SPACE_M: Pixels = px(12.);
+pub const SPACE_L: Pixels = px(16.);
 
 pub const RADIUS: Pixels = px(6.);
 pub const CARD_RADIUS: Pixels = px(10.);
-pub const CONTROL: Pixels = px(28.);
+pub const CONTROL_HEIGHT: Pixels = px(28.);
 
 pub const FONT: &str = ".SystemUIFont";
-pub const SMALL: Pixels = px(11.);
-pub const BODY: Pixels = px(13.);
-pub const TITLE: Pixels = px(15.);
-pub const CODE: Pixels = px(30.);
+pub const SMALL_TEXT: Pixels = px(11.);
+pub const BODY_TEXT: Pixels = px(13.);
+pub const TITLE_TEXT: Pixels = px(15.);
+pub const CODE_TEXT: Pixels = px(30.);
 
 /// The fade when the popup closes. It opens at once, as menus do.
 pub const FADE_MS: u64 = 120;
