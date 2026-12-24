@@ -85,7 +85,7 @@ impl Render for Field {
     }
 }
 
-/// What each of the actions in [`keys`] does.
+/// What each of the actions in [`keys`](super::keys) does.
 fn on_keys(field: Stateful<Div>, cx: &Context<Field>) -> Stateful<Div> {
     field
         .on_action(cx.listener(|f, _: &Backspace, w, cx| f.cut_to(f.before(f.caret), w, cx)))

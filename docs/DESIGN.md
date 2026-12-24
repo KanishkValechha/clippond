@@ -18,6 +18,8 @@
 | `api.rs` | Commands in, one complete `View` out, plus `Event`s for measuring speed |
 | `clip/` | Which clip wins. Pure logic, no I/O, no clock of its own. `meta.rs` is what travels with a clip, `clock.rs` the clock that all devices share |
 | `members/` | Paired devices, introductions and removal records, and how two lists are merged |
+| `store/` | The files in the profile folder, and what to do with a damaged one |
+| `clock.rs`, `latch.rs` | Wall time and time since the start of the computer, and a signal that is given once |
 | `identity.rs`, `tls/` | Device key, and TLS 1.3 pinned to it, with X25519 |
 | `wire/` | Messages and framing |
 | `net/` | `Net` trait: real TCP, or an in-memory network for tests |
@@ -219,7 +221,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 
 ### Discovery
 
-Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery.rs` does that with mDNS. On Android the system's `NsdManager` will do it instead.
+Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` will do it instead.
 
 - **Our own code, on `simple-dns`, which only reads and writes packets.** `mdns-sd` joins the multicast group on every interface before it can be told not to, its cache has no limit, and it wakes every 5 s.
 - **What is said.** The service is `_clipsync._tcp.local.`, and both the instance and the host name are the random `discovery_id`. `v=1` is the protocol version. Name and platform (`n`, `p`) are there only while the pairing window is open. The address is the IPv4 one of the interface it is sent on, or those of `--advertise` in the same subnet, with one port. Paired devices tell each other the rest when they connect.
@@ -300,13 +302,23 @@ The helper must lie beside the program that uses it, so in the app it goes into 
 
 `clipsync-desktop` runs the engine in its own process, on two threads beside the main one. Everything that happens to the app becomes a message, and one task on the main thread takes them in order. AppKit calls back into GPUI at any moment, also from calls that we make, so that task holds no borrow of GPUI while it talks to AppKit.
 
+| Module | Job |
+|---|---|
+| `app/` | Takes every message in order. Makes the icon and the popup, shows and hides them |
+| `engine_host/` | Runs the engine inside the app and carries its news to the main thread |
+| `popup/` | What the popup knows and does, with a file for each page |
+| `controls/`, `field/` | Buttons, text and icons, and the text field |
+| `words/` | Everything the app says |
+| `mac/` | What only macOS has |
+| `system.rs`, `quitting.rs` | macOS behind a trait, and the one way out |
+
 - **Icon.** An `NSStatusItem` of our own. `tray-icon` puts its own view over the button, so a press by VoiceOver never arrives, and it gives the icon's place in the pixels of one screen only. Linux can still use it.
 - **Popup.** A GPUI window made hidden at launch and never closed. Each opening lays it out first, asks for its height, places it, and has AppKit draw it in the transaction that brings it up. So no old picture is seen. It appears at once, as menus do, and fades only when it closes. Escape closes it without the fade, because until it is gone it still has the keyboard, and what is typed next belongs to the app behind it. It is never higher than the screen: the title and the last row stay, and the middle scrolls.
-- **Focus.** GPUI drops the focus when its control disappears, and then no key works. `Controls` in `controls.rs` keeps the order of all controls, and from one "Dismiss" the focus goes to the next. From anything else it goes to the popup itself, because whoever has just pressed Return may press it again, and nothing should change by that. Every control has to be made with a `Spot` from there. It gets its action with `on_press` and not `on_click`: GPUI turns a press by a screen reader into a click at the middle of the control, which would hit something else if the control is scrolled out of sight.
+- **Focus.** GPUI drops the focus when its control disappears, and then no key works. `Controls` in `controls/mod.rs` keeps the order of all controls, and from one "Dismiss" the focus goes to the next. From anything else it goes to the popup itself, because whoever has just pressed Return may press it again, and nothing should change by that. Every control has to be made with a `Control` from there. It gets its action with `on_press` and not `on_click`: GPUI turns a press by a screen reader into a click at the middle of the control, which would hit something else if the control is scrolled out of sight.
 - **Closing by the icon.** A click on the icon takes the focus away first, which closes the popup, and is reported second. A click no later than the last loss of focus is therefore ignored.
 - **Pairing window.** The popup holds the core's `PairingWindow` only while the code can be seen. The exception is "Copy link". Whoever sends the link to another computer leaves the popup for that, so from the click on the window stays open until that link expires or a device has been paired. The two minutes go by the wall clock, as timers stop while the Mac sleeps.
 - **First run.** Open, pair, copy something. After pairing the popup shows "Paired with X" and waits, also if it was closed at that moment. The tick follows the engine's events `Written` and `Confirmed`, which mean that a clip is on the clipboard here or there. Having the content is not enough. They are used because the view shows only how things stand and may skip the clip in question. Once there it stays. Until then the page says what is in the way: access, a pause, a refused clip, no connection. It survives closing the popup, as people leave it to copy something. "Open at login" is a switch there. The popup opens by itself only while nothing is paired.
-- **macOS itself** is behind the `System` trait in `system.rs`: login items, System Settings and permission for the clipboard. `RealSystem` exists only in a run with `Which::Real`. Any other run gets `Pretend`, so no test can change the login items of a Mac.
+- **macOS itself** is behind the `System` trait in `system.rs`: login items, System Settings and permission for the clipboard. `RealSystem` exists only in a run with `ClipboardChoice::Real`. Any other run gets `FakeSystem`, so no test can change the login items of a Mac.
 - **Open at login** is `SMAppService.mainApp`. Its state is read whenever a page shows it and never stored. The switch works only from an Applications folder, because macOS remembers where the app was. A login launch is told by `keyAELaunchedAsLogInItem` in the launch event, and the popup stays shut then. That this mark also comes with `SMAppService.mainApp` is not documented. If it didn't, the popup would open at login for someone who has paired nothing yet, and for nobody else.
 - **Links.** Any web page can open a `clipsync://pair?…` link, so one from outside only asks, and never interrupts. One that can't be read is dropped without a trace. While something is typed, asked, shown to be typed in elsewhere or under way, the newest link waits until that page is finished. The page names every address the link leads to, those on the internet first. What the link itself calls them doesn't count. "Pair" works a second after the page has come up, and shows that. Its ID, like that of "Remove", is new with each visit, so a press counts only if it began on that very button.
 - **Sleep.** macOS waits for whoever handles `NSWorkspaceWillSleepNotification`. The handler has another thread run `Engine::go_to_sleep`, which ends when every device has hung up, and waits a second for it by its own clock. So nothing in the engine can hold up the Mac for longer. Power comes from `IOPSNotificationCreateRunLoopSource` and Low Power Mode, only in real runs, so that no measurement depends on a charger. The engine watches the network itself, and the clipboard helper the lock screen and the user's session.
@@ -319,7 +331,7 @@ The helper must lie beside the program that uses it, so in the app it goes into 
 
 The app takes the options of `clipsync daemon`. As soon as there is any option, one of them has to name the clipboard: `--fake-clipboard`, `--pasteboard <name>` or `--real-clipboard`. `--no-window` is what `CLIPSYNC_DAEMON_ARGS` needs. `--measure` times the popup by itself, and `--by-accessibility` lets a test work it, unseen, by what a screen reader would get.
 
-**Names in sentences** go through `quoted` and `sentence` in `words.rs`. They add the marks that keep a name written from right to left from turning the sentence around.
+**Names in sentences** go through `quoted` and `sentence` in `words/mod.rs`. They add the marks that keep a name written from right to left from turning the sentence around.
 
 `scripts/bundle-macos.sh` makes `dist/Clip Sync.app`, ad hoc signed with the hardened runtime and without entitlements, so macOS ignores `DYLD_` variables. It builds in `/tmp/clip-sync-build-<user id>` with remapped paths, because the build path would otherwise be in the program. Apple's shader compiler notes the build folder, and no flag prevents that.
 

@@ -30,7 +30,7 @@ const MAX_REQUEST: u64 = 64 << 10;
 pub(super) const MAX_CLIENTS: usize = 64;
 
 /// A client that asks for nothing for this long gives up its place. Well below
-/// [`ANSWER_LIMIT`], so that whoever waits for that place still gets an answer.
+/// [`ANSWER_LIMIT`](super::ANSWER_LIMIT), so that whoever waits for that place still gets an answer.
 const SILENCE_LIMIT: Duration = Duration::from_secs(2);
 
 /// A client that takes no data for this long is cut off.

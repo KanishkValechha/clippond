@@ -168,9 +168,10 @@ impl Engine {
     }
 }
 
-/// Lock order: a peer's own state comes before anything here, and nothing here
-/// is held while taking another lock, except `ui` before an `Offer` and `peers`
-/// before `members`.
+/// Lock order: a peer's own state comes before anything here. Most locks here are
+/// held alone. Those held while taking another are `ui` before an `Offer`, `peers`
+/// before `members`, and three that put whole jobs in order and so come before all
+/// they need: `activity`, and `writing` and `writing_clip` in the [`Saver`].
 pub(crate) struct Core {
     // Who we are, and what the program chose.
     pub me: DeviceId,

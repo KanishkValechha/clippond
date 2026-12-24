@@ -70,7 +70,7 @@ pub(super) fn is_pending(d: Delivery) -> bool {
     )
 }
 
-/// Slots 0 and 1 hold one connection for each kind of route. DialSlot 2 is for
+/// Slots 0 and 1 hold one connection for each kind of route. Slot 2 is for
 /// large clips.
 pub(super) const BULK: usize = 2;
 

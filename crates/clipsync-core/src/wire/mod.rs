@@ -273,7 +273,7 @@ pub struct PairEnvelope {
     pub msg: Option<PairMsg>,
 }
 
-/// `pairing.rs` shows the order they come in.
+/// `pairing/exchange.rs` shows the order they come in.
 #[derive(Clone, PartialEq, prost::Oneof)]
 pub enum PairMsg {
     /// One side's half of SPAKE2, when a code was typed.

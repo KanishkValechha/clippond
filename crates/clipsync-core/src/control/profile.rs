@@ -23,7 +23,7 @@ impl ProfileLock {
     /// missing, and refuses one that holds other things.
     ///
     /// The other process may be about to quit. A second launch should ask it
-    /// to [`Request::Show`] itself, and come back here if there is no answer.
+    /// to [`Request::Show`](super::Request::Show) itself, and come back here if there is no answer.
     pub fn take(dir: &Path) -> io::Result<Option<Self>> {
         refuse_other_folders(dir)?;
         Store::open(dir)?;

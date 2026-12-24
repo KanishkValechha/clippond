@@ -99,7 +99,7 @@ impl Peer {
     }
 }
 
-/// Proof of life for a conn, wrapped around what we hold.
+/// Proof of life for a connection, wrapped around what we hold.
 fn ping(core: &Core, conn: &Connection, limit: Duration) {
     let (clock_ms, clip) = core.time_and_clip(!conn.bulk);
     conn.send([conn.ping(clock_ms, clip, limit).1]);

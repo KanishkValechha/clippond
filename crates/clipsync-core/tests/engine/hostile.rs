@@ -244,7 +244,7 @@ async fn a_flood_from_one_address_is_ignored() {
             alerts += u32::from(e.to_string().contains("AccessDenied"));
         }
     }
-    // The last strike is counted just after its alert is read.
+    // The last failure is counted just after its alert is read.
     assert!((30..=32).contains(&alerts), "{alerts}");
 
     // Silent connections from elsewhere hold every place, but not for long.

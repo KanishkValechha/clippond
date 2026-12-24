@@ -82,25 +82,25 @@ fn convert_quickly(source: &CGImageSource, index: usize) -> Option<Vec<u8>> {
     }
     // SAFETY: as in `tiff_to_png`.
     let image = unsafe { source.image_at_index(index, None)? };
-    let some = Some(&*image);
-    let bytes = match CGImage::bits_per_component(some) {
+    let image = Some(&*image);
+    let bytes = match CGImage::bits_per_component(image) {
         8 => 1,
         16 => 2,
         _ => return None,
     };
-    let space = CGImage::color_space(some)?;
+    let space = CGImage::color_space(image)?;
     if CGColorSpace::model(Some(&space)) != CGColorSpaceModel::RGB
-        || CGImage::bitmap_info(some).0 & CGImageComponentInfo::Float.0 != 0
+        || CGImage::bitmap_info(image).0 & CGImageComponentInfo::Float.0 != 0
     {
         return None;
     }
     let profile = CGColorSpace::icc_data(Some(&space))?.to_vec();
-    let alpha = CGImage::alpha_info(some);
+    let alpha = CGImage::alpha_info(image);
     let solid = matches!(
         alpha,
         Alpha::None | Alpha::NoneSkipFirst | Alpha::NoneSkipLast
     );
-    let mut data = draw(&image, &space, bytes, solid)?;
+    let mut data = draw(image, &space, bytes, solid)?;
     let opaque = solid
         || match bytes {
             1 => divide_by_alpha::<1>(&mut data),
@@ -113,7 +113,8 @@ fn convert_quickly(source: &CGImageSource, index: usize) -> Option<Vec<u8>> {
         remove_alpha(&mut data, bytes);
     }
 
-    let mut info = png::Info::with_size(CGImage::width(some) as u32, CGImage::height(some) as u32);
+    let mut info =
+        png::Info::with_size(CGImage::width(image) as u32, CGImage::height(image) as u32);
     info.color_type = if opaque {
         png::ColorType::Rgb
     } else {
@@ -137,8 +138,12 @@ fn convert_quickly(source: &CGImageSource, index: usize) -> Option<Vec<u8>> {
 
 /// The pixels as red, green, blue and alpha, in the order of a PNG whatever it
 /// was before. Each number has that many bytes.
-fn draw(image: &CGImage, space: &CGColorSpace, bytes: usize, solid: bool) -> Option<Vec<u8>> {
-    let image = Some(image);
+fn draw(
+    image: Option<&CGImage>,
+    space: &CGColorSpace,
+    bytes: usize,
+    solid: bool,
+) -> Option<Vec<u8>> {
     let (w, h) = (CGImage::width(image), CGImage::height(image));
     let mut data = vec![0u8; w * h * 4 * bytes];
     let kind = if solid {

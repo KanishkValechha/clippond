@@ -19,7 +19,7 @@ use std::{
     time::Duration,
 };
 
-/// RTF often carries whole images that the HTML beside it only connections to.
+/// RTF often carries whole images that the HTML beside it only links to.
 const MAX_RTF: usize = 1 << 20;
 
 /// What the clipboard thread still has to do. Only the newest of each kind

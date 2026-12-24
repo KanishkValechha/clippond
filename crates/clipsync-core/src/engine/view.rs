@@ -34,7 +34,7 @@ pub(super) struct Ui {
     pub(super) pairing: Option<Pairing>,
     pub(super) attempt: Option<PairingAttempt>,
     pub(super) joining: Option<AbortHandle>,
-    /// KeptNotice between views, since it never changes for one clip.
+    /// Kept between views, since it never changes for one clip.
     pub(super) last: Option<(ClipId, u64, LastClip)>,
 }
 

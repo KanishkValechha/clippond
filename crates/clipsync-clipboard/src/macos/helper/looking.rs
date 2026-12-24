@@ -1,9 +1,6 @@
 //! Noticing that something was copied, once the app that did it is done.
 
-use super::pace;
-use super::writing::answer_write;
-use super::{Helper, ms, presence::RESTING_INTERVAL, send};
-use crate::macos::helper::LAST_SENT;
+use super::{Helper, LAST_SENT, ms, pace, presence::RESTING_INTERVAL, send, writing::answer_write};
 use crate::macos::{
     names::{self, Filled, Names},
     now,
