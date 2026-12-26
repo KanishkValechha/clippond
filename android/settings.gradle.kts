@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "clippond"
-include(":app")
+include(":app", ":probe")

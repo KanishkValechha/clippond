@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only for `e2e/`, on an emulator. It is no part of the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the test picture, which it puts on the clipboard. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <application android:hasCode="true" />
+    <instrumentation
+        android:name=".ClipboardProbe"
+        android:targetPackage="app.clippond.probe" />
+</manifest>
