@@ -29,7 +29,7 @@ Clippond works like Apple's Universal Clipboard, for devices that aren't all mad
 | | Status |
 |---|---|
 | macOS 13 or later | Works |
-| Android 13 or later | Works, about to be merged |
+| Android 13 or later | Works. Sending from the phone takes a tap |
 | Linux | Being built |
 | Windows | Planned |
 
@@ -58,6 +58,21 @@ open "dist/Clippond.app"
 
 Clippond then sits in the menu bar. To keep it, move it to your Applications folder.
 
+### Android
+
+You need JDK 21 or later, the Android SDK, and Rust with the Android target. Set `ANDROID_HOME` to the SDK's folder. Then turn on USB debugging on the phone, connect it, and run:
+
+```sh
+rustup target add aarch64-linux-android
+git clone https://github.com/KanishkValechha/clippond.git
+cd clippond/android
+./gradlew installDebug
+```
+
+Gradle names any missing part of the SDK.
+
+What you copy on another device is on the phone's clipboard by itself. The other way takes a tap, because Android lets no ordinary app read the clipboard in the background: add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
+
 ## Pair your devices
 
 1. Open Clippond on both devices.
@@ -68,7 +83,7 @@ Both devices need to be on the same network, or both on [Tailscale](https://tail
 
 ## How it works
 
-Devices find each other with mDNS and talk over TLS 1.3. Each one has its own key, and accepts only the keys of devices you have paired. If two devices copy at about the same time, the later copy wins everywhere. If one device can't reach another, a third one passes the clip on.
+Computers announce themselves on your network with mDNS, and devices talk over TLS 1.3. Each one has its own key, and accepts only the keys of devices you have paired. If two devices copy at about the same time, the later copy wins everywhere. If one device can't reach another, a third one passes the clip on.
 
 [docs/DESIGN.md](docs/DESIGN.md) explains all of it, and why.
 
@@ -79,7 +94,7 @@ Devices find each other with mDNS and talk over TLS 1.3. Each one has its own ke
 - Files aren't synced yet, only text and images.
 - The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clippond.
 
-The [test results](docs/test-results-macos.md) list every measurement, known limit and thing nobody has tested yet.
+The test results for [macOS](docs/test-results-macos.md) and [Android](docs/test-results-android.md) list every measurement, known limit and thing nobody has tested yet.
 
 ## Command line
 

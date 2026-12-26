@@ -222,7 +222,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 
 ### Discovery
 
-Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` will do it instead.
+Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` finds computers instead. It looks for half a minute when one may have moved, which is when the answer is needed, and the phone doesn't announce itself.
 
 - **Our own code, on `simple-dns`, which only reads and writes packets.** `mdns-sd` joins the multicast group on every interface before it can be told not to, its cache has no limit, and it wakes every 5 s.
 - **What is said.** The service is `_clippond._tcp.local.`, and both the instance and the host name are the random `discovery_id`. `v=1` is the protocol version. Name and platform (`n`, `p`) are there only while the pairing window is open. The address is the IPv4 one of the interface it is sent on, or those of `--advertise` in the same subnet, with one port. Paired devices tell each other the rest when they connect.
@@ -339,6 +339,16 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
 **How fast the popup opens** depends on the display, as most of the time is spent waiting for its next refreshes. The app itself needs about 3 ms. `--measure` prints the refresh rate beside the times. A time without it says nothing.
+
+## The Android app
+
+Kotlin shows the screens and speaks to Android, and the engine is the same one. `clippond-android` makes it available to Kotlin through UniFFI. Where things are is in `android/AGENTS.md`; this is why.
+
+**Staying connected.** A foreground service keeps the process alive. With the screen off the engine sleeps: it says goodbye, and the others show the phone as asleep. A phone can't paste while it is locked, and an open connection would wake its radio every few seconds. Waking takes one reconnect.
+
+**The clipboard.** Android lets an app read it only while its window has the focus, but lets it write at any time. So a copy on another device arrives by itself, and a copy on the phone needs a tap. Android also says nothing when somebody copies on the phone, or when it clears the clipboard after an hour. So `Clipboard::sees_copies` is false there, and a clip is written even if the last one had the same content. A copy on the phone that nobody has sent can be replaced by one from another device, because no device knows of it.
+
+**One tap.** The tile, the share sheet and the text menu each open an activity that can't be seen. It gets the focus, reads, says what became of the clip, and is gone.
 
 ## Testing whole processes
 

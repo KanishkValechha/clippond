@@ -26,7 +26,7 @@ What the owner asked for:
 | Pairing | Phone scans one QR code. Computers use a six-digit code through SPAKE2. No accounts | 03 |
 | macOS clipboard | Poll `changeCount` from a small helper process, on its main thread | 04 |
 | Linux clipboard | `ext-data-control-v1`, then `wlr-data-control`. XFIXES on X11 and GNOME | 04 |
-| Android | Kotlin and Compose with the Rust core through UniFFI. A shell helper for automatic sending, one-tap sending without it | 02 |
+| Android | Kotlin and Compose with the Rust core through UniFFI. One tap to send. Automatic sending may follow | 02 |
 | v1 formats | Plain text, URLs as text, HTML, RTF and PNG. Files later | 04 |
 
 ### Conflicts between the reports, settled
@@ -57,6 +57,7 @@ Each one follows something measured or read in the source. [DESIGN.md](DESIGN.md
 | `clippond-clipboard` | The clipboard trait, a fake backend and one backend per system | No |
 | `clippond` | Command line and headless daemon with a local control socket | No |
 | `clippond-desktop` | Tray icon, popup, settings and pairing screens | Yes |
+| `clippond-android` | What the Kotlin app in `android/` sees of the core | No |
 
 [AGENTS.md](../AGENTS.md) has the folder map and the conventions.
 
@@ -125,13 +126,14 @@ Finish and test each one before starting the next.
 
 ## After macOS
 
-1. **Android proof, needs the owner's Samsung.** Run the scrcpy test in section 9 of [02-android](research/02-android.md), then the overnight, reboot and USB tests. This decides whether sending is automatic or takes one tap.
+1. **Android app.** Built, with one tap to send. What it still needs is a day and a night on a real phone: [samsung-checks.md](samsung-checks.md).
 2. **Linux.** Run the core there early. Try GNOME through XWayland in the first week, because it is the biggest untested Linux assumption.
-3. **Android app**, then **Windows**.
+3. **Automatic sending on Android.** Android lets no ordinary app read the clipboard in the background, so this needs a design of our own, made from scratch.
+4. **Windows.**
 
 ## Main risks
 
-1. Keeping Android's helper alive after a reboot or USB change.
+1. Samsung's battery saving may stop the Android app in the background.
 2. GPUI's slow first popup, 0.73 s without pre-warming, and its open accessibility bugs.
 3. Apple may start asking permission each time an app reads the clipboard.
 4. `spake2` has never been audited. Keep pairing code small and have it reviewed before a public release.
