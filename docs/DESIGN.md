@@ -10,6 +10,7 @@
 | `clippond-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
 | `clippond` | Command line, headless daemon, and the fault-injecting proxy for tests |
 | `clippond-desktop` | The macOS app: icon, popup and pairing screen |
+| `clippond-android` | What the Android app in `android/` sees of the engine |
 
 ## Core modules
 

@@ -264,7 +264,7 @@ pub trait ByHand: Send + Sync {
 }
 
 /// Drops what doesn't fit, as [`Clipboard::read`] promises.
-fn fit<T>(
+pub fn fit<T>(
     parts: &mut Vec<(Format, T)>,
     max: u64,
     len: impl Fn(&(Format, T)) -> usize,
