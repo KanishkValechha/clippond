@@ -100,7 +100,7 @@ pub fn frozen_while_idle(r: &mut Report) {
     for _ in 0..ROUNDS {
         // Anywhere between two heartbeats.
         std::thread::sleep(ms(500 + dice.below(3000)));
-        b.process.signal(libc::SIGSTOP);
+        b.process.freeze();
         let frozen = now();
         noticed.push(a.loses(&b, frozen, "the frozen device is noticed"));
         given_up.push(a.sees(&b, frozen, GIVEN_UP, "the frozen device is given up"));
@@ -130,7 +130,7 @@ pub fn frozen_while_sending(r: &mut Report) {
     let (mut noticed, mut given_up, mut back) = (Vec::new(), Vec::new(), Vec::new());
     for i in 0..ROUNDS {
         std::thread::sleep(ms(500 + dice.below(3000)));
-        b.process.signal(libc::SIGSTOP);
+        b.process.freeze();
         let c = a.copy_text(format!("into the void {i}"));
         noticed.push(a.loses(&b, c.at, "the frozen device is noticed"));
         given_up.push(a.sees(&b, c.at, GIVEN_UP, "the frozen device is given up"));

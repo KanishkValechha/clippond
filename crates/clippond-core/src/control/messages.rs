@@ -18,6 +18,8 @@ pub enum Request {
     Pair,
     /// The user started the app again, so bring up its window.
     Show,
+    /// The same, because the user opened this pairing link.
+    OpenLink(String),
     Do(Command),
     Fake(Fake),
 }

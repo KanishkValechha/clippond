@@ -30,7 +30,7 @@ Clippond works like Apple's Universal Clipboard, for devices that aren't all mad
 |---|---|
 | macOS 13 or later | Works |
 | Android 13 or later | Works. With Clippond's keyboard, copies go by themselves. Without it, sending takes a tap |
-| Linux | Being built |
+| Linux on Hyprland or Sway | Works in our tests. Not on GNOME or X11 |
 | Windows | Planned |
 
 ## Features
@@ -57,6 +57,23 @@ open "dist/Clippond.app"
 ```
 
 Clippond then sits in the menu bar. To keep it, move it to your Applications folder.
+
+### Linux
+
+It needs a Wayland desktop that lets programs use the clipboard in the background. Hyprland and Sway do. GNOME and X11 aren't supported yet.
+
+On Arch, and on Omarchy, build a package and install it. You need a current Rust.
+
+```sh
+git clone https://github.com/KanishkValechha/clippond.git
+cd clippond
+scripts/package-arch.sh
+sudo pacman -U dist/clippond-*.pkg.tar.zst
+```
+
+Then open Clippond from your launcher. Its icon goes into the tray, and opening it again shows its window as well.
+
+If a firewall is on, other devices can't reach this computer. Omarchy has ufw on from the start. Run `sudo ufw allow clippond`, or open TCP port 48653. Clippond shows that command when you pair a device and ufw is in the way. Without it, this computer can only pair and sync with devices that can be reached from here.
 
 ### Android
 
@@ -97,12 +114,16 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 - Files aren't synced yet, only text and images, up to 50 MB.
 - A clip that is more than five minutes old isn't sent by itself to a device that comes back. "Get last clip" fetches it.
 - If an app marks a copy as private only after a moment, Clippond may already have sent it.
-- On battery, a Mac can show a device as connected for up to 17 seconds after it has vanished.
+- On battery, a computer can show a device as connected for up to 17 seconds after it has vanished.
 - Android: without Clippond's keyboard, a copy that you haven't sent can be replaced by the next one from another device.
 - Android: the keyboard has suggestions and swiping in English, German, French, Spanish, Italian and Portuguese. Other languages have only their keys. A slip that makes another real word, such as "form" for "from", stays.
 - Android: stickers and GIFs are your own pictures. There is no online search.
 - Android: some phones show their maker's keyboard for passwords, and an update may switch back to it. On Android 13 the keyboard can vanish once on the first password screen after a restart. A tap on the field brings it back.
 - Android: the keyboard has been used on a Samsung phone and tested on emulators. Phones of other makers haven't been tried.
+- Linux: tested on Hyprland and Sway, in desktops made for the tests. It hasn't been used with a real Mac or phone yet. KDE Plasma has what it needs, but nobody has tried it.
+- Linux: when you quit Clippond, a clip that came from another device leaves the clipboard. On Wayland the program that copied something has to be there for each paste.
+- Linux: pictures are sent only from apps that offer them as PNG.
+- Linux: the window is always in the upper right, as the bar doesn't tell where its icon is.
 - On a computer, any program you run can control Clippond, as it can read your clipboard anyway.
 - The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clippond.
 

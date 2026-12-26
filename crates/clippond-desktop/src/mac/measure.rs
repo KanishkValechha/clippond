@@ -5,12 +5,11 @@
 //! use too. For that the popup's layer gets a subclass that asks every drawable
 //! to report.
 
-use crate::{
-    mac::{
-        icon::{MenuBarIcon, uptime},
-        panel::Panel,
-    },
-    theme::FADE_MS,
+use super::{
+    fade::FADE_MS,
+    icon::{MenuBarIcon, uptime},
+    panel::Panel,
+    window::PopupWindow,
 };
 use block2::RcBlock;
 use gpui::AsyncApp;
@@ -244,11 +243,12 @@ async fn close(icon: &MenuBarIcon, mut o: Opened, cx: &AsyncApp) -> Opened {
 
 pub async fn run(
     icon: &MenuBarIcon,
-    panel: &Panel,
+    window: &PopupWindow,
     (cycles, resting): (u32, Duration),
     file: &Path,
     cx: &AsyncApp,
 ) {
+    let panel = &window.panel;
     ON.store(true, Ordering::Relaxed);
     if let Some(layer) = panel
         .view

@@ -1,7 +1,7 @@
 //! The settings.
 
 use super::{
-    Page, Popup,
+    NAME_LABEL, Page, Popup,
     shared::{MiddleAndBelow, render_section},
 };
 use crate::{
@@ -13,7 +13,7 @@ use clippond_core::api::{Command, View};
 use gpui::{Context, Focusable, Role, div, prelude::*, px};
 
 impl Popup {
-    /// An empty name goes back to the Mac's own.
+    /// An empty name goes back to the computer's own.
     pub(super) fn save_name(&mut self, cx: &mut Context<Self>) {
         let Some(view) = self.view().filter(|_| self.page == Page::Settings) else {
             return;
@@ -125,7 +125,7 @@ impl Popup {
                     .flex()
                     .flex_col()
                     .gap(SPACE_XS)
-                    .child(render_section("name-title", "Name of this Mac", theme))
+                    .child(render_section("name-title", NAME_LABEL, theme))
                     .child(name),
             )
             .child(

@@ -36,7 +36,10 @@ fn the_first_run_reads_in_order(cx: &mut TestAppContext) {
     assert_eq!(find("code-shown").value, "4 8 2, 9 1 3");
     assert!(find("qr").role == "Image" && find("qr").label.contains("4 8 2, 9 1 3"));
     // The one on this network, and not the VPN's.
-    assert_eq!(find("address").value, "This Mac: 192.168.1.24:48653");
+    assert_eq!(
+        find("address").value,
+        concat!("This ", computer!(), ": 192.168.1.24:48653")
+    );
     for n in nodes.iter().skip(1) {
         assert!(!n.id.is_empty() && !n.label.is_empty(), "{n:?}");
         assert!(
@@ -59,7 +62,10 @@ fn a_reader_hears_the_state_of_every_device(cx: &mut TestAppContext) {
         "Server, Not reachable. Last answered 7 minutes ago",
         "Kitchen, Not reachable. Clippond isn't running there",
         "Office, Not reachable. Closed on that device",
-        "Old laptop, Not reachable. No longer trusts this Mac",
+        concat!(
+            "Old laptop, Not reachable. No longer trusts this ",
+            computer!()
+        ),
     ] {
         assert!(said.iter().any(|s| s == row), "{row} is not in {said:#?}");
     }

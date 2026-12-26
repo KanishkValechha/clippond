@@ -6,6 +6,36 @@ mod notices;
 #[cfg(test)]
 mod tests;
 
+/// What people call the thing that this runs on. A macro, so that `concat!` takes it.
+#[cfg(target_os = "macos")]
+macro_rules! computer {
+    () => {
+        "Mac"
+    };
+}
+#[cfg(not(target_os = "macos"))]
+macro_rules! computer {
+    () => {
+        "computer"
+    };
+}
+pub(crate) use computer;
+
+/// The key for shortcuts, together with this one.
+#[cfg(target_os = "macos")]
+macro_rules! shortcut {
+    ($key:literal) => {
+        concat!("cmd-", $key)
+    };
+}
+#[cfg(not(target_os = "macos"))]
+macro_rules! shortcut {
+    ($key:literal) => {
+        concat!("ctrl-", $key)
+    };
+}
+pub(crate) use shortcut;
+
 pub use clips::{Direction, clip_kind, clip_status, first_clip, it_works};
 pub use devices::{device_detail, device_line, icon, state, summary};
 pub use notices::{Problem, notice, pairing_error};

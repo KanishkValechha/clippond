@@ -41,9 +41,10 @@ pub struct App {
     pub engine: Engine,
     /// Shared with the program's own pairing screen, if it has one.
     pub pairing: PairingWindow,
-    /// Brings up the window. It runs on one of the engine's threads and the
-    /// client waits for it, so it must only post a message to the main thread.
-    pub show: Option<Box<dyn Fn() + Send + Sync>>,
+    /// Brings up the window, with a link if one was opened. It runs on one of the
+    /// engine's threads and the client waits for it, so it must only post a message
+    /// to the main thread.
+    pub show: Option<Box<dyn Fn(Option<String>) + Send + Sync>>,
     /// Lets tests drive this clipboard. Only for `--fake-clipboard`.
     pub fake: Option<FakeClipboard>,
 }
@@ -159,13 +160,8 @@ async fn serve_client(stream: tokio::net::UnixStream, app: &App) -> io::Result<(
                 let _open = app.pairing.hold();
                 return stream_to(&mut from, &mut to, engine).await;
             }
-            Request::Show => match &app.show {
-                Some(show) => {
-                    show();
-                    Reply::Done
-                }
-                None => Reply::Error("Clippond is running without a window.".into()),
-            },
+            Request::Show => show(app, None),
+            Request::OpenLink(link) => show(app, Some(link)),
             Request::Do(Command::Shutdown) => {
                 // Answered first, because the process may end at once.
                 send_reply(&mut to, &Reply::Done).await?;
@@ -186,6 +182,16 @@ async fn serve_client(stream: tokio::net::UnixStream, app: &App) -> io::Result<(
             },
         };
         send_reply(&mut to, &reply).await?;
+    }
+}
+
+fn show(app: &App, link: Option<String>) -> Reply {
+    match &app.show {
+        Some(show) => {
+            show(link);
+            Reply::Done
+        }
+        None => Reply::Error("Clippond is running without a window.".into()),
     }
 }
 

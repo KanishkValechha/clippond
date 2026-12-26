@@ -158,7 +158,8 @@ pub fn pairing_error(e: PairingError) -> &'static str {
             "The other device isn't ready to pair. Open its pairing screen, or run there: clippond pair"
         }
         PairingError::Unreachable => {
-            "Can't reach the other device. Both must be on the same network, or have Tailscale on."
+            "Can't reach the other device. Both must be on the same network, or have Tailscale on. \
+             If they are, a firewall on the other device may be blocking Clippond."
         }
         PairingError::WrongDevice => "A different device answered. Nothing was paired.",
         PairingError::ThisDevice => "That link belongs to this device. Use it on the other one.",

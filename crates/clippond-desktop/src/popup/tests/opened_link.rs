@@ -79,7 +79,10 @@ fn links_that_lead_nowhere(cx: &mut TestAppContext) {
         ..connected()
     });
     b.opens(LINK);
-    assert_eq!(b.says("asked"), "That link belongs to this Mac.");
+    assert_eq!(
+        b.says("asked"),
+        concat!("That link belongs to this ", computer!(), ".")
+    );
     b.tab_to("done");
     b.keys("enter");
     let mut known = connected();
@@ -87,7 +90,10 @@ fn links_that_lead_nowhere(cx: &mut TestAppContext) {
     b.view(known);
     b.go(Page::Home);
     b.opens(LINK);
-    assert_eq!(b.says("asked"), "This Mac and Workshop are paired already.");
+    assert_eq!(
+        b.says("asked"),
+        concat!("This ", computer!(), " and Workshop are paired already.")
+    );
     b.read_it();
     b.keys("tab enter");
     assert_eq!(pairs(b.asked()), []);
@@ -249,6 +255,25 @@ fn a_link_interrupts_nothing(cx: &mut TestAppContext) {
     b.tab_to("done");
     b.keys("enter");
     asks(&mut b, 24);
+}
+
+#[gpui::test]
+fn time_to_read_begins_when_there_is_something_to_read(cx: &mut TestAppContext) {
+    let mut b = bench(cx, connected());
+    b.opens(LINK);
+    b.cx.executor().advance_clock(Duration::from_secs(60));
+    // The engine is up only now. Until then the popup said that it is starting.
+    let (engine, by_hand) = (b.engine.clone(), b.clipboard.clone());
+    let system = b.system.clone();
+    b.popup.update(b.cx, |p, cx| {
+        let view = Arc::new(connected());
+        p.started(Rc::new(engine), Arc::new(by_hand), system, view, cx);
+    });
+    b.cx.run_until_parked();
+    b.asked();
+    b.tab_to_new("pair-link");
+    b.keys("enter");
+    assert_eq!(pairs(b.asked()), []);
 }
 
 #[gpui::test]

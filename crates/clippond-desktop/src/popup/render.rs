@@ -7,7 +7,7 @@ use super::{
 use crate::{
     controls::{Icon, Zone, live_text},
     theme::*,
-    words::quoted,
+    words::{computer, quoted},
 };
 use clippond_clipboard::Access;
 use clippond_core::{
@@ -47,7 +47,7 @@ impl Popup {
         let title = match &self.page {
             Page::Home if paired => (only("Clippond"), false),
             Page::Home | Page::Pair => (only("Pair a device"), paired),
-            Page::Join(_) => (only("Pair from this Mac"), true),
+            Page::Join(_) => (only(concat!("Pair from this ", computer!())), true),
             Page::OpenedLink(_) => (only("Pair with this device?"), false),
             Page::Paired(id) => (("Paired with ", name(id), ""), false),
             Page::Remove(id) => (("Remove ", name(id), "?"), false),
@@ -133,7 +133,8 @@ impl Render for Popup {
             .flex()
             .flex_col()
             .bg(theme.window)
-            .font_family(FONT)
+            .rounded(POPUP_RADIUS)
+            .font_family(Font::get(cx))
             .text_size(BODY_TEXT)
             .line_height(px(17.))
             .text_color(theme.text)

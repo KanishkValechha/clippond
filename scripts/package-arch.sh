@@ -1,0 +1,78 @@
+#!/bin/sh
+# Builds a package for Arch Linux and what is based on it, such as Omarchy, and puts
+# it into dist/. Nothing is installed. The last line says how to do that.
+set -eu
+cd "$(dirname "$0")/.."
+root=$PWD
+
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+# The name of whoever builds it would be in the program, dozens of times. The flags
+# keep it out. They need a folder of their own, or every other build would start over.
+export CARGO_TARGET_DIR="$root/target/package"
+separator=$(printf '\037')
+flags="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+flags="$flags$separator--remap-path-prefix=$root=/clippond"
+CARGO_ENCODED_RUSTFLAGS="$flags" \
+    "${CARGO:-cargo}" build --release --locked -p clippond-desktop -p clippond --bins
+for program in clippond-desktop clippond; do
+    if strings -a "$CARGO_TARGET_DIR/release/$program" | grep -q "$HOME"; then
+        echo "The path of your home folder is in $program" >&2
+        exit 1
+    fi
+done
+
+work=$(mktemp -d /tmp/clippond-package.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+cp "$CARGO_TARGET_DIR/release/clippond-desktop" "$CARGO_TARGET_DIR/release/clippond" "$work/"
+cp crates/clippond-desktop/assets/icon.svg LICENSE "$work/"
+
+cat >"$work/app.clippond.desktop" <<'END_OF_ENTRY'
+[Desktop Entry]
+Type=Application
+Name=Clippond
+Comment=Copy on one device, paste on another
+Exec=clippond-desktop %u
+Icon=app.clippond
+Terminal=false
+StartupNotify=false
+Categories=Utility;
+Keywords=clipboard;copy;paste;
+MimeType=x-scheme-handler/clippond;
+END_OF_ENTRY
+
+# Allows nothing by itself. It gives "ufw allow clippond" a meaning.
+cat >"$work/clippond.ufw" <<'END_OF_RULES'
+[clippond]
+title=Clippond
+description=Lets your other devices reach Clippond
+ports=48653/tcp
+END_OF_RULES
+
+cat >"$work/PKGBUILD" <<END_OF_BUILD
+pkgname=clippond
+pkgver=$version
+pkgrel=1
+pkgdesc="A universal clipboard: copy on one device, paste on another"
+arch=($(uname -m))
+url="https://github.com/KanishkValechha/clippond"
+license=(MIT)
+depends=(gcc-libs glibc hicolor-icon-theme libxkbcommon vulkan-driver vulkan-icd-loader)
+optdepends=("inter-font: for the popup, where the desktop's own font has no bold letters")
+options=(!strip !debug)
+END_OF_BUILD
+cat >>"$work/PKGBUILD" <<'END_OF_BUILD'
+package() {
+    cd "$startdir"
+    install -Dm755 clippond-desktop clippond -t "$pkgdir/usr/bin"
+    install -Dm644 app.clippond.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/app.clippond.svg"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/clippond"
+    install -Dm644 clippond.ufw "$pkgdir/etc/ufw/applications.d/clippond"
+}
+END_OF_BUILD
+
+mkdir -p dist
+(cd "$work" && BUILDDIR="$work" PKGDEST="$root/dist" SRCDEST="$work" LOGDEST="$work" \
+    PACKAGER="Clippond" makepkg --force --nodeps --noconfirm)
+package=$(cd "$work" && PKGDEST="$root/dist" makepkg --packagelist)
+echo "To install it: sudo pacman -U '$package'"

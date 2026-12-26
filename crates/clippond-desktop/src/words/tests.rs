@@ -147,7 +147,7 @@ fn a_line_repeats_neither_name_nor_state() {
         ),
         (
             at(NotReachable, Some(Unreachable::NotTrusted)),
-            "No longer trusts this Mac",
+            concat!("No longer trusts this ", computer!()),
         ),
     ] {
         assert_eq!(device_line(&d, NOW), line);
@@ -181,7 +181,7 @@ fn a_clip_leads_with_who_has_it() {
     // Who there is, what became of the clip there, and what is said.
     type Case<'a> = (&'a [(DeviceState, Delivery)], &'a str);
     let cases: [Case; 22] = [
-        (&[], "Copied on this Mac"),
+        (&[], concat!("Copied on this ", computer!())),
         (&[(Connected, OnClipboard)], "Received by A"),
         // There, but not on its clipboard yet, and it may never be.
         (&[(Connected, Received)], "Sending to A"),
@@ -355,9 +355,9 @@ fn every_pairing_error_has_words_of_its_own() {
         (WrongCode, "code is wrong"),
         (TooManyTries, "Too many wrong codes"),
         (NotReady, "Open the pairing screen"),
-        (Unreachable, "Can't reach that device"),
+        (Unreachable, "a firewall on that device may be blocking"),
         (WrongDevice, "Another device answered"),
-        (ThisDevice, "belongs to this Mac"),
+        (ThisDevice, concat!("belongs to this ", computer!())),
         (NeedsUpdate, "Update Clippond"),
         (TooManyDevices, "no room"),
     ] {

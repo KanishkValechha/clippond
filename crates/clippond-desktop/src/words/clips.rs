@@ -1,6 +1,6 @@
 //! Where a clip came from, and how far it got.
 
-use super::{quoted, sentence};
+use super::{computer, quoted, sentence};
 use clippond_core::api::{ClipKind, Delivery, Device, DeviceState, LastClip, RefusedBecause, View};
 
 /// Which way a clip went that is certain to have arrived.
@@ -111,7 +111,7 @@ pub fn clip_status(c: &LastClip, v: &View, percent: bool) -> String {
     if nobody {
         return sentence(match (waiting.as_slice(), there.len()) {
             ([one], _) => format!("Not received yet, waiting for {one}"),
-            ([], 0) => "Copied on this Mac".into(),
+            ([], 0) => concat!("Copied on this ", computer!()).into(),
             ([], _) => "Not received by any device".into(),
             (more, _) => format!("Not received yet, waiting for {} devices", more.len()),
         });

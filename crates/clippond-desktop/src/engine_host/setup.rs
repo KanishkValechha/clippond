@@ -1,12 +1,12 @@
 //! What the engine needs to start: a clipboard and its configuration.
 
 use super::RunningEngine;
-use crate::options::{ClipboardChoice, Options};
-use clippond_clipboard::{
-    ByHand, Clipboard,
-    fake::FakeClipboard,
-    macos::{self, MacClipboard, Pasteboard},
+use crate::{
+    options::{ClipboardChoice, Options},
+    platform,
+    words::computer,
 };
+use clippond_clipboard::{ByHand, Clipboard, SystemClipboard, fake::FakeClipboard};
 use clippond_core::{
     clock::SystemClock,
     control::{PairingWindow, ProfileLock},
@@ -30,8 +30,14 @@ pub(super) struct Setup {
 impl Setup {
     /// Starts the clipboard. The error is for people to read, here and below.
     pub(super) fn new(dir: PathBuf, lock: ProfileLock, o: &Options) -> Result<Self, String> {
-        let clipboards =
-            clipboard(o).map_err(|e| format!("Its clipboard helper doesn't start: {e}."))?;
+        let clipboards = clipboard(o).map_err(|e| {
+            let what = if cfg!(target_os = "macos") {
+                "Its clipboard helper doesn't start"
+            } else {
+                "The clipboard can't be used"
+            };
+            format!("{what}: {e}.")
+        })?;
         Ok(Self {
             lock,
             config: config(dir, clipboards.engine.clone(), o),
@@ -50,7 +56,7 @@ impl Setup {
             engine,
             by_hand: self.clipboards.by_hand,
             fake: self.clipboards.fake,
-            system: (self.choice, self.clipboards.mac),
+            system: (self.choice, self.clipboards.real),
             runtime: Handle::current(),
         };
         Ok((self.lock, running))
@@ -62,33 +68,25 @@ struct Clipboards {
     engine: Arc<dyn Clipboard>,
     by_hand: Arc<dyn ByHand>,
     fake: Option<FakeClipboard>,
-    mac: Option<Arc<MacClipboard>>,
+    real: Option<Arc<SystemClipboard>>,
 }
 
 fn clipboard(o: &Options) -> io::Result<Clipboards> {
-    let pasteboard = match &o.clipboard {
-        ClipboardChoice::Fake => {
-            let fake = FakeClipboard::new();
-            return Ok(Clipboards {
-                engine: Arc::new(fake.clone()),
-                by_hand: Arc::new(fake.clone()),
-                fake: Some(fake),
-                mac: None,
-            });
-        }
-        ClipboardChoice::Private(name) => Pasteboard::Named(name.clone()),
-        ClipboardChoice::Real => Pasteboard::General,
+    let Some(real) = platform::clipboard::start(o)? else {
+        let fake = FakeClipboard::new();
+        return Ok(Clipboards {
+            engine: Arc::new(fake.clone()),
+            by_hand: Arc::new(fake.clone()),
+            fake: Some(fake),
+            real: None,
+        });
     };
-    let options = macos::Options {
-        every: o.clipboard_every,
-        ..macos::Options::new(pasteboard)?
-    };
-    let real = Arc::new(MacClipboard::start(options)?);
+    let real = Arc::new(real);
     Ok(Clipboards {
         engine: real.clone(),
         by_hand: real.clone(),
         fake: None,
-        mac: Some(real),
+        real: Some(real),
     })
 }
 
@@ -96,7 +94,7 @@ fn config(dir: PathBuf, clipboard: Arc<dyn Clipboard>, o: &Options) -> Config {
     Config {
         dir,
         name: o.name.clone(),
-        platform: "macOS".into(),
+        platform: platform::NAME.into(),
         listen: (o.bind, o.port).into(),
         advertise: Some(o.advertise.clone()).filter(|a| !a.is_empty()),
         extra_peers: o.peers.clone(),
@@ -115,8 +113,9 @@ fn config(dir: PathBuf, clipboard: Arc<dyn Clipboard>, o: &Options) -> Config {
 fn why_not(e: &io::Error, folder: &Path) -> String {
     match e.kind() {
         io::ErrorKind::InvalidData => format!(
-            "The key of this Mac is damaged. It is the file device.key in {}. Put it back from \
+            "The key of this {} is damaged. It is the file device.key in {}. Put it back from \
              a backup, or delete it and pair your devices again.",
+            computer!(),
             folder.display()
         ),
         _ => format!("Its folder can't be used: {e}."),

@@ -1,24 +1,30 @@
 //! What there is to see, made once at the start: the icon, and the popup in its
 //! hidden panel.
 
-use super::{Message, Sender, ui::Ui};
+use super::{
+    by_accessibility, colours, icon::MenuBarIcon, measure, notifications, panel::Panel,
+    window::PopupWindow,
+};
 use crate::{
-    by_accessibility, field,
-    mac::{colours, icon::MenuBarIcon, notifications, panel::Panel},
-    measure,
+    app::{Message, Sender},
     options::Options,
-    popup::{self, Popup, PopupEvent},
+    popup::Popup,
     theme::POPUP_WIDTH,
 };
 use gpui::{
-    App, AsyncApp, Bounds, WindowAppearance, WindowBounds, WindowHandle, WindowKind, WindowOptions,
-    prelude::*, px, size,
+    App, Application, AsyncApp, Bounds, Entity, WindowAppearance, WindowBounds, WindowHandle,
+    WindowKind, WindowOptions, WindowingRequest, px, size,
 };
 use objc2::MainThreadMarker;
 use std::{rc::Rc, time::Duration};
 
 /// Enough for a few pictures at 60 a second.
 const REHEARSAL: Duration = Duration::from_millis(50);
+
+pub fn application(_: &Options) -> Application {
+    // On macOS this means no icon in the Dock. Windows still open.
+    gpui_platform::application().with_windowing(WindowingRequest::Headless)
+}
 
 fn mtm() -> MainThreadMarker {
     MainThreadMarker::new().expect("GPUI runs on the main thread")
@@ -35,14 +41,17 @@ fn set_theme(cx: &mut App) {
 
 /// The icon first, because that is what people wait for. Then the popup, hidden,
 /// so that the first click finds fonts, shaders and layout done.
-pub(super) fn open(o: &Options, tell: Sender, cx: &mut App) -> gpui::Task<Option<Ui>> {
+pub fn open(
+    o: &Options,
+    popup: Entity<Popup>,
+    tell: Sender,
+    cx: &mut App,
+) -> gpui::Task<Option<(Rc<MenuBarIcon>, PopupWindow)>> {
     let send = tell.clone();
     let icon = Rc::new(MenuBarIcon::new(mtm(), move |p| {
         drop(send.send(Message::MenuBar(p)))
     }));
     let (focus, clear, measured) = (o.focus, o.by_accessibility, o.measure.is_some());
-    cx.bind_keys(popup::keys());
-    cx.bind_keys(field::keys());
     cx.spawn(async move |cx| {
         if measured {
             let icon = icon.clone();
@@ -54,7 +63,7 @@ pub(super) fn open(o: &Options, tell: Sender, cx: &mut App) -> gpui::Task<Option
             .timer(Duration::from_millis(1))
             .await;
         cx.update(set_theme);
-        let popup = open_popup(&tell, cx).await?;
+        let popup = open_popup(popup, &tell, cx).await?;
         let panel = popup.update(cx, |_, window, _| Panel::of(window)).ok()??;
         // The first picture that goes to the display takes much longer than the
         // others. So here is one that nobody can see.
@@ -68,42 +77,25 @@ pub(super) fn open(o: &Options, tell: Sender, cx: &mut App) -> gpui::Task<Option
         let send = tell.clone();
         notifications::on_displays_change(move || drop(send.send(Message::Displays)));
         if clear {
-            let (icon, panel, send) = (icon.clone(), panel.clone(), tell.clone());
-            let tell = move |m| drop(send.send(m));
+            let (icon, panel) = (icon.clone(), panel.clone());
+            let tell = move |m| drop(tell.send(m));
             cx.spawn(async move |cx| by_accessibility::run(&icon, &panel, tell, cx).await)
                 .detach();
         }
-        Some(Ui {
-            icon,
-            panel,
-            popup,
-            running: None,
-            shown: false,
-            lost_focus_at: 0.,
-            fades: Rc::default(),
-            focus,
-            clear,
-            height: 0.,
-            status: Default::default(),
-            tell,
-        })
+        Some((icon, PopupWindow::new(popup, panel, focus, clear)))
     })
 }
 
-async fn open_popup(tell: &Sender, cx: &mut AsyncApp) -> Option<WindowHandle<Popup>> {
+async fn open_popup(
+    popup: Entity<Popup>,
+    tell: &Sender,
+    cx: &mut AsyncApp,
+) -> Option<WindowHandle<Popup>> {
     let send = tell.clone();
     let window = cx.update(|cx| {
         cx.open_window(hidden_window(), move |window, cx| {
-            let popup = cx.new(|cx| Popup::new(popup::system_clock(), window, cx));
-            let to = send.clone();
-            cx.subscribe(&popup, move |_, event: &PopupEvent, _| {
-                drop(to.send(Message::Popup(*event)))
-            })
-            .detach();
-            let to = send.clone();
-            cx.observe(&popup, move |_, _| drop(to.send(Message::Changed)))
-                .detach();
-            popup.update(cx, |_, cx| {
+            popup.update(cx, |popup, cx| {
+                popup.attach(window, cx);
                 cx.observe_window_activation(window, move |_, window, _| {
                     if !window.is_window_active() {
                         let _ = send.send(Message::LostFocus);

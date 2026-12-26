@@ -163,6 +163,8 @@ fn markers(new: NewRig) {
     let mut rig = allowed(new);
     let ears = Ears::on(rig.clipboard());
     ears.current();
+    let known = rig.markers();
+    assert!(known.concealed, "passwords have to be told apart anywhere");
     let none = Flags::default();
     for flags in [
         Flags {
@@ -188,6 +190,12 @@ fn markers(new: NewRig) {
         },
         none,
     ] {
+        let unknown = flags.transient && !known.transient
+            || flags.auto_generated && !known.auto_generated
+            || flags.apple_remote && !known.apple_remote;
+        if unknown {
+            continue;
+        }
         rig.copy_after(Duration::ZERO, &ClipData::text("x"), flags);
         assert_eq!(ears.changed_to(&[Format::Text]).flags, flags);
     }
@@ -409,8 +417,13 @@ fn an_app_that_died(new: NewRig) {
     ears.current();
     rig.promise_and_die();
     let s = ears.changed_to(&[Format::Text]);
+    let mut gone = ReadError::Gone;
+    if !rig.names_outlive_their_app() {
+        assert!(ears.changed_to(&[]).empty);
+        gone = ReadError::Changed;
+    }
     let start = Instant::now();
-    assert_eq!(read(rig.clipboard(), s.generation), Err(ReadError::Gone));
+    assert_eq!(read(rig.clipboard(), s.generation), Err(gone));
     assert!(start.elapsed() < ms(1000));
 }
 
@@ -436,6 +449,9 @@ fn rewriting(new: NewRig) {
 }
 
 fn restricted(new: NewRig) {
+    if !allowed(new).has_restrictions() {
+        return;
+    }
     for access in [Access::NeedsUser, Access::Denied] {
         let mut rig = new(access.clone());
         let ears = Ears::on(rig.clipboard());

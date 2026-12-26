@@ -3,6 +3,7 @@
 mod bench;
 mod devices;
 mod drawing;
+mod firewall;
 mod first_copy;
 mod keyboard;
 mod layout;
@@ -20,7 +21,7 @@ use crate::{
     field,
     system::{AtLogin, FakeSystem},
     theme::{POPUP_WIDTH, Theme},
-    words::Direction,
+    words::{Direction, computer},
 };
 use bench::*;
 use clippond_clipboard::{Access, ClipData, ClipId, Clipboard, Event, fake::FakeClipboard};

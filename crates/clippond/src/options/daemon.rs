@@ -11,6 +11,21 @@ pub const PORT: u16 = 48653;
 
 const ADDRESS: &str = "ip:port, or vpn:ip:port";
 
+#[cfg(target_os = "macos")]
+const NOT_PRIVATE: &str = "--pasteboard takes a name of your own, not one of Apple's.";
+#[cfg(not(target_os = "macos"))]
+const NOT_PRIVATE: &str = "--pasteboard takes the full path of a Wayland socket.";
+
+/// Only at first sight. The clipboard looks closer.
+fn may_be_private(name: &str) -> bool {
+    if cfg!(target_os = "macos") {
+        // One of the system's would be what people copy to.
+        !name.is_empty() && !name.starts_with("Apple ")
+    } else {
+        name.starts_with('/')
+    }
+}
+
 pub struct Daemon {
     pub name: Option<String>,
     pub port: u16,
@@ -19,7 +34,8 @@ pub struct Daemon {
     pub peers: Vec<PathAddr>,
     pub mdns: Mdns,
     pub fake_clipboard: bool,
-    /// None for the clipboard that people use.
+    /// None for the clipboard that people use. On Linux it is the path of a
+    /// Wayland socket.
     pub pasteboard: Option<String>,
     pub clipboard_every: Option<Duration>,
     pub clock_skew_ms: i64,
@@ -64,10 +80,8 @@ impl Daemon {
             "fake-clipboard" => self.fake_clipboard = true,
             "pasteboard" => {
                 let name: String = value(args, option, "a name")?;
-                // One of the system's would be what people copy to.
-                if name.is_empty() || name.starts_with("Apple ") {
-                    let why = "--pasteboard takes a name of your own, not one of Apple's.";
-                    return Err(Failure::usage(why));
+                if !may_be_private(&name) {
+                    return Err(Failure::usage(NOT_PRIVATE));
                 }
                 self.pasteboard = Some(name);
             }
@@ -86,6 +100,11 @@ impl Daemon {
         if self.fake_clipboard && self.pasteboard.is_some() {
             return Err(Failure::usage(
                 "--fake-clipboard and --pasteboard don't go together.",
+            ));
+        }
+        if self.clipboard_every.is_some() && !cfg!(target_os = "macos") {
+            return Err(Failure::usage(
+                "--clipboard-every-ms is for macOS. Here a copy is noticed when it is made.",
             ));
         }
         // It also takes every copy for one made by hand, which would let two programs

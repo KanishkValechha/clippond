@@ -1,11 +1,11 @@
 //! The pretend "other app", and what it can be told to do.
 
+use super::{names, private_clipboard::PrivateClipboard};
 use crate::*;
 use std::{
     io::{self, BufRead, BufReader, Lines, Write},
     path::Path,
     process::{Child, ChildStdin, ChildStdout, Command, Stdio},
-    sync::atomic::{AtomicU64, Ordering::Relaxed},
 };
 
 /// Something for `clippond-other-app` to do. It gets one per line, as JSON, and
@@ -105,34 +105,30 @@ pub struct OtherApp {
     talk: (ChildStdin, Lines<BufReader<ChildStdout>>),
     path: std::path::PathBuf,
     pub pasteboard: String,
-    /// Uses the clipboard of another, who will remove it.
-    guest: bool,
-}
-
-/// A name for a private clipboard that nobody else uses.
-pub fn unique_name() -> String {
-    static NUMBER: AtomicU64 = AtomicU64::new(0);
-    let n = NUMBER.fetch_add(1, Relaxed);
-    format!("clippond-test-{}-{n}", std::process::id())
+    /// None if it uses the clipboard of another.
+    clipboard: Option<PrivateClipboard>,
 }
 
 impl OtherApp {
     pub fn start(path: &Path, pasteboard: &str) -> Self {
+        let clipboard = PrivateClipboard::new(path, pasteboard);
+        Self::join(path, pasteboard, Some(clipboard))
+    }
+
+    /// Another app at the same clipboard.
+    pub fn beside(&self) -> Self {
+        Self::join(&self.path, &self.pasteboard, None)
+    }
+
+    fn join(path: &Path, pasteboard: &str, clipboard: Option<PrivateClipboard>) -> Self {
         let (child, talk) = Self::launch(&mut Command::new(path), pasteboard);
         Self {
             child,
             talk,
             path: path.into(),
             pasteboard: pasteboard.into(),
-            guest: false,
+            clipboard,
         }
-    }
-
-    /// Another app at the same clipboard.
-    pub fn beside(&self) -> Self {
-        let mut other = Self::start(&self.path, &self.pasteboard);
-        other.guest = true;
-        other
     }
 
     fn launch(
@@ -177,7 +173,7 @@ impl OtherApp {
         self.act(Act::Copy { gap_ms, what })
     }
     pub fn copy_text(&mut self, text: impl Into<String>) -> Did {
-        self.copy(&[("public.utf8-plain-text", Content::Text(text.into()))])
+        self.copy(&[(names::TEXT, Content::Text(text.into()))])
     }
 
     pub fn pid(&self) -> u32 {
@@ -197,11 +193,7 @@ impl Drop for OtherApp {
         // It may be stuck on purpose, so somebody else has to clean up.
         let _ = self.child.kill();
         let _ = self.child.wait();
-        if !self.guest {
-            let _ = Command::new(&self.path)
-                .args(["--release", &self.pasteboard])
-                .status();
-        }
+        drop(self.clipboard.take());
     }
 }
 

@@ -49,10 +49,12 @@ An address is ip:port, or vpn:ip:port for one inside a VPN.
 
 For testing:
   --fake-clipboard      Use a pretend clipboard, driven over the control socket
-  --pasteboard <name>   Use a private macOS pasteboard instead of the clipboard
+  --pasteboard <name>   Use a private clipboard instead of the usual one. On
+                        macOS that is a pasteboard with this name, on Linux the
+                        Wayland desktop whose socket has this full path
   --clipboard-every-ms <n>
-                        Look there this often, and take every copy for one that
-                        was made by hand
+                        On macOS, look there this often, and take every copy for
+                        one that was made by hand
   --clock-skew-ms <n>   Pretend the clock is wrong by this much
 ";
 

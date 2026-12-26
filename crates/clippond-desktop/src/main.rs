@@ -1,12 +1,13 @@
-//! Clippond, the app: a menu bar icon and the popup below it.
+//! Clippond, the app: an icon in the menu bar and the popup below it.
 
 mod app;
-mod by_accessibility;
 mod controls;
 mod engine_host;
 mod field;
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(target_os = "macos")]
 mod mac;
-mod measure;
 mod options;
 mod popup;
 mod qr;
@@ -16,23 +17,25 @@ mod theme;
 mod words;
 
 use clippond_core::control::{Client, ProfileLock, Request};
+#[cfg(target_os = "linux")]
+use linux as platform;
+#[cfg(target_os = "macos")]
+use mac as platform;
 use options::{Options, Start};
 use std::{
     io::ErrorKind,
-    os::unix::process::CommandExt,
     path::{Path, PathBuf},
     process::ExitCode,
     time::{Duration, Instant},
 };
 
 fn main() -> ExitCode {
-    disable_large_block_cache();
     let done = match options::parse(std::env::args_os().skip(1)) {
         Ok(Start::Print(text)) => {
             print!("{text}");
             Ok(())
         }
-        Ok(Start::Run(o)) => run(*o),
+        Ok(Start::Run(o)) => platform::process::prepare(&o).and_then(|()| run(*o)),
         Err(why) => Err(why),
     };
     match done {
@@ -44,44 +47,19 @@ fn main() -> ExitCode {
     }
 }
 
-/// macOS keeps freed blocks of the size of an image for later, about 30 MB after a
-/// few of them. Its allocator looks at this variable once, before `main`. Started
-/// from Finder the app has it from its Info.plist. Otherwise it starts over here,
-/// as the same process.
-fn disable_large_block_cache() {
-    const NAME: &str = "MallocLargeCache";
-    if std::env::var_os(NAME).is_some() {
-        return;
-    }
-    if let Ok(me) = std::env::current_exe() {
-        // Comes back only if it fails, and then it does without.
-        let _ = std::process::Command::new(me)
-            .args(std::env::args_os().skip(1))
-            .env(NAME, "0")
-            .exec();
-    }
-}
-
 fn run(o: Options) -> Result<(), String> {
     clippond_core::net::allow_many_connections();
     let profile = match profile(&o) {
         Ok(None) => return Ok(()),
         Ok(Some(profile)) => Ok(profile),
-        // Whoever opened it in Finder never sees what goes to stderr.
+        // Whoever opened it from the desktop never sees what goes to stderr.
         Err(why) if o.window => Err(why),
         Err(why) => return Err(format!("Clippond can't start. {why}")),
     };
     // Enough to go on answering while a large image is being unpacked.
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
-        .on_thread_start(|| {
-            // Someone is waiting for what these do. By default a busy computer
-            // lets them wait for tens of milliseconds.
-            // SAFETY: it changes this thread and nothing else.
-            unsafe {
-                libc::pthread_set_qos_class_self_np(libc::qos_class_t::QOS_CLASS_USER_INITIATED, 0);
-            }
-        })
+        .on_thread_start(platform::process::hurry_this_thread)
         .enable_all()
         .build()
         .map_err(|e| e.to_string())?;
@@ -95,11 +73,17 @@ fn run(o: Options) -> Result<(), String> {
 fn profile(o: &Options) -> Result<Option<(PathBuf, ProfileLock)>, String> {
     let dir = o.profile.clone().or_else(options::usual_profile);
     let dir = dir.ok_or("It can't find your home folder.")?;
-    Ok(lock(&dir)?.map(|lock| (dir, lock)))
+    Ok(lock(&dir, o)?.map(|lock| (dir, lock)))
 }
 
-/// None if the app is running already. Then that one shows its popup.
-fn lock(dir: &Path) -> Result<Option<ProfileLock>, String> {
+/// None if the app is running already. Then that one shows its popup, or asks about
+/// the link. After a login nobody has asked for the popup, so it stays shut.
+fn lock(dir: &Path, o: &Options) -> Result<Option<ProfileLock>, String> {
+    let request = match &o.link {
+        Some(link) => Request::OpenLink(link.clone()),
+        None if o.at_login => Request::About,
+        None => Request::Show,
+    };
     let until = Instant::now() + Duration::from_secs(5);
     loop {
         let lock = ProfileLock::take(dir).map_err(|e| format!("Its folder can't be used: {e}."))?;
@@ -108,7 +92,7 @@ fn lock(dir: &Path) -> Result<Option<ProfileLock>, String> {
         }
         // It may be starting or quitting at this moment, and not listen.
         if let Ok(Some(mut other)) = Client::connect(dir) {
-            match other.ask(&Request::Show) {
+            match other.ask(&request) {
                 Ok(_) => return Ok(None),
                 // It listens, but was started without a window.
                 Err(e) if e.kind() == ErrorKind::Other => {
@@ -118,11 +102,10 @@ fn lock(dir: &Path) -> Result<Option<ProfileLock>, String> {
             }
         }
         if Instant::now() > until {
-            return Err(
-                "Another Clippond is running and doesn't answer. Quit that one in \
-                 Activity Monitor, then open this one again."
-                    .into(),
-            );
+            return Err(format!(
+                "Another Clippond is running and doesn't answer. {}",
+                platform::process::QUIT_THE_OTHER
+            ));
         }
         std::thread::sleep(Duration::from_millis(100));
     }

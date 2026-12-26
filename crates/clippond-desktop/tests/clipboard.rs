@@ -29,11 +29,15 @@ fn search(dir: &Path, seen: &mut usize) {
     }
 }
 
-/// Nor can anything but one file reach the login items of this Mac. That file
-/// gives them only to a run with the real clipboard, which it tests itself.
+/// Nor can anything but one file reach what opens at login: the login items of a
+/// Mac, and the folder for it on Linux. That file gives them only to a run with the
+/// real clipboard, which it tests itself.
 #[test]
 fn login_items_are_named_in_one_file() {
-    let name = concat!("SMApp", "Service");
+    let names = [
+        (concat!("SMApp", "Service"), "src/mac/login.rs"),
+        (concat!("\"auto", "start\""), "src/linux/login.rs"),
+    ];
     let mut found = Vec::new();
     let mut dirs = vec![Path::new(env!("CARGO_MANIFEST_DIR")).to_path_buf()];
     while let Some(dir) = dirs.pop() {
@@ -41,17 +45,15 @@ fn login_items_are_named_in_one_file() {
             let path = entry.unwrap().path();
             if path.is_dir() {
                 dirs.push(path);
-            } else if path.extension().is_some_and(|e| e == "rs")
-                && fs::read_to_string(&path).unwrap().contains(name)
-            {
-                found.push(path);
+            } else if path.extension().is_some_and(|e| e == "rs") {
+                let code = fs::read_to_string(&path).unwrap();
+                let named = names.iter().filter(|(name, _)| code.contains(name));
+                found.extend(named.map(|(_, only)| (path.clone(), *only)));
             }
         }
     }
-    assert!(
-        found.len() == 1 && found[0].ends_with("src/mac/login.rs"),
-        "{found:?}"
-    );
+    let right = found.iter().all(|(path, only)| path.ends_with(only));
+    assert!(found.len() == 2 && right, "{found:?}");
 }
 
 #[test]

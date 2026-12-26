@@ -5,10 +5,20 @@ use gpui::{HeadlessAppContext, WindowHandle};
 
 /// A context that draws, though no window appears.
 pub(super) fn drawing() -> HeadlessAppContext {
+    #[cfg(target_os = "macos")]
     let text = Arc::new(gpui_platform_apple::AppleTextSystem::new());
-    HeadlessAppContext::with_platform(text, Arc::new(()), || {
+    #[cfg(target_os = "linux")]
+    let text = Arc::new(gpui_renderer_wgpu::CosmicTextSystem::new("sans-serif"));
+    let cx = HeadlessAppContext::with_platform(text, Arc::new(()), || {
         gpui_platform::current_headless_renderer()
-    })
+    });
+    #[cfg(target_os = "linux")]
+    let cx = {
+        let mut cx = cx;
+        cx.update(|cx| crate::linux::look::choose_font(None, cx));
+        cx
+    };
+    cx
 }
 
 #[derive(Clone)]
@@ -48,7 +58,11 @@ pub(super) fn draw(cx: &mut HeadlessAppContext, s: &Scene, theme: Theme) -> imag
     let make = |cx: &mut HeadlessAppContext, height: f32| -> WindowHandle<Popup> {
         let window = cx
             .open_window(size(POPUP_WIDTH, px(height)), |window, cx| {
-                cx.new(|cx| Popup::new(Rc::new(|| NOW), window, cx))
+                cx.new(|cx| {
+                    let mut popup = Popup::new(Rc::new(|| NOW), cx);
+                    popup.attach(window, cx);
+                    popup
+                })
             })
             .unwrap();
         cx.simulate_window_scale_factor_change(window.into(), 2.);
@@ -68,9 +82,9 @@ pub(super) fn draw(cx: &mut HeadlessAppContext, s: &Scene, theme: Theme) -> imag
                 if let Some(room) = s.room {
                     p.set_max_height(px(room));
                 }
-                p.set_shown(true, window, cx);
-                p.go(s.page, window, cx);
-                p.set_view(Arc::new(s.view), window, cx);
+                p.set_shown(true, &mut *window, cx);
+                p.go(s.page, &mut *window, cx);
+                p.set_view(Arc::new(s.view), &mut *window, cx);
                 if let Some(direction) = s.arrived {
                     p.clip_delivered(DeviceId([2; 32]), direction, cx);
                 }

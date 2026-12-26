@@ -8,6 +8,11 @@ use crate::{
 };
 use gpui::{AnyElement, Context, Div, ElementId, FontWeight, Window, div, prelude::*};
 
+#[cfg(target_os = "macos")]
+const SETTINGS_KEYS: &str = "Command+Comma";
+#[cfg(not(target_os = "macos"))]
+const SETTINGS_KEYS: &str = "Control+Comma";
+
 /// What scrolls if the screen is too small, and what stays in reach below it.
 pub(super) type MiddleAndBelow = (Div, Div);
 
@@ -53,7 +58,7 @@ impl Popup {
                 let control = self.controls.add("settings", cx);
                 d.child(
                     icon_button(control, "Settings", Icon::Settings, theme)
-                        .aria_keyshortcuts("Command+Comma")
+                        .aria_keyshortcuts(SETTINGS_KEYS)
                         .mr(-SPACE_XS)
                         .on_press(cx.listener(|me, _, w, cx| me.go(Page::Settings, w, cx))),
                 )

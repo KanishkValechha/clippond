@@ -1,6 +1,6 @@
 # Clippond
 
-A universal clipboard: copy on one device, paste on another. Devices talk to each other directly over the local network or Tailscale, with no server and no account. The apps for macOS and Android are built. Linux comes next, so the core and the clipboard trait stay free of anything only macOS has.
+A universal clipboard: copy on one device, paste on another. Devices talk to each other directly over the local network or Tailscale, with no server and no account. The apps for macOS, Linux and Android are built. So the core, the clipboard trait and the shared part of the desktop app stay free of anything only one system has.
 
 It is written in Rust, with GPUI for the interface on the desktop and Kotlin with Compose on Android. What matters most is that it feels instant, never loses a copy, and never says something that isn't true.
 
@@ -28,17 +28,19 @@ crates/
   clippond-clipboard/       the Clipboard trait and its backends
     src/fake.rs               in memory, for tests
     src/macos/app/, helper/   the app's half, and the process that touches the pasteboard
+    src/linux/, thread/       Wayland, spoken by one thread
     src/conformance/          tests that every backend must pass
   clippond/                 command line and daemon without a window
     tests/e2e/                real processes against each other
-  clippond-desktop/         the menu bar app
+  clippond-desktop/         the app: an icon in the bar, and its popup
     src/app/, engine_host/    messages on the main thread, and the engine beside it
     src/popup/                one file per page
     src/controls/, field/, words/    controls, text field, everything the app says
-    src/mac/                  what only macOS has
+    src/mac/, linux/          what only one system has, under the same names
   clippond-android/         what Kotlin sees of the engine, through UniFFI
 android/                    the Android app. Read android/AGENTS.md before you change it
-scripts/                    bundle, end-to-end tests, and the full test run
+scripts/                    bundle and package, end-to-end tests, a private desktop for
+                            tests on Linux, and the full test run
 ```
 
 ## Build and test
@@ -52,13 +54,18 @@ cargo test -p clippond-desktop                                        # headless
 scripts/e2e.sh [scenario]                                             # real processes
 scripts/bundle-macos.sh                                               # dist/Clippond.app
 scripts/test-macos.sh [part]                                          # all of it, about ten minutes
+scripts/test-linux.sh [part]                                          # the same on Linux
+scripts/package-arch.sh                                               # a package for Arch and Omarchy
+scripts/private-desktop.sh <command>                                  # a Wayland desktop nobody can see
 ```
 
-Before a commit: `cargo fmt --all`, clippy without warnings, and the tests of what you changed. Before a release: all of `scripts/test-macos.sh`. A random test prints its `CLIPPOND_SEED`, and the same seed tells nearly the same story again.
+On Linux the tests that need a desktop run themselves again in a private one. They need `sway`, `bwrap` and `grim`. With `DESKTOP=hyprland` they use Hyprland.
+
+Before a commit: `cargo fmt --all`, clippy without warnings, and the tests of what you changed. Before a release: all of `scripts/test-macos.sh` and `scripts/test-linux.sh`. A random test prints its `CLIPPOND_SEED`, and the same seed tells nearly the same story again.
 
 ## Rules that protect the person at this computer
 
-- **Never touch the real clipboard** in a test: no reading, printing or overwriting, and no `pbcopy` or `pbpaste`. Use `--fake-clipboard`, or `--pasteboard` with a name of its own. `generalPasteboard` appears only in `crates/clippond-clipboard/src/bin/helper.rs`, and a test checks that.
+- **Never touch the real clipboard** in a test: no reading, printing or overwriting, and no `pbcopy` or `pbpaste`. Use `--fake-clipboard`, or `--pasteboard` with a name of its own. `generalPasteboard` appears only in `crates/clippond-clipboard/src/bin/helper.rs`, and a test checks that. On Linux, tests use the clipboard of a private desktop, and never `wl-copy` or `wl-paste` outside of one.
 - **Never start the app or `clippond daemon` without options** in a test. That uses the real clipboard, profile and network. Give each test a `--profile` in a temporary folder.
 - **Stay on the loopback interface.** Don't connect to or advertise to other machines.
 - **No visible windows or stolen focus**, unless you were asked to measure or show one. Then keep it short.
@@ -91,7 +98,10 @@ Ideas only. No code was copied. Keep it that way: learn from other projects and 
 - [quinn-proto](https://github.com/quinn-rs/quinn): sending, receiving and state apart, and tests by topic with their helpers beside them
 - [zbus](https://github.com/z-galaxy/zbus): both sides of an exchange next to each other, as in `pairing/`, `control/` and `macos/`
 - [GPUI](https://github.com/zed-industries/gpui) and [gpui-component](https://github.com/longbridge/gpui-kit), both Apache-2.0: state apart from drawing, and a folder per component
+- KDE and [Omarchy](https://github.com/omacom/omarchy): how a password manager marks a copy on Linux, and how a clipboard history goes by it
 - [clipsync-lab](https://github.com/harshp2008/clipsync-lab), Apache-2.0: the idea behind the Android tile, which opens an activity that can't be seen and reads the clipboard once that has the focus
+
+The Linux app follows published specifications: `ext-data-control` and `wlr-data-control` for the clipboard, and those for tray icons, desktop entries, autostart and the desktop portal.
 
 `android/AGENTS.md` has more of them for the Android app.
 

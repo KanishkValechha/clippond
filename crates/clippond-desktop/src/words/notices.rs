@@ -1,10 +1,10 @@
 //! What the user should know, and what went wrong.
 
-use super::{quoted, sentence};
+use super::{computer, quoted, sentence};
 use clippond_clipboard::Access;
 use clippond_core::api::{Device, DeviceState, NotSent, Notice, NoticeKind, PairingError, View};
 
-/// What keeps things from working and has to do with this Mac.
+/// What keeps things from working and has to do with this computer.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Problem {
     NoPort,
@@ -41,20 +41,35 @@ impl Problem {
     }
     pub fn words(self) -> &'static str {
         match self {
-            Self::NoPort => "Other devices can't reach this Mac. Quit Clippond and open it again.",
-            Self::NetworkRefused => {
-                // Nobody can tell whether it has asked already.
-                "Clippond can't use your local network. If macOS asks, allow it. Otherwise \
-                 turn it on under Privacy & Security, Local Network."
-            }
+            Self::NoPort => concat!(
+                "Other devices can't reach this ",
+                computer!(),
+                ". Quit Clippond and open it again."
+            ),
+            Self::NetworkRefused => NETWORK_REFUSED,
             Self::NoAccess => {
                 "macOS doesn't let Clippond read what you copy. Set it to “Always Allow” \
                  in System Settings."
             }
-            Self::NoClipboard => "The clipboard can't be read right now. Still trying.",
+            Self::NoClipboard => NO_CLIPBOARD,
         }
     }
 }
+
+/// Nobody can tell whether macOS has asked already.
+#[cfg(target_os = "macos")]
+const NETWORK_REFUSED: &str = "Clippond can't use your local network. If macOS asks, allow it. \
+                               Otherwise turn it on under Privacy & Security, Local Network.";
+#[cfg(not(target_os = "macos"))]
+const NETWORK_REFUSED: &str = "This network doesn't let Clippond look for other devices. \
+                               A firewall may be in the way.";
+
+#[cfg(target_os = "macos")]
+const NO_CLIPBOARD: &str = "The clipboard can't be read right now. Still trying.";
+/// For good, as far as anyone knows: the desktop has no way to do it.
+#[cfg(not(target_os = "macos"))]
+const NO_CLIPBOARD: &str = "This desktop doesn't let Clippond use the clipboard, so nothing is \
+                            synced here. It works on Hyprland and Sway.";
 
 pub fn pairing_error(e: PairingError) -> &'static str {
     match e {
@@ -66,10 +81,11 @@ pub fn pairing_error(e: PairingError) -> &'static str {
         }
         PairingError::NotReady => "Open the pairing screen on the other device, then try again.",
         PairingError::Unreachable => {
-            "Can't reach that device. Check that both are on the same network, then try again."
+            "Can't reach that device. Check that both are on the same network. If they are, a \
+             firewall on that device may be blocking Clippond."
         }
         PairingError::WrongDevice => "Another device answered. Scan or copy the link again.",
-        PairingError::ThisDevice => "That link belongs to this Mac.",
+        PairingError::ThisDevice => concat!("That link belongs to this ", computer!(), "."),
         PairingError::NeedsUpdate => "Update Clippond on both devices, then try again.",
         PairingError::TooManyDevices => {
             "One of the two has no room for another device. Remove one there first."
@@ -104,14 +120,17 @@ pub fn notice(n: &Notice) -> String {
             format!("{by} removed {name}. If that wasn't you, remove {by} here too.")
         }
         NoticeKind::RemovedByOther { name } => {
-            format!("{} removed this Mac. Pair again to go on.", quoted(name))
+            format!(
+                concat!("{} removed this ", computer!(), ". Pair again to go on."),
+                quoted(name)
+            )
         }
         NoticeKind::NotSaved => {
             "Can't save to the disk. Make some room, or a restart loses the latest changes.".into()
         }
         NoticeKind::NotSent { why } => match why {
             NotSent::TooLarge => "Not sent: it is over 50 MB.",
-            NotSent::Files => "Not sent: files stay on this Mac for now.",
+            NotSent::Files => concat!("Not sent: files stay on this ", computer!(), " for now."),
             NotSent::AppDidNotAnswer => {
                 "Not sent: the app you copied from didn't answer. Copy it again."
             }

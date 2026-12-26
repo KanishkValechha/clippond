@@ -43,7 +43,7 @@ fn notices_offer_what_helps(cx: &mut TestAppContext) {
             RemovedByOther {
                 name: "Tablet".into(),
             },
-            "Tablet removed this Mac.",
+            concat!("Tablet removed this ", computer!(), "."),
             &[],
         ),
         (NotSaved, "Can't save to the disk.", &[]),
@@ -129,10 +129,11 @@ fn notices_offer_what_helps(cx: &mut TestAppContext) {
         ..offering()
     });
     assert_eq!(b.says("title"), "Pair a device");
-    assert!(
-        b.says("NamedInteger(\"notice\", 2)")
-            .starts_with("Phone removed this Mac.")
-    );
+    assert!(b.says("NamedInteger(\"notice\", 2)").starts_with(concat!(
+        "Phone removed this ",
+        computer!(),
+        "."
+    )));
 }
 
 #[gpui::test]
@@ -172,16 +173,21 @@ fn helps_with_the_clipboard_until_it_is_allowed(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-fn says_when_macos_keeps_it_off_the_network(cx: &mut TestAppContext) {
+fn says_when_it_is_kept_off_the_network(cx: &mut TestAppContext) {
     let refused = |v: View| View {
         network_refused: true,
         ..v
     };
     let mut b = bench(cx, refused(offering()));
-    assert!(b.says("no-network").contains("Local Network"));
-    b.tab_to("fix-network");
-    b.keys("enter");
-    assert_eq!(b.system.asked(), ["settings: LocalNetwork"]);
+    if cfg!(target_os = "macos") {
+        assert!(b.says("no-network").contains("Local Network"));
+        b.tab_to("fix-network");
+        b.keys("enter");
+        assert_eq!(b.system.asked(), ["settings: LocalNetwork"]);
+    } else {
+        assert!(b.says("no-network").contains("firewall"));
+        assert!(b.node("fix-network").is_none());
+    }
     // Also beside the error that comes of it.
     b.go(Page::Join(None));
     b.view(View {

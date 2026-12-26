@@ -9,6 +9,7 @@ mod edit;
 mod input_method;
 mod render;
 
+use crate::words::shortcut;
 use clippond_clipboard::ByHand;
 use gpui::{
     App, Bounds, Context, EventEmitter, FocusHandle, Focusable, KeyBinding, Pixels, ShapedLine,
@@ -47,38 +48,72 @@ actions!(
     ]
 );
 
+const ON: Option<&str> = Some("Field");
+
 pub fn keys() -> Vec<KeyBinding> {
-    let on = Some("Field");
-    vec![
+    let on = ON;
+    let mut keys = vec![
         KeyBinding::new("backspace", Backspace, on),
         KeyBinding::new("delete", Delete, on),
+        KeyBinding::new("left", Left, on),
+        KeyBinding::new("right", Right, on),
+        KeyBinding::new("home", Start, on),
+        KeyBinding::new("end", End, on),
+        KeyBinding::new("shift-left", SelectLeft, on),
+        KeyBinding::new("shift-right", SelectRight, on),
+        KeyBinding::new(shortcut!("a"), SelectAll, on),
+        KeyBinding::new(shortcut!("z"), Undo, on),
+        KeyBinding::new(shortcut!("shift-z"), Redo, on),
+        KeyBinding::new(shortcut!("c"), Copy, on),
+        KeyBinding::new(shortcut!("x"), Cut, on),
+        KeyBinding::new(shortcut!("v"), Paste, on),
+        KeyBinding::new("enter", Submit, on),
+    ];
+    keys.extend(system_keys());
+    keys
+}
+
+/// How one moves by words and lines on a Mac.
+#[cfg(target_os = "macos")]
+fn system_keys() -> Vec<KeyBinding> {
+    let on = ON;
+    vec![
         KeyBinding::new("alt-backspace", DeleteWord, on),
         KeyBinding::new("alt-delete", DeleteNextWord, on),
         KeyBinding::new("cmd-backspace", DeleteToStart, on),
         KeyBinding::new("ctrl-k", DeleteToEnd, on),
-        KeyBinding::new("left", Left, on),
-        KeyBinding::new("right", Right, on),
         KeyBinding::new("alt-left", WordLeft, on),
         KeyBinding::new("alt-right", WordRight, on),
         KeyBinding::new("cmd-left", Start, on),
-        KeyBinding::new("home", Start, on),
         KeyBinding::new("ctrl-a", Start, on),
         KeyBinding::new("cmd-right", End, on),
-        KeyBinding::new("end", End, on),
         KeyBinding::new("ctrl-e", End, on),
-        KeyBinding::new("shift-left", SelectLeft, on),
-        KeyBinding::new("shift-right", SelectRight, on),
         KeyBinding::new("alt-shift-left", SelectWordLeft, on),
         KeyBinding::new("alt-shift-right", SelectWordRight, on),
         KeyBinding::new("cmd-shift-left", SelectStart, on),
         KeyBinding::new("cmd-shift-right", SelectEnd, on),
-        KeyBinding::new("cmd-a", SelectAll, on),
-        KeyBinding::new("cmd-z", Undo, on),
-        KeyBinding::new("cmd-shift-z", Redo, on),
-        KeyBinding::new("cmd-c", Copy, on),
-        KeyBinding::new("cmd-x", Cut, on),
-        KeyBinding::new("cmd-v", Paste, on),
-        KeyBinding::new("enter", Submit, on),
+    ]
+}
+
+/// And how elsewhere. Some desktops copy and paste with the last three.
+#[cfg(not(target_os = "macos"))]
+fn system_keys() -> Vec<KeyBinding> {
+    let on = ON;
+    vec![
+        KeyBinding::new("ctrl-backspace", DeleteWord, on),
+        KeyBinding::new("ctrl-delete", DeleteNextWord, on),
+        KeyBinding::new("ctrl-shift-backspace", DeleteToStart, on),
+        KeyBinding::new("ctrl-shift-delete", DeleteToEnd, on),
+        KeyBinding::new("ctrl-left", WordLeft, on),
+        KeyBinding::new("ctrl-right", WordRight, on),
+        KeyBinding::new("ctrl-shift-left", SelectWordLeft, on),
+        KeyBinding::new("ctrl-shift-right", SelectWordRight, on),
+        KeyBinding::new("shift-home", SelectStart, on),
+        KeyBinding::new("shift-end", SelectEnd, on),
+        KeyBinding::new("ctrl-y", Redo, on),
+        KeyBinding::new("ctrl-insert", Copy, on),
+        KeyBinding::new("shift-insert", Paste, on),
+        KeyBinding::new("shift-delete", Cut, on),
     ]
 }
 
@@ -110,7 +145,7 @@ pub struct Field {
     label: SharedString,
     placeholder: SharedString,
     focus: FocusHandle,
-    /// What is copied from here is marked, so that it stays on this Mac.
+    /// What is copied from here is marked, so that it stays on this computer.
     secret: bool,
     by_hand: Option<Arc<dyn ByHand>>,
     /// Dropping it forgets a paste that hasn't arrived yet.

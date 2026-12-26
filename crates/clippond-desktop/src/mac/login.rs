@@ -2,7 +2,7 @@
 //! names `SMAppService`, and tests/clipboard.rs sees to it.
 
 use crate::{
-    options::ClipboardChoice,
+    options::{ClipboardChoice, Options},
     system::{AtLogin, SettingsPage, System},
 };
 use clippond_clipboard::macos::MacClipboard;
@@ -103,7 +103,7 @@ const fn code(name: &[u8; 4]) -> u32 {
 }
 
 /// Only while the app is being launched, which is when that event is there.
-pub fn launched_at_login() -> bool {
+pub fn launched_at_login(_: &Options) -> bool {
     let event = NSAppleEventManager::sharedAppleEventManager().currentAppleEvent();
     event.is_some_and(|e| is_login(&e))
 }
@@ -170,6 +170,6 @@ mod tests {
         assert!(!is_login(&event(b"oapp", None)));
         assert!(!is_login(&event(b"oapp", Some(b"svit"))));
         assert!(!is_login(&event(b"rapp", Some(b"lgit"))));
-        assert!(!launched_at_login());
+        assert!(!launched_at_login(&Options::default()));
     }
 }

@@ -116,7 +116,10 @@ fn the_first_copy_says_what_is_in_its_way(cx: &mut TestAppContext) {
     // Why something copied here went nowhere.
     for (why, words) in [
         (api::NotSent::TooLarge, "Not sent: it is over 50 MB."),
-        (api::NotSent::Files, "Not sent: files stay on this Mac"),
+        (
+            api::NotSent::Files,
+            concat!("Not sent: files stay on this ", computer!()),
+        ),
         (
             api::NotSent::AppDidNotAnswer,
             "Not sent: the app you copied from",

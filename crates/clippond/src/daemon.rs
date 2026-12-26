@@ -1,9 +1,9 @@
 //! Clippond without a window.
 
 use crate::{Failure, Outcome, options};
-use clippond_clipboard::{Clipboard, fake::FakeClipboard};
+use clippond_clipboard::{Access, Clipboard, fake::FakeClipboard};
 use clippond_core::{
-    api::Command,
+    api::{Command, View},
     clock::SystemClock,
     control::{self, App, PairingWindow, ProfileLock},
     engine::{Config, Engine, Timings},
@@ -70,12 +70,18 @@ fn system_clipboard(o: &options::Daemon) -> Outcome<Arc<dyn Clipboard>> {
     Ok(Arc::new(clipboard))
 }
 
-#[cfg(not(target_os = "macos"))]
-fn system_clipboard(_: &options::Daemon) -> Outcome<Arc<dyn Clipboard>> {
-    Err(Failure::new(
-        "Clippond can't use this computer's clipboard yet, as that part isn't built. To try \
-         everything else, run: clippond daemon --fake-clipboard",
-    ))
+#[cfg(target_os = "linux")]
+fn system_clipboard(o: &options::Daemon) -> Outcome<Arc<dyn Clipboard>> {
+    use clippond_clipboard::linux::{Display, LinuxClipboard, Options};
+    let private = |socket: &String| Display::Private(socket.into());
+    let display = o.pasteboard.as_ref().map_or(Display::User, private);
+    let clipboard = LinuxClipboard::start(Options { display })
+        .map_err(|e| Failure::new(format!("Can't use the clipboard: {e}")))?;
+    // Nothing would ever change that, and nobody may be looking at the status.
+    if let Access::Unsupported(why) = clipboard.access() {
+        return Err(Failure::new(why));
+    }
+    Ok(Arc::new(clipboard))
 }
 
 async fn serve(dir: &Path, o: options::Daemon, lock: &ProfileLock) -> Outcome {
@@ -113,15 +119,31 @@ async fn serve(dir: &Path, o: options::Daemon, lock: &ProfileLock) -> Outcome {
     let _server = control::serve(lock, app)
         .map_err(|e| Failure::new(format!("Can't take requests from other commands: {e}")))?;
     announce(&engine, wanted_port);
+    let mut done = Ok(());
     tokio::select! {
         () = engine.stopped() => return Ok(()),
         _ = terminate.recv() => {}
         _ = interrupt.recv() => {}
         _ = hung_up => {}
+        why = desktop_gone(&engine) => done = Err(Failure::new(why)),
     }
     engine.send(Command::Shutdown);
     let _ = timeout(GOODBYE, engine.stopped()).await;
-    Ok(())
+    done
+}
+
+/// Waits until the clipboard is gone for good, and says why. On a Mac it can always
+/// come back.
+async fn desktop_gone(engine: &Engine) -> String {
+    let mut view = engine.view();
+    let gone = |v: &Arc<View>| matches!(v.clipboard, Access::Unsupported(_));
+    if cfg!(target_os = "linux")
+        && let Ok(v) = view.wait_for(gone).await
+        && let Access::Unsupported(why) = &v.clipboard
+    {
+        return why.clone();
+    }
+    std::future::pending().await
 }
 
 fn config(dir: &Path, o: options::Daemon, clipboard: Arc<dyn Clipboard>) -> Config {
