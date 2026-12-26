@@ -1,5 +1,5 @@
 #!/bin/sh
-# Everything that has to pass before a release, against dist/Clip Sync.app.
+# Everything that has to pass before a release, against dist/Clippond.app.
 #
 #   scripts/test-macos.sh                 all of it, about ten minutes
 #   scripts/test-macos.sh unit e2e        only these parts
@@ -24,7 +24,7 @@ for part in "$@"; do
     esac
 done
 wanted=${*:-$all}
-app="$PWD/dist/Clip Sync.app/Contents/MacOS/Clip Sync"
+app="$PWD/dist/Clippond.app/Contents/MacOS/Clippond"
 logs="$PWD/target/test-macos"
 mkdir -p "$logs"
 summary="$logs/summary.txt"
@@ -32,31 +32,31 @@ summary="$logs/summary.txt"
 
 bundle() {
     sh scripts/bundle-macos.sh &&
-        codesign --verify --strict --deep "dist/Clip Sync.app" &&
+        codesign --verify --strict --deep "dist/Clippond.app" &&
         codesign -d --verbose=2 "$app" 2>&1 | grep -q 'flags=.*runtime' &&
-        plutil -p "dist/Clip Sync.app/Contents/Info.plist" | grep -q '"MallocLargeCache" => "0"'
+        plutil -p "dist/Clippond.app/Contents/Info.plist" | grep -q '"MallocLargeCache" => "0"'
 }
 clippy() {
     cargo clippy --workspace --all-targets --all-features -- -D warnings
 }
 unit() {
-    cargo test --workspace --exclude clipsync --all-features --no-fail-fast &&
-        cargo test -p clipsync --all-features --bins
+    cargo test --workspace --exclude clippond --all-features --no-fail-fast &&
+        cargo test -p clippond --all-features --bins
 }
 accessibility() {
-    cargo build -p clipsync-clipboard --features testing --bins &&
-        CLIPSYNC_APP="$app" cargo test -p clipsync-desktop --no-fail-fast --test by_accessibility --test start \
+    cargo build -p clippond-clipboard --features testing --bins &&
+        CLIPPOND_APP="$app" cargo test -p clippond-desktop --no-fail-fast --test by_accessibility --test start \
             -- --include-ignored --nocapture --test-threads=1
 }
 cost() {
-    cargo test --release -p clipsync-clipboard --features testing --test cost
+    cargo test --release -p clippond-clipboard --features testing --test cost
 }
 simulation() {
-    CLIPSYNC_SIMS=${CLIPSYNC_SIMS:-300} \
-        cargo test --release -p clipsync-core --all-features --test engine -- sim:: --nocapture
+    CLIPPOND_SIMS=${CLIPPOND_SIMS:-300} \
+        cargo test --release -p clippond-core --all-features --test engine -- sim:: --nocapture
 }
 e2e() {
-    CLIPSYNC_DAEMON="$app" CLIPSYNC_DAEMON_ARGS=--no-window sh scripts/e2e.sh
+    CLIPPOND_DAEMON="$app" CLIPPOND_DAEMON_ARGS=--no-window sh scripts/e2e.sh
 }
 
 load() { sysctl -n vm.loadavg | tr -d '{}' | awk '{print $1}'; }
@@ -66,7 +66,7 @@ for part in $all; do
     case " $wanted " in *" $part "*) ;; *) continue ;; esac
     case $part in accessibility | e2e)
         if [ ! -x "$app" ]; then
-            echo "FAIL  $part: there is no dist/Clip Sync.app. Add the part bundle." | tee -a "$summary"
+            echo "FAIL  $part: there is no dist/Clippond.app. Add the part bundle." | tee -a "$summary"
             failed=1
             continue
         fi

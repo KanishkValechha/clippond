@@ -67,7 +67,7 @@ Three findings shaped this:
 
 - **On desktops, run `tailscale status --json`.** On this Mac it took 0.2 s and returned `Online`, `OS`, `UserID`, `DNSName`, `TailscaleIPs` and `CurAddr` for each peer [verified]. Filter to online peers with the same `UserID`, then try our port on each.
 - **On macOS, don't read Tailscale's local API token.** In the installed version 1.104.7, `/Library/Tailscale` holds one `sameuserproof` token file, readable by admins [verified]. That token grants write access. A read-only token exists in [Tailscale's current source](https://github.com/tailscale/tailscale/blob/main/safesocket/safesocket_darwin.go), but the installed version has no such file [read, verified].
-- **The Mac App Store build is harder to query.** Its command line tool finds the token by running `lsof` as the same user [read]. If Clip Sync is itself sandboxed, expect this to fail [assumed]. The [Standalone build is the one Tailscale recommends](https://tailscale.com/kb/1065/macos-variants) [read].
+- **The Mac App Store build is harder to query.** Its command line tool finds the token by running `lsof` as the same user [read]. If Clippond is itself sandboxed, expect this to fail [assumed]. The [Standalone build is the one Tailscale recommends](https://tailscale.com/kb/1065/macos-variants) [read].
 - **On Android, I found no API for other apps to list peers** [assumed]. The QR code and address exchange make one unnecessary.
 
 **MagicDNS** is optional. Store the numeric address as the main route and the DNS name as a backup, because Android DNS settings vary.
@@ -243,7 +243,7 @@ Dialling a saved home address on café Wi-Fi may reach a stranger's machine. Tha
 
 **Every later device: pair it once, with any existing device.** The existing device introduces it to the rest. Every device shows a notice such as "Pixel was added by MacBook". Syncthing's [introducer feature](https://docs.syncthing.net/users/introducer.html) sets the precedent, along with a warning. Removed devices there can be re-added by accident, so ours needs permanent removal records.
 
-For computers without a screen, `clipsync pair` prints the same link the QR holds. Paste it on the other machine.
+For computers without a screen, `clippond pair` prints the same link the QR holds. Paste it on the other machine.
 
 ### Device identity
 
@@ -301,7 +301,7 @@ Any paired device can remove others, so a stolen, unlocked phone could too. Show
 
 Each frame is a 4-byte length followed by a Protocol Buffers message. Protobuf ignores fields it doesn't know, so older apps survive small additions.
 
-The TLS handshake carries the major version as `clipsync/1`. Pairing uses `clipsync-pair/1`, which keeps strangers away from the normal protocol. `Hello` carries the minor version and a feature list. If major versions differ, the UI says "Update Clip Sync on MacBook" instead of failing silently.
+The TLS handshake carries the major version as `clippond/1`. Pairing uses `clippond-pair/1`, which keeps strangers away from the normal protocol. `Hello` carries the minor version and a feature list. If major versions differ, the UI says "Update Clippond on MacBook" instead of failing silently.
 
 | Message | Purpose |
 | - | - |
@@ -429,7 +429,7 @@ Any received message counts as a reply. On battery, laptops miss the 7 s idle ta
 **Discovery**
 
 - [ ] mDNS adverts contain a random ID and version, not the user's or device's name. Show the name only while pairing.
-- [ ] Accept that someone on the same network can detect that Clip Sync is running, and can read the device's public key by connecting.
+- [ ] Accept that someone on the same network can detect that Clippond is running, and can read the device's public key by connecting.
 
 **Keys and releases**
 

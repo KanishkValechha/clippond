@@ -1,4 +1,4 @@
-# Clip Sync build plan
+# Clippond build plan
 
 Written 25 December 2026 from the four reports in [research](research/). Where this plan and a report disagree, follow this plan. Numbers marked "target" have not been measured. What changed while building is listed under [Changes made while building](#changes-made-while-building).
 
@@ -53,16 +53,16 @@ Each one follows something measured or read in the source. [DESIGN.md](DESIGN.md
 
 | Crate | Contents | Uses GPUI |
 |---|---|---|
-| `clipsync-core` | Protocol, transport, pairing, device list, sync engine, commands and events | No |
-| `clipsync-clipboard` | The clipboard trait, a fake backend and one backend per system | No |
-| `clipsync` | Command line and headless daemon with a local control socket | No |
-| `clipsync-desktop` | Tray icon, popup, settings and pairing screens | Yes |
+| `clippond-core` | Protocol, transport, pairing, device list, sync engine, commands and events | No |
+| `clippond-clipboard` | The clipboard trait, a fake backend and one backend per system | No |
+| `clippond` | Command line and headless daemon with a local control socket | No |
+| `clippond-desktop` | Tray icon, popup, settings and pairing screens | Yes |
 
 [AGENTS.md](../AGENTS.md) has the folder map and the conventions.
 
 The clipboard trait is in section 6 of [04-clipboard](research/04-clipboard.md). The protocol is in section 6 of [03-networking](research/03-networking.md).
 
-**Licences.** Cap's GPUI app is AGPL and much of the Zed editor is GPL. Read them for ideas, but never copy their code. Clip Sync itself is under the [MIT licence](../LICENSE).
+**Licences.** Cap's GPUI app is AGPL and much of the Zed editor is GPL. Read them for ideas, but never copy their code. Clippond itself is under the [MIT licence](../LICENSE).
 
 ## Targets
 
@@ -120,7 +120,7 @@ Finish and test each one before starting the next.
 
 ### 5. Package and final test
 
-- A script that builds and ad-hoc signs `Clip Sync.app`.
+- A script that builds and ad-hoc signs `Clippond.app`.
 - Every test again on the release build, with results written to `docs/test-results-macos.md`. Include what failed and what was not tested.
 
 ## After macOS

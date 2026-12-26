@@ -1,4 +1,4 @@
-# How Clip Sync is put together
+# How Clippond is put together
 
 [PLAN.md](PLAN.md) holds the decisions and targets. This file holds the design that follows from them. Change it when the code changes.
 
@@ -6,10 +6,10 @@
 
 | Crate | Owns |
 |---|---|
-| `clipsync-clipboard` | The `Clipboard` trait, `fake`, `macos`, and two binaries: `clipsync-clipboard-helper` (shipped) and `clipsync-other-app` (tests only) |
-| `clipsync-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
-| `clipsync` | Command line, headless daemon, and the fault-injecting proxy for tests |
-| `clipsync-desktop` | The macOS app: icon, popup and pairing screen |
+| `clippond-clipboard` | The `Clipboard` trait, `fake`, `macos`, and two binaries: `clippond-clipboard-helper` (shipped) and `clippond-other-app` (tests only) |
+| `clippond-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
+| `clippond` | Command line, headless daemon, and the fault-injecting proxy for tests |
+| `clippond-desktop` | The macOS app: icon, popup and pairing screen |
 
 ## Core modules
 
@@ -89,7 +89,7 @@ impl Engine {                               // cheap to clone
 
 - **Two kinds**, told apart by `Hello.bulk`. Control connections carry everything small. One bulk connection per device carries content over 256 KB, so text never waits behind an image.
 - **A connection counts only after `Hello` arrives from the other side.** In TLS 1.3 a client finishes its handshake before the server has judged its certificate.
-- **Accepting.** Peek at the ALPN before choosing a config. `clipsync/1` needs a trusted key. `clipsync-pair/1` is refused unless the pairing window is open, and so is a caller that names no protocol. A handshake gets 5 s. The pairing that may follow has its own limit for each step. See "At the door".
+- **Accepting.** Peek at the ALPN before choosing a config. `clippond/1` needs a trusted key. `clippond-pair/1` is refused unless the pairing window is open, and so is a caller that names no protocol. A handshake gets 5 s. The pairing that may follow has its own limit for each step. See "At the door".
 - **Dialling** tries every known address of a class at once, 3 s limit for the whole attempt including `Hello`. The first to prove the right key and send its `Hello` wins, and only the winner gets a `Hello` back. The others were never counted by either side, so closing them can't upset the one that was kept.
 - **Our own addresses.** If the system can't list them, the last ones stay and it is asked again every 5 s. An empty list would tell the others that we can't be reached.
 - **Addresses from other devices**, in a greeting, a device list, a link or mDNS, are not dialled if they are loopback, link-local, multicast or unspecified. Loopback is allowed when this device itself listens or looks for others only there. Addresses the user gave are always tried.
@@ -189,7 +189,7 @@ impl Offer {
     pub fn link(&self, me: DeviceId, addrs: &[PathAddr], expires_unix_s: u64) -> String;
 }
 pub struct PairLink { pub key: DeviceId, pub addrs: Vec<PathAddr>, pub expires_unix_s: u64, /* secret */ }
-// All three run over a finished `clipsync-pair/1` TLS stream and return the new device.
+// All three run over a finished `clippond-pair/1` TLS stream and return the new device.
 pub async fn host(stream: server::TlsStream<BoxIo>, me: &dyn PairSide, offer: &Mutex<Offer>, clock: &dyn Clock)
     -> Result<DeviceId, PairingError>;
 pub async fn join_with_link(stream: client::TlsStream<BoxIo>, me: &dyn PairSide, link: &PairLink) -> Result<DeviceId, PairingError>;
@@ -199,7 +199,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 - Both methods end the same way: the joiner's proof, the host's proof, the joiner's `Info`, the host's `Info`. With a code, two SPAKE2 messages come first.
 - Neither side says its name, addresses or discovery ID before the other has proved itself. A stranger who answers in the host's place sees the joiner's key and one proof, which lets it test one guess at the code. That is one in a million for each code typed.
 - The host commits before it sends its `Info`, and the joiner commits on receiving it. If that is lost the joiner sees a failure and tries again, which is harmless.
-- The link is `clipsync://pair?v=1&k=<key>&s=<secret>&a=<addr>,<addr>&e=<unix seconds>`, base64url without padding.
+- The link is `clippond://pair?v=1&k=<key>&s=<secret>&a=<addr>,<addr>&e=<unix seconds>`, base64url without padding.
 - Every proof covers a label, both public keys and the TLS exporter value (RFC 9266), so a proof can't be moved to another connection.
 - **QR.** The joiner pins the key from the code, then proves it holds the secret.
 - **Code.** SPAKE2 over the code, both keys and the exporter value. The joiner proves the key first. The host counts a wrong proof as a try and sends its own proof only after a right one, so a stranger learns nothing.
@@ -224,7 +224,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` will do it instead.
 
 - **Our own code, on `simple-dns`, which only reads and writes packets.** `mdns-sd` joins the multicast group on every interface before it can be told not to, its cache has no limit, and it wakes every 5 s.
-- **What is said.** The service is `_clipsync._tcp.local.`, and both the instance and the host name are the random `discovery_id`. `v=1` is the protocol version. Name and platform (`n`, `p`) are there only while the pairing window is open. The address is the IPv4 one of the interface it is sent on, or those of `--advertise` in the same subnet, with one port. Paired devices tell each other the rest when they connect.
+- **What is said.** The service is `_clippond._tcp.local.`, and both the instance and the host name are the random `discovery_id`. `v=1` is the protocol version. Name and platform (`n`, `p`) are there only while the pairing window is open. The address is the IPv4 one of the interface it is sent on, or those of `--advertise` in the same subnet, with one port. Paired devices tell each other the rest when they connect.
 - **When.** Twice, a second apart, whenever any of that changes or the network does. Then in answer to a question for one of our records, by type and class, unless the asker lists that record as known. Once a second at most, and always the whole advert. A clean exit says goodbye. It asks who is there after 1, 3, 7 s and so on, then every 4 minutes, or every 40 s while a pairing window is in sight.
 - **Where.** IPv4 multicast on every LAN interface that has an IPv4 address, with one socket bound to each. Never on a VPN. `LoopbackOnly` uses the loopback interface and joins nothing else. A network with only IPv6 needs a link or an address.
 - **What is believed.** IPv4 addresses in the subnet they were heard on, and only from a sender in that subnet. What each sender address says is kept apart, so a lie stands beside the truth and doesn't replace it. That holds only as long as nobody forges the sender address, which UDP allows. See "What a liar can do". The limits are 2 addresses from each of 4 senders for one device, 16 unknown devices from one sender and 64 in all. When there is no room, whoever said the most loses its oldest first. Our own ID is ignored. Times to live are our own: ten minutes for an address and 100 s for a device in the nearby list. After a change of network, 5 s.
@@ -240,19 +240,19 @@ Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for e
 `control/` serves the command line and a second launch of the app. It needs a Unix system for now.
 
 - Each line is one JSON message. A `Request` gets one `Reply`: `"view"`, `{"do":{"cmd":"probe"}}`, `"show"`. `"watch"` and `"pair"` turn the connection into a stream of views and events. A client that falls behind on events is told how many it `missed`.
-- Up to 64 clients are served at once. One that asks for nothing for 2 s is hung up on, and so is one that takes no data for 5 s. `clipsync watch` connects again after that and says that it missed some news.
-- `PairingWindow` counts who has the pairing window open: each connection that sent `"pair"`, and the app's own screen, which calls `hold()` and keeps the result for as long as it shows. The first opens the window, the last to go closes it, and all of them show the same link and code. A client that dies lets go too. The app must not send `StopPairing` itself, and the socket refuses both pairing commands. Someone who joins after three wrong codes gets a new code. `clipsync pair` ends if the link and code go away.
+- Up to 64 clients are served at once. One that asks for nothing for 2 s is hung up on, and so is one that takes no data for 5 s. `clippond watch` connects again after that and says that it missed some news.
+- `PairingWindow` counts who has the pairing window open: each connection that sent `"pair"`, and the app's own screen, which calls `hold()` and keeps the result for as long as it shows. The first opens the window, the last to go closes it, and all of them show the same link and code. A client that dies lets go too. The app must not send `StopPairing` itself, and the socket refuses both pairing commands. Someone who joins after three wrong codes gets a new code. `clippond pair` ends if the link and code go away.
 - `App.show` runs on one of the engine's threads and the client waits for it. It must only post a message to the main thread.
 - Clip content never travels here. The only exception is the pretend clipboard's, which exists only with `--fake-clipboard`.
 - `ProfileLock::take` refuses a folder that holds other things, because a profile folder is made private and that could break someone's shared folder. New, empty and earlier profile folders are fine. A folder counts as an earlier profile if its `device.key` really is such a key. After a crash during the very first start there is none yet. Then it needs our empty `lock` file, and nothing beside it that we don't make.
 - `ProfileLock` is a file lock, which the system releases however the process ends. Whoever holds it owns the socket, so an old socket file can be removed safely. `serve` only borrows it, so an app can go on without a socket if that fails. Dropping the `Server` hangs up on every client.
 - A second launch tries the lock. If it is taken, it sends `"show"` and ends. If nobody answers, or the connection closes without an answer, the first one was quitting, so it tries the lock again for a few seconds.
-- A socket path is limited to 104 bytes on macOS and 108 on Linux. For a longer one the socket goes to `/tmp/clipsync-<user id>/<hash of the folder>.sock`. Both sides work that out alone, and refuse the folder unless it is private to the user. The client checks before it connects.
+- A socket path is limited to 104 bytes on macOS and 108 on Linux. For a longer one the socket goes to `/tmp/clippond-<user id>/<hash of the folder>.sock`. Both sides work that out alone, and refuse the folder unless it is private to the user. The client checks before it connects.
 - `Client` blocks, so the command line needs no async runtime and starts in milliseconds.
 
 ## The macOS clipboard
 
-macOS doesn't say when the clipboard changes, and a read can hang for as long as the app that owns the clip does. So a second program, `clipsync-clipboard-helper`, does everything that touches the pasteboard, and `MacClipboard` runs it. The two halves are `src/macos/app/` and `src/macos/helper/`.
+macOS doesn't say when the clipboard changes, and a read can hang for as long as the app that owns the clip does. So a second program, `clippond-clipboard-helper`, does everything that touches the pasteboard, and `MacClipboard` runs it. The two halves are `src/macos/app/` and `src/macos/helper/`.
 
 - **Which pasteboard** is an enum that the program passes in. `generalPasteboard`, the real one, is named only in `src/bin/helper.rs` behind `--general`, and `tests/real_clipboard.rs` fails if it turns up elsewhere. Tests use private ones with unique names and release them. Names that begin with `Apple ` belong to the system, and the daemon, the library and the helper each refuse them.
 - **Pipes.** Each message is a length, then JSON, then the raw content. The helper sends `Ready`, is told how things stand, and from then on sends `Current`, `Changed`, `Access`, `Alive` and answers. When its input closes or its parent dies, it exits at once, even with a hung main thread.
@@ -296,11 +296,11 @@ macOS doesn't say when the clipboard changes, and a read can hang for as long as
 
 The helper must lie beside the program that uses it, so in the app it goes into `Contents/MacOS`.
 
-`src/conformance/` holds the behaviour that every backend shares. `clipsync-other-app` plays the apps that copy and paste, bad manners included. It can also stand in for the helper: the same code, but with a pretended user, screen and access, read from a file. So tests can lock the screen without locking it. Its notifications go to private notification centres. `tests/cost.rs` measures delay, CPU, wakeups and memory: `cargo test --release -p clipsync-clipboard --features testing --test cost -- <part>`.
+`src/conformance/` holds the behaviour that every backend shares. `clippond-other-app` plays the apps that copy and paste, bad manners included. It can also stand in for the helper: the same code, but with a pretended user, screen and access, read from a file. So tests can lock the screen without locking it. Its notifications go to private notification centres. `tests/cost.rs` measures delay, CPU, wakeups and memory: `cargo test --release -p clippond-clipboard --features testing --test cost -- <part>`.
 
 ## The macOS app
 
-`clipsync-desktop` runs the engine in its own process, on two threads beside the main one. Everything that happens to the app becomes a message, and one task on the main thread takes them in order. AppKit calls back into GPUI at any moment, also from calls that we make, so that task holds no borrow of GPUI while it talks to AppKit.
+`clippond-desktop` runs the engine in its own process, on two threads beside the main one. Everything that happens to the app becomes a message, and one task on the main thread takes them in order. AppKit calls back into GPUI at any moment, also from calls that we make, so that task holds no borrow of GPUI while it talks to AppKit.
 
 | Module | Job |
 |---|---|
@@ -320,20 +320,20 @@ The helper must lie beside the program that uses it, so in the app it goes into 
 - **First run.** Open, pair, copy something. After pairing the popup shows "Paired with X" and waits, also if it was closed at that moment. The tick follows the engine's events `Written` and `Confirmed`, which mean that a clip is on the clipboard here or there. Having the content is not enough. They are used because the view shows only how things stand and may skip the clip in question. Once there it stays. Until then the page says what is in the way: access, a pause, a refused clip, no connection. It survives closing the popup, as people leave it to copy something. "Open at login" is a switch there. The popup opens by itself only while nothing is paired.
 - **macOS itself** is behind the `System` trait in `system.rs`: login items, System Settings and permission for the clipboard. `RealSystem` exists only in a run with `ClipboardChoice::Real`. Any other run gets `FakeSystem`, so no test can change the login items of a Mac.
 - **Open at login** is `SMAppService.mainApp`. Its state is read whenever a page shows it and never stored. The switch works only from an Applications folder, because macOS remembers where the app was. A login launch is told by `keyAELaunchedAsLogInItem` in the launch event, and the popup stays shut then. That this mark also comes with `SMAppService.mainApp` is not documented. If it didn't, the popup would open at login for someone who has paired nothing yet, and for nobody else.
-- **Links.** Any web page can open a `clipsync://pair?…` link, so one from outside only asks, and never interrupts. One that can't be read is dropped without a trace. While something is typed, asked, shown to be typed in elsewhere or under way, the newest link waits until that page is finished. The page names every address the link leads to, those on the internet first. What the link itself calls them doesn't count. "Pair" works a second after the page has come up, and shows that. Its ID, like that of "Remove", is new with each visit, so a press counts only if it began on that very button.
+- **Links.** Any web page can open a `clippond://pair?…` link, so one from outside only asks, and never interrupts. One that can't be read is dropped without a trace. While something is typed, asked, shown to be typed in elsewhere or under way, the newest link waits until that page is finished. The page names every address the link leads to, those on the internet first. What the link itself calls them doesn't count. "Pair" works a second after the page has come up, and shows that. Its ID, like that of "Remove", is new with each visit, so a press counts only if it began on that very button.
 - **Sleep.** macOS waits for whoever handles `NSWorkspaceWillSleepNotification`. The handler has another thread run `Engine::go_to_sleep`, which ends when every device has hung up, and waits a second for it by its own clock. So nothing in the engine can hold up the Mac for longer. Power comes from `IOPSNotificationCreateRunLoopSource` and Low Power Mode, only in real runs, so that no measurement depends on a charger. The engine watches the network itself, and the clipboard helper the lock screen and the user's session.
 - **Local network.** Without the permission, macOS answers a multicast with `EHOSTUNREACH` at once, the first time even before the user has been asked. On an interface that works, a group is never out of reach otherwise. Whether it has asked already nobody can tell, so what the popup says is true either way. When that is so on every interface, `View.network_refused` is set, and the popup says so unless some device is connected. Discovery tries again every 5 s.
 - **Memory.** macOS keeps the freed blocks of large clips, 30 MB after a few images. `MallocLargeCache=0` stops that and costs no measurable speed. The allocator reads it before `main`, so it is in Info.plist, and a start from a terminal replaces itself once with the variable set. `malloc_zone_pressure_relief` made no difference.
 - **App Nap** is off while the app runs. It would slow the timers of an app with no window, and syncing depends on them.
 - **Quitting.** All ways lead through `quitting.rs`. The first to ask starts a clock that ends the process after 950 ms, whatever hangs. The popup, the menu and macOS itself, at logout for example, end in GPUI's quit hook on the main thread. It tells the engine to stop and waits for its goodbye, 800 ms at most. After a signal or a `shutdown` over the socket the engine stops first and then calls the main thread. If all that takes more than 400 ms, stderr says which step took how long.
-- **Copying and pasting by hand** goes through `ByHand` in `clipsync-clipboard`, and so through the helper and its time limit. GPUI's own clipboard is always the real one and is read on the main thread, where an app that doesn't answer would freeze ours. `tests/clipboard.rs` keeps it out. What is copied from a text field or by "Copy link" is marked as concealed, so it isn't synced and clipboard histories leave it out.
+- **Copying and pasting by hand** goes through `ByHand` in `clippond-clipboard`, and so through the helper and its time limit. GPUI's own clipboard is always the real one and is read on the main thread, where an app that doesn't answer would freeze ours. `tests/clipboard.rs` keeps it out. What is copied from a text field or by "Copy link" is marked as concealed, so it isn't synced and clipboard histories leave it out.
 - **Colours** come from macOS through `mac/colours.rs`. Distances and sizes are in `theme.rs`.
 
-The app takes the options of `clipsync daemon`. As soon as there is any option, one of them has to name the clipboard: `--fake-clipboard`, `--pasteboard <name>` or `--real-clipboard`. `--no-window` is what `CLIPSYNC_DAEMON_ARGS` needs. `--measure` times the popup by itself, and `--by-accessibility` lets a test work it, unseen, by what a screen reader would get.
+The app takes the options of `clippond daemon`. As soon as there is any option, one of them has to name the clipboard: `--fake-clipboard`, `--pasteboard <name>` or `--real-clipboard`. `--no-window` is what `CLIPPOND_DAEMON_ARGS` needs. `--measure` times the popup by itself, and `--by-accessibility` lets a test work it, unseen, by what a screen reader would get.
 
 **Names in sentences** go through `quoted` and `sentence` in `words/mod.rs`. They add the marks that keep a name written from right to left from turning the sentence around.
 
-`scripts/bundle-macos.sh` makes `dist/Clip Sync.app`, ad hoc signed with the hardened runtime and without entitlements, so macOS ignores `DYLD_` variables. It builds in `/tmp/clip-sync-build-<user id>` with remapped paths, because the build path would otherwise be in the program. Apple's shader compiler notes the build folder, and no flag prevents that.
+`scripts/bundle-macos.sh` makes `dist/Clippond.app`, ad hoc signed with the hardened runtime and without entitlements, so macOS ignores `DYLD_` variables. It builds in `/tmp/clippond-build-<user id>` with remapped paths, because the build path would otherwise be in the program. Apple's shader compiler notes the build folder, and no flag prevents that.
 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
@@ -341,24 +341,24 @@ The app takes the options of `clipsync daemon`. As soon as there is any option, 
 
 ## Testing whole processes
 
-`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clipsync-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPSYNC_BIN` points it at another build, and `CLIPSYNC_RESULTS` writes the results as JSON. All variables are listed in `crates/clipsync/tests/e2e/main.rs`.
+`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clippond-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPPOND_BIN` points it at another build, and `CLIPPOND_RESULTS` writes the results as JSON. All variables are listed in `crates/clippond/tests/e2e/main.rs`.
 
-The faults are judged by the `View` and by `clipsync status`, because those are what people see. Whether speed is judged depends on what the program under test says about its own build.
+The faults are judged by the `View` and by `clippond status`, because those are what people see. Whether speed is judged depends on what the program under test says about its own build.
 
-The same scenarios can run against the desktop app. `CLIPSYNC_DAEMON` names its program and `CLIPSYNC_DAEMON_ARGS` holds any arguments of its own, which come first. For each device it is then started as
+The same scenarios can run against the desktop app. `CLIPPOND_DAEMON` names its program and `CLIPPOND_DAEMON_ARGS` holds any arguments of its own, which come first. For each device it is then started as
 
 `<program> <its own arguments> --profile <folder> --name <name> --bind 127.0.0.1 --no-mdns --fake-clipboard --port <port> [--advertise <address>]... [--mdns loopback]`
 
 and must do this:
 
-- Accept those options with the meaning they have for `clipsync daemon`, where a later `--mdns` wins over an earlier `--no-mdns`, use the pretend clipboard, and open no window, not even for `"show"`.
+- Accept those options with the meaning they have for `clippond daemon`, where a later `--mdns` wins over an earlier `--no-mdns`, use the pretend clipboard, and open no window, not even for `"show"`.
 - Accept `--pasteboard <name> --clipboard-every-ms <n>` in place of `--fake-clipboard`, for the scenarios whose names begin with `pasteboard-`. Then there is no `App.fake`. The helper is looked for beside that program.
 - Serve the control socket in that folder from the same process, with `App.fake` set, within 10 s.
 - Exit with 0 within 1 s of SIGTERM, SIGINT, SIGHUP or `Shutdown`, having said goodbye to the other devices.
 - When started a second time with the same folder, exit within 5 s and leave the first one alone.
 - Print nothing that matters. Its output is thrown away.
 
-The command line still comes from `CLIPSYNC_BIN`.
+The command line still comes from `CLIPPOND_BIN`.
 
 ## Files in a profile folder
 

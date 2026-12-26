@@ -1,0 +1,37 @@
+[package]
+name = "clippond-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Clippond's protocol, pairing and sync engine, with no UI code"
+
+[features]
+# An in-memory network, a controllable clock and the fault-injecting proxy.
+testing = ["tokio/test-util"]
+
+[dependencies]
+clippond-clipboard.workspace = true
+bytes.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+libc.workspace = true
+blake3 = "1.8.9"
+prost = "0.14.4"
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring"] }
+webpki = { package = "rustls-webpki", version = "0.103", default-features = false, features = ["ring"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["ring"] }
+spake2 = { version = "0.4.0", features = ["getrandom"] }
+getrandom = "0.3"
+data-encoding = "2"
+if-addrs = "0.13"
+if-watch = { version = "3.2.2", features = ["tokio"] }
+socket2 = { version = "0.6", features = ["all"] }
+simple-dns = "0.13.1"
+unicode-properties = { version = "0.1.3", default-features = false, features = ["general-category"] }
+
+[dev-dependencies]
+clippond-core = { path = ".", features = ["testing"] }
+tempfile = "3"

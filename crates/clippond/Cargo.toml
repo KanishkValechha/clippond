@@ -1,0 +1,34 @@
+[package]
+name = "clippond"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Clippond's command line and headless daemon"
+
+[features]
+# Builds the fault-injecting proxy. Never shipped.
+testing = ["clippond-core/testing", "clippond-clipboard/testing"]
+
+[dependencies]
+clippond-core.workspace = true
+clippond-clipboard.workspace = true
+lexopt = "0.3"
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+
+[[bin]]
+name = "clippond"
+path = "src/main.rs"
+
+[[bin]]
+name = "clippond-test-proxy"
+path = "src/bin/proxy.rs"
+required-features = ["testing"]
+
+[[test]]
+name = "e2e"
+harness = false
+required-features = ["testing"]

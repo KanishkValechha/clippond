@@ -206,22 +206,22 @@ Split the code into crates, and let the process layout differ by system.
 
 | Crate | Contents | Uses GPUI |
 |---|---|---|
-| `clipsync-core` | Sync engine, pairing, settings, typed commands and events | No |
-| `clipsync` | Command line and headless daemon, with a local control socket | No |
-| `clipsync-desktop` | Tray, popup, settings and pairing screens | Yes |
+| `clippond-core` | Sync engine, pairing, settings, typed commands and events | No |
+| `clippond` | Command line and headless daemon, with a local control socket | No |
+| `clippond-desktop` | Tray, popup, settings and pairing screens | Yes |
 
 The UI only sends commands such as `StartPairing` and receives events such as `DevicePaired`. Make both serialisable from day one, so they can travel in memory or over the socket.
 
 - **macOS and Windows use one process.** The engine runs inside the desktop app. The popup stays warm, and macOS sees one app when it asks for permissions.
 - **Linux uses two.** The daemon owns sync and the tray icon, and starts the UI process when needed. Closing the UI returns the graphics memory. The cost is a slower popup, so keep the UI process alive for about a minute after closing. Measure this on real Linux hardware before settling on it.
 
-Testing without a UI works at three levels. Core tests run two engines in one process. End-to-end tests run two `clipsync` daemons with separate data folders and drive them through the socket. UI tests use GPUI's [`TestAppContext`](https://gpui.rs/docs/concepts/testing/), which opens no real window.
+Testing without a UI works at three levels. Core tests run two engines in one process. End-to-end tests run two `clippond` daemons with separate data folders and drive them through the socket. UI tests use GPUI's [`TestAppContext`](https://gpui.rs/docs/concepts/testing/), which opens no real window.
 
 ## 7. First run
 
 The goal is three actions, with no account and no welcome tour.
 
-1. **Open the app.** The tray icon appears and the popup opens by itself, showing a QR code, a short code and the line "Scan with Clip Sync on your phone".
+1. **Open the app.** The tray icon appears and the popup opens by itself, showing a QR code, a short code and the line "Scan with Clippond on your phone".
 2. **Scan it.** The phone connects. For a second computer, pick it from a list of nearby devices and check that both screens show the same code.
 3. **Copy something.** The popup says "Paired with Pixel. Copy something on either device." When the first item arrives, it shows a tick.
 
@@ -239,7 +239,7 @@ After that, the popup shows paired devices, the last item synced and a pause swi
 
 ### macOS without a paid Apple account
 
-Write a short script instead of adding a bundling tool. It builds the release binary, creates `Clip Sync.app/Contents/{MacOS,Resources}`, writes `Info.plist` and signs the bundle. I did this for the test binary with `codesign --force --sign -`, and it passed `codesign --verify --strict` **[measured]**.
+Write a short script instead of adding a bundling tool. It builds the release binary, creates `Clippond.app/Contents/{MacOS,Resources}`, writes `Info.plist` and signs the bundle. I did this for the test binary with `codesign --force --sign -`, and it passed `codesign --verify --strict` **[measured]**.
 
 **Ad-hoc signing causes repeat permission prompts.** I signed two slightly different builds, and each was identified only by its own hash **[measured]**. macOS is therefore likely to treat every rebuild as a new app and ask for permissions again **[assumed]**. For development, create one self-signed code signing certificate in Keychain Access and reuse it. This Mac has no signing identity today.
 

@@ -1,0 +1,46 @@
+[package]
+name = "clippond-clipboard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Watch, read and write the system clipboard behind one trait"
+
+[features]
+# The shared behaviour tests and the pretend "other app" they need.
+testing = []
+
+[dependencies]
+bytes.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc.workspace = true
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSData", "NSString", "NSDictionary", "NSNotification", "NSOperation", "NSDistributedNotificationCenter", "NSObject", "NSURL", "block2"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSPasteboard", "NSPasteboardItem", "NSWorkspace", "NSRunningApplication", "objc2-core-foundation"] }
+objc2-core-foundation = { version = "0.3.2", features = ["CFRunLoop", "CFDictionary", "CFData", "CFString", "CFNumber"] }
+objc2-core-graphics = { version = "0.3.2", features = ["CGEventSource", "CGEventTypes", "CGSession", "CGDirectDisplay", "CGImage", "CGColorSpace", "CGBitmapContext", "CGContext", "CGDataProvider", "CGError"] }
+objc2-image-io = { version = "0.3.2", features = ["CGImageSource", "CGImageDestination"] }
+block2 = "0.6"
+png = "0.18.1"
+dispatch2 = "0.3.1"
+
+[[bin]]
+name = "clippond-clipboard-helper"
+path = "src/bin/helper.rs"
+
+[[bin]]
+name = "clippond-other-app"
+path = "src/bin/other_app/main.rs"
+required-features = ["testing"]
+
+[[test]]
+name = "backends"
+required-features = ["testing"]
+
+[[test]]
+name = "cost"
+required-features = ["testing"]
+harness = false

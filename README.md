@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="crates/clipsync-desktop/assets/icon.svg" width="112" alt="">
+  <img src="crates/clippond-desktop/assets/icon.svg" width="112" alt="">
 </p>
 
-<h1 align="center">Clip Sync</h1>
+<h1 align="center">Clippond</h1>
 
 <p align="center">
   Copy on one device, paste on another.<br>
@@ -12,7 +12,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/connected-dark.png">
-    <img src="docs/screenshots/connected-light.png" width="300" alt="The Clip Sync window: three devices, each with its state, and the last thing copied">
+    <img src="docs/screenshots/connected-light.png" width="300" alt="The Clippond window: three devices, each with its state, and the last thing copied">
   </picture>
   &nbsp;&nbsp;
   <picture>
@@ -21,7 +21,7 @@
   </picture>
 </p>
 
-Clip Sync works like Apple's Universal Clipboard, for devices that aren't all made by Apple. It is written in Rust and does one thing: keep your clipboard the same everywhere.
+Clippond works like Apple's Universal Clipboard, for devices that aren't all made by Apple. It is written in Rust and does one thing: keep your clipboard the same everywhere.
 
 > [!NOTE]
 > This is an early version. There are no downloads yet, so you build it yourself.
@@ -50,17 +50,17 @@ Clip Sync works like Apple's Universal Clipboard, for devices that aren't all ma
 You need a current [Rust](https://rustup.rs) and Xcode. If the build says that the Metal toolchain is missing, run `xcodebuild -downloadComponent MetalToolchain`.
 
 ```sh
-git clone https://github.com/KanishkValechha/clipsync.git
-cd clipsync
+git clone https://github.com/KanishkValechha/clippond.git
+cd clippond
 scripts/bundle-macos.sh
-open "dist/Clip Sync.app"
+open "dist/Clippond.app"
 ```
 
-Clip Sync then sits in the menu bar. To keep it, move it to your Applications folder.
+Clippond then sits in the menu bar. To keep it, move it to your Applications folder.
 
 ## Pair your devices
 
-1. Open Clip Sync on both devices.
+1. Open Clippond on both devices.
 2. With a phone, scan the QR code. With another computer, type the six-digit code.
 3. Copy something.
 
@@ -77,19 +77,19 @@ Devices find each other with mDNS and talk over TLS 1.3. Each one has its own ke
 - All devices should run the same version.
 - Clearing the clipboard on one device doesn't clear it on the others.
 - Files aren't synced yet, only text and images.
-- The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clip Sync.
+- The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clippond.
 
 The [test results](docs/test-results-macos.md) list every measurement, known limit and thing nobody has tested yet.
 
 ## Command line
 
-`clipsync` runs without a window, for scripts and computers without a screen:
+`clippond` runs without a window, for scripts and computers without a screen:
 
 ```sh
-cargo build --release -p clipsync -p clipsync-clipboard
-target/release/clipsync daemon    # start it
-target/release/clipsync pair      # in another terminal: show a link and a code
-target/release/clipsync --help    # everything else
+cargo build --release -p clippond -p clippond-clipboard
+target/release/clippond daemon    # start it
+target/release/clippond pair      # in another terminal: show a link and a code
+target/release/clippond --help    # everything else
 ```
 
 ## Contributing

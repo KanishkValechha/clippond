@@ -1,4 +1,4 @@
-# Clip Sync on Android
+# Clippond on Android
 
 Research date: 25 December 2026. Scope: Android only.
 
@@ -133,7 +133,7 @@ clipsync-lab shows the size of the job: about 800 lines of Kotlin for the adb cl
 | Option | Licence | View |
 |---|---|---|
 | [libadb-android](https://github.com/MuntashirAkon/libadb-android) | GPL-3.0-or-later or Apache-2.0 | Quickest start. Depends on an LGPL library and says it has had no security audit |
-| Port of the clipsync-lab code | Apache-2.0 | Small, tested on Samsung. Best starting point. Keep the notices |
+| The approach clipsync-lab takes | Apache-2.0 | Small, tested on Samsung. Shows it can be done. We learn from it and credit it, but write our own |
 | Our own adb client in the Rust core | Ours | Possible later. No user benefit now |
 
 The helper needs protection. Anything that can talk to it can read the clipboard. It should hand its binder only to our app, check our uid on every call, and exit when our app is uninstalled. It should offer clipboard calls only, never a general "run this command" call.
@@ -199,7 +199,7 @@ The app must say that plainly. If the helper is missing for 15 seconds, change t
 
 | State | Text | Button |
 |---|---|---|
-| Working | Clip Sync is on | Pause |
+| Working | Clippond is on | Pause |
 | Helper restarting | Nothing for the first 15 seconds | |
 | No trusted Wi-Fi | Automatic sending is paused until you're on your own Wi-Fi | Send clipboard |
 | Setup broken | Automatic sending stopped. Receiving still works. | Fix, Send clipboard |
@@ -447,7 +447,7 @@ emulator -avd clip37
 ./gradlew installDebug
 adb pair <phone-ip>:<pairing-port>     # code from the Wireless debugging screen
 adb connect <phone-ip>:<connect-port>
-adb logcat -s ClipSync
+adb logcat -s Clippond
 adb shell dumpsys deviceidle force-idle   # force Doze, undo with "unforce"
 adb shell dumpsys batterystats --reset
 ```

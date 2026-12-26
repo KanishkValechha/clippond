@@ -1,6 +1,6 @@
 # Test results on macOS
 
-Results for the release build of `dist/Clip Sync.app`, tested on 26 December 2026. All 522 automated tests passed. Two numbers missed their target in the [plan](PLAN.md#targets) but stayed within its "fail above" limit: the popup opens in 81 ms once warm (target 50), and the clipboard helper uses 3.7 to 5.9 MB (target 3). **On battery two limits are exceeded, by design,** because the app then uses the network less: a device that vanishes while idle can show as connected for up to 17 s, and reconnecting after a silent cut can take over 2 s.
+Results for the release build of `dist/Clippond.app`, tested on 26 December 2026. All 522 automated tests passed. Two numbers missed their target in the [plan](PLAN.md#targets) but stayed within its "fail above" limit: the popup opens in 81 ms once warm (target 50), and the clipboard helper uses 3.7 to 5.9 MB (target 3). **On battery two limits are exceeded, by design,** because the app then uses the network less: a device that vanishes while idle can show as connected for up to 17 s, and reconnecting after a silent cut can take over 2 s.
 
 Nothing has been tested between two real devices, and the real clipboard was never touched. [What was not tested](#what-was-not-tested) lists the rest.
 
@@ -108,7 +108,7 @@ Not every finding led to a change. The ones left as they are appear under known 
 - **A write that fails.** If another device can't put a clip on its clipboard, it gets it when it next reconnects or with your next copy.
 - **Late privacy marks.** An app that marks a copy as private 60 ms or more after making it may be too late.
 - **Discovery** needs IPv4. Somebody on the same network can hide a device from the nearby list, but can't pair with it.
-- **Programs you run yourself** can control Clip Sync through its socket, as they can read your clipboard anyway.
+- **Programs you run yourself** can control Clippond through its socket, as they can read your clipboard anyway.
 - **Key exchange** is not post-quantum. `spake2`, used for the six-digit code, has never been audited.
 - **Versions.** All devices should run the same one.
 - **Clearing** the clipboard on one device does not clear it on the others.
@@ -117,19 +117,19 @@ Not every finding led to a change. The ones left as they are appear under known 
 
 One Mac is enough. A stand-in device runs in Terminal with a private clipboard of its own. These steps were tried with two private clipboards, not with the real one.
 
-1. Open `dist/Clip Sync.app`. It shows a QR code and a six-digit code.
+1. Open `dist/Clippond.app`. It shows a QR code and a six-digit code.
 2. In the project folder, start the stand-in:
    ```sh
-   target/release/clipsync daemon --profile /tmp/clip-test --name "Test device" --bind 127.0.0.1 --port 0 --no-mdns --pasteboard clip-sync-test
+   target/release/clippond daemon --profile /tmp/clip-test --name "Test device" --bind 127.0.0.1 --port 0 --no-mdns --pasteboard clippond-test
    ```
 3. In a second Terminal tab, pair it. Type the code when it asks:
    ```sh
-   target/release/clipsync --profile /tmp/clip-test join 127.0.0.1
+   target/release/clippond --profile /tmp/clip-test join 127.0.0.1
    ```
 4. Copy some text anywhere. The popup should say "Received by Test device".
 5. Send something the other way, then paste it anywhere:
    ```sh
-   osascript -l JavaScript -e "ObjC.import('AppKit'); var p=\$.NSPasteboard.pasteboardWithName('clip-sync-test'); p.clearContents; p.setStringForType('Hello from the test device','public.utf8-plain-text')"
+   osascript -l JavaScript -e "ObjC.import('AppKit'); var p=\$.NSPasteboard.pasteboardWithName('clippond-test'); p.clearContents; p.setStringForType('Hello from the test device','public.utf8-plain-text')"
    ```
 6. Copy a password from your password manager. The popup should not show it as sent.
 7. Remove "Test device" in the popup, and stop the stand-in with Control-C.
@@ -143,7 +143,7 @@ One Mac is enough. A stand-in device runs in Terminal with a private clipboard o
 - Opening at login. The popup should stay closed then
 - VoiceOver itself. The tests read the same information it gets
 - A click on the menu bar icon and its right-click menu, a second display, and a change between light and dark while open
-- `clipsync://` links from a browser, the Local Network question, and battery use over a day
+- `clippond://` links from a browser, the Local Network question, and battery use over a day
 
 **Needs a second device**
 - Real Wi-Fi, and finding devices over a real network. mDNS only ran on the loopback interface
@@ -161,4 +161,4 @@ Checked on 25 December 2026 against the RustSec advisory database as of 24 Decem
 | `paste` 1.0.15 | No longer maintained | No known fault |
 | `ttf-parser` 0.25.1 | No longer maintained | No known fault |
 
-No dependency in the macOS build is under the GPL or AGPL. `cbindgen` and `option-ext` are under MPL-2.0, which allows any licence for Clip Sync itself.
+No dependency in the macOS build is under the GPL or AGPL. `cbindgen` and `option-ext` are under MPL-2.0, which allows any licence for Clippond itself.

@@ -3,14 +3,14 @@
 #
 #   scripts/e2e.sh                 everything
 #   scripts/e2e.sh crash vpn       only scenarios with these in their name
-#   CLIPSYNC_LOOP_SECS=600 CLIPSYNC_RESULTS=results.json scripts/e2e.sh
+#   CLIPPOND_LOOP_SECS=600 CLIPPOND_RESULTS=results.json scripts/e2e.sh
 #
-# Set CLIPSYNC_BIN to test another build, such as the one inside the app. The
-# other variables are described in crates/clipsync/tests/e2e/main.rs.
+# Set CLIPPOND_BIN to test another build, such as the one inside the app. The
+# other variables are described in crates/clippond/tests/e2e/main.rs.
 set -eu
 
 # The tests run in another folder.
-for name in CLIPSYNC_BIN CLIPSYNC_PROXY CLIPSYNC_DAEMON CLIPSYNC_OTHER_APP CLIPSYNC_RESULTS; do
+for name in CLIPPOND_BIN CLIPPOND_PROXY CLIPPOND_DAEMON CLIPPOND_OTHER_APP CLIPPOND_RESULTS; do
     eval "path=\${$name:-}"
     case $path in
     "" | /*) ;;
@@ -19,16 +19,16 @@ for name in CLIPSYNC_BIN CLIPSYNC_PROXY CLIPSYNC_DAEMON CLIPSYNC_OTHER_APP CLIPS
 done
 cd "$(dirname "$0")/.."
 
-if [ -z "${CLIPSYNC_BIN:-}" ]; then
+if [ -z "${CLIPPOND_BIN:-}" ]; then
     # The tests need features that don't ship, and building with them replaces
     # the program. So test a copy of the real one.
-    cargo build --release -p clipsync --bin clipsync
-    cargo build --release -p clipsync-clipboard --bin clipsync-clipboard-helper
+    cargo build --release -p clippond --bin clippond
+    cargo build --release -p clippond-clipboard --bin clippond-clipboard-helper
     copy=$(mktemp -d)
     trap 'rm -rf "$copy"' EXIT
     trap 'exit 130' INT TERM
-    cp target/release/clipsync target/release/clipsync-clipboard-helper "$copy/"
-    export CLIPSYNC_BIN="$copy/clipsync"
+    cp target/release/clippond target/release/clippond-clipboard-helper "$copy/"
+    export CLIPPOND_BIN="$copy/clippond"
 fi
-cargo build --release -p clipsync-clipboard --features testing --bin clipsync-other-app
-cargo test --release -p clipsync --features testing --test e2e -- "$@"
+cargo build --release -p clippond-clipboard --features testing --bin clippond-other-app
+cargo test --release -p clippond --features testing --test e2e -- "$@"

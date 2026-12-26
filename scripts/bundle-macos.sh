@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dist/Clip Sync.app for this Mac: a release build, signed ad hoc, which
+# Builds dist/Clippond.app for this Mac: a release build, signed ad hoc, which
 # is enough to run it here and not enough to give it to anyone.
 set -eu
 cd "$(dirname "$0")/.."
@@ -9,7 +9,7 @@ version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 # keep it out of what Rust writes. Apple's shader compiler notes the build folder
 # and takes no such flag, so that folder is outside of anybody's home. It is kept
 # until the next restart, and ordinary builds are left alone.
-export CARGO_TARGET_DIR="/tmp/clip-sync-build-$(id -u)"
+export CARGO_TARGET_DIR="/tmp/clippond-build-$(id -u)"
 mkdir -p -m 700 "$CARGO_TARGET_DIR"
 if [ ! -O "$CARGO_TARGET_DIR" ] || [ -L "$CARGO_TARGET_DIR" ]; then
     echo "$CARGO_TARGET_DIR is not yours." >&2
@@ -17,25 +17,25 @@ if [ ! -O "$CARGO_TARGET_DIR" ] || [ -L "$CARGO_TARGET_DIR" ]; then
 fi
 separator=$(printf '\037')
 flags="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
-flags="$flags$separator--remap-path-prefix=$PWD=/clip-sync"
+flags="$flags$separator--remap-path-prefix=$PWD=/clippond"
 CARGO_ENCODED_RUSTFLAGS="$flags" \
-    cargo build --release -p clipsync-desktop -p clipsync-clipboard --bins
+    cargo build --release -p clippond-desktop -p clippond-clipboard --bins
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/clipsync-bundle.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/clippond-bundle.XXXXXX")
 trap 'rm -rf "$work"' EXIT
-app="$work/Clip Sync.app"
+app="$work/Clippond.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$work/icon.iconset"
 
-cp "$CARGO_TARGET_DIR/release/clipsync-desktop" "$app/Contents/MacOS/Clip Sync"
+cp "$CARGO_TARGET_DIR/release/clippond-desktop" "$app/Contents/MacOS/Clippond"
 # The app looks for it beside itself.
-cp "$CARGO_TARGET_DIR/release/clipsync-clipboard-helper" "$app/Contents/MacOS/"
+cp "$CARGO_TARGET_DIR/release/clippond-clipboard-helper" "$app/Contents/MacOS/"
 
 for size in 16 32 128 256 512; do
     for scale in 1 2; do
         name=icon_${size}x$size
         [ $scale = 1 ] || name=$name@2x
         sips -s format png -z $((size * scale)) $((size * scale)) \
-            crates/clipsync-desktop/assets/icon.svg --out "$work/icon.iconset/$name.png" >/dev/null
+            crates/clippond-desktop/assets/icon.svg --out "$work/icon.iconset/$name.png" >/dev/null
     done
 done
 iconutil -c icns "$work/icon.iconset" -o "$app/Contents/Resources/icon.icns"
@@ -46,25 +46,25 @@ cat >"$app/Contents/Info.plist" <<END
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>CFBundleExecutable</key><string>Clip Sync</string>
+    <key>CFBundleExecutable</key><string>Clippond</string>
     <key>CFBundleIconFile</key><string>icon</string>
-    <key>CFBundleIdentifier</key><string>app.clipsync</string>
+    <key>CFBundleIdentifier</key><string>app.clippond</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>Clip Sync</string>
+    <key>CFBundleName</key><string>Clippond</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$version</string>
     <key>CFBundleVersion</key><string>$version</string>
     <key>CFBundleURLTypes</key>
     <array><dict>
-        <key>CFBundleURLName</key><string>Clip Sync pairing link</string>
-        <key>CFBundleURLSchemes</key><array><string>clipsync</string></array>
+        <key>CFBundleURLName</key><string>Clippond pairing link</string>
+        <key>CFBundleURLSchemes</key><array><string>clippond</string></array>
     </dict></array>
     <key>LSEnvironment</key><dict><key>MallocLargeCache</key><string>0</string></dict>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSBonjourServices</key><array><string>_clipsync._tcp</string></array>
-    <key>NSLocalNetworkUsageDescription</key><string>Clip Sync finds and talks to your other devices on this network.</string>
+    <key>NSBonjourServices</key><array><string>_clippond._tcp</string></array>
+    <key>NSLocalNetworkUsageDescription</key><string>Clippond finds and talks to your other devices on this network.</string>
 </dict>
 </plist>
 END
@@ -73,8 +73,8 @@ plutil -lint -s "$app/Contents/Info.plist"
 # What is inside first, then the whole.
 # The hardened runtime makes macOS ignore DYLD_ variables, so that nobody can slip
 # in a library of theirs. The app needs no exception from it.
-codesign --force --sign - --options runtime --identifier app.clipsync.clipboard-helper \
-    "$app/Contents/MacOS/clipsync-clipboard-helper"
+codesign --force --sign - --options runtime --identifier app.clippond.clipboard-helper \
+    "$app/Contents/MacOS/clippond-clipboard-helper"
 codesign --force --sign - --options runtime "$app"
 codesign --verify --strict --deep "$app"
 
@@ -86,6 +86,6 @@ for program in "$app/Contents/MacOS/"*; do
 done
 
 mkdir -p dist
-rm -rf "dist/Clip Sync.app"
+rm -rf "dist/Clippond.app"
 mv "$app" dist/
-du -sh "dist/Clip Sync.app"
+du -sh "dist/Clippond.app"

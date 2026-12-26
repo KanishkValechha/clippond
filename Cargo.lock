@@ -803,11 +803,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
-name = "clipsync"
+name = "clippond"
 version = "0.1.0"
 dependencies = [
- "clipsync-clipboard",
- "clipsync-core",
+ "clippond-clipboard",
+ "clippond-core",
  "lexopt",
  "libc",
  "serde",
@@ -816,7 +816,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "clipsync-clipboard"
+name = "clippond-clipboard"
 version = "0.1.0"
 dependencies = [
  "block2 0.6.2",
@@ -835,13 +835,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "clipsync-core"
+name = "clippond-core"
 version = "0.1.0"
 dependencies = [
  "blake3",
  "bytes",
- "clipsync-clipboard",
- "clipsync-core",
+ "clippond-clipboard",
+ "clippond-core",
  "data-encoding",
  "getrandom 0.3.4",
  "if-addrs 0.13.4",
@@ -863,12 +863,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "clipsync-desktop"
+name = "clippond-desktop"
 version = "0.1.0"
 dependencies = [
  "block2 0.6.2",
- "clipsync-clipboard",
- "clipsync-core",
+ "clippond-clipboard",
+ "clippond-core",
  "gpui",
  "gpui_platform",
  "gpui_platform_apple",
