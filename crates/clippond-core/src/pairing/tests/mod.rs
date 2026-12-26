@@ -6,7 +6,7 @@ use super::*;
 use super::{
     exchange::{
         CODE_HOST, CODE_JOINER, Channel, HOST_STEP_LIMIT, JOINER_LIMIT, QR_HOST, QR_JOINER, host,
-        join_with_code, join_with_link, receive, send, spake_key,
+        host_while_open, join_with_code, join_with_link, receive, send, spake_key,
     },
     offer::{OFFER_MS, Offer, link_key, random_code},
     pair_link::{LINK_START, MAX_LINK, PairLink},
@@ -15,6 +15,7 @@ use crate::{
     api::PairingError,
     clock::Clock,
     identity::DeviceId,
+    latch::Latch,
     net::{BoxFuture, BoxIo, PathAddr},
     wire::{self, PairEnvelope, PairInfo, PairMsg, PairRefusal},
 };

@@ -9,6 +9,7 @@ use crate::{
     api::PairingError,
     clock::Clock,
     identity::DeviceId,
+    latch::Latch,
     net::BoxIo,
     tls,
     wire::{self, PairEnvelope, PairInfo, PairMsg, PairRefusal},
@@ -16,7 +17,7 @@ use crate::{
 use bytes::BytesMut;
 use prost::Message;
 use spake2::{Ed25519Group, Identity, Password, Spake2};
-use std::{sync::Mutex, time::Duration};
+use std::{pin::pin, sync::Mutex, time::Duration};
 use tokio::{
     io::{AsyncRead, AsyncWrite, AsyncWriteExt},
     time::timeout,
@@ -92,7 +93,7 @@ pub(super) fn spake_key(state: Spake2<Ed25519Group>, theirs: &[u8]) -> Option<[u
 }
 
 /// Answers one joiner. Returns the new device once it has been committed.
-pub async fn host(
+pub(super) async fn host(
     mut stream: server::TlsStream<BoxIo>,
     me: &dyn PairSide,
     offer: &Mutex<Offer>,
@@ -112,6 +113,31 @@ pub async fn host(
     })
     .await;
     result
+}
+
+/// Answers one joiner for as long as the pairing window is open. None if it closed
+/// before anybody was added.
+///
+/// A window may close because the new device has turned up in the list, and that
+/// happens while the device still waits for our info. So once the offer is used up
+/// the exchange runs to its end. Another one that shares the offer can't add
+/// anybody any more, and ends by its own limits.
+pub(crate) async fn host_while_open(
+    stream: server::TlsStream<BoxIo>,
+    me: &dyn PairSide,
+    offer: &Mutex<Offer>,
+    clock: &dyn Clock,
+    closed: &Latch,
+) -> Option<Result<DeviceId, PairingError>> {
+    let mut exchange = pin!(host(stream, me, offer, clock));
+    tokio::select! {
+        // First, so that nobody is added once the user has closed it.
+        biased;
+        () = closed.wait() => {}
+        result = &mut exchange => return Some(result),
+    }
+    let used = offer.lock().unwrap().is_used();
+    if used { Some(exchange.await) } else { None }
 }
 
 /// Commits the joiner. Returns its key, and our info to send in return.

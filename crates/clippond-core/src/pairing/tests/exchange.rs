@@ -391,3 +391,96 @@ async fn a_device_cannot_pair_with_itself() {
     );
     p.assert_nothing_saved();
 }
+
+/// Its pairing window closes as soon as it has a new device, as the command line
+/// and the app do it.
+struct ClosesOnSuccess<'a> {
+    device: &'a Device,
+    window: &'a Latch,
+}
+
+impl PairSide for ClosesOnSuccess<'_> {
+    fn id(&self) -> DeviceId {
+        self.device.id()
+    }
+    fn info_for(&self, peer: &DeviceId) -> Option<PairInfo> {
+        self.device.info_for(peer)
+    }
+    fn commit<'a>(&'a self, peer: DeviceId, info: &'a PairInfo) -> BoxFuture<'a, bool> {
+        Box::pin(async move {
+            let saved = self.device.commit(peer, info).await;
+            self.window.set();
+            // The disk may take a little longer.
+            tokio::time::sleep(Duration::from_millis(1)).await;
+            saved
+        })
+    }
+}
+
+#[tokio::test]
+async fn a_window_that_closes_on_success_leaves_nobody_half_paired() {
+    let p = Pair::new();
+    let window = Latch::new();
+    let side = ClosesOnSuccess {
+        device: &p.h,
+        window: &window,
+    };
+    let (c, s) = connect(&p.j, &p.h).await;
+    let link = p.link();
+    let (h, j) = tokio::join!(
+        host_while_open(s, &side, &p.offer, &p.clock, &window),
+        join_with_link(c, &p.j, &link)
+    );
+    p.assert_paired([h.expect("it ran to its end"), j]);
+}
+
+#[tokio::test]
+async fn closing_the_window_ends_an_exchange_that_added_nobody() {
+    let p = Pair::new();
+    let window = Latch::new();
+    let (mut c, s) = connect(&p.j, &p.h).await;
+    let joiner = async {
+        let channel = channel_of(&c, &p.j);
+        let key = almost_join(&mut c, &channel, &p.code()).await;
+        window.set();
+        // Time for the host to notice.
+        tokio::time::sleep(Duration::from_millis(1)).await;
+        // Too late, even though it is right.
+        let _ = send(&mut c, proof(channel.proof(CODE_JOINER, &key))).await;
+        receive(&mut c).await
+    };
+    let (h, j) = tokio::join!(
+        host_while_open(s, &p.h, &p.offer, &p.clock, &window),
+        joiner
+    );
+    assert_eq!((h, j), (None, Err(PairingError::Unreachable)));
+    p.assert_nothing_saved();
+}
+
+#[tokio::test]
+async fn nobody_is_added_if_the_window_closes_at_that_moment() {
+    // Which of two things goes first is often left to chance.
+    for _ in 0..20 {
+        let p = Pair::new();
+        let window = Latch::new();
+        let (mut c, s) = connect(&p.j, &p.h).await;
+        let joiner = async {
+            let channel = channel_of(&c, &p.j);
+            let key = almost_join(&mut c, &channel, &p.code()).await;
+            send(&mut c, proof(channel.proof(CODE_JOINER, &key)))
+                .await
+                .unwrap();
+            receive(&mut c).await.unwrap();
+            let info = p.j.info_for(&p.h.id()).unwrap();
+            send(&mut c, PairMsg::Info(info)).await.unwrap();
+            window.set();
+            receive(&mut c).await
+        };
+        let (h, j) = tokio::join!(
+            host_while_open(s, &p.h, &p.offer, &p.clock, &window),
+            joiner
+        );
+        assert_eq!((h, j), (None, Err(PairingError::Unreachable)));
+        p.assert_nothing_saved();
+    }
+}

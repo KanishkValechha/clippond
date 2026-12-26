@@ -34,7 +34,7 @@ pub(super) struct Pairing {
 impl Drop for Pairing {
     fn drop(&mut self) {
         self.renewal.abort();
-        // Ends an exchange that is under way.
+        // Ends an exchange that is under way, unless it has added its device.
         self.closed.set();
     }
 }
@@ -290,11 +290,9 @@ impl Core {
         } = joiner;
         let _renew = Renew(self.clone(), offer.clone());
         let side = EngineSide(self.clone());
-        tokio::select! {
-            r = pairing::host(stream, &side, &offer, &*self.clock) => {
-                r.map(|_| ()).map_err(|_| Unwelcome::Refused)
-            }
-            () = closed.wait() => Ok(()),
+        match pairing::host_while_open(stream, &side, &offer, &*self.clock, &closed).await {
+            Some(Err(_)) => Err(Unwelcome::Refused),
+            Some(Ok(_)) | None => Ok(()),
         }
     }
 }
