@@ -244,6 +244,10 @@ pub trait Clipboard: Send + Sync {
         id: ClipId,
         expected: Generation,
     ) -> Result<WriteOutcome, WriteError>;
+    /// Whether it hears of every copy. If not, nobody can tell what is still there.
+    fn sees_copies(&self) -> bool {
+        true
+    }
     /// Never waits for a `read` or `write`, so any thread may call it.
     fn set_activity(&self, activity: Activity);
 }

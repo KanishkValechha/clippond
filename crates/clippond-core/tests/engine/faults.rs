@@ -1,7 +1,7 @@
 //! Peers and networks that freeze, vanish, come back and change.
 
 use crate::*;
-use clippond_clipboard::fake::Behaviour;
+use clippond_clipboard::{Flags, fake::Behaviour};
 use clippond_core::{net::PathClass, testing::Mode};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
@@ -353,6 +353,119 @@ async fn going_to_sleep_ends_when_the_others_know() {
     timeout(ms(1100), b.engine.go_to_sleep())
         .await
         .expect("a second at most");
+}
+
+/// A phone's processor stops and goes on many times while its screen is off.
+#[tokio::test(start_paused = true)]
+async fn a_phone_sleeps_until_it_is_told_to_wake() {
+    let lab = Lab::new(&["alpha", "beta"], false);
+    let a = lab.start(0).await;
+    let b = lab.start_with(1, 0, |c| c.timings.sleep_limit = None).await;
+    meet(&[&a, &b]).await;
+    b.engine.go_to_sleep().await;
+    let before = b.host.dials();
+    for _ in 0..5 {
+        b.clock.slept(secs(600));
+        sleep(secs(60)).await;
+    }
+    b.send(Command::NetworkChanged);
+    sleep(secs(5)).await;
+    assert_eq!(b.host.dials(), before);
+    assert_eq!(a.sees(&b).state, DeviceState::Asleep);
+    a.copy("while it slept");
+    b.send(Command::DidWake);
+    b.until_text("while it slept", ms(500)).await;
+}
+
+/// A phone that has slept for `hours` while the other device was there, with a
+/// clip copied two hours before it woke.
+async fn slept_for(hours: u64) -> (Lab, Dev, Dev) {
+    let lab = Lab::new(&["alpha", "beta"], false);
+    let a = lab.start(0).await;
+    let b = lab.start_with(1, 0, |c| c.timings.sleep_limit = None).await;
+    meet(&[&a, &b]).await;
+    b.copy("old");
+    a.until_text("old", ms(50)).await;
+    let route = lab.net.route("10.0.0.1", "10.0.0.2");
+    if hours < 2 {
+        // Apart already when it was copied.
+        route.set_mode(Mode::Down);
+        sleep(secs(30)).await;
+        a.copy("two hours ago");
+        sleep(secs((2 - hours) * 3600)).await;
+    }
+    b.engine.go_to_sleep().await;
+    if hours > 2 {
+        sleep(secs((hours - 2) * 3600)).await;
+        a.copy("two hours ago");
+    }
+    sleep(secs(hours.min(2) * 3600)).await;
+    route.set_mode(Mode::Open);
+    (lab, a, b)
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_phone_gets_what_it_slept_through() {
+    let (_lab, a, b) = slept_for(8).await;
+    b.send(Command::DidWake);
+    b.until_text("two hours ago", ms(500)).await;
+    a.until_delivery(&b, Delivery::OnClipboard, secs(1)).await;
+    b.copy("next");
+    a.until_text("next", ms(50)).await;
+    sleep(secs(5)).await;
+    assert_eq!(b.arrivals(), 1);
+}
+
+/// Something may have been copied on the phone, which tells us nothing.
+#[tokio::test(start_paused = true)]
+async fn what_came_before_the_phone_was_used_waits_to_be_asked_for() {
+    let (lab, a, b) = slept_for(8).await;
+    let route = lab.net.route("10.0.0.1", "10.0.0.2");
+    route.set_mode(Mode::Down);
+    b.send(Command::DidWake);
+    sleep(secs(20)).await;
+    b.engine.go_to_sleep().await;
+    route.set_mode(Mode::Open);
+    b.send(Command::DidWake);
+    b.until_state(&a, DeviceState::Connected, secs(15)).await;
+    sleep(secs(5)).await;
+    assert_eq!(b.text(), "old");
+    assert!(b.sees(&a).has_older_clip);
+}
+
+/// Another device has something later that it shares with nobody.
+#[tokio::test(start_paused = true)]
+async fn a_phone_that_wakes_changes_no_other_device() {
+    let lab = Lab::new(&["alpha", "beta", "gamma"], false);
+    let a = lab.start(0).await;
+    let b = lab.start_with(1, 0, |c| c.timings.sleep_limit = None).await;
+    let c = lab.start(2).await;
+    meet(&[&a, &b, &c]).await;
+    b.engine.go_to_sleep().await;
+    a.copy("for everybody");
+    c.until_text("for everybody", ms(50)).await;
+    let private = Flags {
+        concealed: true,
+        ..Flags::default()
+    };
+    c.clip.user_copy_with(ClipData::text("private"), private);
+    sleep(secs(3600)).await;
+    b.send(Command::DidWake);
+    b.until_text("for everybody", ms(500)).await;
+    sleep(secs(10)).await;
+    assert_eq!(c.text(), "private");
+    assert_eq!((a.arrivals(), b.arrivals(), c.arrivals()), (0, 1, 1));
+}
+
+/// The user may have copied something on the phone since, and it can't know.
+#[tokio::test(start_paused = true)]
+async fn a_clip_from_before_it_slept_waits_to_be_asked_for() {
+    let (_lab, a, b) = slept_for(1).await;
+    b.send(Command::DidWake);
+    b.until_state(&a, DeviceState::Connected, secs(15)).await;
+    sleep(secs(5)).await;
+    assert_eq!(b.text(), "old");
+    assert!(b.sees(&a).has_older_clip);
 }
 
 #[tokio::test(start_paused = true)]

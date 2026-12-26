@@ -105,6 +105,9 @@ impl Peer {
             o.wanted = true;
             self.start_push(core, &mut st);
             self.wake.notify_one();
+        } else {
+            self.send_old_clip(core, &mut st, &w.id);
+            self.wake.notify_one();
         }
         Ok(())
     }

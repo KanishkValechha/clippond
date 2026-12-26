@@ -35,6 +35,8 @@ pub(super) struct OutgoingClip {
     eager: bool,
     /// The device asked for the content.
     pub(super) wanted: bool,
+    /// The device wants it although it is old.
+    however_old: bool,
     /// The connections it went out on.
     pub(super) tried: Vec<u64>,
     pub(super) sent_at: Instant,
@@ -107,6 +109,15 @@ impl Peer {
         st.incoming
             .take_if(|(_, i)| told.is_some_and(|t| t.id != i.meta.id && t.rank() > i.meta.rank()));
         st.their_clip = told.map(|told| TheirClip { told, at: now });
+        if let Some(t) = told
+            && core.slept_through(now, t.age_ms)
+            && !core.is_paused()
+            && st.has_older_clip(core, now)
+            // The last answer may have been lost with the connection.
+            && lock(&core.sync).ask_for(t.rank(), greeting)
+        {
+            self.ask(core, st, t.id.0.to_vec());
+        }
         // It had something newer when it refused ours, and now perhaps it doesn't.
         // If it names nothing, the newer one is only on its way to its clipboard.
         // Offering ours again then would go round and round until it is there.
@@ -181,7 +192,7 @@ impl Peer {
         if st.paused {
             return st.settle(rank, refused(RefusedBecause::Paused));
         }
-        if ours.age_ms(now) > STALE_MS {
+        if ours.age_ms(now) > STALE_MS && !st.outgoing.as_ref().is_some_and(|o| o.however_old) {
             return st.settle(rank, refused(RefusedBecause::TooOld));
         }
         if st.outgoing.is_some()
@@ -198,6 +209,7 @@ impl Peer {
             eager: from_here && st.delivery.is_none_or(|(r, _)| r.1 != rank.1),
             clip,
             wanted: false,
+            however_old: false,
             tried: Vec::new(),
             sent_at: Instant::now(),
             hedged: false,
@@ -205,6 +217,33 @@ impl Peer {
         });
         st.delivery = Some((rank, Waiting));
         if self.transmit(core, st, on) {
+            self.start_push(core, st);
+        }
+    }
+
+    /// It slept while our clip was copied. The clip keeps its stamp, so it
+    /// replaces nothing on any other device.
+    pub(super) fn send_old_clip(&self, core: &Core, st: &mut State, id: &[u8]) {
+        let Some((ours, clip)) = core.clip_to_share() else {
+            return;
+        };
+        // Otherwise it comes by itself.
+        let old = ours.age_ms(core.clock.boot_ms()) > STALE_MS;
+        if ours.id.0 != id || !old || core.is_paused() {
+            return;
+        }
+        st.delivery = Some((ours.rank(), Delivery::Waiting));
+        st.outgoing = Some(OutgoingClip {
+            clip,
+            eager: true,
+            wanted: false,
+            however_old: true,
+            tried: Vec::new(),
+            sent_at: Instant::now(),
+            hedged: false,
+            push: None,
+        });
+        if self.transmit(core, st, None) {
             self.start_push(core, st);
         }
     }
@@ -371,9 +410,12 @@ impl Peer {
     }
 
     pub fn ask_for_last(&self, core: &Core) {
-        let st = lock(&self.state);
+        self.ask(core, &lock(&self.state), Vec::new());
+    }
+
+    fn ask(&self, core: &Core, st: &State, id: Vec<u8>) {
         if let Some(c) = best(&st.connections, &[], core.timings.hedge) {
-            c.send_msg(Msg::Want(wire::Want { id: Vec::new() }));
+            c.send_msg(Msg::Want(wire::Want { id }));
         }
     }
 }

@@ -37,6 +37,10 @@ pub struct Timings {
     pub linger: Duration,
     /// How long after "Get last clip" its answer still counts.
     pub asked_for: Duration,
+    /// How long to sleep before looking for the others again, in case nobody
+    /// says that the computer woke up. None waits for `DidWake`, however often
+    /// the system stops us and lets us go on.
+    pub sleep_limit: Option<Duration>,
 }
 
 impl Default for Timings {
@@ -60,6 +64,7 @@ impl Default for Timings {
             settled: ms(5000),
             linger: ms(1000),
             asked_for: ms(60_000),
+            sleep_limit: Some(ms(30_000)),
         }
     }
 }

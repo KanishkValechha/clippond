@@ -3,9 +3,10 @@
 use super::{dialling::Trouble, receiving::IncomingClip, sending::OutgoingClip, with_jitter};
 use crate::{
     api::{Delivery, DeviceState},
-    clip::{Rank, Told},
+    clip::{Rank, STALE_MS, Told},
     connection::Connection,
     engine::Core,
+    lock,
     net::{PathAddr, PathClass},
     wire::Leaving,
 };
@@ -191,6 +192,14 @@ impl State {
         for d in extra_dials.chain(self.slots.iter_mut().flat_map(DialSlot::take_dials)) {
             d.task.abort();
         }
+    }
+
+    /// It holds something later than we do, but too old to come by itself.
+    pub(super) fn has_older_clip(&self, core: &Core, now: u64) -> bool {
+        let ours = lock(&core.sync).current.as_ref().map(|c| c.rank());
+        self.their_clip.as_ref().is_some_and(|t| {
+            !t.told.private && Some(t.told.rank()) > ours && t.age_ms(now) > STALE_MS
+        })
     }
 
     pub(super) fn is_untrusted(&self) -> bool {

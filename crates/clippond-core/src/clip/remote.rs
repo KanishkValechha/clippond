@@ -2,7 +2,7 @@
 
 use super::{
     Current, Place, SyncState,
-    meta::{ClipMeta, OutClip},
+    meta::{ClipMeta, OutClip, Rank},
 };
 use crate::wire;
 use clippond_clipboard::{ClipData, ClipId, Generation};
@@ -24,6 +24,17 @@ pub enum Verdict {
 }
 
 impl SyncState {
+    /// Takes this clip even if it is old. False if there is no need to ask for
+    /// it: we want a later one, or have asked already and not `again`.
+    pub fn ask_for(&mut self, clip: Rank, again: bool) -> bool {
+        let ask = match self.asked_for {
+            Some(before) => clip > before || (again && clip == before),
+            None => true,
+        };
+        self.asked_for = self.asked_for.max(Some(clip));
+        ask
+    }
+
     /// Should we take this clip? `age_ms` is how long ago it was copied.
     pub fn offer(&mut self, m: &ClipMeta, now: u64, age_ms: u64) -> Verdict {
         use wire::Refusal::{Clipboard, Older, Stale, TooLarge};
@@ -49,13 +60,14 @@ impl SyncState {
         if m.size() > wire::CLIP_MAX {
             return Verdict::No(TooLarge);
         }
-        if age_ms > STALE_MS {
+        if age_ms > STALE_MS && self.asked_for.is_none_or(|r| r.1 != m.id) {
             return Verdict::No(Stale);
         }
         if let Some(cur) = self
             .current
             .as_mut()
             .filter(|c| c.place == Place::OnClipboard)
+            .filter(|_| !self.unwatched)
             && let Some(same) = cur.clip.as_ref().filter(|c| c.meta.hash == m.hash)
         {
             // The same content was copied again. Only its name is new.

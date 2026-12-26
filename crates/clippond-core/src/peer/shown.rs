@@ -3,11 +3,10 @@
 use super::{
     Peer,
     dialling::Trouble,
-    state::{BULK, State, TheirClip, best},
+    state::{BULK, State, best},
 };
 use crate::{
     api::{self, Delivery, Device, DeviceState, Event, Unreachable},
-    clip::STALE_MS,
     connection::Connection,
     engine::Core,
     lock,
@@ -77,10 +76,6 @@ impl Peer {
             }
         });
         let now = core.clock.boot_ms();
-        let ours = lock(&core.sync).current.as_ref().map(|c| c.rank());
-        let has_older = |t: &TheirClip| {
-            !t.told.private && Some(t.told.rank()) > ours && t.age_ms(now) > STALE_MS
-        };
         Device {
             id: self.id,
             name: name.clone(),
@@ -92,7 +87,7 @@ impl Peer {
             rtt_us: st.shown_rtt.map(|(_, us)| us),
             last_contact_ms: st.shown_contact,
             paused: st.paused,
-            has_older_clip: st.their_clip.as_ref().is_some_and(has_older),
+            has_older_clip: st.has_older_clip(core, now),
             introduced_by: m.introduced_by,
             introduced: Vec::new(),
         }
