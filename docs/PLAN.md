@@ -62,7 +62,7 @@ Each one follows something measured or read in the source. [DESIGN.md](DESIGN.md
 
 The clipboard trait is in section 6 of [04-clipboard](research/04-clipboard.md). The protocol is in section 6 of [03-networking](research/03-networking.md).
 
-**Licences.** Cap's GPUI app is AGPL and much of the Zed editor is GPL. Read them for ideas, but never copy their code. The licence for Clip Sync is the owner's choice and is still open.
+**Licences.** Cap's GPUI app is AGPL and much of the Zed editor is GPL. Read them for ideas, but never copy their code. Clip Sync itself is under the [MIT licence](../LICENSE).
 
 ## Targets
 

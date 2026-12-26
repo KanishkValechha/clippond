@@ -2,6 +2,7 @@
 name = "clipsync-desktop"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 description = "Clip Sync's app: the menu bar icon, the popup and the pairing screen"
 
