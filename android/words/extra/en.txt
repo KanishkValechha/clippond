@@ -1,0 +1,68 @@
+# English words that the corpora lack or have too rarely. See shared.txt for the form.
+
+[400]
+ok okay yeah app I'm I'll I've I'd don't can't won't
+
+[1500]
+lol btw gonna wanna gotta thanks hey hi yep nope haha apps online email text texted texting tonight weekend
+
+[4000]
+omg idk tbh pls thx yup nah hmm wow oops cool awesome laptop screenshot screenshots wifi selfie emoji emojis asap
+hahaha ugh yay kinda dunno cute grandma grandpa mom dad kids babysitter login password username charger battery
+download downloads upload uploads downloaded uploaded downloading uploading link links blog video videos playlist
+podcast podcasts meme memes hashtag spam inbox unread voicemail smartphone smartphones tablet headphones earbuds
+groceries dentist birthday yesterday tomorrow ETA FYI AM PM
+
+[10000]
+imo imho fyi brb ttyl lmao np nvm jk rn omw hbu wbu gimme lemme sorta y'all ain't ya yo sup hehe aww argh phew duh meh
+bro bruh dude dudes sis hubby wifey bestie bestfriend selfies gif gifs GIFs PDFs hotspot router modem firmware
+logout signup unsubscribe subscribe subscriber livestream livestreaming streaming streamer influencer follower followers
+unfollow repost retweet timestamp dropdown checkbox popup sidebar backend frontend dev devs repo repos config configs
+API APIs SDK URL URLs localhost plugin plugins refactor refactoring debug debugging bugfix changelog hotfix rollback
+deploy deployed deployment staging dashboard chatbot chatbots autocorrect autocomplete touchscreen keyboard clipboard
+paste pasted pasting copied voicemails webcam livestreams binge vegan vegetarian gluten barista latte cappuccino
+espresso avocado hummus burrito burritos taco tacos ramen sushi pho kimchi quinoa granola smoothie brunch takeout
+takeaway leftovers doggo puppers COVID covid lockdown quarantine vaccine vaccines booster remote coworker coworkers
+freelancer freelance startup startups crypto blockchain fintech cybersecurity cybercrime cyberbullying deepfake
+unboxing airfryer dishwasher sunscreen moisturizer mascara eyeliner manicure pedicure tattoo piercing hoodie sneakers
+leggings sweatpants flipflops backpack roadtrip staycation layover carpool rideshare scooter ebike parkour pilates yoga
+treadmill deadlift squats cardio workout workouts
+
+[25000]
+screenshotted facetimed googled googling uninstall uninstalled uninstalling reinstall reinstalled reboot rebooted
+rebooting unlocked unmute muted unmuted mute whatsapping photobomb selfcare mindfulness doomscrolling ghosted
+catfish clickbait paywall tweet tweets tweeted retweeted subreddit upvote downvote upvoted webinar webinars onboarding
+offboarding standup standups stakeholder stakeholders deliverable deliverables workflow workflows roadmap backlog
+milestone milestones timeline timelines spreadsheet spreadsheets multitasking multitask rescheduled reschedule
+rescheduling checkup checkups bday xmas bbq BBQ tbd TBD TBA RSVP lgtm wfh WFH OOO HR QA UI UX GUI CLI IDE JSON XML YAML
+SQL HTTP HTTPS SSH DNS FTP LAN RSS async await boolean integer string strings struct enum enums regex tokenizer
+metadata dataset datasets serverless microservice microservices monorepo middleware codebase linter lockfile
+flashlight dashcam doorbell thermostat smartwatch smartwatches powerbank dongle earphones headset airbag dashboards
+cheesecake cupcakes tiramisu guacamole nachos quesadilla tofu tempeh oatmeal hashbrowns cheeseburger cheeseburgers
+schoolkid schoolkids flatness buggy laggy glitchy blurry crappy meltdown workaholic babysitting babysit potluck
+playdate preschool kindergarten toddler toddlers diapers stroller onesie bookkeeping handyman plumber landlord
+roommate roommates housemate housewarming airbnbs checkin checkout
+Kanye Beyoncé Rihanna Shakira Adele Drake Eminem Messi Ronaldo Federer Nadal Djokovic Zelensky Trudeau
+Aiden Aidan Jayden Kayla Kaylee Haley Hailey Brianna Brittany Caitlin Kaitlyn Chloe Zoe Zoey Abby Abigail Addison
+Ashley Amanda Amber Audrey Ava Bella Brooke Brandon Bryan Cameron Carter Chase Cody Connor Courtney Crystal Danielle
+Derek Dylan Eleanor Erica Erin Ethan Evan Gavin Grace Hannah Harper Heather Hunter Isaac Jackson Jacob Jasmine Jason
+Jenna Jennifer Jeremy Jessica Joanna Jordan Joshua Kelly Kevin Kimberly Kyle Lauren Lily Logan Lucy Luke Madison
+Mason Matthew Megan Melissa Mike Molly Morgan Natalie Nathan Nicole Owen Paige Rachel Rebecca Riley Ryan Samantha Sean
+Shannon Sophie Stephanie Steve Steven Taylor Tiffany Tyler Vanessa Victoria Wyatt Zach Zachary Gayle Naomi Priscilla
+Smith Johnson Williams Brown Jones Garcia Miller Davis Rodriguez Martinez Hernandez Lopez Gonzalez Wilson Anderson
+Moore Thompson White Harris Clark Lewis Robinson Walker Young Allen King Wright Scott Hill Green Baker Nelson Hall
+Rivera Campbell Mitchell Roberts Murphy Cook Rogers Peterson Cooper Reed Bailey Ward Brooks Bennett Gray Hughes Price
+Sanders Patel Myers Foster O'Connor O'Brien McDonald MacDonald
+
+[keep]
+ill well were its hell shell shed wed lets us
+
+[drop]
+im ive dont cant wont didnt doesnt isnt arent wasnt werent hasnt havent hadnt couldnt shouldnt wouldnt youre theyre
+thats whats hes shes theres id youve weve theyve youll theyll alot ur u r teh hte adn recieve definately seperate wich
+tommorow tommorrow occured untill truely thier freind wierd i ii iii iv vi vii viii th nd rd st de la el al en
+le les des und der das que il los se del un una et du lo es er na
+taht waht thsi tihs hte jsut konw knwo yuo becuase becasue beacuse beleive recieved goverment enviroment neccessary
+adress begining calender comming completly embarass finaly foriegn freind happend immediatly intresting knowlege libary
+mispell occassion peice posession probaly realy reccomend remeber rythm sieze similiar succesful suprise tendancy usualy
+writting wrld helo wnat whta liason noticable persistant privelege publically whcih woudl shoudl coudl taht

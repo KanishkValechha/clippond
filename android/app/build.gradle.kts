@@ -50,6 +50,8 @@ android {
         compose = true
         buildConfig = true
     }
+    // The word lists are read where they are.
+    androidResources { noCompress += "bin" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21

@@ -1,0 +1,11 @@
+The keyboard’s word lists hold words and how often they are used, one after another too. They hold no sentence of these sources. We counted, merged and filtered the words, and added some of our own.
+
+Tatoeba, by its contributors. tatoeba.org. Creative Commons Attribution 2.0 France: creativecommons.org/licenses/by/2.0/fr
+
+Global Voices, by its authors and translators, from the OPUS collection. globalvoices.org and opus.nlpl.eu. Creative Commons Attribution 3.0: creativecommons.org/licenses/by/3.0
+
+Wikinews in Spanish, German, Italian and Portuguese, by its contributors. wikinews.org. Creative Commons Attribution 4.0: creativecommons.org/licenses/by/4.0. German and older texts: Creative Commons Attribution 2.5: creativecommons.org/licenses/by/2.5
+
+Common Voice, the sentences that Mozilla’s volunteers gave to read. commonvoice.mozilla.org. In the public domain, by CC0 1.0: creativecommons.org/publicdomain/zero/1.0
+
+SCOWL, by Kevin Atkinson and others, only to check how English words are spelled. wordlist.aspell.net. Its own notice is under “SCOWL”.

@@ -1,0 +1,48 @@
+# Parole italiane che mancano nei corpora o sono troppo rare. La forma è in shared.txt.
+
+[400]
+ok ciao grazie sì no va bene
+
+[1500]
+ahah ahahah mamma papà cellulare app messaggio messaggi foto video buongiorno buonanotte buonasera weekend
+
+[4000]
+ahahahah eheh haha lol boh mah beh dai uffa ops ehi hey magari figo figata fico tesoro amore nonna nonno zia zio bacio baci
+wifi telefono telefonino portatile computer tablet caricatore caricabatterie batteria cuffie auricolari schermata
+screenshot selfie emoji faccina faccine link email mail password utente podcast playlist chat vocale vocali chiamata
+internet sito siti blog applicazione applicazioni compleanno cena pranzo aperitivo dentista medico supermercato spesa
+
+[10000]
+cmq nn xk xké xche tvb tvtb qlc qlcs qcs qnd dv cs grz prego scusa scusami figurati tranquillo tranquilla prof
+scaricare scaricato scarica caricare caricato pubblicare pubblicato condividere condiviso cancellare cancellato copiare
+copiato incollare incollato appunti tastiera correttore iscriversi iscritto iscritti seguire follower collegare
+collegato scollegare scollegato accedere accesso aggiornare aggiornamento notifiche notifica social hashtag influencer
+storia storie meme gif streaming smartworking videochiamata videochiamate riunione riunioni agenda calendario
+quarantena vaccino vaccini vaccinato vaccinata mascherina mascherine tampone Covid COVID coronavirus greenpass
+monopattino bicicletta bici macchina benzina parcheggio treno Trenitalia Italo ritardo biglietto biglietti valigia volo
+voli affitto coinquilino coinquilina padrone bolletta bollette fattura fatture bonifico bancomat carta stipendio
+contratto colloquio curriculum tirocinio stage esame esami compiti maturità laurea tesi magistrale triennale
+caffè cappuccino cornetto cornetti spritz pizza pizzetta focaccia panino panini lasagne carbonara amatriciana tiramisù
+gelato gelati mozzarella parmigiano prosciutto hamburger sushi vegano vegana vegetariano vegetariana avocado
+lavatrice lavastoviglie frigorifero frigo microonde spazzatura pulizie
+
+[25000]
+Giulia Francesca Chiara Martina Alessia Elisa Federica Silvia Valentina Giorgia Elena Sara Aurora Ginevra Beatrice Greta
+Arianna Ilaria Roberta Paola Simona Daniela Barbara Monica Cristina Claudia Stefania Manuela Antonella Patrizia Lucia
+Maria Rosa Angela Giovanna Teresa Caterina Margherita Camilla Matilde Bianca Noemi Serena Veronica
+Alessandro Francesco Lorenzo Andrea Matteo Leonardo Davide Riccardo Tommaso Gabriele Giuseppe Antonio Giovanni Luigi
+Vincenzo Salvatore Stefano Roberto Paolo Giorgio Massimo Fabio Claudio Maurizio Enrico Alberto Mario Franco Bruno
+Sergio Angelo Domenico Raffaele Pietro Nicola Filippo Edoardo Emanuele Giacomo Christian Diego Mattia Michele Simone
+Federico Daniele Gianluca Gianluigi Pierluigi Umberto Valerio
+Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco Bruno Gallo Conti De Luca Costa Giordano Mancini
+Rizzo Lombardi Moretti Barbieri Fontana Santoro Mariani Rinaldi Caruso Ferrara Galli Martini Leone Longo Gentile
+Roma Milano Napoli Torino Palermo Genova Bologna Firenze Bari Catania Venezia Verona Messina Padova Trieste Brescia
+Parma Modena Reggio Perugia Livorno Ravenna Cagliari Foggia Rimini Salerno Ferrara Sassari Siracusa Pescara Bergamo
+Trento Vicenza Bolzano Udine Ancona Lecce Siena Pisa Lucca Como Sicilia Sardegna Toscana Lombardia Piemonte Veneto
+Puglia Calabria Campania Liguria Svizzera
+
+[drop]
+the of and is to you that for it this perche piu cosi puo gia cioe citta
+aereoporto areoporto sufficente millioni decisone inziativa sopresa soprattuto sopratutto cosidetti cosidetto
+hastag l'hastag inziato imagine impossible Mynamar Ethiopia verrano tagico accellerare eccezzionale qual'è qual'era un'altro pò perchè
+poichè anzichè nè affinchè benchè finchè giacchè purchè sicchè

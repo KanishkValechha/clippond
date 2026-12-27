@@ -1,0 +1,35 @@
+# Names and words that every language uses, which the corpora have too rarely or not at all.
+# [n] puts the words below it at least at rank n. Words are separated by spaces.
+
+[1500]
+WhatsApp Google YouTube Instagram Facebook
+
+[4000]
+iPhone Android Bluetooth WiFi Netflix Amazon Gmail Spotify TikTok Twitter Telegram Zoom PDF GPS USB SMS PIN
+
+[9000]
+Snapchat Discord Reddit LinkedIn Pinterest Skype Uber Airbnb PayPal Microsoft Windows Samsung Apple Siri Alexa
+ChatGPT OpenAI Claude Gemini Wikipedia iPad MacBook Mac Linux Outlook Chrome Firefox Safari Dropbox GitHub
+PlayStation Xbox Nintendo Tesla BMW Audi Volkswagen Mercedes Porsche Toyota Honda Ferrari IKEA Lidl Aldi Adidas
+Nike Zara McDonald's Starbucks Pepsi Nutella Lego Disney Marvel Pixar HBO BBC CNN NASA NATO UNESCO UNICEF WLAN
+SIM QR URL HTML CSS API JPG PNG GIF MP CV DVD TV PC AI SUV VIP DJ CEO HR ID IBAN VPN LED
+
+[22000]
+Clippond Tailscale Kotlin Python JavaScript TypeScript Java Rust Ubuntu Debian Docker Kubernetes Slack Notion Figma
+Trello Jira Shopify Stripe Revolut Klarna Etsy eBay Booking Tinder Bumble Hinge Duolingo Strava Fitbit Garmin GoPro
+Huawei Xiaomi OnePlus Oppo Realme Motorola Nokia Sony Panasonic Philips Bosch Siemens Intel Nvidia AMD Qualcomm
+Pixel Galaxy AirPods AirDrop iCloud iTunes FaceTime iMessage iOS macOS Photoshop Excel PowerPoint OneDrive SharePoint
+Wordle Minecraft Fortnite Roblox Pokémon Mario Zelda Tetris Twitch Vimeo SoundCloud Shazam Deezer Threads Mastodon
+Bluesky Signal Messenger Uniqlo Primark Decathlon Sephora Nespresso Haribo Milka Lindt Ferrero Heineken Corona
+Lufthansa Ryanair EasyJet Eurowings Iberia KLM FedEx DHL UPS Visa Mastercard Bitcoin Ethereum NFT PayPal ATM OLED HDMI
+SSD CPU GPU RAM NFC RGB SEO FAQ GDPR B2B KPI ROI ETA DIY LGBTQ WM EM UEFA FIFA NBA NFL UFC
+Emma Mia Sophia Sofia Lina Lena Anna Julia Laura Sarah Lea Leah Nina Nora Eva Ella Clara Emily Alice Olivia Isabella
+Noah Leon Lucas Lukas Luca Liam Elias Ben Paul Max Felix David Daniel Alexander Simon Martin Thomas Michael Andreas
+Peter Robert Adam Oliver Oscar Hugo Victor Gabriel Samuel Benjamin Jonas Nico Marco Mateo Leo Theo Finn Milo
+Mohammed Muhammad Ahmed Ali Omar Hassan Hasan Hussein Ibrahim Yusuf Fatima Aisha Zeynep Mehmet Emre Aylin Priya
+Raj Arjun Rahul Rohan Amit Anita Sanjay Deepak Neha Pooja Vikram Kiran Aditya Kanishk Ananya Wei Li Chen Wang Zhang
+Yuki Hiroshi Sakura Kenji Min Kim Park Lee Nguyen Tran Olga Svetlana Natasha Ivan Dmitri Sergei Vladimir Katarzyna
+Agnieszka Piotr Pavel Jakub Zoltan Ilona Ingrid Sven Lars Björn Astrid Freya
+Berlin Paris London Madrid Barcelona Rome Milan Lisbon Porto Vienna Zurich Amsterdam Brussels Copenhagen Stockholm
+Oslo Helsinki Dublin Prague Warsaw Budapest Athens Istanbul Dubai Tokyo Seoul Singapore Bangkok Sydney Melbourne
+Toronto Vancouver Chicago Miami Dallas Seattle Denver Austin Houston Boston Philadelphia Mumbai Delhi Bangalore
