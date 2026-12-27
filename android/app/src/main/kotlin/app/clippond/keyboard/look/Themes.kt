@@ -1,0 +1,127 @@
+package app.clippond.keyboard.look
+
+import android.content.Context
+import android.content.res.Configuration
+import app.clippond.keyboard.settings.Accent
+import app.clippond.keyboard.settings.KeyboardSettings
+import app.clippond.keyboard.settings.Theme
+
+/** The colours for these settings, on this phone, right now. */
+fun colorsFor(context: Context, settings: KeyboardSettings): Colors {
+    val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+        Configuration.UI_MODE_NIGHT_YES
+    val accent = settings.accent
+    return when (settings.theme) {
+        Theme.SYSTEM -> if (night) dark(accent) else light(accent)
+        Theme.LIGHT -> light(accent)
+        Theme.DARK -> dark(accent)
+        Theme.BLACK -> black(accent)
+        Theme.CONTRAST -> if (night) CONTRAST_DARK else CONTRAST_LIGHT
+        Theme.WALLPAPER -> if (night) wallpaperDark(context) else wallpaperLight(context)
+    }
+}
+
+private fun light(accent: Accent) = Colors(
+    dark = false,
+    background = color(0xE4E6EB),
+    key = color(0xFFFFFF),
+    other = color(0xCDD1D9),
+    pressed = color(0xB9C0CC),
+    ink = color(0x16181C),
+    quiet = color(0x585D67),
+    accent = color(accent.onLight),
+    onAccent = color(0xFFFFFF),
+)
+
+private fun dark(accent: Accent) = Colors(
+    dark = true,
+    background = color(0x1B1D21),
+    key = color(0x3A3E45),
+    other = color(0x292C32),
+    pressed = color(0x585E69),
+    ink = color(0xF1F2F4),
+    quiet = color(0xB4B9C3),
+    accent = color(accent.onDark),
+    onAccent = color(0x10131A),
+)
+
+private fun black(accent: Accent) = dark(accent).copy(
+    background = color(0x000000),
+    key = color(0x1F2125),
+    other = color(0x121316),
+    pressed = color(0x454A54),
+)
+
+/** Nothing here is weaker than 7 to 1. */
+private val CONTRAST_LIGHT = Colors(
+    dark = false,
+    background = color(0xFFFFFF),
+    key = color(0xFFFFFF),
+    other = color(0xE3E3E3),
+    pressed = color(0xFFE169),
+    ink = color(0x000000),
+    quiet = color(0x2B2B2B),
+    accent = color(0x003C9E),
+    onAccent = color(0xFFFFFF),
+)
+
+private val CONTRAST_DARK = Colors(
+    dark = true,
+    background = color(0x000000),
+    key = color(0x000000),
+    other = color(0x262626),
+    pressed = color(0x7A5B00),
+    ink = color(0xFFFFFF),
+    quiet = color(0xE4E4E4),
+    accent = color(0xFFD83D),
+    onAccent = color(0x000000),
+)
+
+private fun wallpaperLight(context: Context) = Colors(
+    dark = false,
+    background = context.getColor(android.R.color.system_neutral2_100),
+    key = context.getColor(android.R.color.system_neutral1_10),
+    other = context.getColor(android.R.color.system_accent2_200),
+    pressed = context.getColor(android.R.color.system_accent1_200),
+    ink = context.getColor(android.R.color.system_neutral1_900),
+    quiet = context.getColor(android.R.color.system_neutral2_700),
+    accent = context.getColor(android.R.color.system_accent1_600),
+    onAccent = context.getColor(android.R.color.system_accent1_0),
+)
+
+private fun wallpaperDark(context: Context) = Colors(
+    dark = true,
+    background = context.getColor(android.R.color.system_neutral1_900),
+    key = context.getColor(android.R.color.system_neutral2_700),
+    other = context.getColor(android.R.color.system_neutral2_800),
+    pressed = context.getColor(android.R.color.system_accent2_600),
+    ink = context.getColor(android.R.color.system_neutral1_50),
+    quiet = context.getColor(android.R.color.system_neutral2_200),
+    accent = context.getColor(android.R.color.system_accent1_200),
+    onAccent = context.getColor(android.R.color.system_accent1_800),
+)
+
+private val Accent.onLight get() = when (this) {
+    Accent.BLUE -> 0x1F5FD6
+    Accent.TEAL -> 0x00707A
+    Accent.GREEN -> 0x1B7440
+    Accent.ORANGE -> 0xB04A00
+    Accent.PINK -> 0xB8296B
+    Accent.PURPLE -> 0x6A44C8
+    Accent.GREY -> 0x4A4F59
+}
+
+private val Accent.onDark get() = when (this) {
+    Accent.BLUE -> 0x9DBEFF
+    Accent.TEAL -> 0x6FD6DF
+    Accent.GREEN -> 0x7EDB9E
+    Accent.ORANGE -> 0xFFB787
+    Accent.PINK -> 0xFFB0CB
+    Accent.PURPLE -> 0xCDBBFF
+    Accent.GREY -> 0xC9CDD6
+}
+
+/** What the user picks an accent by. */
+fun Accent.shown(dark: Boolean) = color(if (dark) onDark else onLight)
+
+private fun color(rgb: Int) = rgb or (0xFF shl 24)
