@@ -43,4 +43,4 @@ fun view(
 ) = View("Pixel", paused, 48653u, devices.toList(), last, null, notices)
 
 fun sent(vararg to: Pair<Device, Delivery>, preview: String = "a made-up text") =
-    LastClip(ClipKind.TEXT, null, null, null, to.associate { (d, how) -> d.id to how }, preview)
+    LastClip("id of the clip", ClipKind.TEXT, null, null, null, to.associate { (d, how) -> d.id to how }, preview)

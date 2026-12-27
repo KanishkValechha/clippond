@@ -12,6 +12,16 @@ import kotlin.math.sqrt
 
 class TooLarge : IOException()
 
+/** A photo with more is made smaller, or it would not fit into memory, nor as a PNG into the engine. */
+private const val MAX_PIXELS = 16e6
+
+/** To write it as another type. */
+fun readPicture(file: File): Bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
+    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+    val pixels = info.size.width.toLong() * info.size.height
+    if (pixels > MAX_PIXELS) decoder.setTargetSampleSize(ceil(sqrt(pixels / MAX_PIXELS)).toInt())
+}
+
 /** Turns any picture into the PNG file that every device can paste. */
 class ImageFiles(context: Context) {
     private val folder = context.cacheDir.resolve("sending").apply { mkdirs() }
@@ -64,11 +74,7 @@ class ImageFiles(context: Context) {
     private fun isPng(file: File) = file.inputStream().use { it.readNBytes(SIGNATURE.size) }.contentEquals(SIGNATURE)
 
     private fun convert(from: File, to: File) {
-        val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(from)) { decoder, info, _ ->
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            val pixels = info.size.width.toLong() * info.size.height
-            if (pixels > MAX_PIXELS) decoder.setTargetSampleSize(ceil(sqrt(pixels / MAX_PIXELS)).toInt())
-        }
+        val bitmap = readPicture(from)
         val done = to.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         bitmap.recycle()
         if (!done) throw IOException("no room for the picture")
@@ -78,7 +84,5 @@ class ImageFiles(context: Context) {
         val SIGNATURE = byteArrayOf(0x89.toByte(), 'P'.code.toByte(), 'N'.code.toByte(), 'G'.code.toByte())
         /** The engine takes 50 MB. */
         const val MAX_BYTES = 50L shl 20
-        /** A photo with more is made smaller, or it would not fit as a PNG. */
-        const val MAX_PIXELS = 16e6
     }
 }

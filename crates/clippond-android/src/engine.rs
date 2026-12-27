@@ -1,7 +1,7 @@
 //! The running engine, for Kotlin.
 
 use crate::{
-    clipboard::{Copied, PhoneClipboard, SystemClipboard},
+    clipboard::{Copied, PhoneClipboard, Sent, SystemClipboard},
     net::AndroidNet,
     view::View,
 };
@@ -16,7 +16,7 @@ use clippond_core::{
     net::{self, PathAddr},
     store::{Settings, Store},
 };
-use std::{io, net::Ipv6Addr, path::Path, sync::Arc, time::Duration};
+use std::{fs, io, net::Ipv6Addr, path::Path, sync::Arc, time::Duration};
 use tokio::{
     runtime::Runtime,
     sync::broadcast::{self, error::RecvError},
@@ -175,6 +175,12 @@ impl Clippond {
         done.await.unwrap_or(SendOutcome::Failed)
     }
 
+    /// Hands over what was just copied on this phone, and waits for no answer. It
+    /// reads the image, so don't call it on the main thread.
+    pub fn copied(&self, clip: Copied) {
+        copied(&self.engine, &self.clipboard, clip);
+    }
+
     pub fn pair_with_link(&self, link: String) {
         self.engine.send(Command::PairWithLink { link });
     }
@@ -275,6 +281,23 @@ async fn tell_arrivals(mut events: broadcast::Receiver<Event>, observer: Arc<dyn
     }
 }
 
+pub(crate) fn copied(engine: &Engine, clipboard: &PhoneClipboard, clip: Copied) {
+    let nobody_gets_it = {
+        let view = engine.view();
+        let v = view.borrow();
+        v.paused || v.devices.is_empty()
+    };
+    // With a marker, it came from another device.
+    if nobody_gets_it || clip.sensitive || clip.marker.is_some() {
+        if let Some(path) = &clip.image {
+            let _ = fs::remove_file(path);
+        }
+        return;
+    }
+    // Only an image can fail, if its file is gone. Then there is nothing to send.
+    let _ = clipboard.send(clip, Sent::ByItself);
+}
+
 pub(crate) async fn send(engine: &Engine, clipboard: &PhoneClipboard, clip: Copied) -> SendOutcome {
     let before = engine.view().borrow().clone();
     if before.devices.is_empty() {
@@ -285,7 +308,7 @@ pub(crate) async fn send(engine: &Engine, clipboard: &PhoneClipboard, clip: Copi
     }
     let sensitive = clip.sensitive;
     let mut events = engine.events();
-    match clipboard.send(clip) {
+    match clipboard.send(clip, Sent::ByHand) {
         Err(_) => return SendOutcome::Failed,
         Ok(false) => return SendOutcome::AlreadyThere,
         Ok(true) if sensitive => return SendOutcome::Sensitive,

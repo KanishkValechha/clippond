@@ -2,8 +2,9 @@
 
 use crate::{
     clipboard::{ClipContent, ClipboardError, Copied, PhoneClipboard, SystemClipboard},
-    engine::{SendOutcome, send},
+    engine::{SendOutcome, copied, send},
     link::{Reach, link_addresses},
+    view::View,
 };
 use clippond_clipboard::{ClipData, ClipId, Format, fake::FakeClipboard};
 use clippond_core::{
@@ -142,6 +143,19 @@ impl Pair {
     async fn send(&self, c: Copied) -> SendOutcome {
         send(&self.phone, &self.clipboard, c).await
     }
+    fn copied(&self, c: Copied) {
+        copied(&self.phone, &self.clipboard, c);
+    }
+    fn image(&self, name: &str) -> (std::path::PathBuf, Copied) {
+        let path = self.dir.path().join(name);
+        fs::write(&path, png()).unwrap();
+        let image = Some(path.to_string_lossy().into());
+        let copied = Copied {
+            image,
+            ..Copied::default()
+        };
+        (path, copied)
+    }
     fn mac_text(&self) -> Option<String> {
         self.mac_clip.contents().as_text().map(String::from)
     }
@@ -172,12 +186,7 @@ async fn text_goes_both_ways() {
 #[tokio::test]
 async fn images_travel_as_files() {
     let p = Pair::new().await;
-    let copied = p.dir.path().join("copied.png");
-    fs::write(&copied, png()).unwrap();
-    let image = Copied {
-        image: Some(copied.to_string_lossy().into()),
-        ..Copied::default()
-    };
+    let (copied, image) = p.image("copied.png");
     assert_eq!(p.send(image).await, sent());
     assert_eq!(p.mac_clip.contents().get(Format::Png).unwrap()[..], png());
     assert!(!copied.exists());
@@ -300,6 +309,85 @@ async fn the_same_text_from_the_mac_is_written_again() {
     p.mac_clip.user_copy(ClipData::text("same"));
     until("writing it", || {
         p.pasteable.last().and_then(|c| c.text).as_deref() == Some("same")
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn what_the_keyboard_notices_is_sent() {
+    let p = Pair::new().await;
+    p.copied(text("noticed"));
+    until("the text arriving", || {
+        p.mac_text().as_deref() == Some("noticed")
+    })
+    .await;
+
+    let (path, image) = p.image("noticed.png");
+    p.copied(image);
+    assert!(!path.exists());
+    until("the image arriving", || {
+        p.mac_clip.contents().get(Format::Png).is_some()
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn what_the_keyboard_notices_may_have_to_stay() {
+    let p = Pair::new().await;
+    p.mac_clip.user_copy(ClipData::text("theirs"));
+    until("arriving", || p.pasteable.last().is_some()).await;
+    let marker = Some(p.pasteable.clips.lock().unwrap()[0].1);
+    // Even if the phone has forgotten that it wrote this one.
+    assert_eq!(p.send(text("mine")).await, sent());
+    p.copied(Copied {
+        marker,
+        ..text("theirs")
+    });
+    p.copied(Copied {
+        sensitive: true,
+        ..text("a password")
+    });
+    sleep(Duration::from_millis(100)).await;
+    assert_eq!(p.mac_text().as_deref(), Some("mine"));
+
+    p.phone.send(Command::SetPaused { paused: true });
+    until("pausing", || p.phone.view().borrow().paused).await;
+    let (path, image) = p.image("paused.png");
+    p.copied(image);
+    p.copied(text("not now"));
+    assert!(!path.exists());
+    p.phone.send(Command::SetPaused { paused: false });
+    until("resuming", || !p.phone.view().borrow().paused).await;
+    sleep(Duration::from_millis(100)).await;
+    assert_eq!(p.mac_text().as_deref(), Some("mine"));
+}
+
+#[tokio::test]
+async fn nothing_is_kept_for_nobody() {
+    let p = Pair::new().await;
+    for d in p.phone.view().borrow().devices.clone() {
+        p.phone.send(Command::RemoveDevice {
+            device: d.id,
+            and_introduced: false,
+        });
+    }
+    until("removing", || p.phone.view().borrow().devices.is_empty()).await;
+    let (path, image) = p.image("alone.png");
+    p.copied(image);
+    assert!(!path.exists());
+}
+
+#[tokio::test]
+async fn the_view_names_a_clip_by_its_marker() {
+    let p = Pair::new().await;
+    p.mac_clip.user_copy(ClipData::text("theirs"));
+    until("arriving", || p.pasteable.last().is_some()).await;
+    let marker = p.pasteable.clips.lock().unwrap()[0].1;
+    until("the view", || {
+        let v = View::from(&**p.phone.view().borrow());
+        let mac = v.devices[0].id;
+        v.last
+            .is_some_and(|l| l.id == marker && l.from == Some(mac))
     })
     .await;
 }
