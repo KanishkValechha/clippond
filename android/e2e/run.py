@@ -4,7 +4,8 @@
     ./gradlew assembleDebug && cargo build -p clippond
     e2e/run.py [--release] [--screenshots <folder>] [<test> ...]
 
-It needs the emulator image named in AGENTS.md. All content is made up.
+It needs the emulator image named in AGENTS.md. `keyboard` stands for all of the keyboard's tests,
+and without a name everything runs. All content is made up.
 """
 
 import argparse
@@ -13,19 +14,22 @@ import time
 import traceback
 from pathlib import Path
 
+import keyboard
 import tests
 from computer import Computer
 from phone import Phone
 
 
 def main():
+    everything = tests.ALL + keyboard.ALL
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("--release", action="store_true", help="test the release build")
     parser.add_argument("--screenshots", type=Path, help="keep pictures of the screens here")
-    parser.add_argument("only", nargs="*", help=", ".join(t.__name__ for t in tests.ALL + tests.SLOW))
+    parser.add_argument("--avd", default="clippond", help="another emulator image, for another Android")
+    parser.add_argument("only", nargs="*", help=", ".join(t.__name__ for t in everything + tests.SLOW))
     options = parser.parse_args()
 
-    phone = Phone(options.release)
+    phone = Phone(options.release, options.avd)
     phone.screenshots = options.screenshots
     if options.screenshots:
         options.screenshots.mkdir(parents=True, exist_ok=True)
@@ -34,9 +38,14 @@ def main():
     try:
         phone.start()
         phone.install()
-        # Every other test needs the pair that this one makes.
-        chosen = [t for t in tests.ALL + tests.SLOW if t.__name__ in options.only] or tests.ALL
-        for test in dict.fromkeys([tests.pair_by_link, *chosen]):
+        chosen = [t for t in everything + tests.SLOW if t.__name__ in options.only] or everything
+        if "keyboard" in options.only:
+            chosen = keyboard.ALL
+        # Every other test needs the pair that this one makes, and those of the keyboard need it turned on.
+        first = [tests.pair_by_link]
+        if chosen[0] in keyboard.ALL:
+            first += [keyboard.keyboard_is_set_up]
+        for test in dict.fromkeys([*first, *chosen]):
             print(test.__name__, flush=True)
             started = time.monotonic()
             try:

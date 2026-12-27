@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.clippond.BuildConfig
 import app.clippond.R
+import app.clippond.keyboard.settings.PageRow
 import app.clippond.rust.View
 import app.clippond.setup.AddTile
 import app.clippond.setup.Permissions
@@ -31,15 +32,28 @@ import app.clippond.ui.Page
 import app.clippond.ui.Quiet
 
 @Composable
-fun SettingsScreen(view: View, onBack: () -> Unit, onName: (String) -> Unit) {
+fun SettingsScreen(
+    view: View,
+    keyboardInUse: Boolean,
+    onKeyboard: () -> Unit,
+    onLicences: () -> Unit,
+    onBack: () -> Unit,
+    onName: (String) -> Unit,
+) {
     Page(stringResource(R.string.settings), onBack) {
         NameField(view.name, onName)
+        Card {
+            val inUse = if (keyboardInUse) R.string.set_keyboard_in_use else R.string.set_not_in_use
+            PageRow(stringResource(R.string.set_keyboard), stringResource(inUse), onClick = onKeyboard)
+        }
         AddTile()
         Permissions()
         Card {
             Fact(stringResource(R.string.port), view.port?.toString() ?: stringResource(R.string.port_none))
             HorizontalDivider()
             Fact(stringResource(R.string.version), BuildConfig.VERSION_NAME)
+            HorizontalDivider()
+            PageRow(stringResource(R.string.licences), null, onClick = onLicences)
         }
     }
 }

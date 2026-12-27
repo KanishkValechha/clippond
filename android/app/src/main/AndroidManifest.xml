@@ -114,6 +114,30 @@
             </intent-filter>
         </service>
 
+        <!-- It types the password after a restart too, when nothing else of the app may run. -->
+        <service
+            android:name=".keyboard.KeyboardService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:icon="@drawable/ic_clippond"
+            android:label="@string/keyboard_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/keyboard" />
+        </service>
+
+        <!-- Where Android's own list of keyboards goes for our settings -->
+        <activity
+            android:name=".keyboard.settings.OpenSettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Clippond.Unseen" />
+
         <service
             android:name=".sync.SyncService"
             android:exported="false"

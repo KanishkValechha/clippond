@@ -7,6 +7,8 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -14,6 +16,13 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import app.clippond.home.HomeActions
 import app.clippond.home.HomeScreen
+import app.clippond.keyboard.settings.KeyboardPage
+import app.clippond.keyboard.settings.KeyboardPageScreen
+import app.clippond.keyboard.settings.KeyboardSettingsScreen
+import app.clippond.keyboard.settings.keyboardPage
+import app.clippond.keyboard.settings.keyboardPageActions
+import app.clippond.keyboard.setup.KeyboardOffer
+import app.clippond.keyboard.setup.SetupScreen
 import app.clippond.pairing.EnterCodeScreen
 import app.clippond.pairing.LinkScreen
 import app.clippond.pairing.PairedScreen
@@ -23,6 +32,8 @@ import app.clippond.rust.PairingAttempt
 import app.clippond.rust.View
 import app.clippond.rust.linkAddresses
 import app.clippond.send.SendClipboardActivity
+import app.clippond.settings.LicenceScreen
+import app.clippond.settings.LicencesScreen
 import app.clippond.settings.SettingsScreen
 import app.clippond.sync.SyncService
 import app.clippond.sync.SyncState
@@ -36,9 +47,14 @@ import kotlinx.serialization.Serializable
 @Serializable private data object EnterCode : NavKey
 @Serializable private data object Link : NavKey
 @Serializable private data class Paired(val device: String) : NavKey
+@Serializable private data object KeyboardSetup : NavKey
+@Serializable private data object KeyboardSettings : NavKey
+@Serializable private data class KeyboardSettingsPage(val page: KeyboardPage) : NavKey
+@Serializable private data object Licences : NavKey
+@Serializable private data class Licence(val path: String) : NavKey
 
 @Composable
-fun ClippondUi(app: ClippondApp, opened: OpenedLink) {
+fun ClippondUi(app: ClippondApp, opened: Opened) {
     val state by app.engine.state.collectAsStateWithLifecycle()
     when (val s = state) {
         SyncState.Starting -> Unit // It takes a few milliseconds.
@@ -48,7 +64,7 @@ fun ClippondUi(app: ClippondApp, opened: OpenedLink) {
 }
 
 @Composable
-private fun Screens(app: ClippondApp, view: View, opened: OpenedLink) {
+private fun Screens(app: ClippondApp, view: View, opened: Opened) {
     val stack = rememberNavBackStack(Home)
     val context = LocalContext.current
     val engine = app.engine
@@ -69,6 +85,24 @@ private fun Screens(app: ClippondApp, view: View, opened: OpenedLink) {
             stack.add(Paired(attempt.device))
             engine.tell { cancelPairing() }
         }
+    }
+
+    val keyboard = app.keyboardSetup
+    val status by keyboard.status.collectAsStateWithLifecycle()
+    val offer by keyboard.offer.collectAsStateWithLifecycle()
+    val settings by app.keyboardSettings.now.collectAsStateWithLifecycle()
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { keyboard.look() }
+    // Tapping it again can't put the same page on top of itself.
+    val open = { key: NavKey -> if (stack.last() != key) stack.add(key) }
+    val pages = remember(app) {
+        keyboardPageActions(app, open = { open(KeyboardSettingsPage(it)) }, setUp = { open(KeyboardSetup) })
+    }
+    LaunchedEffect(opened.keyboardSettings) {
+        val asked = opened.keyboardSettings ?: return@LaunchedEffect
+        stack.removeAll { it != Home }
+        stack.add(KeyboardSettings)
+        asked.keyboardPage()?.let { stack.add(KeyboardSettingsPage(it)) }
+        opened.keyboardSettings = null
     }
 
     // So that a failed attempt comes back to the address that was typed.
@@ -92,12 +126,33 @@ private fun Screens(app: ClippondApp, view: View, opened: OpenedLink) {
                         getLastClip = { engine.tell { getLastClip(it) } },
                         remove = { device, introduced -> engine.tell { removeDevice(device, introduced) } },
                         dismiss = { engine.tell { dismissNotice(it) } },
+                        // One that is still turned on only has to be chosen again.
+                        acceptKeyboard = {
+                            if (offer == KeyboardOffer.SWITCH_BACK && status.enabled) keyboard.choose()
+                            else open(KeyboardSetup)
+                        },
+                        dismissKeyboard = keyboard::dismiss,
                     )
-                    HomeScreen(view, engine.arrivals, actions)
+                    HomeScreen(view, offer, engine.arrivals, actions)
                 }
                 entry<Settings> {
-                    SettingsScreen(view, back) { engine.tell { setName(it) } }
+                    SettingsScreen(
+                        view,
+                        status.chosen,
+                        onKeyboard = { open(KeyboardSettings) },
+                        onLicences = { open(Licences) },
+                        onBack = back,
+                    ) { engine.tell { setName(it) } }
                 }
+                entry<KeyboardSetup> {
+                    SetupScreen(status, settings.sendCopies, { keyboard.openList(context) }, keyboard::choose, back)
+                }
+                entry<KeyboardSettings> { KeyboardSettingsScreen(settings, status.chosen, pages, back) }
+                entry<KeyboardSettingsPage> { key ->
+                    KeyboardPageScreen(key.page, settings, status.chosen, pages, back)
+                }
+                entry<Licences> { LicencesScreen({ open(Licence(it)) }, back) }
+                entry<Licence> { key -> LicenceScreen(key.path, back) }
                 entry<Scan> {
                     ScanScreen(
                         onLink = { engine.tell { pairWithLink(it) } },
@@ -125,7 +180,15 @@ private fun Screens(app: ClippondApp, view: View, opened: OpenedLink) {
                 }
                 entry<Paired> { key ->
                     val resume = { engine.tell { setPaused(false) } }
-                    PairedScreen(view, key.device, engine.arrivals, resume, onDone = back)
+                    PairedScreen(
+                        view,
+                        key.device,
+                        engine.arrivals,
+                        if (status.chosen) KeyboardOffer.NONE else KeyboardOffer.SET_UP,
+                        onKeyboard = { open(KeyboardSetup) },
+                        onResume = resume,
+                        onDone = back,
+                    )
                 }
             },
         )

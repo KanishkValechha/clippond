@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.clippond.R
+import app.clippond.keyboard.setup.KeyboardOffer
+import app.clippond.keyboard.setup.OfferCard
 import app.clippond.rust.Device
 import app.clippond.rust.DeviceState
 import app.clippond.rust.View
@@ -45,6 +47,8 @@ fun PairedScreen(
     view: View,
     id: String,
     arrivals: SharedFlow<Arrival>,
+    keyboard: KeyboardOffer,
+    onKeyboard: () -> Unit,
     onResume: () -> Unit,
     onDone: () -> Unit,
 ) {
@@ -58,6 +62,7 @@ fun PairedScreen(
         FirstClip(view.paused, device, worked)
         if (view.paused) SecondButton(stringResource(R.string.resume), onClick = onResume)
         Heading(stringResource(R.string.to_send))
+        OfferCard(keyboard, onKeyboard, onDismiss = null)
         Quiet(stringResource(R.string.to_send_text))
         AddTile()
         Permissions()

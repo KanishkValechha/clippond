@@ -3,8 +3,27 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- For the test picture, which it puts on the clipboard. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <application android:hasCode="true" />
+    <application android:theme="@android:style/Theme.DeviceDefault.DayNight">
+        <activity
+            android:name=".FieldActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true" />
+        <service
+            android:name=".PasswordManager"
+            android:exported="true"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/password_manager" />
+        </service>
+    </application>
     <instrumentation
         android:name=".ClipboardProbe"
+        android:targetPackage="app.clippond.probe" />
+    <instrumentation
+        android:name=".SpeedProbe"
         android:targetPackage="app.clippond.probe" />
 </manifest>

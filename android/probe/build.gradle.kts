@@ -15,3 +15,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 }
+
+dependencies {
+    implementation(libs.core.ktx)
+    implementation(libs.autofill)
+}
