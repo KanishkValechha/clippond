@@ -4,11 +4,8 @@ A universal clipboard: copy on one device, paste on another. Devices talk to eac
 
 It is written in Rust, with GPUI for the interface on the desktop and Kotlin with Compose on Android. What matters most is that it feels instant, never loses a copy, and never says something that isn't true.
 
-- [docs/PLAN.md](docs/PLAN.md): decisions, targets, and what changed while building
 - [docs/DESIGN.md](docs/DESIGN.md): how it works and why. Read the part you are about to change, and update it with the code
-- [docs/test-results-macos.md](docs/test-results-macos.md): measured numbers, known limits, and what nobody has tested yet
-- [docs/test-results-android.md](docs/test-results-android.md): the same for Android
-- [docs/research](docs/research): what the decisions rest on
+- [README.md](README.md#good-to-know): the limits that users should know
 
 ## Where things are
 
