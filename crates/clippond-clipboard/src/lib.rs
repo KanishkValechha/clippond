@@ -244,6 +244,10 @@ pub trait Clipboard: Send + Sync {
         id: ClipId,
         expected: Generation,
     ) -> Result<WriteOutcome, WriteError>;
+    /// Whether it hears of every copy. If not, nobody can tell what is still there.
+    fn sees_copies(&self) -> bool {
+        true
+    }
     /// Never waits for a `read` or `write`, so any thread may call it.
     fn set_activity(&self, activity: Activity);
 }
@@ -260,7 +264,7 @@ pub trait ByHand: Send + Sync {
 }
 
 /// Drops what doesn't fit, as [`Clipboard::read`] promises.
-fn fit<T>(
+pub fn fit<T>(
     parts: &mut Vec<(Format, T)>,
     max: u64,
     len: impl Fn(&(Format, T)) -> usize,

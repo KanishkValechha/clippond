@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clippond</string>
+    <string name="send_to_computer">Send to computer</string>
+    <string name="send_clipboard">Send clipboard</string>
+    <string name="channel_connection">Connection</string>
+    <string name="starting">Starting</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+
+    <!-- The line under the title -->
+    <string name="summary_paused">Paused. Nothing is sent or received.</string>
+    <string name="summary_no_devices">No devices yet</string>
+    <string name="summary_none_connected">No device is connected</string>
+    <string name="summary_not_connected">%1$s is not connected</string>
+    <string name="summary_connected">Connected to %1$s</string>
+    <plurals name="summary_connected_many">
+        <item quantity="one">Connected to %1$d device</item>
+        <item quantity="other">Connected to %1$d devices</item>
+    </plurals>
+    <string name="summary_all_paused">Your other devices are paused</string>
+    <string name="tile_paused">Paused</string>
+    <string name="tile_not_connected">Not connected</string>
+    <string name="broken">Clippond can’t start. Close it and open it again.</string>
+    <string name="broken_key">The key of this phone is damaged. Clear the storage of Clippond in Android’s settings, then pair your devices again.</string>
+    <string name="no_port">Other devices can’t reach this phone. It can still reach them.</string>
+
+    <!-- Devices -->
+    <string name="state_connected">Connected</string>
+    <string name="state_checking">Checking</string>
+    <string name="state_reconnecting">Reconnecting</string>
+    <string name="state_asleep">Asleep</string>
+    <string name="state_not_reachable">Not reachable</string>
+    <string name="path_lan">this network</string>
+    <string name="path_vpn">VPN</string>
+    <string name="paused_there">paused there</string>
+    <string name="why_not_found">Not found on this network yet</string>
+    <string name="why_not_running">Clippond isn’t running there</string>
+    <string name="why_closed">Closed on that device</string>
+    <string name="why_wrong_device">Another device has its address</string>
+    <string name="why_version">One of the two needs an update</string>
+    <string name="why_not_trusted">No longer trusts this phone</string>
+    <string name="advice_no_answer">It may be off or on another network. To sync from anywhere, turn on Tailscale on both devices.</string>
+    <string name="advice_not_found">Open Clippond there, on the same network.</string>
+    <string name="advice_open">Open it there to go on.</string>
+    <string name="advice_wrong_device">It is found again once both are on the same network.</string>
+    <string name="advice_version">Update Clippond on both devices.</string>
+    <string name="advice_not_trusted">Remove it here, then pair the two again.</string>
+    <string name="last_answered">Last answered %1$s</string>
+    <string name="not_connected_yet">Not connected yet</string>
+    <string name="paired_here">Paired on this phone</string>
+    <string name="added_by">Added by %1$s</string>
+    <string name="added_by_another">Added by another device</string>
+    <string name="has_older_clip">Has a clip from earlier that isn’t here</string>
+    <string name="get_last_clip">Get last clip</string>
+    <string name="last_clip_coming">The last clip is on its way…</string>
+    <string name="last_clip_here">The last clip is here now.</string>
+    <string name="last_clip_failed">It didn’t come. Try again.</string>
+    <string name="remove">Remove</string>
+    <string name="remove_title">Remove %1$s?</string>
+    <string name="remove_text">It stops syncing with all your devices. To use it again, pair it again.</string>
+    <string name="remove_with_introduced">Also remove what it added: %1$s</string>
+    <string name="remove_introduced_stay">What it added stays, and can bring it back.</string>
+    <string name="cancel">Cancel</string>
+    <string name="show_details">Show details</string>
+    <string name="hide_details">Hide details</string>
+    <string name="just_now">just now</string>
+    <plurals name="minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+
+    <!-- The last clip -->
+    <string name="last_copied">Last copied</string>
+    <string name="kind_text">Text</string>
+    <string name="kind_link">Link</string>
+    <string name="kind_image">Image</string>
+    <string name="kind_image_size">Image, %1$d × %2$d</string>
+    <string name="from_device">From %1$s</string>
+    <string name="from_removed">From a removed device</string>
+    <string name="received_by">Received by %1$s</string>
+    <plurals name="received_by_many">
+        <item quantity="one">Received by %1$d device</item>
+        <item quantity="other">Received by %1$d devices</item>
+    </plurals>
+    <string name="sending_to">Sending to %1$s</string>
+    <string name="sending_to_percent">Sending to %1$s, %2$d%%</string>
+    <string name="trying_again">Trying %1$s again</string>
+    <plurals name="some_waiting">
+        <item quantity="one">%1$d waiting</item>
+        <item quantity="other">%1$d waiting</item>
+    </plurals>
+    <string name="not_received_yet">Not received yet, waiting for %1$s</string>
+    <plurals name="not_received_yet_many">
+        <item quantity="one">Not received yet, waiting for %1$d device</item>
+        <item quantity="other">Not received yet, waiting for %1$d devices</item>
+    </plurals>
+    <string name="not_received">Not received by any device</string>
+    <string name="copied_here">Copied on this phone</string>
+    <string name="refused_newer">%1$s has something newer</string>
+    <string name="refused_paused">%1$s is paused</string>
+    <string name="refused_too_large">%1$s can’t take anything that large</string>
+    <string name="refused_too_old">%1$s came back too late for it</string>
+    <string name="refused_failed">%1$s could not take it</string>
+
+    <!-- What became of a clip sent by hand -->
+    <string name="sent_to">Sent to %1$s</string>
+    <string name="sent_sending">Still sending to %1$s</string>
+    <string name="sent_waiting">Not connected. Waiting up to 5 minutes.</string>
+    <string name="sent_sensitive">Not sent: it is marked as private.</string>
+    <string name="sent_already">That came from another device.</string>
+    <string name="sent_no_devices">Pair a computer first.</string>
+    <string name="sent_paused">Sync is paused.</string>
+    <string name="sent_failed">Not sent. Try again.</string>
+    <string name="nothing_to_send">Nothing to send</string>
+    <string name="not_sent_too_large">Not sent: it is over 50 MB.</string>
+    <string name="not_sent_files">Not sent: only text, links and images.</string>
+    <string name="not_sent_no_answer">Not sent: the app you copied from didn’t answer. Copy it again.</string>
+    <string name="not_sent_loop">Not sent: another app keeps rewriting the clipboard. Copy it again.</string>
+
+    <!-- Notices -->
+    <string name="notice_paired">Paired with %1$s. Copy something on the computer.</string>
+    <string name="notice_added">%1$s added %2$s. If that wasn’t you, remove %1$s here too.</string>
+    <string name="notice_removed">%1$s was removed.</string>
+    <string name="notice_removed_by">%1$s removed %2$s. If that wasn’t you, remove %1$s here too.</string>
+    <string name="notice_removed_us">%1$s removed this phone. Pair again to go on.</string>
+    <string name="notice_not_saved">Can’t save. Make some room, or a restart loses the latest changes.</string>
+    <string name="notice_clipboard_failed">The clipboard failed once. Copy again.</string>
+    <plurals name="notice_more">
+        <item quantity="one">%1$d more like it.</item>
+        <item quantity="other">%1$d more like it.</item>
+    </plurals>
+    <string name="dismiss">Dismiss</string>
+
+    <!-- Home -->
+    <string name="settings">Settings</string>
+    <string name="sync">Sync</string>
+    <string name="pair_another">Pair another device</string>
+    <string name="welcome_title">Copy on your computer, paste on your phone</string>
+    <string name="welcome_text">And the other way round. No account, and nothing leaves your own devices.</string>
+    <string name="scan_code">Scan the code on your computer</string>
+    <string name="enter_code">Enter a link or code</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Pair a device</string>
+    <string name="scan_help">On your computer, open Clippond and point the camera at the code.</string>
+    <string name="scan_needs_camera">Clippond needs the camera to scan the code. It is used for nothing else.</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="camera">Camera. Point it at the code on your computer.</string>
+    <string name="no_camera">The camera can’t be used. Enter the link or code instead.</string>
+    <string name="enter_title">Enter a link or code</string>
+    <string name="enter_help">Open Clippond on your computer. Enter the address after “This Mac” and the six digits above it.</string>
+    <string name="address">Address of the computer</string>
+    <string name="address_hint">192.168.1.24:48653</string>
+    <string name="code">Six-digit code</string>
+    <string name="or_link">Or choose “Copy link” there, send the link to this phone and paste it here.</string>
+    <string name="link">Link</string>
+    <string name="pair">Pair</string>
+    <string name="back">Back</string>
+    <string name="try_again">Try again</string>
+    <string name="pairing">Pairing</string>
+    <string name="pairing_text">This takes a second or two.</string>
+    <string name="link_title">Pair with this computer?</string>
+    <string name="link_text">A link asks to pair this phone. Go on only if it comes from a device of yours. It will get what you send from here, and can change your clipboard, here and on your other devices.</string>
+    <string name="link_internet">on the internet</string>
+    <string name="link_leads_to">It leads to:</string>
+    <string name="error_bad_link">That is not a Clippond link.</string>
+    <string name="error_expired">That link or code has expired. Use the one shown now.</string>
+    <string name="error_wrong_code">That code is wrong. Check the other screen and try again.</string>
+    <string name="error_too_many_tries">Too many wrong codes. Show a new code on the other device, then enter that one.</string>
+    <string name="error_not_ready">Open the pairing screen on the other device, then try again.</string>
+    <string name="error_unreachable">Can’t reach that device. Check that both are on the same network, then try again.</string>
+    <string name="error_wrong_device">Another device answered. Scan or copy the link again.</string>
+    <string name="error_this_device">That link belongs to this phone.</string>
+    <string name="error_needs_update">Update Clippond on both devices, then try again.</string>
+    <string name="error_too_many_devices">One of the two has no room for another device. Remove one there first.</string>
+
+    <!-- After pairing -->
+    <string name="paired_with">Paired with %1$s</string>
+    <string name="copy_on_computer">Copy something on %1$s.</string>
+    <string name="waiting_for">Waiting for %1$s to connect.</string>
+    <string name="first_paused">Sync is paused on this phone, so nothing comes yet.</string>
+    <string name="first_paused_there">%1$s is paused. Turn on sync there.</string>
+    <string name="it_works_here">It works. A clip came from %1$s.</string>
+    <string name="it_works_there">It works. %1$s has received a clip.</string>
+    <string name="to_send">To send from this phone</string>
+    <string name="to_send_text">Copy, then tap “Send clipboard” in Quick Settings. Or select text and choose “Send to computer”, or share to Clippond.</string>
+    <string name="add_tile">Add to Quick Settings</string>
+    <string name="tile_added">In Quick Settings</string>
+    <string name="done">Done</string>
+
+    <!-- What the app would like to be allowed -->
+    <string name="allow">Allow</string>
+    <string name="allow_notifications">Notifications</string>
+    <string name="allow_notifications_text">One quiet entry that shows whether sync works.</string>
+    <string name="allow_background">Run in the background</string>
+    <string name="allow_background_text">Lets Clippond start again by itself if Android stops it.</string>
+
+    <!-- Settings -->
+    <string name="name_of_phone">Name of this phone</string>
+    <string name="save">Save</string>
+    <string name="port">Port</string>
+    <string name="port_none">Not listening</string>
+    <string name="version">Version</string>
+</resources>

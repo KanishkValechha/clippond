@@ -39,7 +39,7 @@ use clipboard::Jobs;
 use clippond_clipboard::{Activity, ClipId, Clipboard};
 use listen::accept_loop;
 use saving::{DEVICES, LAST_CLIP, SETTINGS, Saver, save_clip_loop, save_loop};
-use sleep::{Running, pulse_loop, sleep_loop};
+use sleep::{Running, Slept, pulse_loop, sleep_loop};
 use std::{
     collections::{BTreeMap, HashMap},
     future::Future,
@@ -224,6 +224,7 @@ pub(crate) struct Core {
     /// dialled or accepted.
     asleep: AtomicBool,
     running: Mutex<Running>,
+    slept: Mutex<Slept>,
     on_battery: AtomicBool,
 
     // What the user sees.
@@ -248,6 +249,7 @@ impl Core {
         let members: Members = store.load(DEVICES, Members::default)?;
         let settings: Settings = store.load(SETTINGS, Settings::after_damage)?;
         let mut sync = SyncState::new(identity.id);
+        sync.unwatched = !config.clipboard.sees_copies();
         // Without it we only know less about what is on the clipboard. Whatever
         // the others hold may then replace it, so an error need not stop us.
         sync.recall(store.load(LAST_CLIP, || None).unwrap_or_default());
@@ -314,6 +316,7 @@ impl Core {
                 at: boot_ms,
                 suspensions: 0,
             }),
+            slept: Mutex::default(),
             on_battery: AtomicBool::new(false),
 
             ui: Mutex::new(Ui {

@@ -1,12 +1,13 @@
 # Clippond
 
-A universal clipboard: copy on one device, paste on another. Devices talk to each other directly over the local network or Tailscale, with no server and no account. The app for macOS is built. Android and Linux come next, so the core and the clipboard trait stay free of anything only macOS has.
+A universal clipboard: copy on one device, paste on another. Devices talk to each other directly over the local network or Tailscale, with no server and no account. The apps for macOS and Android are built. Linux comes next, so the core and the clipboard trait stay free of anything only macOS has.
 
-It is written in Rust, with GPUI for the interface. What matters most is that it feels instant, never loses a copy, and never says something that isn't true.
+It is written in Rust, with GPUI for the interface on the desktop and Kotlin with Compose on Android. What matters most is that it feels instant, never loses a copy, and never says something that isn't true.
 
 - [docs/PLAN.md](docs/PLAN.md): decisions, targets, and what changed while building
 - [docs/DESIGN.md](docs/DESIGN.md): how it works and why. Read the part you are about to change, and update it with the code
 - [docs/test-results-macos.md](docs/test-results-macos.md): measured numbers, known limits, and what nobody has tested yet
+- [docs/test-results-android.md](docs/test-results-android.md): the same for Android
 - [docs/research](docs/research): what the decisions rest on
 
 ## Where things are
@@ -38,6 +39,8 @@ crates/
     src/popup/                one file per page
     src/controls/, field/, words/    controls, text field, everything the app says
     src/mac/                  what only macOS has
+  clippond-android/         what Kotlin sees of the engine, through UniFFI
+android/                    the Android app. Read android/AGENTS.md before you change it
 scripts/                    bundle, end-to-end tests, and the full test run
 ```
 
@@ -81,7 +84,7 @@ Before a commit: `cargo fmt --all`, clippy without warnings, and the tests of wh
 - **A bug gets a test that fails without its fix.** Don't loosen a test or a limit to make it pass.
 - **What goes over the wire, into files, or through the socket and options** has names other versions rely on. Don't rename those.
 
-Commits are small and build by themselves: `core: split pairing into the offer, the link and the exchange`. Areas are `core`, `clipboard`, `cli`, `desktop`, `scripts` and `docs`.
+Commits are small and build by themselves: `core: split pairing into the offer, the link and the exchange`. Areas are `core`, `clipboard`, `cli`, `desktop`, `android`, `scripts` and `docs`.
 
 ## Where the structure comes from
 
@@ -91,5 +94,8 @@ Ideas only. No code was copied. Keep it that way: learn from other projects and 
 - [quinn-proto](https://github.com/quinn-rs/quinn): sending, receiving and state apart, and tests by topic with their helpers beside them
 - [zbus](https://github.com/z-galaxy/zbus): both sides of an exchange next to each other, as in `pairing/`, `control/` and `macos/`
 - [GPUI](https://github.com/zed-industries/gpui) and [gpui-component](https://github.com/longbridge/gpui-kit), both Apache-2.0: state apart from drawing, and a folder per component
+- [clipsync-lab](https://github.com/harshp2008/clipsync-lab), Apache-2.0: the idea behind the Android tile, which opens an activity that can't be seen and reads the clipboard once that has the focus
+
+`android/AGENTS.md` has more of them for the Android app.
 
 The Zed editor is GPL and Cap's app is AGPL. Read them for ideas if you like, but never copy from them.

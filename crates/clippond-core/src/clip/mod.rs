@@ -124,6 +124,10 @@ pub struct SyncState {
     /// From before we started.
     known: Option<Known>,
     breaker: RewriteBreaker,
+    /// The system doesn't tell us of every copy, so what we hold may be gone.
+    pub unwatched: bool,
+    /// The clip we want from another device, however old it is.
+    asked_for: Option<Rank>,
 }
 
 impl SyncState {
@@ -145,6 +149,8 @@ impl SyncState {
             last_write: None,
             known: None,
             breaker: RewriteBreaker::default(),
+            unwatched: false,
+            asked_for: None,
         }
     }
 

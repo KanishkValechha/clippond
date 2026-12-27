@@ -10,6 +10,7 @@
 | `clippond-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
 | `clippond` | Command line, headless daemon, and the fault-injecting proxy for tests |
 | `clippond-desktop` | The macOS app: icon, popup and pairing screen |
+| `clippond-android` | What the Android app in `android/` sees of the engine |
 
 ## Core modules
 
@@ -83,7 +84,7 @@ impl Engine {                               // cheap to clone
 - Sending writes straight to the socket from the thread that has the clip. The connection's own task only finishes what did not fit.
 - The preview of a clip is made of the first 4 KB of its text, up to 200 characters. It is one line, without control characters or marks that turn the direction of writing, so a clip can't pass for something else in a window. The clip itself is never changed.
 - `View` is recomputed whole and sent through a `watch` channel only when it differs. Numbers that change with every heartbeat would make it differ all day. So `rtt_us` moves only when it changes by half (and by 2 ms), and `last_contact_ms` stands still while a device is connected.
-- **Not running.** A task looks at the boot clock every second. If more than 5 s are missing, the computer slept or the process was stopped. What waits in the connections is as old as that, so all of them are dropped unread and made again. Many threads go on at the same moment, and whoever reads a message may be ahead of that task. So everybody looks at the clock, under one lock that counts the stops. A connection remembers the count from when it began, before its handshake, and reads nothing more once that has changed. Waking up counts as well.
+- **Not running.** A task looks at the boot clock every second. If more than 5 s are missing, the computer slept or the process was stopped. What waits in the connections is as old as that, so all of them are dropped unread and made again, except while a phone sleeps with its screen. Many threads go on at the same moment, and whoever reads a message may be ahead of that task. So everybody looks at the clock, under one lock that counts the stops. A connection remembers the count from when it began, before its handshake, and reads nothing more once that has changed. Waking up counts as well.
 
 ## Connections
 
@@ -149,11 +150,11 @@ What a device holds is one register, and the later stamp wins. That is the whole
 - **What remains of that.** If its own device has gone, a clip can be up to 5 s behind for each device it was handed on by. So with clocks that differ by seconds, and devices that meet only in pairs, an older copy can win against one made that much later. Closing the gap would need the clock of every device on the way to travel with the clip.
 - **`Hello`, `Ping` and `Pong` say what the sender holds**: ID, stamp, age, and whether it is private. They also say whether the sender is paused, or still looking at its clipboard, as a greeting can be out of date by the time it arrives. Whoever holds something later sends it. This is the whole of catching up, and it also mends whatever else went wrong within one heartbeat.
 - **A clip from a third device is passed on** only if somebody still lacks it after 2 s. Otherwise its own device sees to it.
-- **The same ID with a later stamp** raises ours, and nothing is written. The same content under a new ID, because somebody copied it again, gives the current clip that new ID and stamp, and nothing is written either.
-- **`Ack{Applied}`** means that the clip is on the clipboard at this moment, never that it once was. Every `Ack` names the stamp it answers, so what was said about an earlier stamp settles nothing for a later one. It is the stamp as it was sent, even if the receiver took the clip for an earlier one (see "Made-up times"), because the sender knows no other.
+- **The same ID with a later stamp** raises ours, and nothing is written. The same content under a new ID, because somebody copied it again, gives the current clip that new ID and stamp, and nothing is written either. Where the system doesn't tell us of every copy, it is written, as the clipboard may show something else by now.
+- **`Ack{Applied}`** means that the clip is on the clipboard at this moment, never that it once was. Every `Ack` names the stamp it answers, so what was said about an earlier stamp settles nothing for a later one. It is the stamp as it was sent, even if the receiver took the clip for an earlier one (see "Made-up times"), because the sender knows no other. A phone can only say that it once was, as it doesn't hear of what is copied on it.
 - A clip that could not be written is not held. The clipboard still shows the one before, so that is what the device goes on holding. If it said it held nothing, others would give it something older. The sender is told, and offers the clip again when they next greet each other. The same goes for a clip that was received and never confirmed, because the refusal can be lost with the connection.
 - A clip refused because something newer is there is offered again only once the device names what it holds, or greets. While the newer one is still being written the device names nothing, and offering again then would go round and round until it is there.
-- A clip over five minutes old is never sent by itself. The device entry shows `has_older_clip` instead. `GetLastClip` sends an empty `Want`, and the other side then treats its clip as copied again just now.
+- A clip over five minutes old is never sent by itself. The device entry shows `has_older_clip` instead. `GetLastClip` sends an empty `Want`, and the other side then treats its clip as copied again just now. A phone sleeps with its screen (`sleep_limit: None`), often for hours. So in the first five seconds after it wakes it asks by itself for a clip that was copied while it slept, as nobody can have copied anything on it since. That `Want` names the clip, which then comes with its old stamp and replaces nothing on any other device.
 - What is on its way to a device is always the current clip. It is dropped when something else is copied, when the last connection goes, on a pause and on removal. The next greeting decides afresh. Ages are worked out as a message is sent.
 - Copying is not echoed. Content that comes back within a second of our writing it, with the same or fewer formats, is some program's doing.
 - Three rewrites of our clips by a program within 10 s, and copies stay here until the user does something, or nothing was rewritten for a minute.
@@ -221,7 +222,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 
 ### Discovery
 
-Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` will do it instead.
+Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for each device and remembers 64 unknown devices, dropping the oldest. A paired one is never pushed out. All of it is forgotten after ten minutes, so whoever feeds it has to repeat what is still true at least every five. `discovery/` does that with mDNS. On Android the system's `NsdManager` finds computers instead. It looks for half a minute when one may have moved, which is when the answer is needed, and the phone doesn't announce itself.
 
 - **Our own code, on `simple-dns`, which only reads and writes packets.** `mdns-sd` joins the multicast group on every interface before it can be told not to, its cache has no limit, and it wakes every 5 s.
 - **What is said.** The service is `_clippond._tcp.local.`, and both the instance and the host name are the random `discovery_id`. `v=1` is the protocol version. Name and platform (`n`, `p`) are there only while the pairing window is open. The address is the IPv4 one of the interface it is sent on, or those of `--advertise` in the same subnet, with one port. Paired devices tell each other the rest when they connect.
@@ -338,6 +339,16 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
 **How fast the popup opens** depends on the display, as most of the time is spent waiting for its next refreshes. The app itself needs about 3 ms. `--measure` prints the refresh rate beside the times. A time without it says nothing.
+
+## The Android app
+
+Kotlin shows the screens and speaks to Android, and the engine is the same one. `clippond-android` makes it available to Kotlin through UniFFI. Where things are is in `android/AGENTS.md`; this is why.
+
+**Staying connected.** A foreground service keeps the process alive. With the screen off the engine sleeps: it says goodbye, and the others show the phone as asleep. A phone can't paste while it is locked, and an open connection would wake its radio every few seconds. Waking takes one reconnect.
+
+**The clipboard.** Android lets an app read it only while its window has the focus, but lets it write at any time. So a copy on another device arrives by itself, and a copy on the phone needs a tap. Android also says nothing when somebody copies on the phone, or when it clears the clipboard after an hour. So `Clipboard::sees_copies` is false there, and a clip is written even if the last one had the same content. A copy on the phone that nobody has sent can be replaced by one from another device, because no device knows of it.
+
+**One tap.** The tile, the share sheet and the text menu each open an activity that can't be seen. It gets the focus, reads, says what became of the clip, and is gone.
 
 ## Testing whole processes
 

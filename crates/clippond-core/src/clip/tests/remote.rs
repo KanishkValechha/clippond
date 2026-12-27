@@ -289,3 +289,31 @@ fn damaged_content_is_refused() {
     assert!(c.meta.assemble(Bytes::from_static(b"hellp")).is_none());
     assert!(c.meta.assemble(Bytes::from_static(b"hell")).is_none());
 }
+
+/// The user may have copied something since, and Android tells us nothing.
+#[test]
+fn an_unwatched_clipboard_is_always_written() {
+    let (mut a, mut b) = (fresh(1), fresh(2));
+    b.unwatched = true;
+    let first = copy(&mut a, "same", 100);
+    give(&mut b, &first, 100);
+    assert_eq!(b.offer(&first.meta, 150, 0), Verdict::Have);
+    let again = copy(&mut a, "same", 200);
+    assert_eq!(b.offer(&again.meta, 200, 0), Verdict::Take);
+}
+
+#[test]
+fn only_the_old_clip_that_was_asked_for_is_taken() {
+    let (mut a, mut b) = (fresh(1), fresh(2));
+    let (one, two) = (copy(&mut a, "one", 100), copy(&mut a, "two", 200));
+    let (now, age) = (STALE_MS + 1000, STALE_MS + 1);
+    assert!(b.ask_for(one.meta.rank(), false));
+    assert!(!b.ask_for(one.meta.rank(), false));
+    assert!(b.ask_for(one.meta.rank(), true));
+    assert_eq!(b.offer(&two.meta, now, age), Verdict::No(Refusal::Stale));
+    assert_eq!(b.offer(&one.meta, now, age), Verdict::Take);
+    // Another device holds the later one, and that is what we want.
+    assert!(b.ask_for(two.meta.rank(), false));
+    assert!(!b.ask_for(one.meta.rank(), true));
+    assert_eq!(b.offer(&two.meta, now, age), Verdict::Take);
+}
