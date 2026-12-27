@@ -46,9 +46,9 @@ private fun ClipData.words(): Copied? {
     }
 }
 
-private fun ClipData.items() = List(itemCount, ::getItemAt)
+fun ClipData.items() = List(itemCount, ::getItemAt)
 
-private fun ClipData.marker() = description.extras?.getString(PhoneClipboard.EXTRA_ID)
+fun ClipData.marker() = description.extras?.getString(PhoneClipboard.EXTRA_ID)
 
 private fun ClipData.isImage(context: Context, uri: Uri) =
     description.hasMimeType("image/*") || context.contentResolver.getType(uri)?.startsWith("image/") == true

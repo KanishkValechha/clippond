@@ -39,6 +39,8 @@ pub struct View {
 
 #[derive(Clone, PartialEq, uniffi::Record)]
 pub struct LastClip {
+    /// The marker of the clip, if it was written to the clipboard here.
+    pub id: ClipId,
     pub kind: ClipKind,
     pub width: Option<u32>,
     pub height: Option<u32>,
@@ -66,6 +68,7 @@ impl From<&api::View> for View {
 impl From<&api::LastClip> for LastClip {
     fn from(c: &api::LastClip) -> Self {
         Self {
+            id: c.id,
             kind: c.kind,
             width: c.dimensions.map(|d| d.0),
             height: c.dimensions.map(|d| d.1),

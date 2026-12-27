@@ -1,0 +1,45 @@
+# Palabras españolas que faltan en los corpus o son demasiado raras. La forma está en shared.txt.
+
+[400]
+ok vale hola gracias sí no
+
+[1500]
+jaja jajaja mamá papá móvil celular app mensaje mensajes foto fotos vídeo video finde cumple genial guay
+
+[4000]
+jajajaja jeje jejeje hey uy ay uf buf ups ostras anda venga oye mola guapa guapo cariño cielo amor abuela abuelo tío tía
+wifi portátil ordenador computadora tablet cargador batería auriculares captura capturas pantalla selfie selfies emoji
+emojis enlace enlaces correo correos email link contraseña usuario podcast playlist chat audio audios llamada llamadas
+internet web blog aplicación aplicaciones cumpleaños cena quedada dentista médico supermercado metro autobús bus tren
+
+[10000]
+xq tqm tkm pq bn tb tmb xfa porfa porfi finde peli pelis cole uni insti profe compi compis colega colegas tronco tronca
+chaval chavala wey güey órale ándale chido padre chévere bacán parce pana che quilombo laburo plata
+descargar descargado descarga subir subido publicar publicado compartir compartido borrar borrado copiar copiado pegar
+pegado portapapeles teclado corrector suscribirse suscriptor suscriptores seguidor seguidores conectar conectado
+desconectar desconectado iniciar sesión actualizar actualización notificaciones notificación redes hashtag influencer
+story stories historias meme memes gif streaming teletrabajo videollamada videollamadas reunión reuniones agenda
+calendario confinamiento cuarentena vacuna vacunas vacunado vacunada mascarilla mascarillas Covid COVID coronavirus test
+patinete bicicleta bici coche carro gasolina aparcamiento parking AVE Renfe retraso billete billetes maleta vuelo vuelos
+alquiler piso casero factura facturas transferencia Bizum tarjeta nómina contrato entrevista currículum prácticas beca
+examen exámenes deberes matrícula asignatura selectividad máster grado cafetería tapas tortilla croquetas jamón paella
+gazpacho empanada empanadas tacos burritos guacamole aguacate hamburguesa hamburguesas pizza sushi vegano vegana
+vegetariano vegetariana lavadora lavavajillas nevera frigorífico microondas basura limpieza
+
+[25000]
+José María Carmen Lucía Paula Marta Sara Carla Noa Valeria Daniela Alba Irene Ana Isabel Pilar Dolores Teresa Rosa Cristina
+Mónica Silvia Patricia Raquel Beatriz Rocío Natalia Andrea Elena Alicia Ángela Inés Lourdes Mercedes Montserrat Nuria
+Yolanda Verónica Gloria Susana Javier Pablo Álvaro Diego Adrián Sergio Carlos Miguel Ángel Antonio Manuel Francisco Juan
+Luis Jesús Alejandro Fernando Jorge Alberto Rafael Pedro Raúl Rubén Iván Óscar Enrique Ramón Vicente Andrés Joaquín
+Santiago Eduardo Ricardo Roberto Gonzalo Ignacio Nacho Paco Pepe Lola Guillermo Emilio Julio César Agustín Tomás
+García Rodríguez González Fernández López Martínez Sánchez Pérez Gómez Jiménez Ruiz Hernández Díaz Moreno Muñoz Álvarez
+Romero Alonso Gutiérrez Navarro Torres Domínguez Vázquez Ramos Gil Ramírez Serrano Blanco Molina Morales Suárez Ortega
+Delgado Castro Ortiz Rubio Marín Sanz Núñez Iglesias Medina Garrido Cortés
+Sevilla Valencia Zaragoza Málaga Murcia Palma Bilbao Alicante Córdoba Valladolid Vigo Gijón Granada Oviedo Pamplona
+Salamanca Santander Burgos Cádiz Toledo Ibiza Mallorca Tenerife Galicia Cataluña Andalucía México Argentina Colombia
+Perú Chile Venezuela Ecuador Bolivia Uruguay Paraguay Cuba Guadalajara Monterrey Bogotá Medellín Lima Caracas Quito
+
+[drop]
+the of and is in to you that for it this tambien asi aqui ahi dia dias
+Twiter blogeros blogero blogoesfera haci osea enserio porfavor conciente concientes desicion desiciones exelente
+hacelo ayudame nesecito nesecita haver estubo estubiera tubiera travez atravez quizas

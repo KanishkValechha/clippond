@@ -11,29 +11,50 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
+import app.clippond.keyboard.settings.asksForKeyboardSettings
 import app.clippond.sync.SyncService
 import app.clippond.sync.SyncState
 import app.clippond.ui.ClippondTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** The last pairing link that another app opened. It is secret, so it is never saved. */
-class OpenedLink : ViewModel() {
+/** What this was opened for. */
+class Opened : ViewModel() {
+    /** The last pairing link that another app opened. It is secret, so it is never saved. */
     var link by mutableStateOf<String?>(null)
 
     /** The user has yet to see it. */
     var isNew by mutableStateOf(false)
+
+    /** The keyboard asked for its settings, and they have yet to be shown. */
+    var keyboardSettings by mutableStateOf<Intent?>(null)
+
+    fun take(intent: Intent) {
+        // From the list of recent apps, it was opened before.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        // Of two that come before anything shows, the later one counts.
+        if (intent.asksForKeyboardSettings()) {
+            keyboardSettings = intent
+            isNew = false
+        }
+        if (intent.action == Intent.ACTION_VIEW) {
+            link = intent.dataString
+            isNew = true
+            keyboardSettings = null
+        }
+    }
 }
 
 class MainActivity : ComponentActivity() {
-    private val opened: OpenedLink by viewModels()
+    private val opened: Opened by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Or the user may not see what they agree to.
         window.setHideOverlayWindows(true)
-        if (savedInstanceState == null) take(intent)
+        // After a turn of the phone or a new start of the app, that is what it was opened for long ago.
+        if (savedInstanceState == null) opened.take(intent)
         setContent {
             ClippondTheme { ClippondUi(app, opened) }
         }
@@ -41,7 +62,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        take(intent)
+        opened.take(intent)
     }
 
     override fun onStart() {
@@ -51,15 +72,6 @@ class MainActivity : ComponentActivity() {
             val state = app.engine.state.first { it is SyncState.Running }
             if (state.hasDevices) SyncService.start(this@MainActivity)
             app.engine.tell { probe() }
-        }
-    }
-
-    private fun take(intent: Intent) {
-        // From the list of recent apps, it is a link that was opened before.
-        val old = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (intent.action == Intent.ACTION_VIEW && !old) {
-            opened.link = intent.dataString
-            opened.isNew = true
         }
     }
 }

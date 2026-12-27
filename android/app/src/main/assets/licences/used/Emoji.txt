@@ -1,0 +1,6 @@
+The list of emoji comes from Unicode 18.0, and their names and keywords from version 49 of Unicode’s CLDR. We took only the parts that the keyboard needs, left out some keywords and wrote the rest in another form.
+
+Copyright © 1991-2026 Unicode, Inc. Unicode License 3.0.
+CLDR: Copyright © 2001-2026 Unicode, Inc. Unicode License 3.0.
+
+The pictures are those of your phone.

@@ -1,0 +1,1928 @@
+hudtype 1–2
+hudtype 3
+hudtype 4
+hudtype 5
+hudtype 6
+glisefjes|smilefjes|latter|smiler|tenner|fint|fjes|flir|glad
+glisende fjes med vidåpne øyne|smilefjes|latter|åpen|munn
+glisende fjes med smilende øyne|smilefjes|morsomt|latter|tenner|åpen|flir|lol|øye
+glisefjes med smilende øyne|smilefjes|latter|fjes|lol
+smil med sammenknepne øyne|åpen munn|lykkelig|fornøyd|morsomt|latter|smiler|artig|fjes|flir|glad|haha|gøy|ler|lol
+glisende fjes som svetter|kaldsvette|åpen|munn
+ruller rundt på gulvet i latter|lykkelig|morsomt|roflmao|flirer|gøyalt|artig|fjes|hæhæ|haha|hoho|ler|lol
+gledestårer|morsomt|latter|flire|tårer|fjes|haha|hoho|gøy|lol|le
+smiler litt|fjes
+fjes som er opp-ned
+fjes som smelter|forsvinner|sarkastisk|sarkasme|flau|haha|lol
+krakelert fjes|forvandling|anspent|avsløre|maskere|smuldre|robust|knuse
+blunkende ansikt|hjerteknuser|blunker|flørte|glimt|erte|fjes|sexy
+smil med smilende øyne|rødme|fjes
+smil med glorie|uskyldig|engel|fjes
+smilefjes med hjerter|kjærlighet|forelsket|romantikk|elsker
+smilefjes med hjerteøyne|kjærlighet|fjes|øyne
+stjerner i øynene|gliser|fjes|smil
+slengkyss|elsker deg|hjerte|fjes|kyss
+kyssefjes|elsker deg|slengkyss|fjes
+smilefjes|omriss|fjes
+kyss med lukkede øyne|elsker deg|trutmunn|fjes
+kyss med smilende øyne|slengkyss|fjes
+smilefjes med tåre|gledestårer|takknemlig|lettet|smiler|stolt|rørt
+nam-nam|deilig mat|sulten|fjes|mmm
+rekker tunge|tungen ut|fjes
+blunker og rekker tunge|erte|fjes|spøk
+gal|stort øye|lite|sinnssyk|fjes
+æsj|lukkende øyne|rekke tunge|fælt|fjes
+pengegal|penger|fjes|munn
+fjes som gir klem
+hånden over munnen|flire|oops|ops|ups|oi
+fjes med åpne øyne og hånd over munnen|forskrekkelse|overraskelse|stille|gispe|sjokk|flau|redd|omg
+fjes som titter frem bak hendene|fascinert|smugkikke|sjenert|gjemme|skjule|stirre|kikke|flau|øyne|redd
+hysj|vær stille|stillhet
+tenkefjes|tankefull|tenker|fjes
+fjes som viser honnør|militærhilsen|lykke til|yes ma am|skal bli|respekt|sir|salutt|ja
+fjes med glidelåsmunn|munn
+hevet øyenbryn|øyebryn|overrasket|skeptisk|uenig|tvil|hva|hm
+nøytral|ingen kommentar|fjes|stum
+uttrykksløs|ingen kommentar|nøytral|fjes|stum
+uten munn|ingen|fjes
+fjes med stiplet omriss|forsvinner|gjemme seg|deprimert|introvert|samme det|smilefjes|usynlig|skjult|meh
+fjes i skyer|uoppmerksom|fraværende|distré
+lurt smil|selvtilfreds|fjes
+misfornøyd|fjes|sur
+himler med øynene|oppgitt|utrolig|ruller|å nei|fjes
+grimase|fjes
+puster ut|plystre|utslitt|gisper|hviske|lettet|sliten|utpust|fjes|sukk
+lyver|pinocchio|fjes|løgn
+skjelvende fjes|overraskelse|jordskjelv|vibrere|ansikt|panikk|sprøtt|riste|sjokk|omg|wow|ør
+ristende hode|nei
+nikkende hode|nikker|ja
+lettet|fjes
+tankefull|alvorlig|lei seg|fjes
+søvnig|fjes
+sikler|fjes
+sover|god natt|godnatt|gjesp|snork|trett|trøtt|fjes|søvn
+fjes med poser under øynene|kjedelig|utslitt|sliten|søvnig|trøtt
+fjes med munnbind|bakterier|forkjølet|tannlege|medisin|sykehus|doktor|sykdom|virus|lege
+fjes med termometer|syk
+bandasjert hode|skadet|såret|vondt|au
+kvalm|oppkast|fjes|spy
+kaster opp|oppkast|kvalm|fjes|spy
+nyser|forkjølelse|influensa|prosit|feber|fjes|syk
+varmt fjes|heteslag|svetter|feber|rød
+kaldt fjes|istapper|fryser|frost|blå
+svimmelt fjes|bølgete munn|ujevne øyne|brisen|full
+ør|svimmel|fjes
+fjes med spiraløyne|hypnotisert|forvirret|problem|svimmel|øyne|uææ
+eksploderende hode|forbløffet|overrasket|sjokkert
+fjes med cowboyhatt|cowgirl|hatt
+partyfjes|fødselsdag|gratulerer|bursdag|feiring|fløyte|hurra|jippi|fest|glad|hatt
+fjes med forkledning|inkognito|øyenbryn|briller|maske|bart|nese
+smilefjes med solbriller|fjes|lyst|kul
+nerdefjes|intelligent|begavet|briller|ekspert|fornøyd|smart|fjes|lur
+fjes med monokkel|formell|fancy|stiv|rik
+forvirret|forvirrende|omtåket|usikker|trist|fjes|ikke|lei|vet|hm
+fjes med diagonal munn|forvirret|frustrert|skeptisk|skuffet|uansett|usikker|skrått|næsj|tvil|meh|tja
+bekymret|sommerfugler|overrasket|engstelig|stresset|nerver|nervøs|trist|fjes
+litt surt fjes|trist
+surt fjes|trist
+forbauset|forbløffet|overrasket|uvirkelig|sjokkert|utrolig|åpen|fjes|jøss|munn|oi
+overrasket|lamslått|sjokkert|målløs|fjes|stum
+sjokkert|overrasket|fjes|stum
+rødmer|fjes
+fordreid fjes|overrasket|oppblåst|sjokkert|panikk|sårbar|angst
+bedende fjes|valpeøyne|trygler|nåde
+fjes som holder tilbake tårene|takknemlig|beundring|følelser|glede|gråte|stolt|tårer|trist|rørt|ååå
+oppgitt|overrasket|fjes
+pine|smerte|lider|fjes
+redd|skremt|frykt|fjes
+engstelig og svetter|kaldsvette|nervøs|frykt|åpen|fjes|munn|redd|syk
+puh!|skuffet|lettet|fjes
+gråter|tårer|trist|fjes
+strigråter|tårer|fjes|gråt
+livredd|skremt|frykt|munch|skrik|fjes|redd
+fortvilet|skuffet|fjes|sint
+bommert|utholdende|skuffet|fjes
+skuffet|skuffelse|fjes
+kaldsvetter|ansikt
+sliten|trøtt|fjes
+trøtt fjes|overtrøtt|sliten|søvnig
+gjespende fjes|kjedelig|sliten|søvnig|trøtt|sove
+triumferende|jeg vant|fjes
+rasende|raseri|sinna|fjes|rødt|sint|sur
+sint|raseri|sinna|fjes|sur
+fjes med symboler over munnen|rasende|banner|sensur
+smilende djevel|fjes|horn
+sint djevel|fjes
+hodeskalle|dødninghode|fjes
+dødningehode|hodeskalle|monster|bein|fjes
+bæsj|bæsjeklatt|hundebæsj|kuruke
+klovnefjes|fjes
+japansk troll|ogre|eventyr
+tengu|japansk troll|eventyr|ansikt
+spøkelse|skapning|eventyr|fjes
+romvesen|utenomjordisk|sci fi|fjes|ufo
+rommonster|utenomjordisk|sci fi|fjes|ufo
+robot|monster|fjes
+smilende katt med åpen munn|fjes
+flirende katt med smilende øyne|fjes
+katt med gledestårer|tårer|fjes
+smilende katt med hjerteøyne|kjærlighet|forelsket|hjerter|fjes|øyne
+katt med ironisk smil|fjes
+kyssende katt|lukkede øyne|fjes
+sliten katt|slitent kattefjes|overrasket|jøsses|fjes
+gråtende katt|trist|fjes|tåre
+surmulende katt|fjes|sint
+ser ingenting ondt|ikke|forbudt|fjes|ape
+hører ingenting ondt|ikke|forbudt|fjes|ape
+sier ingenting ondt|holder munn|ikke|forbudt|fjes|ape
+kjærlighesbrev|romantikk|hjerte|brev
+hjerte med pil|kjærlighet|følelser
+hjerte med bånd|valentine|følelser
+skinnende hjerte|kjærlighet|følelser
+voksende hjerte|kjærlighet|følelser|nervøs|spent
+bankende hjerte|hjertebank|kjærlighet|pulserende|følelser
+snurrende hjerter|kjærlighet|følelser|søtt
+to hjerter|kjærlighet|følelser|elskere
+hjertedekorasjon
+utropstegn med hjerte|tegnsetting
+knust hjerte|følelser|brudd
+hjerte i brann|hellig|kjærlighet|lidenskap|ild
+lindret hjerte|forbedring|komme seg|lindring|sterkere|bedre|bra
+rødt hjerte
+rosa hjerte|kjærlighet|spesiell|følelse|elsker|liker|søtt
+oransje hjerte|følelser
+gult hjerte|følelser
+grønt hjerte|følelser|grønn
+blått hjerte|følelser
+lyseblått hjerte|kjærlighet|himmelblå|blågrønt|spesiell|følelse|liker|cyan|søtt
+lilla hjerte|følelser
+brunt hjerte
+svart hjerte|ond
+grått hjerte|kjærlighet|spesiell|følelse|skifer|sølv
+hvitt hjerte
+kyssemerke|romantikk|lepper
+hundre poeng|full pott|100
+sinne|sinnesymbol|tegneserie|følelse|sint
+slåsskampsky|diskusjon|slagsmål|slåssing|uenighet|bryting|krangel|bråk
+krasj|tegneserie|kollisjon|følelse|smell
+svimmel|se stjerner|tegneserie
+svettedråper|tegneserie|sprutende|dråper
+stikker av|tegneserie|forsvinne|løpe
+hull i bakken
+snakkeboble|dialogboble|tegneserie|ballong|boble
+øye i snakkeboble
+snakkeboble mot venstre|dialog|tale
+sint snakkeboble mot høyre|ballong|boble|sur
+tankeboble|tegneserie|boble
+zzz|tegneserie|god natt|følelse|snorker|soving|søvnig|sover|trett|trøtt
+vinkende hånd|farvel|senere|hallo|hilse|hand|sees|hei|ses
+løftet håndbak
+flat hånd med spredte fingre|finger
+hevet hånd|flat|håndflate
+Vulcan-hilsen|finger|spock|hånd
+hånd mot høyre|høyrevendt|håndhilse|håndtrykk|rekke ut
+hånd mot venstre|venstrevendt|håndhilse|håndtrykk|rekke ut
+håndflaten ned|avfeie|plukke|slippe|slapp|hand|husj|opp
+håndflaten opp|invitere|fortell|tilbud|holde|kalle|løfte|tilby|vinke|kom|på
+håndflate hevet mot venstre|high five|holdt|nekte|stopp|skyv|vent
+håndflate hevet mot høyre|high five|holdt|nekte|stopp|skyv|vent
+OK-hånd|glimrende|perfekt|ålreit|supert|greit|klart|hand|kult|okay|bra
+hånd med fingertuppene sammen|fingertupper|sarkastisk|spørsmål|fingre|penger|betal|hand
+hånd som klyper|knipe|smått|hand|lite
+seierstegn|peace tegn|hånd
+kryssede fingre|finger|flaks|lykke|hand|hånd|hell|tvi
+hånd med pekefinger og tommel krysset|kostbar|kroner|penger|knips|dyrt|hand
+glad i deg-tegn|tegnspråk|hånd|ily
+rock’n’roll|to fingre|finger|rocker|metal|hånd|horn|kult|bra
+ring meg-hånd|ringe
+peker mot venstre – bakhånd|pekende finger|hånd
+peker mot høyre – bakhånd|pekende finger|opp|hånd
+peker opp – bakhånd|pekende finger|hånd
+langfinger|vise fingeren|kropp|hånd
+peker ned – bakhånd|pekende finger|hånd
+peker opp|pekefinger|finger|kropp|hånd
+pekefinger peker på leseren|finger|stikk|hand|hånd|deg|der|du
+tommel opp|flott|greit|klart|fint|okay|okei|topp|bra|ja
+tommel ned|hånd|tegn
+tommelfinger til venstre|nøytral|denne|dette|grep|peke
+tommelfinger til høyre|nøytral|denne|dette|grep|peke
+hevet knyttneve|knyttet neve|hånd
+knyttneve|knyttet neve|kompis|stein|enig|hand|hånd
+knyttneve mot venstre|venstrevendt|hånd|neve
+knyttneve mot høyre|høyrevendt|hånd|neve
+klappende hender|klapping|hånd
+hevede hender|begge|feiring|feirer|hånd
+hjertehender|elsker deg|kjærlighet|hender|3
+åpne hender|åpen hand|hånd|klem
+håndflatene sammen|bønn|ber
+håndhilse|håndtrykk|avtale|møte
+foldede hender|bevegelse|bønn|hånd|ber
+skrivende hånd|kropp
+neglelakk|kosmetikk|manikyr
+selfie|telefon|kamera
+biceps|muskelfleksing|tegneserie|fleks|sterk
+mekanisk arm|tilgjengelighet|protese
+mekanisk bein|tilgjengelighet|protese
+bein|sparke|lem
+fot|sparke|tråkke
+øre|kropp
+øre med høreapparat|tilgjengelighet|hørselshemmet|svak
+nese|kropp|fjes
+hjerne|intelligent|smart
+hjertemuskel|kar|hjerteslag|kardiologi|blodpumpe|anatomi|muskel|organ|puls
+lunger|respirasjon|åndedrett|innpust|utpust|organ|puste
+tann|tannlege
+knokkel|hundebein|skjelett|bein
+øyne|fjes|øye
+øye|kropp
+tunge|kropp|fjes
+munn|lepper|kropp|fjes
+bite seg i leppen|leppestift|engstelig|bekymret|utilpass|flørte|lepper|nervøs|kyss|munn|redd|sexy
+baby|menneske|ung
+barn|kjønnsnøytral|menneske|ung
+gutt|menneske|ung
+jente|stjernebilde|stjernetegn|jomfruen|menneske|ung
+voksen|kjønnsnøytral|menneske|person
+Person: blond|lyshåret|menneske|ansikt|fjes|hår
+mann|menneske|voksen
+person: skjegg|mann
+mann: skjegg
+kvinne: skjegg
+mann: rødt hår|menneske|voksen
+mann: kruset hår|menneske|voksen
+mann: grått hår|menneske|voksen
+mann: skallet|menneske|voksen
+kvinne|menneske|voksen
+kvinne: rødt hår|menneske|voksen
+voksen: rødt hår|kjønnsnøytral|menneske|person
+kvinne: kruset hår|menneske|voksen
+voksen: kruset hår|kjønnsnøytral|menneske|person
+kvinne: grått hår|menneske|voksen
+voksen: grått hår|kjønnsnøytral|menneske|person
+kvinne: skallet|menneske|voksen
+voksen: skallet|kjønnsnøytral|menneske|person
+kvinne: blond|blondine|lyshåret|hår
+mann: blond|lyshåret|hår
+eldre voksen|menneske|gammel|senior
+eldre mann|mister håret|bestefar|morfar|gubbe|klok|fyr
+eldre kvinne|bestemor|kjerring|gammel|mormor|dame|klok
+rynker brynene|pannen|ikke fornøyd|misfornøyd|frustrert|irritert|skuffet|mimikk|person|sur
+mann som rynker brynene|pannen|skeptisk|mimikk
+kvinne som rynker brynene|pannen|skeptisk|mimikk
+furter|surmuling|furting|grimase|opprørt|skuffet|mimikk|person
+mann som furter|surmuling|furting|mimikk
+kvinne som furter|surmuling|furting|mimikk
+gestikulerer NEI|ikke lov|uaktuelt|forbudt|mimikk|person|hånd
+mann som gestikulerer NEI|forbudt|avbryt|stopp
+kvinne som gestikulerer NEI|forbudt|avbryt|stopp
+gestikulerer OK|person|greit|hånd
+mann som gestikulerer OK|greit
+kvinne som gestikulerer OK|greit
+hjelpende person|informasjon|sarkastisk|menneske|sarkasme|seriøst|sladder|hånd
+hjelpende mann|informasjon
+hjelpende kvinne|informasjon
+rekker opp hånden|spørsmål|person|svaret|hand|her|jeg|meg|vet
+mann som rekker opp hånden
+kvinne som rekker opp hånden
+døv person|tilgjengelighet|høre|øre
+døv mann
+døv kvinne
+bukker|meditasjon|beklager|meditere|unnskyld|angrer|person|sorry|tilgi|synd
+bukkende mann|beklagelse|unnskyld
+bukkende kvinne|beklagelse|unnskyld
+slår hånden mot pannen|ikke igjen|irritasjon|facepalm|oppgitt|ansikt|person|vantro|å nei|sjokk|fjes|omg
+mann som slår hånden mot pannen|ikke igjen|irritasjon|facepalm|oppgitt|ansikt|person|vantro|å nei|sjokk|fjes|omg
+kvinne som slår hånden mot pannen|ikke igjen|irritasjon|facepalm|oppgitt|ansikt|person|vantro|å nei|sjokk|fjes|omg
+trekker på skuldrene|skuldertrekning|likegyldighet|vet ikke|kanskje|person|hand|hånd|tvil|idk
+mann som trekker på skuldrene|skuldertrekning|likegyldighet|vet ikke|kanskje|person|hand|hånd|tvil
+kvinne som trekker på skuldrene|skuldertrekning|likegyldighet|vet ikke|kanskje|person|hand|hånd|tvil
+helsearbeider|helsevesen|sykepleier|terapeut|doktor|lege
+mannlig helsearbeider|helsevesen|sykepleier|terapeut|doktor|lege
+kvinnelig helsearbeider|helsevesen|sykepleier|terapeut|doktor|lege
+student|universitet|skole
+mannlig student|universitet|skole
+kvinnelig student|universitet|skole
+lærer|undervisning|skole
+mannlig lærer|undervisning|skole
+kvinnelig lærer|undervisning|skole
+dommer|juss
+mannlig dommer|rettssak|juss
+kvinnelig dommer|rettssak|juss
+gårdbruker|jordbruk|bonde
+mannlig gårdbruker|jordbruk|bonde|dyrke
+kvinnelig gårdbruker|jordbruk|bonde|dyrke
+kokk|restaurant|matlaging
+mannlig kokk|restaurant|matlaging
+kvinnelig kokk|restaurant|matlaging
+mekaniker|elektriker|handverker|håndverker|rørlegger
+mannlig mekaniker|elektriker|handverker|håndverker|rørlegger|maskin|motor|bil
+kvinnelig mekaniker|elektriker|handverker|håndverker|rørlegger|maskin|motor|bil
+industriarbeider|produksjon|arbeider|fabrikk
+mannlig industriarbeider|produksjon|arbeider|fabrikk|sveiser|verft
+kvinnelig industriarbeider|produksjon|arbeider|fabrikk|sveiser|verft
+kontorarbeider|næringsliv|leder
+mannlig kontorarbeider|næringsliv|leder
+kvinnelig kontorarbeider|næringsliv|leder
+forsker|laboratorium|forskning|vitenskap|biologi|medisin|kjemi
+mannlig forsker|laboratorium|forskning|vitenskap|biologi|medisin|kjemi
+kvinnelig forsker|laboratorium|forskning|vitenskap|biologi|medisin|kjemi
+IT-ekspert|programvare|teknologi|koding|data
+mannlig IT-ekspert|programvare|teknologi|koding|data
+kvinnelig IT-ekspert|programvare|teknologi|koding|data
+artist|konsert|sanger|rock
+mannlig artist|underholdning|underholder|konsert|stjerne|sanger|rock|pop
+kvinnelig artist|underholdning|underholder|konsert|stjerne|sanger|rock|pop
+kunstner|maler
+mannlig kunstner|maler
+kvinnelig kunstner|maler
+pilot|fly
+mannlig pilot|fly
+kvinnelig pilot|fly
+astronaut|verdensrommet|romfart
+mannlig astronaut|verdensrommet|romfart
+kvinnelig astronaut|verdensrommet|romfart
+brannkonstabel|brannvesenet|brannmann|brannbil
+mannlig brannkonstabel|brannvesenet|brannmann|brannbil
+kvinnelig brannkonstabel|brannvesenet|brannmann|brannbil
+politibetjent|arrestere|menneske|betjent|pågripe|spaner|purk
+mannlig politibetjent|betjent
+kvinnelig politibetjent|politikvinne|politidame|betjent|person
+detektiv|etterforsker|spion
+mannlig detektiv|privatdetektiv|etterforsker|forbrytelse|spion
+kvinnelig detektiv|etterforske|forbrytelse|spion|krim
+gardist|menneske|vakt
+mannlig gardist|vakt
+kvinnelig gardist|vakt
+ninja|kampkunst|kampsport|hemmelig|snikende|kriger|skjult|slåss
+anleggsarbeider|refleksvest|vernehjelm|arbeider|ingeniør|menneske|person|hjelm|bygg
+mannlig anleggsarbeider|refleksvest|arbeider|ingeniør|hjelm|bygg
+kvinnelig anleggsarbeider|refleksvest|arbeider|ingeniør|hjelm|bygg
+person med krone|majestetisk|kongelig|adelig|høyhet|monark|royal
+prins
+prinsesse|menneske|eventyr|fantasy
+turbankledd person|hodeplagg
+turbankledd mann
+turbankledd kvinne
+mann med kinesisk lue|menneske|hatt
+kvinne med hodeslør|hodeskjerf|muslim|hijab
+person i smoking|bryllup|formelt
+mann i smoking|brudgom|bryllup|formelt
+kvinne i smoking|bryllup|formelt
+person med slør|mennesker|bryllup|brud
+mann med slør
+kvinne med slør
+gravid kvinne
+gravid mann|overspise|stappmett|oppblåst|person|mett
+gravid person|overspise|stappmett|oppblåst|mett
+ammer|morsmelk|amming|bryst|baby
+kvinne som mater baby|babyflaske|tåteflaske|mamma|barn|mor
+mann som mater baby|babyflaske|tåteflaske|pappa|barn|far
+person som mater baby|tåteflaske|forelder|spedbarn|nursing|nyfødt
+babyengel|eventyr|ansikt|engel
+julenissen|nissefar|feiring|nissen
+julenissemor|nisse|mor
+julenisse|nisselue|feiring|person
+superhelt|superkrefter|superkraft|person|helt
+mannlig superhelt|superkrefter|helt|god
+kvinnelig superhelt|superkrefter|heltinne|god
+superskurk|superkrefter|kriminell|person|skurk|ond
+mannlig superskurk|superkrefter|kriminell|skurk|ond
+kvinnelig superskurk|superkrefter|kriminell|skurk|ond
+trollperson|trollkvinne|rollespill|trollmann|trolldom|fantasy|magiker|person|heks|stav
+trollmann|heksemester
+trollkvinne|heks
+fe|eventyr|fantasi|fantasy|person|vinger|myte
+mannlig fe|oberon|puck
+kvinnelig fe|titania
+vampyr|huggtenner|halloween|dracula|kostyme|skummel|person|vandød|blod
+mannlig vampyr|dracula|vandød
+kvinnelig vampyr|vandød
+havperson|havkvinne|havvesen|eventyr|havfolk|havfrue|havmann|trident|person|sirene|ariel
+havmann|poseidon|eventyr|neptun|sirene|fork|sjø
+havfrue|havkvinne|sirene
+alv|folklore|mytologi|eventyr|fantasy|mystisk|magisk|myte
+mannlig alv|magi
+kvinnelig alv|magi
+ånd|flaskeånd|aladdin|fantasy|ønsker|djinn|genie
+mannlig ånd|flaskeånd|aladdin|fantasy|ønsker|djinn|genie
+kvinnelig ånd|flaskeånd|aladdin|fantasy|ønsker|djinn|genie
+zombie|apokalypse|halloween|skummel|skrekk|vandød|udød|død
+mannlig zombie|vandød|udød
+kvinnelig zombie|vandød|udød
+troll|nettroll|eventyr|fantasi|fantasy|monster
+hårete vesen|villmann|bigfoot|kryptid|gigant|kjempe|uhyre|skog|yeti
+ansiktsmassasje|skjønnhetssalong|avslapning|hodepine|massasje|anspent|person|terapi
+mann som får ansiktsmassasje|hodemassasje|avslapning|massasje|velvære
+kvinne som får ansiktsmassasje|hodemassasje|avslapning|massasje|velvære
+hårklipp|skjønnhetssalong|frisørsalong|frisyre|person|salong
+mann som får hårklipp|frisør|klipp|sveis
+kvinne som får hårklipp|frisyre|frisør
+fotgjenger|spasere|fottur|gående|person|gåtur|steg|går|tur
+mannlig fotgjenger|tur|gå
+kvinnelig fotgjenger|tur|gå
+fotgjenger: vendt mot høyre|spasere|fottur|gående|person|gåtur|steg|går|tur
+kvinnelig fotgjenger: vendt mot høyre|tur|gå
+mannlig fotgjenger: vendt mot høyre|tur|gå
+person som står
+mann som står
+kvinne som står
+person som kneler
+mann som kneler
+kvinne som kneler
+person som kneler: vendt mot høyre
+kvinne som kneler: vendt mot høyre
+mann som kneler: vendt mot høyre
+person med blindestokk|tilgjengelighet
+person med blindestokk: vendt mot høyre|tilgjengelighet
+mann med blindestokk|tilgjengelighet
+mann med blindestokk: vendt mot høyre|tilgjengelighet
+kvinne med blindestokk|tilgjengelighet
+kvinne med blindestokk: vendt mot høyre|tilgjengelighet
+person i motorisert rullestol|tilgjengelighet
+person i motorisert rullestol: vendt mot høyre|tilgjengelighet
+mann i motorisert rullestol|tilgjengelighet
+mann i motorisert rullestol: vendt mot høyre|tilgjengelighet
+kvinne i motorisert rullestol|tilgjengelighet
+kvinne i motorisert rullestol: vendt mot høyre|tilgjengelighet
+person i manuell rullestol|tilgjengelighet
+person i manuell rullestol: vendt mot høyre|tilgjengelighet
+mann i manuell rullestol|tilgjengelighet
+mann i manuell rullestol: vendt mot høyre|tilgjengelighet
+kvinne i manuell rullestol|tilgjengelighet
+kvinne i manuell rullestol: vendt mot høyre|tilgjengelighet
+løper|jogging|maraton|idrett|jogger|person|sport|fart|fort|rask
+mannlig løper|maraton|jogge
+kvinnelig løper|maraton|jogge
+løper: vendt mot høyre|jogging|maraton|idrett|jogger|person|sport|fart|fort|rask
+kvinnelig løper: vendt mot høyre|maraton|jogge
+mannlig løper: vendt mot høyre|maraton|jogge
+ballettdanser|danser
+dansende kvinne
+dansende mann
+svevende mann i dress|forretningsmann|business
+personer med kaninører|identiske|bestevenner|sjelevenner|tvillinger|hareører|menneske|danser|fest|par
+menn med kaninører|hareører|danser|mann
+kvinner med kaninører|hareører|danser
+person i badstu|avslapping|badstue|dampbad|luksus|sauna|spa
+mann i badstu|dampbad|sauna
+kvinne i badstu|dampbad|sauna
+klatrer|bestigning|klatring|bestige|sikring|person|fjell|sport
+mannlig klatrer|klatring
+kvinnelig klatrer|klatring
+fekter|fekting|person|sport|sverd
+hesteveddeløp|veddeløpshest|galopp|jockey|sport|løp
+skiløper|snø
+snowboarder|snøbrettkjøring|snowboarding|vintersport
+golfspiller|driving|birdie|person|caddy|golfe|green|putte|range|ball|pga|tee
+mannlig golfspiller
+kvinnelig golfspiller
+surfer|surfebrett|surfing|strand|sport|hav
+mannlig surfer|surfing
+kvinnelig surfer|surfing
+person i robåt|transport|rafting|fartøy|innsjø|fiske|padle|kano|vann|åre|båt|elv
+mann i robåt|båt
+kvinne i robåt|båt
+svømmer|frisvømming|svømming|triatlon|fristil|person|crawl|sport|krål
+mannlig svømmer|svømming
+kvinnelig svømmer|svømming
+person med ball|basketball|mesterskap|atletisk|spiller|drible|kaste|kurv
+mann med ball|basketball|mesterskap|atletisk|spiller|drible|kaste|kurv
+kvinne med ball|basketball|mesterskap|atletisk|spiller|drible|kaste|kurv
+vektløfter|kroppsbygger|løfte vekter|bodybuilder|vektstang|trening|løfter|person|styrke|sport
+mannlig vektløfter|bodybuilding|trening|styrke|vekter
+kvinnelig vektløfter|bodybuilding|vektløfting|trening|styrke|vekter
+syklist|sykkelløp|sport|sykle
+mannlig syklist|sykkel|sykle
+kvinnelig syklist|sykkel|sykle
+terrengsyklist|terrengsykkel|mountainbike|atletisk|syklist|sykkel|sport|sykle
+mann på terrengsykkel|mountainbike|sykkel
+kvinne på terrengsykkel|mountainbike|sykkel
+slå hjul|flikkflakk|gymnastikk|person|aktiv|sport|glad|turn
+mann som slår hjul|begeistret|gymnastikk|person|aktiv|glad|turn
+kvinne som slår hjul|begeistret|gymnastikk|person|aktiv|glad|turn
+brytere|turnering|wrestling|personer|bryting|duell|sport|ring
+mannlige brytere|turnering|wrestling|bryting|duell|sport|menn|ring
+kvinnelige brytere|turnering|wrestling|personer|bryting|duell|sport
+vannpolo|svømming|person|sport|polo
+mannlig vannpolospiller|vannsport|svømmer|person|sport|polo
+kvinnelig vannpolospiller|vannsport|svømmer|person|sport|polo
+håndball|idrett|person|kaste|skudd|sport|ball
+mannlig håndballspiller
+kvinnelig håndballspiller|kvinnehåndball|damehåndball|hoppskudd|kaste|sport|ball
+sjonglering|underholdning|multitasking|ferdighet|sjonglere|sjonglør|balanse|sirkus|kunst
+mannlig sjonglør|underholdning|multitasking|sjonglering|ferdighet|sjonglere|balanse|sirkus|kunst
+kvinnelig sjonglør|underholdning|multitasking|sjonglering|ferdighet|sjonglere|balanse|sirkus|kunst
+lotusstilling|avslapning|meditasjon|meditering|slappe|fredfull|yoga|zen
+mann i lotusstilling|meditasjon|yoga
+kvinne i lotusstilling|meditasjon|yoga
+person i badekar
+person i seng|overnatting|god natt|sengetid|hotell|sove
+personer som leier|holde hender|hånd|par
+kvinner som leier|bestevenner|tvillinger|vennskap|dating|hender|jenter|søstre|venner|damer|bff|par
+mann og kvinne som leier|holder hender|bestevenner|forelsket|kjærester|dating|søsken|hånd|bff|par
+menn som leier|bestevenner|tvillinger|vennskap|brødre|dating|gutter|hender|venner|karer|bff|par
+kyss|mennesker|romantikk|kyssing
+kyss: kvinne, mann|mennesker|romantikk|kyssing
+kyss: mann, mann|mennesker|romantikk|kyssing
+kyss: kvinne, kvinne|mennesker|romantikk|kyssing
+par med hjerte|kjærlighet|mennesker|romantikk
+par med hjerte: kvinne, mann|kjærlighet|mennesker|romantikk
+par med hjerte: mann, mann|kjærlighet|mennesker|romantikk
+par med hjerte: kvinne, kvinne|kjærlighet|mennesker|romantikk
+familie: mann, kvinne, gutt|mennesker|barn|far|mor
+familie: mann, kvinne, jente|mennesker|barn|far|mor
+familie: mann, kvinne, jente, gutt|mennesker|barn|far|mor
+familie: mann, kvinne, gutt, gutt|mennesker|barn|far|mor
+familie: mann, kvinne, jente, jente|mennesker|barn|far|mor
+familie: mann, mann, gutt|mennesker|barn|far|mor
+familie: mann, mann, jente|mennesker|barn|far|mor
+familie: mann, mann, jente, gutt|mennesker|barn|far|mor
+familie: mann, mann, gutt, gutt|mennesker|barn|far|mor
+familie: mann, mann, jente, jente|mennesker|barn|far|mor
+familie: kvinne, kvinne, gutt|mennesker|barn|far|mor
+familie: kvinne, kvinne, jente|mennesker|barn|far|mor
+familie: kvinne, kvinne, jente, gutt|mennesker|barn|far|mor
+familie: kvinne, kvinne, gutt, gutt|mennesker|barn|far|mor
+familie: kvinne, kvinne, jente, jente|mennesker|barn|far|mor
+familie: mann, gutt|mennesker|barn|far|mor
+familie: mann, gutt, gutt|mennesker|barn|far|mor
+familie: mann, jente|mennesker|barn|far|mor
+familie: mann, jente, gutt|mennesker|barn|far|mor
+familie: mann, jente, jente|mennesker|barn|far|mor
+familie: kvinne, gutt|mennesker|barn|far|mor
+familie: kvinne, gutt, gutt|mennesker|barn|far|mor
+familie: kvinne, jente|mennesker|barn|far|mor
+familie: kvinne, jente, gutt|mennesker|barn|far|mor
+familie: kvinne, jente, jente|mennesker|barn|far|mor
+snakkende hode i profil|silhuett|snakker|fjes
+silhuett av byste|menneske
+silhuett av byster|menneske
+klem|kjærlighet|omfavnelse|vennskap|farvel|ha det|venner|hadet|trøst|takk|hei
+familie|mennesker|barn|far|mor
+familie: voksen, voksen, barn
+familie: voksen, voksen, barn, barn
+familie: voksen, barn
+familie: voksen, barn, barn
+fotavtrykk|avtrykk|fotspor|kropp|spor
+fingeravtrykk|etterforskning|identitet|sikkerhet|innbrudd|avtrykk|teknisk|tyveri|krim|spor
+apefjes|fjes|dyr
+ape|dyr
+gorilla|ape|dyr
+orangutang|ape
+hundefjes|fjes|dyr
+hund|valp|dyr
+førerhund|tilgjengelighet|blind|hund
+servicehund|tilgjengelighet|hjelp|hund
+puddel|hund|dyr
+ulv|fjes|dyr
+rev|fjes|dyr
+vaskebjørn|nysgjerrig|sky
+kattefjes|fjes|dyr
+katt|dyr
+svart katt|ulykke|uhell|mjau|dyr|pus
+løve|stjernebilde|stjernetegn|løven|fjes
+tigerfjes|fjes|dyr
+tiger|dyr
+leopard|dyr
+hestefjes|fjes|dyr
+elg|pattedyr|gevir|dyr
+esel|pakkesel|pattedyr|mulesel|muldyr|dyr|sta
+hest|galopp|trav|dyr
+enhjørning|fjes
+sebra|striper|zebra|dyr
+hjort|dyr
+bison|bøffel|visent|horn|okse|stor|dyr
+kufjes|fjes|dyr
+okse|stjernebilde|stjernetegn|tyren|dyr
+vannbøffel|bøffel|dyr
+ku|dyr
+grisefjes|fjes|dyr
+gris|dyr
+villsvin|dyr
+grisetryne|snute|dyr
+bukk|stjernebilde|stjernetegn|væren|dyr
+søye|dyr|sau
+geit|stjernebilde|steinbukken|stjernetegn|dyr
+dromedar|pukkel|kamel|dyr
+kamel|pukkel|dyr
+lama|alpakka|guanaco|dyr|ull
+sjiraff|flekker|dyr
+elefant|dyr
+mammut|forhistorisk|støttenner|tundra|utdødd|istid|stor|dyr|ull
+neshorn|horn|nese|dyr
+flodhest|dyr
+musefjes|fjes|dyr
+mus|dyr
+rotte|dyr
+hamster|fjes|dyr
+kaninfjes|fjes|dyr
+kanin|hare|dyr
+ekorn|jordekorn|dyr
+bever|tenner|dam|dyr
+pinnsvin|piggsvin|pigger|dyr
+flaggermus|vampyr|dyr
+bjørn|fjes|dyr
+isbjørn|arktis|bjørn|hvit|dyr
+koala|koalabjørn|dyr
+panda|fjes|dyr
+dovendyr|henge|treg|dyr|lat
+oter|lekende|fisker|dyr
+stinkdyr|stinke|stank|dyr
+kenguru|australia|pungdyr|hoppe|dyr
+grevling|skadedyr
+poteavtrykk|avtrykk|poter|spor|dyr
+kalkun|fugl
+høne|fugl|dyr
+hane|fugl|dyr
+nyklekket kylling|klekking|fugl|dyr
+kylling|baby|fugl|dyr
+kylling forfra|baby|fugl|dyr
+fugl|dyr
+pingvin|fugl|dyr
+fredsdue|fugl|due|dyr|fly
+ørn|fugl|dyr
+and|fugl|dyr
+svane|ornitologi|vakker|fugl|dyr
+ugle|fugl|dyr|vis
+dronte|mauritius|utdødd|dodo|fugl|stor
+fjær|fjærdrakt|fjærpenn|fugl|lett
+flamingo|prangende|tropisk|fugl|dyr
+påfugl|prangende|stolt|fugl|dyr
+papegøye|snakkende|snakker|pirat|fugl|dyr
+vinge|engleaktig|englevinge|himmelsk|mytologi|engel|flyr|fugl
+svart fugl|kråke|nebb|ravn|dyr|kra
+gås|fjærkre|gasse|gjess|klukk|fugl|tute|and|dum|dyr
+føniks|reinkarnasjon|gjenopplive|gjenoppstå|udødelig|fantasy|ildfugl|fugl|dyr
+frosk|fjes|dyr
+krokodille|dyr
+skilpadde|dyr
+firfisle|reptil|øgle|dyr
+slange|slangebæreren|stjernebilde|stjernetegn|dyr|orm
+dragefjes|eventyr|fjes|dyr
+drage|eventyr|dyr
+sauropod|brachiosaurus|brontosaurus|diplodocus|dinosaur
+T-Rex|tyrannosaurus|dinosaur
+sprutende hval|spruter|dyr
+hval|dyr
+delfin|flipper|strand|dyr|hav
+spekkhogger|hval|hav|sjø
+sel|sjøløve|dyr|hav
+fisk|stjernebilde|stjernetegn|fiskene|dyr
+tropisk fisk|dyr
+kulefisk|fisk|dyr
+hai|fisk|dyr
+blekksprut|bløtdyr|dyr
+spiralskjell|skjell|dyr
+korall|klimaendringer|korallrev|dyr|hav|rev
+manet|brennmanet|glassmanet|tentakler|plankton|havdyr|dyr|sjø|au
+krabbe|stjernebilde|stjernetegn|krepsen|dyr
+hummer|skalldyr|bisque|sjømat|kreps|klør
+reke|liten|dyr|mat
+akkar|blekksprut|bløtdyr|sprut|dyr
+østers|dykking|perle
+snegle|dyr
+sommerfugl|insekt|dyr|pen
+monarksommerfugl|sommerfugllarve|transformasjon|metamorfose|forandring|migrasjon|omforming|endring|insekt|skjør|håp
+insekt|larve|kryp|åme|dyr
+maur|insekt|dyr
+honningbie|insekt|bie|dyr
+bille|insekt|bug|dyr
+marihøne|insekt|bille|dyr
+gresshoppe|insekt|dyr
+kakerlakk|skadedyr|insekt|ekkel|utøy|dyr
+edderkopp|insekt|dyr
+spindelvev|edderkopp|nett|dyr
+skorpion|stjernebilde|stjernetegn|skorpionen|dyr
+mygg|malaria|insekt|sykdom|feber|virus|dyr
+flue|forråtnelse|ekkelt|insekt|larver|sykdom|råtne|dyr
+mark|meitemakk|meitemark|parasitt|leddorm|makk|agn|dyr
+mikrobe|bakterie|amøbe|virus
+bukett|romantikk|blomster
+kirsebærblomst|blomst
+hvit blomst|blomsterstempel|stempel
+lotusblomst|buddhisme|hinduisme|skjønnhet|sinnsro|blomst|renhet|fred|ro
+rosett|plante
+rose|blomst
+vissen blomst|tørket
+hibiskus|blomst
+solsikke|blomst
+blomst|plante
+tulipan|blomst
+hyasint|klokkeblåstjerne|lavendel|blomst|plante|svibel|lilla|lupin|vår
+spire|plante|ung
+potteplante|ubrukelig|kjedelig|plante|dyrke|grønn|vanne|pynt|hus
+bartre|eviggrønt tre|barnåler|juletre|gran
+løvtre|blader|tre
+palme|palmetre|tre
+kaktus|plante
+risplante|plante|strå|aks|siv
+urteblader|blader|plante
+trekløver|kløver|plante
+firkløver|kløver|plante|flaks|hell|4
+lønneblad|høstblad|blad
+høstblad|fallende|blad|løv
+blader i vind|blåser|blåst
+tomt rede|bygge|grein|gren|heim|hjem|reir
+rede med egg|grein|fugl|gren|heim|hjem|reir|tomt
+sopp|fluesopp
+bladløst tre|ufruktbart|stamme|vinter|tørke|dødt|tørt
+druer|drueklase|frukt
+melon|honningmelon|cantaloupe|frukt
+vannmelon|frukt|melon
+mandarin|klementin|appelsin|vitamin|sitrus|frukt|c
+sitron|sitrus|frukt
+lime|margarita|cocktail|garnityr|tequila|tropisk|mojito|sitrus|syrlig|frukt|salsa|zest
+banan|frukt
+ananas|frukt
+mango|tropisk|frukt
+rødt eple|modent|diett|frukt|helse
+grønt eple|frukt|grønn
+pære|frukt
+fersken|frukt
+kirsebær|moreller|bær
+jordbær|bær
+blåbær|frukt|bær|mat
+kiwi|frukt|mat
+tomat|grønnsak|frukt
+oliven|mat
+kokosnøtt|piña colada|palme
+avokado|frukt|mat
+aubergine|grønnsak
+potet|grønnsak|mat
+gulrot|grønnsak|mat|rot
+maiskolbe
+rød chili|sterk
+paprika|capsicum|grønnsak|chili
+agurk|sylteagurk|grønnsak|mat
+sylteagurk|smakstilsetning|fermentere|saltlake|tilbehør|agurk
+bladgrønnsaker|bladsalat|grønnkål|pak choy|kinakål|salat|kål
+brokkoli|grønnsak
+hvitløk|smakstilsetning
+løk|smakstilsetning|tårer
+peanøtter|grønnsak|nøtt|mat
+bønner|kidneybønner|belgfrukt|mat|små
+kastanje|kastanjenøtt|nøtt
+ingefærrot|naturlig|krydder|helse|sunn|rot|urt|øl
+ertebelg|soyabønne|sukkerert|grønnsak|bønner|erter|belg
+brun sopp|vegetarianer|sjampinjong|portobello|pizzafyll|matsopp|trøffel|natur
+rotgrønnsak|grønnsak|turnips|kålrot|bete|hage|nepe
+brød|loff
+croissant|fransk|brød|mat
+bagett|baguette|fransk|brød|mat
+pitabrød|lavash|arepa|brød|mat|nan
+saltkringle|saltstenger|snacks
+bagel|frokost|påsmurt|bakst
+pannekaker|crêpe|mat
+belgisk vaffel|jern
+ostestykke
+kjøtt med bein|restaurant|kjøttbein
+kyllinglår|kyllingklubbe|restaurant|fjærkre|fjærfe
+kjøttstykke|lammekotelett|svinekotelett|lammeskank|biff
+bacon|kjøtt|mat
+hamburger|restaurant|burger
+pommes frites|stekte poteter|restaurant|chips
+pizzastykke|restaurant|pizzabit
+pølse med brød|hot dog|hotdog
+sandwich|brødskive|smørbrød
+taco|meksikansk
+burrito|meksikansk|wrap
+tamal|latinamerikansk|meksikansk|wrap|mat
+fylt pitabrød|falafel|kebab|gyro|mat
+falafel|kjøttboller|kikerter|kebab
+egg|mat
+matlaging|stekepanne|egg
+lav gryte med mat|stekepanne|paella
+gryterett|middagsmat|panne
+fondy|sjokolade|sveitsisk|smeltet|fondue|gryte|kos|mat|nam|ost
+bolle med skje|frokostblanding|congee|grøt
+grønn salat|mat
+popkorn|popcorn|kino
+smør|meieriprodukt|margarin
+salt|krydder|bøsse
+hermetikk|hermetisk mat|boks
+bento-boks|matboks
+riskjeks|kjeks
+risball|restaurant|japansk|onigiri
+kokt ris|mat
+karriris|restaurant|curry|ris
+matbolle som damper|nudelbolle|restaurant|ramen
+spagetti|restaurant|pasta
+bakt søtpotet|restaurant|potet
+oden|restaurant|sjømatspyd
+sushi|restaurant
+fritert reke|grillet scampi|restaurant|kongereke|tempura
+fiskekake med mønster|restaurant
+månekake|festival|yuebing|høst
+dango|restaurant|riskonfekt|japansk
+dumpling|empanada|melbolle|jiaozi|gyoza|pirog
+lykkekake|fortune cookie|spådom
+takeaway-eske|spisepinner|bestille|hentemat|kinesisk|boks|mat
+soft-is|restaurant|dessert|iskrem|softis
+slush-is|restaurant|shave ice|dessert
+iskrem|restaurant|dessert
+donut|restaurant|smultring|dessert
+kjeks|restaurant|dessert|cookie
+bursdagskake|fødselsdag|gratulerer|gebursdag|bløtkake|dessert|feiring|selskap|kake|nam
+kakestykke|formkake|dessert
+cupcake|bakst|søt
+pai|butterdeig|fyll
+sjokoladeplate
+godteri|sukkertøy|karamell|søtsaker|smågodt
+kjærlighet på pinne|sukkertøy
+pudding|karamellpudding|dessert
+honningkrukke|krukke
+tåteflaske|babyflaske|drikke|melk
+melkeglass|drikke|glass
+varm drikke|kaffekopp|koffein|rykende|morgen|tekopp
+tekanne|teselskap|drikke|kanne
+tekopp|drikke|suppe
+sake|karaffel|drikke|flaske
+flaske med sprettkork|sprette|drikke|kork|bar
+vinglass|drikke|rødvin|glass
+cocktailglass|cocktaildrink|drink|bar
+tropisk drink|juice|bar
+ølkrus|halvliter|ølglass|pilsner|bar
+ølkrus som skåler|halvliter|ølglass|pils|bar
+glass som skåler|feiring|drink
+whiskyglass|brennevin|glass|sprit|shot
+helle væske|ut|tømme|drikke|glass|uhell|oops|søle|tomt|vann
+kopp med sugerør|juice|brus|jus
+boble-te|bobler|perler|taiwan|kuler|melk
+drikkekartong|juicekartong|juskartong
+mate|drikke|krukke
+isterning|chill|isbit|kald
+spisepinner|hashi
+tallerken med kniv og gaffel|matlaging
+kniv og gaffel|restaurant|matlaging|bestikk|frokost|middag|sulten|lunsj|spise|nam
+skje|bestikk
+kokkekniv|matlaging|verktøy|våpen|kniv
+krukke|ingenting|oppbevare|beholder|syltetøy|pålegg|mos|tom
+amfora|stjernebilde|stjernetegn|vannmannen|matlaging|drikke|krukke
+jordklode med Europa og Afrika|globus|jorden|tellus|verden|jorda|klode|gaia
+jordklode med Amerika|jorden|verden|usa
+jordklode med Asia og Australia|jorden|verden
+jordklode med meridianer|jorden|verden
+verdenskart|kart
+kart over Japan
+kompass|orientering|navigasjon|magnetisk
+snødekt fjell|kaldt
+fjell|berg
+jordskred|steinsprang|jordskjelv|katastrofe|steiner|lavine|fjell|skred|fare
+vulkan|vulkanutbrudd|utbrudd
+Fuji-fjellet
+telttur|camping
+strand med parasoll
+ørken
+øde øy
+nasjonalpark|park
+stadion|arena
+klassisk bygning
+bygning under konstruksjon|byggearbeid|bygging
+murstein|mursteiner|mørtel|sement|vegg
+stein|kampestein|steinblokk|steinrøys|blokk|berg|hard|tung|ur
+tre|hoggestabbe|huggestabbe|trelast|tømmer|hogst|kubbe|stokk
+hytte|overnatting|rundhus|jurte|heim|hjem|hus
+boliger|bygning|hus
+falleferdig hus|bygning|forlatt
+hus|bygning|hjem
+hus med hage|bygning|hjem
+kontorbygg|bygning
+japansk postkontor|bygning
+postkontor|europeisk|bygning
+sykehus|medisin|lege
+bank|bygning
+hotell|bygning
+kjærlighetshotell|bygning|hotell
+dagligvarebutikk|storkiosk|bygning|butikk
+skole|skolebygning|bygning
+kjøpesenter|varehus|butikk
+fabrikk|bygning
+japansk slott|bygning
+slott|europeisk|festning|bygning|borg
+bryllup|romantikk|kapell
+Tokyo-tårnet
+Frihetsgudinnen|statue
+kirke|religion|bygning|kristen|kors
+moské|religion|bygning|muslim|islam
+hindutempel|religion|tempel
+synagoge|religion|bygning|jødisk|tempel|jøde
+Shinto-alter|religion
+Kaba|religion|muslim|islam
+fontene
+telt|camping|telttur
+tåkete|vær
+stjernenatt|stjerner|natt
+bylandskap
+soloppgang over fjell|morgensol|fjellsol
+soloppgang|morgensol
+bylandskap i skumring|byhorisont|solnedgang|bygning
+solnedgang|skumring|bygning
+bro om natten
+varme kilder|vame|rykende
+karusellhest|fornøyelsespark|tivoli|hest
+sklie|fornøyelsespark|rutsjebane|lekeplass
+pariserhjul|fornøyelsespark|tivoli
+berg-og-dal-bane|fornøyelsespark|tivoli
+barberskilt|barberersøyle|frisørsalong
+sirkustelt|underholdning|telt
+lokomotiv|fremkomstmiddel|lokmotiv|tog
+togvogn|fremkomstmiddel|elektrisk|trikk
+høyhastighetstog|fremkomstmiddel|lyntog|tog
+høyhastighetstog med kulenese|fremkomstmiddel|shinkansen|lyntog|tog
+tog|fremkomstmiddel|jernbane
+tunnelbane|fremkomstmiddel|undergrunnsbane|bane|metro
+lokaltog|fremkomstmiddel|jernbane|tog
+togstasjon|jernbane|stasjon
+trikk|fremkomstmiddel
+monorail|fremkomstmiddel
+fjellbane|fremkomstmiddel|bane
+trikkevogn|fremkomstmiddel|trolleybuss|lokaltog|vogn
+buss|fremkomstmiddel
+motgående buss|fremkomstmiddel
+trolleybuss|fremkomstmiddel|buss
+minibuss|kjøretøy|buss|van
+ambulanse|kjøretøy|bil
+brannbil|kjøretøy|bil
+politibil|kjøretøy|bil
+motgående politibil|kjøretøy|bil
+taxi|kjøretøy|bil
+motgående taxi|kjøretøy|drosje|bil
+bil|kjøretøy
+motgående bil|kjøretøy
+SUV|kjøretøy|bil
+pickup|varetransport|transport|lastebil|frakt|liten|bil
+varebil|kjøretøy|bil
+lastebil|trekkvogn|kjøretøy|trailer|bil
+traktor|kjøretøy
+racerbil|motorsport|billøp
+motorsykkel|motorsyklist|motorsport
+scooter|motorsykkel
+manuell rullestol|tilgjengelighet
+motorisert rullestol|tilgjengelighet
+autorickshaw|trehjuling|mototaxi|tuk tuk
+sykkel|kjøretøy
+sparkesykkel|sykkel
+skateboard|rullebrett|brett
+rulleskøyter|skøyter|sport|hjul|gøy
+busstopp|holdeplass
+motorvei|vei
+jernbanespor|tog
+oljefat|tønne|fat
+bensinpumpe|bensinstasjon|stasjon|diesel
+hjul|kjøretøy|bildekk|sirkel|dreie|rulle|dekk|felg
+politilys|roterende|kjøretøy|signal|bil|lys
+horisontale trafikklys|lys
+vertikale trafiklys|lys|trafikk
+stoppskilt|åttekantet|skilt
+anleggsarbeid|byggeplass|byggeskilt|skilt
+fyrtårn|navigasjon|opplysning|veiledning|maritim|sjøfart|signal|håp|lys
+anker|verktøy|skip|båt
+livbøye|redningsbøye|livredning|livredder|redde|badering|svømme|flyte
+seilbåt|båt
+kano|båt
+speedbåt|fartøy|båt
+passasjerskip|fremkomstmiddel|skip|båt
+ferge|passasjer|båt
+motorbåt|fremkomstmiddel|båt
+skip|fremkomstmiddel|fartøy|båt
+fly|fremkomstmiddel
+lite fly|fremkomstmiddel
+fly som tar av|fremkomstmiddel|flyavgang|avganger|innsjekk
+fly som lander|fremkomstmiddel|ankomster|ankomme|landing
+fallskjerm|fallskjermhopp|hengeglider|paragliding|hangglider
+sete|stol
+helikopter|fremkomstmiddel
+svevebane|fremkomstmiddel
+kabelbane|fremkomstmiddel
+taubane|fremkomstmiddel|gondolbane
+satellitt|verdensrommet
+rakett|fremkomstmiddel|verdensrommet
+flygende tallerken|marsboer|flyende|alien|ufo
+resepsjonsklokke|pikkolo|hotell|klokke
+bagasje|pakking|reise
+ferdig timeglass|tidtaker|sand
+startet timeglass|tidtaker|sand
+armbåndsur|ur
+vekkerklokke|klokke|alarm
+stoppeklokke|klokke
+tidtaker|nedtelling|klokke
+peisur|klokke
+klokken tolv|klokka|12 00|24
+klokken halv ett|klokka|12 30|0
+klokken ett|tretten|klokka|13 00
+klokken halv to|klokka|13 30
+klokken to|fjorten|klokka|14 00|2
+klokken halv tre|klokka|14 30|2
+klokken tre|femten|klokka|15 00|3
+klokken halv fire|klokka|15 30
+klokken fire|seksten|klokka|16 00|4
+klokken halv fem|klokka|16 30|4
+klokken fem|klokka|sytten|17 00|5
+klokken halv seks|klokka|17 30|5
+klokken seks|klokka|18 00|atten|6
+klokken halv sju|syv|klokka|18 30|6
+klokken sju|klokka|nitten|19 00|7|syv
+klokken halv åtte|klokka|19 30|7
+klokken åtte|klokka|20 00|8|tjue
+klokken halv ni|klokka|20 30|8
+klokken ni|tjueett|klokka|tjueen|21 00|9
+klokken halv ti|klokka|09 30|21
+klokken ti|klokka|tjueto|10 00|22
+klokken halv elleve|klokka|10 30|22
+klokken elleve|tjuetre|klokka|11 00|23
+klokken halv tolv|klokka|11 30|23
+nymåne|måne|mørk
+voksende nymåne|månefase
+voksende halvmåne|første kvarter|månefase|ny
+voksende fullmåne|månefase|ny
+fullmåne|hel måne
+avtakende fullmåne|månefase|ne
+avtakende halvmåne|siste kvarter|månefase|ne
+avtakende nemåne|månefase
+månesigd
+nymåneansikt|ansikt|måne
+nymåne med ansikt|måneansikt
+nemåne med ansikt|måneansikt
+termometer|temperatur|vær
+sol|verdensrommet|solfylt|stråler|lyst|vær
+fullmåneansikt|ansikt|måne
+solansikt|ansikt|lys
+planet med ringer|verdensrommet|saturn
+stjerne|verdensrommet
+lysende stjerne|verdensrommet|glitrende|skinnende
+stjerneskudd|fallende|verdensrommet|faller
+melkeveien|verdensrommet|galakse
+sky|vær
+sol bak sky
+sky med lyn og regn|torden|vær
+sol bak liten sky|vær
+sol bak stor sky|vær
+sol bak sky med regn|vær
+sky med regn|vær
+sky med snø|kaldt|vær
+sky med lyn|vær
+tornado|sky|vær
+tåke|sky|vær
+vindansikt|blåse|fjes|sky|vær
+syklon|svimmel|tornado|orkan
+regnbue|vær
+lukket paraply|regnvær
+paraply|klær|regn|vær
+paraply med regndråper|dråpe|klær|vær
+parasoll på bakken|paraply|regn|sol|vær
+høyspenning|høyspent|spenning|fare|lyn
+snøfnugg|kaldt|vær
+snømann|kaldt|vær
+snømann uten snø|kald|mann
+komet|verdensrommet
+meteor|verdensrommet|tyngdekraft|apokalypse|ildkule|stjerne|faller|stein
+ild|flamme
+dråpe|tegneserie|drypp|vann
+bølge|kanagawa|surfing|surfer|natur|vann|hav
+gresskarlykt|halloweenlykt
+juletre|julefeiring|høytid|tre
+fyrverkeri|feiring|nyttår
+stjerneskudd på pinne|fyrverkeri|feiring|nyttår
+kinaputt|eksplosiver|fyrverkeri|dynamitt
+stjerner|glitrende|skinnende
+ballong|feiring
+smell-bon-bon|serpentin|feiring|fest
+konfettiball|konfettikule|feiring|wohoo|ball|fest
+tanabatatre|stjernefestival|papirremser|feiring|tre
+furudekorasjon|japansk høytid|feiring|nyttår
+japanske dukker|høytid|festival
+koinobori|japansk høytid|papirfisk|feiring|karpe
+vindspill|drømmefanger|feiring|bjelle
+månebeskuelsesseremoni|måneseremoni|månefeiring|feiring|høytid
+rød konvolutt|hong bao|lai see|penger|flaks|gave
+sløyfe|gavebånd|bånd
+gave|innpakket|julegave|bursdag|feiring|presang
+minnesløyfe|påminnelse|feiring|bånd
+inngangsbilletter|billett|adgang
+billett|underholdning|inngang|adgang
+militærmedalje|militæret|feiring|medalje
+trofé|premie
+idrettsmedalje|medalje
+gullmedalje|førsteplass|medalje
+sølvmedalje|andreplass|medalje
+bronsemedalje|tredjeplass|medalje
+fotball|ball
+baseball|ball|sydd
+softball|kasteball|underarm|hanske|sport|ball
+basketball|sport|ball|kurv
+volleyball|spill|ball|kamp
+amerikansk fotball|sport|ball|oval
+rugby|rugbyball|sport
+tennis|tenninsball|racket|sport|ball
+frisbee|ultimate
+bowling|bowlingkule|spill|kule
+cricket|balltre|kamp
+landhockey|hockey|kølle|ball|kamp
+ishockey|hockey|kølle|kamp|puck
+lacrosse|kølle|ball|mål
+bordtennis|balltre|racket|tennis|kamp
+badminton|fjærball|birdie|racket|kamp
+boksehanske|boksing|hanske|sport
+kampsportdrakt|selvforsvar|kampkunst|taekwondo|karate|drakt|judo
+målnett|sport|nett
+golfflagg|golfhull|hull
+skøyter|is
+fiskestang|fisking|fritid|natur
+dykkermaske|froskemann|snorkling|dykking
+treningstrøye|treningstopp|skjorte|singlet|sport
+ski|vintersport|staver|snø
+kjelke|slede
+curlingstein|sport|stein
+blink|pilspill|treff|dart|mål
+jojo|yo yo|leke|yoyo
+papirdrage|drage|sveve|fly
+vannpistol|leketøysvåpen|revolver|pistol|våpen
+biljard|åtterkule|spill|8
+krystallkule|spådommer
+tryllestav|tryllekunstner|tryllekunster|trollmann|magiker|heks
+videospill|spillkontroller|spillkonsoll|kontroller|tv|konsoll
+joystick|styrespake|videospill|spill
+spilleautomat
+terning|terningspill|terningkast|spill
+puslespillbrikke|pekepinn|brikke|bit|del
+teddybjørn|bamse|leke
+piñata|meksikansk|sukkertøy|feiring|godteri|pinada|pinata|cinco|fest|mayo|de
+speilkule|diskokule|diskotek|glitter|disco|dans|fest|kule
+matrjosjka|matroshka|matrosjka|babusjka|matruska|russland|russisk|suvenir|dukke|hul
+spar|farge|spill|kort
+hjerter|farge|spill|kort
+ruter|diamant|farge|spill|kort
+kløver|farge|spill|kort
+bonde|brikke|sjakk
+joker|jokerkort|spillkort|kort
+mahjongbrikke med rød drage|spill
+spillkort|kortspill
+teatermasker|underholdning|scenekunst|kunst
+innrammet bilde|maleri|museum|kunst|ramme
+malerpalett|maling|kunst
+tråd|trådsnelle|snelle|nål|sy
+synål|skredder|broderi|sting|sutur|tråd|nål
+garn|nøste|ball
+knute|sammenflettet|tvinne|knyte|stikk|bånd|knop|rep|tau
+briller|lesebriller|klær
+solbriller|briller|mørkt|øyne|øye
+beskyttelsesbriller|sveising|svømming|øyevern
+labfrakk|eksperiment|forsker|doktor|lege
+refleksvest|nødssituasjon|sikkerhet|vest
+slips|klær
+t-skjorte|klær
+bukser|jeans|klær
+skjerf|hals|klær
+hansker|hånd|klær
+jakke|frakk|kåpe|klær
+sokker|strømper|labber|klær
+kjole|klær
+kimono|kjole|klær
+sari|kjole|klær
+badedrakt|badetøy
+truse|bikinitruse|badebukse|undertøy|badetøy
+shorts|badeshorts|underbukse|undertøy|badetøy|bukse
+bikini|badedrakt|badetøy|klær
+dameklær|klær
+håndvifte|avkjøling|avkjøle|blafre|varmt|vifte|blyg|dans|rød
+portemoné|klær|pung
+håndveske|veske|klær
+clutch-veske|liten|klær
+handleposer|shopping|hotell|pose
+skolesekk|ryggsekk|ransel
+flippflopp|strandsandaler|flippflopper|flipflops|sandaler|sommer|ferie|syden
+herresko|klær|sko
+joggesko|fritidssko|tennissko|klær|sko
+turstøvel|fjelltur|telttur|støvel|gåtur
+pumps|flate sko|uten hæl
+høyhælt sko|klær
+damesandal|sandal|klær|sko
+ballettsko|dans
+damestøvlett|støvlett|klær|sko
+afrokam|stelle|hår|kam
+krone|dronning|konge|klær
+damehatt|hatt|klær
+flosshatt|hatt|klær
+studentlue|uteksaminering|feiring|hatt|klær
+caps|skyggelue|kaps
+militærhjelm|forsvaret|kriger|soldat|hjelm|hær
+hjelm med hvitt kors|hjelp|fjes|hatt
+bønnekrans|halssmykke|religion|perler|klær
+leppestift|kosmetikk|sminke
+ring|romantikk|diamant
+diamant|smykkestein|romantikk|edelsten
+dempet høyttaler|ingen prating|stille
+høyttaler med lavt volum|ropert|lyd
+høyttaler med middels volum|ropert|lyd
+høyttaler med høyt volum|ropert|lyd
+høyttaler|kommunikasjon|megafon|ropert
+megafon|kommunikasjon|heiing|ropert
+posthorn|horn
+bjelle|ringing|klokke
+overstreket bjelle|ingen lyd|klokke|lydløs|stille
+musikk|g nøkkel|notetegn
+note|musikknote
+noter|musikknoter
+studiomikrofon|mikrofon|musikk
+glidebryter|skyveknapp|musikk|nivå
+kontrollbrytere|brytere|knotter|musikk
+mikrofon|underholdning|karaoke|musikk
+hodetelefoner|underholdning|øretelefoner|headset
+radio|radiosignaler|teknologi
+saksofon|musikkinstrument|instrument|sax
+trompet|musikkinstrument|instrument
+trombone|instrument|trekkbasun|messing|musikk|brass|trist|jazz
+trekkspill|concertina|gammaldans|gammeldans|accordeon|danseband|musikk|spell|spill
+gitar|musikkinstrument|instrument
+piano|musikkinstrument|instrument|tangenter|keyboard
+fiolin|musikkinstrument|instrument|fele
+banjo|strengeinstrument|musikk
+tromme|trommestikker|musikk
+langtromme|perkusjon|musikk|tromme|conga|rytme|beat
+marakas|instrument|perkusjon|maracas|musikk|riste|rytme|dans|fest|cha
+fløyte|treblåseinstrument|blokkfløyte|instrument|treblåser|orkester|musikk|korps|band
+harpe|instrument|kjærlighet|orkester|musikk|amor
+mobiltelefon|telefon
+mobiltelefon med pil|telefon|anrop|ring
+telefon|fasttelefon|ringe
+telefonrør|kommunikasjon
+personsøker|kommunikasjon|telefon
+faksmaskin|kommunikasjon|telefon
+batteri|energilagring|strøm
+lite batteri|batterinivå|elektronikk|energi|strøm|ladenivå|utladet|lavt
+støpsel|elektrisitet|elektrisk|plugg
+bærbar datamaskin|maskin|pc
+stasjonær datamaskin|monitor|skjerm|pc
+skriver|datamaskin|printer
+tastatur|datamaskin
+datamus|datamaskin|knapp|mus
+styrekule|datamaskin
+datadisk|minidisk|lagring|optisk|disk|md
+diskett|datamaskin|lagring
+optisk plate|blu ray|lagring|disk|dvd|cd
+DVD|plate|lagring|optisk|disk
+kuleramme|regning|abakus
+filmkamera|underholdning|kamera|kino
+filmruter|bilder|ruter|kino
+filmfremviser|filmframviser|projektor|video|kino
+filmklapper|underholdning|filming|klapper|action
+TV|fjernsyn|video
+kamera|kamerateknikk|video|foto
+kamera med blits|video|foto
+videokamera|kamera
+videokassett|kassett|opptak|vhs
+forstørrelsesglass mot venstre|glass|lupe|søk
+forstørrelsesglass mot høyre|glass|lupe|søk
+stearinlys|lys
+lyspære|elektrisitet|tegneserie|pære|idé
+lommelykt|elektrisk|lykt|lys
+rød papirlykt|lanterne|izakaya|lampe|lykt|bar
+åpen oljelampe|lampe|diya
+dekorert notatbok|omslag
+lukket bok|utdannelse|utdanning
+åpen bok|utdannelse|bibliotek|utdanning|kunnskap|fantasi|romaner|læring|lesing
+grønn bok|utdannelse|bibliotek|utdanning|fantasi|lesing
+blå bok|utdannelse|bibliotek|utdanning|fantasi|lesing
+oransje bok|utdannelse|bibliotek|utdanning|fantasi|lesing
+bøker|bok
+notatbok|kontorrekvisita|kladdebok
+spiralblokk|kontorrekvisita|notatbok
+side med bøy|opprullet|ark
+pergamentrull|papirrull|papyrus|rull
+side som vender opp|papir|ark
+avis|publikasjon|nyheter
+sammenrullet avis|opprullet|nyheter|papir
+bokmerkefane|markør|merker|faner
+bokmerke|merke
+etikett|merke
+mynt|dollar|kroner|metall|penger|rikdom|skatt|euro|gull|sølv
+pengesekk|dollar|penger|sekk
+skattkiste|edelstener|verdisaker|velstand|juveler|penger|premie|rikdom|gull|sølv
+yenseddel|penger|seddel
+dollarseddel|penger|seddel
+euroseddel|penger|seddel
+pundseddel|penger|seddel
+penger med vinger|flygende seddel|bank
+kredittkort|betalingskort|bankkort|kort|visa
+kvittering|dokumentasjon|regnskap|arkiv|bilag
+stigende diagram med yen|oppover|marked|penger|trend|graf
+konvolutt|e post|brev
+e-post|kommunikasjon|brev
+innkommende konvolutt|levering|e post|epost|motta|sendt|brev|mail
+konvolutt med pil|utgående|e post|epost|sende|sendt|brev
+utboks|kommunikasjon|e post|sendt|skuff|brev
+innboks|kommunikasjon|mottatt|e post|skuff|brev
+pakke|levering|eske
+lukket postkasse med flagget oppe
+lukket postkasse med flagget nede
+åpen postkasse med flagget oppe
+åpen postkasse med flagget nede
+postkasse
+urne med stemmeseddel|boks
+blyant
+svart pennesplitt|pennespiss
+fyllepenn|blekk|penn
+penn|kulepenn
+pensel|maling
+fargestift|tegning
+notat|kommunikasjon|blyant|bok
+viskelær|skrivefeil|rettelse|tegning|fjerne|skrift|slette|angre|feil|gni
+dokumentmappe|stresskoffert
+arkivmappe|mappe|fil
+åpen arkivmappe|filmappe|mappe
+skillekort|skillere|indeks|faner|kort
+kalender|dato
+veggkalender|riv av kalender
+spiralhefte|blokk|notat
+spiralkalender|kalender|blokk
+kartotek|register|indeks
+diagram som peker oppover|stigende|positiv|chart|graf
+diagram som peker nedover|fallende|synkende|negativ|chart|graf
+stolpediagram|søylediagram|histogram|diagram
+skriveplate|utklippstavle|ordrebrett|tavle
+stift|kontorrekvisita
+rund stift|kontorrekvisita|markørnål
+binders|kontorrekvisita
+sammenlenkede binders|kjede
+linjal|rett
+trekantlinjal|linjal|vinkel
+saks|verktøy|klippe
+kartotekboks|arkiv|boks|kort|fil
+arkivskap|kabinett|mapper|fil
+papirkurv|søppelkasse|søppelkurv
+låst|hengelås|privat
+ulåst|hengelås|åpen|lås
+låst med penn|personvern
+låst med nøkkel|sikker
+nøkkel|passord|lås
+gammeldags nøkkel|ledetråd|lås
+håv|fange|felle|samle|håve|nett
+hammer|verktøy
+øks|kløyve|hogge|hugge|dele|ved
+hakke|gruvedrift|verktøy
+hammer og hakke|verktøy
+hammer og fastnøkkel|skiftenøkkel|verktøy
+dolk|våpen|kniv
+sverd i kryss|våpen
+bombe|tegneserie|følelse
+bumerang|aboriginer|australia|boomerang|tilbake|retur|våpen
+pil og bue|stjernebilde|stjernetegn|bueskytter|skytten|våpen
+skjold|våpen
+håndsag|snekkersag|verktøy|tømrer|bygge|jobb|sag|tre
+fastnøkkel|skrunøkkel|verktøy
+skrutrekker|reparasjon|montering|håndverk|reparere|skrujern|verktøy|skrue
+mutter og skrue|verktøy
+tannhjul|verktøy|del
+skrutvinge|skruetvinge|skrustikke|verktøy|klemme
+likearmet skålvekt|rettferdighet|stjernetegn|balanse|verktøy|vekten
+blindestokk|tilgjengelighet
+lenke|to ringer|link
+brutt lenke|ødelagt
+kjetting|kjede
+krok|salgspunkt|løftekrok|lasting|lossing|fange|laste|buet
+verktøykasse|rød boks|kasse|skrin
+magnet|tiltrekning|magnetisk|hestesko
+stige|klatre|trinn|steg
+spade|skuffe|grave|hull
+destillerkolbe|destillasjonskolbe|verktøy|kjemi
+prøverør|eksperiment|reagensrør|forskning|kjemiker|lab
+petriskål|bakterie|biologi|kultur|lab
+dna|evolusjon|genetikk|biologi|gener|liv
+mikroskop|forskning|vitenskap|verktøy
+teleskop|astronomi|forskning|vitenskap|verktøy
+satellittantenne|parabolantenne|kommunikasjon|antenne
+sprøyte|medisin|vaksine|nål|syk
+bloddråpe|menstruasjon|blodgiver|medisin|skadet|dråpe
+pille|medisin|tablett|lege
+plaster|behandling|sår
+krykke|hjelpemiddel|skadet|kjepp|stokk|ufør
+stetoskop|medisin|hjerte|lege
+røntgen|skjelett|ribbein|doktor|ribben|bein|lege
+dør|inngangsdør|ytterdør|skapdør|bakdør
+heis|tilgjengelighet|etasje|ned|opp
+speil|refleksjon|speilbilde|badespeil|sminke|stell
+vindu|gjennomsiktig|frisk luft|vinduskarm|friskluft|åpning|utsikt|glass|ramme
+seng|hotell|sove
+sofa og lampe|hotell
+stol|sitteplass|sete
+toalett|vannklosett|dass|do|wc
+avløpsåpner|mekanisk|sugekopp|toalett|vask
+dusj|vann
+badekar|badestamp
+musefelle|fange|felle|snare|åte|ost
+barberkniv|barbering|barbere|skarp
+lotionflaske|fuktighetskrem|shampoo|solkrem|sjampo
+sikkerhetsnål|bleie|punk
+feiekost|rengjøre|heks
+kurv|jordbruk|klesvask|piknik
+rull med papir|toalettpapir|tørkepapir|tørkerull
+bøtte|beholder|spann|tømme|kar
+såpe|såpestykke|såpeskål|vaske|skum|bad
+bobler|rengjøre|perle|rense|sveve|vaske|såpe|skum
+tannbørste|baderom|hygiene|børste|dental|tenner|pusse|kost
+svamp|absorberende|rengjøre|porøs|vaske
+brannslukningsapparat|brannslokkingsapparat|slokke|slukke
+handlevogn|innkjøp|tralle|vogn
+sigarett|røyking tillatt|skilt
+kiste|begravelse|død
+gravstein|gravplass|kirkegård|gravlund|gravsted|død|rip
+urne|begravelse|kremasjon|død
+nazar|ondt øye|talisman|amulett|charm
+hamsa|beskyttelse|håndflate|amulett|fatima|miriam|rikdom|guide|maria
+moai-statue|ansiktsstatue|påskeøya
+plakat|demonstrasjon|informasjon|protest|skilt|tekst
+ID-kort|identifikasjon|legitimasjon|adgangskort|førerkort|sikkerhet|dokument|lisens
+minibankskilt|automatisk|penger|bank
+avfallsskilt|søppel|skilt
+drikkevann|spring|tappe|kran|vann|vatn
+rullestolsymbol|handikaptilgang|rullestolbruker
+herretoalett|mannesymbol|toalett|herrer|do|wc
+dametoalett|kvinnesymbol|toalett|damer|do|wc
+toalettskilt|do|wc
+babysymbol|stellestasjon|babyskilt|stellerom
+do|toalett|wc
+passkontroll|kontroll
+toll|grense
+bagasjebånd|rullebånd
+bagasjeoppbevaring|oppbevaringsboks
+advarsel|obs
+barn krysser veien|skilt
+ingen adgang|forbudt|enveiskjøring|skilt|stopp
+forbudt|adgang|skilt|ikke|nei
+sykler forbudt|ingen|sykkel|ikke|nei
+røyking forbudt|ikke tillatt|nei
+forsøpling ikke tillatt|ingen kasting|avfall|skilt
+ikke drikkevann|drikkbart|vann
+fotgjengere forbudt|ikke tillatt|gående|skilt|nei
+mobiltelefon ikke tillatt|ingen telefonsamtaler|forbudt|nei
+aldersgrense 18 år|attenårsgrense|under
+radioaktivt|radioaktivitet
+farlig biologisk materiale|fare|advarsel|skilt
+pil opp|oppoverpil|retning|nord
+pil opp-høyre|nordøst|retning
+pil høyre|høyrepil|retning|øst
+pil ned-høyre|retning|sørøst
+pil ned|nedoverpil|retning|sør
+pil ned-venstre|retning|sørvest
+pil venstre|venstrepil|retning|vest
+pil opp-venstre|nordvest|retning
+pil opp og ned
+pil venstre-høyre
+pil som bøyer mot venstre
+pil som bøyer mot høyre
+pil som bøyer opp
+pil som bøyer ned
+vertikale piler med klokken
+piler mot klokken
+BACK-pil|tilbakepil
+END-pil|sluttpil
+ON!-pil|utropstegn|på
+SOON-pil|snart
+TOP-pil|opp|topp
+religiøst samlingssted|tilbedelse|religion
+atomsymbol|ateist
+om|religion|hindu
+Davidstjerne|religion|stjerne|jødisk|jøde
+dharmas hjul|dharmachakra|buddhist|religion
+yin yang|vanskelig|religion|balanse|yinyang|helhet|taoist|total|liv
+latinsk kors|religion|kristen
+ortodokst kors|religion|kristen
+stjerne og halvmåne|religion|muslim|islam
+fredssymbol
+menora|lysestake|religion
+sekstagget stjerne med prikk|sekskantet|magi
+khanda|religion|sikhisme|khalsa|tro
+Væren|stjernetegn
+Tyren|stjernetegn|okse
+Tvillingene|stjernetegn|tvillinger
+Krepsen|stjernetegn|krabbe
+Løven|stjernetegn
+Jomfruen|stjernetegn
+Vekten|rettferdighet|stjernetegn
+Skorpionen|stjernetegn
+Skytten|stjernetegn|bueskytter
+Steinbukken|stjernetegn|geit
+Vannmannen|stjernetegn
+Fiskene|stjernetegn
+Slangebæreren|stjernetegn|bærer
+bland spor-symbol|piler
+gjenta-knapp|med klokken|piler
+gjenta ett spor-knapp|med klokken|én gang|1|piler
+avspillingsknapp|trekant|høyre|pil
+spol framover-knapp|dobbel pil|spoling|høyre
+neste spor-knapp|trekant|scene|pil
+spill av/pause-knapp|trekant|høyre|pil
+bakover-knapp|tilbake|trekant|venstre|pil
+spol tilbake-knapp|dobbel pil|spoling|venstre
+forrige spor-knapp|scene|trekant|pil
+oppover-knapp|pil
+raskt opp-knapp|dobbel|pil
+nedover-knapp
+raskt ned-knapp|pil
+pause-knapp|vertikal|dobbel|strek
+stopp-knapp|firkant
+spill inn-knapp|innspilling|sirkel|ta opp
+mat ut-knapp|løse|mate|eject
+kino|underholdning|filmkamera|kamera
+lite lys-knapp|lysstyrke|lav
+mye lys-knapp|lysstyrke|høy
+mobilsignaler|signalstyrke|antenne|telefon
+trådløst|smarttelefon|datamaskin|tilkobling|internett|bredbånd|nettverk|hotspot|ruter|wi fi|wifi
+vibreringsmodus|mobiltelefon|vibrasjon|modus
+mobiltelefon av
+kvinnesymbol
+mannssymbol
+transperson-symbol
+gange|multiplikasjon|multiplisere|gangetegn|avbryt|matte|x
+pluss|plusstegn|addisjon|positivt|fortegn|matte|+
+minus|subtraksjon|minustegn|negativt|fortegn|matte
+dele|divisjonstegn|deletegn|deling|matte
+likhetstegn i fet skrift|matematikk|er|svar
+uendelig|for alltid|universell|grenseløs|universal
+dobbelt utropstegn|tegnsetting|bangbang
+utropstegn og spørsmålstegn|interrobang|tegnsetting
+rødt spørsmålstegn
+hvitt spørsmålstegn
+hvitt utropstegn
+rødt utropstegn
+bølgestrek|bølget bindestrek
+valutaveksling|veksling|penger|bank
+dollartegn|stort|penger
+legesymbol|asklepiosstav|medisin
+resirkuleringssymbol|universelt|symbol
+fransk lilje|fleur de lis
+treforkemblem|tridentsymbol|treenighet|emblem|anker
+navneskilt|skilt
+japansk tegn for nybegynner
+tykk rød sirkel|stor|o
+hakemerke i firkant|avkryssing|avmerking|utført
+boks med hakemerke|avkrysset
+hakemerke|merke
+kryss|rødt|avbryt|x
+kryss i firkant|kvadrat|x
+løkke|løkketegn
+dobbel løkke|tegn
+merke for nytt parti
+asterisk med åtte spisser|stjerne
+åttetagget stjerne
+gnist
+opphavsrett|copyright
+registrert varemerke|varemerkesymbol
+varemerke|trademark|tm
+sprut|maling|farge|flekk|holi|søl
+taster: #
+taster: *
+taster: 0|null
+taster: 1|én
+taster: 2|to
+taster: 3|tre
+taster: 4|fire
+taster: 5|fem
+taster: 6|seks
+taster: 7|sju|syv
+taster: 8|åtte
+taster: 9|ni
+taster: 10
+store bokstaver|inndata|abcd
+små bokstaver|inndata|abcd
+tall|numeriske data|inndata|1234
+symboler|inndata
+latinsk alfabet|bokstaver|inndata|abc
+A-knapp (blodtype)|type
+AB-knapp (blodtype)|type
+B-knapp (blodtype)|type
+CL-knapp|clear|slett|tøm
+COOL-knapp
+FREE-knapp|symbol|gratis
+informasjon
+ID-knapp|symbol|identitet
+M med ring rundt|sirkel
+NEW-knapp|symbol|nyhet
+NG-knapp|symbol|ikke bra|no good
+O-knapp (blodtype)|type
+OK-knapp|symbol
+P-knapp|parkeringsplass
+SOS-knapp|hjelp symbol
+UP!-knapp|opp symbol
+VS-knapp|symbol|versus
+«her» på japansk|katakana|knapp
+«gebyr» på japansk|katakana|tjeneste|service|knapp
+«månedlig beløp» på japansk|månedsbeløp|ideograf|knapp
+«ikke gratis» på japansk|ideograf|kostnad|betale|knapp
+«reservert» på japansk|ideograf|knapp
+«spesialtilbud» på japansk|ideograf|knapp|kupp
+«rabatt» på japansk|ideograf|knapp
+«gratis» på japansk|ideograf|knapp
+«forbudt» på japansk|ideograf|knapp
+«akseptabelt» på japansk|ideograf|knapp
+«søknad» på japansk|ideograf|knapp
+«bestått» på japansk|ideograf|knapp
+«ledig» på japansk|ideograf|knapp
+«gratulerer» på japansk|ideograf|knapp
+«hemmelig» på japansk|ideograf|knapp
+«åpen for handel» på japansk|ideograf|bedrift|knapp
+«fullt» på japansk|ideograf|knapp
+rød sirkel|geometrisk
+oransje sirkel|geometrisk
+gul sirkel|geometrisk
+grønn sirkel|geometrisk
+blå sirkel|geometrisk
+lilla sirkel|geometrisk
+brun sirkel|geometrisk
+svart sirkel|geometrisk
+hvit sirkel|geometrisk
+rødt kvadrat|utvisning|kort
+oransje kvadrat
+gult kvadrat|advarsel|kort
+grønt kvadrat|grønn
+blått kvadrat
+lilla kvadrat
+brunt kvadrat
+stort svart kvadrat|geometrisk|firkant
+stort hvitt kvadrat|geometrisk|firkant
+mellomstort svart kvadrat|geometrisk|firkant
+mellomstort hvitt kvadrat|geometrisk|firkant
+lite/mellomstort svart kvadrat|liten|geometrisk|firkant
+lite/mellomstort hvitt kvadrat|liten|geometrisk|firkant
+lite, svart kvadrat|geometrisk|firkant|liten
+lite, hvitt kvadrat|geometrisk|firkant|liten
+stort oransje rutersymbol|geometrisk
+stort blått rutersymbol|geometrisk
+lite oransje rutersymbol|geometrisk
+lite blått rutersymbol|geometrisk
+rød trekant som peker opp|geometrisk|oppover
+rød trekant som peker ned|geometrisk|nedover
+diamant med prikk|blomst|søtt
+radioknapp|knapp
+hvit firkantet knapp
+svart firkantet knapp
+rutete flagg|racingflagg|motorsport|formel|mål|1
+vimpel|trekantet|posisjon|golf
+kryssede flagg|japanske|feiring|krysset
+svart flagg|flagging
+hvitt flagg|flagging
+regnbueflagg|homofil|bifil|flagg|pride|trans|lgbt
+transpersonflagg|lyseblå|flagg|hvit|rosa
+sjørøverflagg|sabeltann|kaptein|plyndre|pirat|skatt
+flagg: Ascension
+flagg: Andorra
+flagg: De forente arabiske emirater
+flagg: Afghanistan
+flagg: Antigua og Barbuda
+flagg: Anguilla
+flagg: Albania
+flagg: Armenia
+flagg: Angola
+flagg: Antarktis
+flagg: Argentina
+flagg: Amerikansk Samoa
+flagg: Østerrike
+flagg: Australia
+flagg: Aruba
+flagg: Åland
+flagg: Aserbajdsjan
+flagg: Bosnia-Hercegovina
+flagg: Barbados
+flagg: Bangladesh
+flagg: Belgia
+flagg: Burkina Faso
+flagg: Bulgaria
+flagg: Bahrain
+flagg: Burundi
+flagg: Benin
+flagg: Saint-Barthélemy
+flagg: Bermuda
+flagg: Brunei
+flagg: Bolivia
+flagg: Karibisk Nederland
+flagg: Brasil
+flagg: Bahamas
+flagg: Bhutan
+flagg: Bouvetøya
+flagg: Botswana
+flagg: Belarus
+flagg: Belize
+flagg: Canada
+flagg: Kokosøyene
+flagg: Kongo
+flagg: Den sentralafrikanske republikk
+flagg: Kongo-Brazzaville
+flagg: Sveits
+flagg: Elfenbenskysten
+flagg: Cookøyene
+flagg: Chile
+flagg: Kamerun
+flagg: Kina
+flagg: Colombia
+flagg: Clippertonøya
+flagg: Sark
+flagg: Costa Rica
+flagg: Cuba
+flagg: Kapp Verde
+flagg: Curaçao
+flagg: Christmasøya
+flagg: Kypros
+flagg: Tsjekkia
+flagg: Tyskland
+flagg: Diego Garcia
+flagg: Djibouti
+flagg: Danmark
+flagg: Dominica
+flagg: Den dominikanske republikk
+flagg: Algerie
+flagg: Ceuta og Melilla
+flagg: Ecuador
+flagg: Estland
+flagg: Egypt
+flagg: Vest-Sahara
+flagg: Eritrea
+flagg: Spania
+flagg: Etiopia
+flagg: Den europeiske union
+flagg: Finland
+flagg: Fiji
+flagg: Falklandsøyene
+flagg: Mikronesiaføderasjonen
+flagg: Færøyene
+flagg: Frankrike
+flagg: Gabon
+flagg: Storbritannia
+flagg: Grenada
+flagg: Georgia
+flagg: Fransk Guyana
+flagg: Guernsey
+flagg: Ghana
+flagg: Gibraltar
+flagg: Grønland
+flagg: Gambia
+flagg: Guinea
+flagg: Guadeloupe
+flagg: Ekvatorial-Guinea
+flagg: Hellas
+flagg: Sør-Georgia og Sør-Sandwichøyene
+flagg: Guatemala
+flagg: Guam
+flagg: Guinea-Bissau
+flagg: Guyana
+flagg: Hongkong SAR Kina
+flagg: Heard- og McDonaldøyene
+flagg: Honduras
+flagg: Kroatia
+flagg: Haiti
+flagg: Ungarn
+flagg: Kanariøyene
+flagg: Indonesia
+flagg: Irland
+flagg: Israel
+flagg: Man
+flagg: India
+flagg: Det britiske territoriet i Indiahavet
+flagg: Irak
+flagg: Iran
+flagg: Island
+flagg: Italia
+flagg: Jersey
+flagg: Jamaica
+flagg: Jordan
+flagg: Japan
+flagg: Kenya
+flagg: Kirgisistan
+flagg: Kambodsja
+flagg: Kiribati
+flagg: Komorene
+flagg: Saint Kitts og Nevis
+flagg: Nord-Korea
+flagg: Sør-Korea
+flagg: Kuwait
+flagg: Caymanøyene
+flagg: Kasakhstan
+flagg: Laos
+flagg: Libanon
+flagg: St. Lucia
+flagg: Liechtenstein
+flagg: Sri Lanka
+flagg: Liberia
+flagg: Lesotho
+flagg: Litauen
+flagg: Luxemburg
+flagg: Latvia
+flagg: Libya
+flagg: Marokko
+flagg: Monaco
+flagg: Moldova
+flagg: Montenegro
+flagg: Saint-Martin
+flagg: Madagaskar
+flagg: Marshalløyene
+flagg: Nord-Makedonia
+flagg: Mali
+flagg: Myanmar (Burma)
+flagg: Mongolia
+flagg: Macao SAR Kina
+flagg: Nord-Marianene
+flagg: Martinique
+flagg: Mauritania
+flagg: Montserrat
+flagg: Malta
+flagg: Mauritius
+flagg: Maldivene
+flagg: Malawi
+flagg: Mexico
+flagg: Malaysia
+flagg: Mosambik
+flagg: Namibia
+flagg: Ny-Caledonia
+flagg: Niger
+flagg: Norfolkøya
+flagg: Nigeria
+flagg: Nicaragua
+flagg: Nederland
+flagg: Norge
+flagg: Nepal
+flagg: Nauru
+flagg: Niue
+flagg: New Zealand
+flagg: Oman
+flagg: Panama
+flagg: Peru
+flagg: Fransk Polynesia
+flagg: Papua Ny-Guinea
+flagg: Filippinene
+flagg: Pakistan
+flagg: Polen
+flagg: Saint-Pierre-et-Miquelon
+flagg: Pitcairnøyene
+flagg: Puerto Rico
+flagg: Det palestinske området
+flagg: Portugal
+flagg: Palau
+flagg: Paraguay
+flagg: Qatar
+flagg: Réunion
+flagg: Romania
+flagg: Serbia
+flagg: Russland
+flagg: Rwanda
+flagg: Saudi-Arabia
+flagg: Salomonøyene
+flagg: Seychellene
+flagg: Sudan
+flagg: Sverige
+flagg: Singapore
+flagg: St. Helena
+flagg: Slovenia
+flagg: Svalbard og Jan Mayen
+flagg: Slovakia
+flagg: Sierra Leone
+flagg: San Marino
+flagg: Senegal
+flagg: Somalia
+flagg: Surinam
+flagg: Sør-Sudan
+flagg: São Tomé og Príncipe
+flagg: El Salvador
+flagg: Sint Maarten
+flagg: Syria
+flagg: Eswatini
+flagg: Tristan da Cunha
+flagg: Turks- og Caicosøyene
+flagg: Tsjad
+flagg: De franske sørterritorier
+flagg: Togo
+flagg: Thailand
+flagg: Tadsjikistan
+flagg: Tokelau
+flagg: Øst-Timor
+flagg: Turkmenistan
+flagg: Tunisia
+flagg: Tonga
+flagg: Tyrkia
+flagg: Trinidad og Tobago
+flagg: Tuvalu
+flagg: Taiwan
+flagg: Tanzania
+flagg: Ukraina
+flagg: Uganda
+flagg: USAs ytre øyer
+flagg: FN
+flagg: USA
+flagg: Uruguay
+flagg: Usbekistan
+flagg: Vatikanstaten
+flagg: St. Vincent og Grenadinene
+flagg: Venezuela
+flagg: De britiske jomfruøyene
+flagg: De amerikanske jomfruøyene
+flagg: Vietnam
+flagg: Vanuatu
+flagg: Wallis og Futuna
+flagg: Samoa
+flagg: Kosovo
+flagg: Jemen
+flagg: Mayotte
+flagg: Sør-Afrika
+flagg: Zambia
+flagg: Zimbabwe
+flagg: England
+flagg: Skottland
+flagg: Wales

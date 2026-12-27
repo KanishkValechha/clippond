@@ -1,0 +1,48 @@
+# Mots français que les corpus n'ont pas ou trop rarement. La forme est décrite dans shared.txt.
+
+[400]
+ok salut merci bonjour oui non ouais
+
+[1500]
+coucou bisous bisou appli SMS super cool génial demain week weekend maman papa mdr lol stp svp
+
+[4000]
+ptdr omg haha hahaha hihi hmm oups ouf bof bah ben euh hein hey yes nickel grave trop chelou relou kiffe kiffer
+wifi portable téléphone smartphone smartphones tablette ordi ordinateur chargeur batterie écouteurs casque
+capture captures écran selfie selfies emoji emojis lien liens mail mails email emails vidéo vidéos photo photos podcast
+playlist chat appel message messages vocal vocaux applis site sites blog internet connexion mot passe identifiant
+rdv RDV anniversaire anniv apéro resto ciné courses dentiste médecin métro bus train gare aéroport
+
+[10000]
+bjr bsr slt cc tkt dsl jsp jpp mtn tjrs tjs bcp pcq pk pq qqn qqch ajd auj tt tte cb vrmt nn oki dacc dac mercii
+bisouss coucouu chéri chérie loulou doudou mamie papi papy tata tonton pote potes mec mecs meuf meufs nana gars
+télécharger téléchargé téléchargement publier publié partager partagé liker abonner abonné abonnés désabonner
+s'abonner supprimer supprimé copier copié coller collé presse-papiers clavier correcteur saisie connecter connecté
+déconnecter déconnecté mettre jour version notifications réseau réseaux hashtag influenceur influenceuse story stories
+meme mèmes gif streaming télétravail visio réunion réunions calendrier agenda deadline planning confinement
+déconfinement couvre-feu quarantaine vaccin vaccins vacciné vaccinée masque pass Covid COVID test tests
+covoiturage trottinette vélo voiture essence parking permis TGV SNCF RER RATP grève retard billet billets
+loyer appart appartement coloc colocataire propriétaire caution charges facture factures virement RIB carte bancaire
+impôts CAF Sécu mutuelle ordonnance pharmacie arrêt maladie CDI CDD stage alternance entretien lettre motivation
+boulangerie croissant croissants baguette chocolatine raclette tartiflette fondue crêpes quiche cappuccino expresso
+latte brunch sushi sushis burger burgers pizza pizzas kebab tacos végane vegan végétarien végétarienne houmous avocat
+lave-vaisselle lave-linge frigo aspirateur micro-ondes poubelle ménage lessive
+
+[25000]
+Jean Pierre Marie Claire Camille Manon Chloé Inès Jade Louise Léa Zoé Juliette Romane Margaux Océane Mathilde Pauline
+Marine Justine Charlotte Élise Élodie Émilie Aurélie Céline Hélène Héloïse Sandrine Stéphanie Virginie Nathalie
+Isabelle Sylvie Valérie Véronique Brigitte Monique Françoise Jacqueline Nicole Catherine Christine Florence Delphine
+Antoine Baptiste Clément Mathieu Matthieu Maxime Nicolas Julien Guillaume Romain Quentin Valentin Alexandre Arthur Louis
+Jules Raphaël Ethan Nathan Enzo Théo Léo Gabin Sacha Tom Adrien Bastien Benoît Cédric Christophe Damien Fabien François
+Frédéric Grégory Jérôme Laurent Olivier Pascal Philippe Sébastien Stéphane Thierry Vincent Xavier Yann Yannick Gaël
+Loïc Rémi Rémy Hervé Bernard Gérard Michel Alain Patrick Didier Éric Franck Bruno Dominique
+Dupont Durand Martin Bernard Dubois Moreau Laurent Lefebvre Leroy Roux Fournier Girard Bonnet Lambert Fontaine
+Rousseau Blanc Guérin Boyer Garnier Chevalier Macron Mélenchon
+Lyon Marseille Toulouse Bordeaux Lille Nantes Strasbourg Nice Rennes Montpellier Grenoble Dijon Angers Reims Rouen
+Tours Nancy Metz Brest Caen Orléans Annecy Avignon Biarritz Bretagne Normandie Provence Alsace Corse Montréal Québec
+Bruxelles Genève Lausanne Liège Belgique Suisse Luxembourg Maroc Algérie Tunisie Sénégal
+
+[drop]
+ca etre meme tres voila deja apres the of and is in to you that for it this c d j l m n s t qu
+appellé appeller japonnais blogeur blogeurs débarasser parmis malgrés malgrè connection language ect biensur
+quelquechose apartement dévelopement developpement proffesseur interressant interressante

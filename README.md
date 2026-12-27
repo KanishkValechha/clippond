@@ -29,7 +29,7 @@ Clippond works like Apple's Universal Clipboard, for devices that aren't all mad
 | | Status |
 |---|---|
 | macOS 13 or later | Works |
-| Android 13 or later | Works. Sending from the phone takes a tap |
+| Android 13 or later | Works. With Clippond's keyboard, copies go by themselves. Without it, sending takes a tap |
 | Linux | Being built |
 | Windows | Planned |
 
@@ -71,7 +71,10 @@ cd clippond/android
 
 Gradle names any missing part of the SDK.
 
-What you copy on another device is on the phone's clipboard by itself. The other way takes a tap, because Android lets no ordinary app read the clipboard in the background: add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
+What you copy on another device is on the phone's clipboard by itself. For the other way there are two ways:
+
+- **Use Clippond's keyboard.** Android lets only the keyboard in use notice what is copied, so with it every copy goes by itself. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. Turn it on in the app. What you type never leaves the phone.
+- **Keep your keyboard and tap once.** Add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
 
 ## Pair your devices
 
@@ -91,10 +94,17 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 
 - All devices should run the same version.
 - Clearing the clipboard on one device doesn't clear it on the others.
-- Files aren't synced yet, only text and images.
+- Files aren't synced yet, only text and images, up to 50 MB.
+- A clip that is more than five minutes old isn't sent by itself to a device that comes back. "Get last clip" fetches it.
+- If an app marks a copy as private only after a moment, Clippond may already have sent it.
+- On battery, a Mac can show a device as connected for up to 17 seconds after it has vanished.
+- Android: without Clippond's keyboard, a copy that you haven't sent can be replaced by the next one from another device.
+- Android: the keyboard has suggestions and swiping in English, German, French, Spanish, Italian and Portuguese. Other languages have only their keys. A slip that makes another real word, such as "form" for "from", stays.
+- Android: stickers and GIFs are your own pictures. There is no online search.
+- Android: some phones show their maker's keyboard for passwords, and an update may switch back to it. On Android 13 the keyboard can vanish once on the first password screen after a restart. A tap on the field brings it back.
+- Android: the keyboard has been used on a Samsung phone and tested on emulators. Phones of other makers haven't been tried.
+- On a computer, any program you run can control Clippond, as it can read your clipboard anyway.
 - The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clippond.
-
-The test results for [macOS](docs/test-results-macos.md) and [Android](docs/test-results-android.md) list every measurement, known limit and thing nobody has tested yet.
 
 ## Command line
 
@@ -113,4 +123,4 @@ Bug reports and pull requests are welcome. Please open an issue before a large c
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT licence](LICENSE). The keyboard's word lists and emoji data come from other projects and keep their own licences. They are listed in [android/words/README.md](android/words/README.md#sources) and at the top of [android/emoji/build.py](android/emoji/build.py).

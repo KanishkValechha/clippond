@@ -1,6 +1,6 @@
-//! Android tells an app in the background nothing about the clipboard. So this
-//! backend knows only what it is told: what the user sends by hand, and what we
-//! wrote ourselves.
+//! Android tells an app in the background nothing about the clipboard, unless it
+//! is the keyboard. So this backend knows only what it is told: what the user sends
+//! by hand, what our keyboard notices, and what we wrote ourselves.
 
 use bytes::Bytes;
 use clippond_clipboard::{
@@ -55,6 +55,15 @@ pub struct Copied {
     pub sensitive: bool,
     /// The marker we left on it, if it is one of ours.
     pub marker: Option<ClipId>,
+}
+
+/// How something came to be sent.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Sent {
+    /// The user asked for it.
+    ByHand,
+    /// It was copied, and the keyboard noticed.
+    ByItself,
 }
 
 struct State {
@@ -120,8 +129,8 @@ impl PhoneClipboard {
         }
     }
 
-    /// The user wants this sent. False if it is the clip we already know of.
-    pub fn send(&self, c: Copied) -> io::Result<bool> {
+    /// Something to send. False if it is the clip we already know of.
+    pub fn send(&self, c: Copied, how: Sent) -> io::Result<bool> {
         let (data, formats) = content(&c)?;
         let _turn = lock(&self.turn);
         let mut s = lock(&self.state);
@@ -137,7 +146,9 @@ impl PhoneClipboard {
             concealed: c.sensitive,
             ..Flags::default()
         };
-        let (snapshot, paused) = (s.snapshot(Some(Duration::ZERO)), s.paused);
+        // Another app may have copied it, so nobody can say that the user did.
+        let since_input = (how == Sent::ByHand).then_some(Duration::ZERO);
+        let (snapshot, paused) = (s.snapshot(since_input), s.paused);
         drop(s);
         if !paused {
             self.emit(Event::Changed(snapshot));

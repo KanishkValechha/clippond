@@ -1,0 +1,10 @@
+These are under the Apache License 2.0.
+
+AndroidX: Activity, Autofill, CameraX, Compose, Core, Custom View, Lifecycle, Navigation and Material 3 · The Android Open Source Project
+Kotlin, its coroutines, serialization and atomicfu · JetBrains s.r.o. and contributors
+ZXing-C++ · Axel Waggershauser and contributors
+JNA · Timothy Wall and contributors. It is also offered under the LGPL 2.1.
+Guava · The Guava Authors
+Dagger · The Dagger Authors
+JSpecify · The JSpecify Authors
+Jakarta Inject · The Eclipse Foundation and contributors

@@ -20,6 +20,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.clippond.R
+import app.clippond.keyboard.setup.KeyboardOffer
+import app.clippond.keyboard.setup.OfferCard
 import app.clippond.rust.View
 import app.clippond.sync.Arrival
 import app.clippond.ui.Card
@@ -41,10 +43,12 @@ class HomeActions(
     val getLastClip: (String) -> Unit,
     val remove: (device: String, andIntroduced: Boolean) -> Unit,
     val dismiss: (ULong) -> Unit,
+    val acceptKeyboard: () -> Unit,
+    val dismissKeyboard: () -> Unit,
 )
 
 @Composable
-fun HomeScreen(view: View, arrivals: Flow<Arrival>, actions: HomeActions) {
+fun HomeScreen(view: View, keyboard: KeyboardOffer, arrivals: Flow<Arrival>, actions: HomeActions) {
     Page(
         title = stringResource(R.string.app_name),
         action = { IconAction(R.drawable.ic_settings, R.string.settings, actions.settings) },
@@ -63,6 +67,7 @@ fun HomeScreen(view: View, arrivals: Flow<Arrival>, actions: HomeActions) {
             Notices(view.notices, actions.dismiss)
             if (view.port == null) Quiet(stringResource(R.string.no_port))
             Devices(view, arrivals, actions)
+            OfferCard(keyboard, actions.acceptKeyboard, actions.dismissKeyboard)
             LastCopied(view)
             MainButton(stringResource(R.string.send_clipboard), enabled = !view.paused, onClick = actions.sendClipboard)
             SecondButton(stringResource(R.string.pair_another), onClick = actions.scan)

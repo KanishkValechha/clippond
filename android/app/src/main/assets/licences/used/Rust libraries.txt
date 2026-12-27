@@ -1,0 +1,136 @@
+The parts of Clippond that all its apps share are written in Rust and use these crates. Where a crate offers several licences, this is the one that Clippond uses.
+
+Apache License 2.0
+
+blake3 1.8.9 · 2019 Jack O'Connor and Samuel Neves
+constant_time_eq 0.6.2 · Cesar Eduardo Barros
+prost 0.14.6 · Dan Burkert; Lucio Franco; Casper Meijn; Tokio Contributors
+prost-derive 0.14.6 · Dan Burkert; Lucio Franco; Casper Meijn; Tokio Contributors
+
+Apache License 2.0 and ISC License
+
+ring 0.17.14 · 2009 The Go Authors; 2015 The Chromium Authors; 2015-2025 Brian Smith
+
+BSD 3-Clause License
+
+curve25519-dalek 4.1.3 · 2016-2021 isis agora lovecruft; 2016-2021 Henry de Valence; 2012 The Go Authors
+subtle 2.6.1 · 2016-2017 Isis Agora Lovecruft, Henry de Valence; 2016-2024 Isis Agora Lovecruft
+
+ISC License
+
+rustls-webpki 0.103.17 · 2015 Brian Smith
+untrusted 0.9.0 · 2015-2016 Brian Smith
+
+MIT License
+
+anyhow 1.0.105 · David Tolnay
+arrayvec 0.7.9 · Ulrik Sverdrup "bluss" 2015-2023
+async-io 2.7.0 · Stjepan Glavina
+async-trait 0.1.92 · David Tolnay
+bitflags 2.13.2 · 2014 The Rust Project Developers
+block-buffer 0.10.4 · 2018-2019 The RustCrypto Project Developers
+bytes 1.12.2 · 2018 Carl Lerche
+camino 1.2.6 · Without Boats; Ashley Williams; Steve Klabnik; Rain
+cargo-platform 0.3.5
+cargo_metadata 0.23.1 · Oliver Schneider
+cfg-if 1.0.5 · 2014 Alex Crichton
+concurrent-queue 2.5.0 · Stjepan Glavina; Taiki Endo; John Nunley
+cpufeatures 0.2.17 · 2020-2025 The RustCrypto Project Developers
+crossbeam-utils 0.8.23 · 2019 The Crossbeam Project Developers
+crypto-common 0.1.7 · 2021 RustCrypto Developers
+data-encoding 2.11.1 · 2015-2020 Julien Cretin; 2017-2020 Google Inc
+deranged 0.5.9 · 2024 Jacob Pratt et al
+digest 0.10.7 · 2017 Artyom Pavlov
+either 1.19.0
+equivalent 1.0.3
+errno 0.3.15 · 2014 Chris Wong
+fastrand 2.5.0 · Stjepan Glavina
+fnv 1.0.7 · 2017 Contributors
+fs-err 3.3.3 · Andrew Hickman
+futures 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-channel 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-core 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-executor 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-io 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-lite 2.7.0 · Stjepan Glavina; Contributors to futures-rs
+futures-macro 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-sink 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-task 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+futures-util 0.3.34 · 2016 Alex Crichton; 2017 The Tokio Authors
+generic-array 0.14.7 · 2015 Bartłomiej Kamiński
+getrandom 0.2.17, 0.3.4, 0.4.4 · 2018-2024 The rust-random Project Developers; 2014 The Rust Project Developers; 2018-2025 The rust-random Project Developers; 2018-2026 The rust-random Project Developers
+hashbrown 0.17.2 · 2016 Amanieu d'Antras
+heck 0.5.0 · 2015 The Rust Project Developers
+hkdf 0.12.4 · 2015-2018 Vlad Filippov; 2018-2021 RustCrypto Developers
+hmac 0.12.1 · 2017 Artyom Pavlov
+if-addrs 0.13.4, 0.15.0 · 2018 MaidSafe.net limited; 2020 messense
+if-watch 3.2.2 · David Craven; Parity Technologies Limited
+indexmap 2.15.0
+ipnet 2.12.3 · 2017 Juniper Networks, Inc
+itertools 0.15.0 · bluss
+itoa 1.0.19 · David Tolnay
+libc 0.2.192 · The Rust Project Developers
+linux-raw-sys 0.12.1 · Dan Gohman
+log 0.4.35 · 2014 The Rust Project Developers
+memchr 2.8.4 · 2015 Andrew Gallant
+mio 1.2.6 · 2014 Carl Lerche and other MIO contributors
+num-conv 0.2.2 · Jacob Pratt
+once_cell 1.21.4 · Aleksey Kladov
+parking 2.2.1 · Stjepan Glavina; The Rust Project Developers
+pin-project-lite 0.2.19
+polling 3.12.0 · Stjepan Glavina; John Nunley
+powerfmt 0.2.1 · 2023 Jacob Pratt et al
+proc-macro2 1.0.107 · David Tolnay; Alex Crichton
+quote 1.0.47 · David Tolnay
+rand_core 0.6.4 · 2018 Developers of the Rand project; 2014 The Rust Project Developers
+rcgen 0.14.12 · 2019-2026 est31 and contributors
+rustix 1.1.7 · Dan Gohman; Jakub Konka
+rustls 0.23.49 · 2016, Joseph Birr-Pixton; 2016 Joseph Birr-Pixton
+rustls-pki-types 1.16.0 · 2023 Dirkjan Ochtman
+semver 1.0.28 · David Tolnay
+serde 1.0.230 · Erick Tryzelaar; David Tolnay
+serde_core 1.0.230 · Erick Tryzelaar; David Tolnay
+serde_derive 1.0.230 · Erick Tryzelaar; David Tolnay
+serde_json 1.0.157
+serde_spanned 1.1.3 · Individual contributors
+sha2 0.10.9 · 2006-2009 Graydon Hoare; 2009-2013 Mozilla Foundation; 2016 Artyom Pavlov
+simple-dns 0.13.1 · 2021 Ilson Roberto Balliego Junior
+siphasher 1.0.6 · 2012-2016 The Rust Project Developers; 2016-2026 Frank Denis
+slab 0.4.12 · 2019 Carl Lerche
+socket2 0.6.7 · 2014 Alex Crichton
+spake2 0.4.0 · 2017-2023 Brian Warner
+static_assertions 1.1.0 · 2017 Nikolai Vazquez
+syn 2.0.119, 3.0.10 · David Tolnay
+tempfile 3.27.0 · 2015 Steven Allen
+thiserror 2.0.24 · David Tolnay
+thiserror-impl 2.0.24 · David Tolnay
+time 0.3.55 · Jacob Pratt et al
+time-core 0.1.9 · Jacob Pratt et al
+tokio 1.55.0 · Tokio Contributors
+tokio-macros 2.7.2 · 2019 Yoshua Wuyts; Tokio Contributors
+tokio-rustls 0.26.6 · 2017 quininer kel
+toml 1.2.3 · Individual contributors
+toml_datetime 1.1.3 · Individual contributors
+toml_parser 1.1.7 · Individual contributors
+toml_writer 1.2.0 · Individual contributors
+typenum 1.20.1 · 2014 Paho Lurie-Gregg
+unicode-properties 0.1.3 · 2015 The Rust Project Developers
+winnow 1.0.5
+yasna 0.6.0 · 2016 Masaki Hara
+zeroize 1.9.2 · 2018-2026 The RustCrypto Project Developers
+zmij 1.0.23 · David Tolnay
+
+MIT License and Unicode License 3.0
+
+unicode-ident 1.0.27 · 1991-2023 Unicode, Inc
+
+Mozilla Public License 2.0
+
+uniffi 0.33.0
+uniffi_core 0.33.0
+uniffi_internal_macros 0.33.0
+uniffi_macros 0.33.0
+uniffi_meta 0.33.0
+uniffi_pipeline 0.33.0
+
+The source of the crates under the Mozilla Public License is at github.com/mozilla/uniffi-rs. Clippond uses it unchanged.

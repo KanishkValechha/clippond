@@ -7,4 +7,9 @@
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>
+    <!-- From Android 15 a keyboard draws behind the navigation bar by itself. Before that, the bar was black. -->
+    <style name="Theme.Clippond.Keyboard" parent="android:Theme.DeviceDefault.InputMethod">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
 </resources>

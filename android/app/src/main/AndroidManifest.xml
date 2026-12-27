@@ -13,6 +13,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- A key that is felt -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- What the user is asked for -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -77,6 +80,29 @@
             android:taskAffinity=""
             android:theme="@style/Theme.Clippond.Unseen" />
 
+        <!-- The share sheet reaches only the alias, so that no other app can name a file of ours. -->
+        <activity
+            android:name=".keyboard.stickers.AddStickersActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Clippond.Unseen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity-alias
+            android:name=".keyboard.stickers.ShareSticker"
+            android:exported="true"
+            android:icon="@drawable/ic_sticker_page"
+            android:label="@string/sticker_share"
+            android:targetActivity=".keyboard.stickers.AddStickersActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".send.SendTile"
             android:exported="true"
@@ -87,6 +113,30 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- It types the password after a restart too, when nothing else of the app may run. -->
+        <service
+            android:name=".keyboard.KeyboardService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:icon="@drawable/ic_clippond"
+            android:label="@string/keyboard_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/keyboard" />
+        </service>
+
+        <!-- Where Android's own list of keyboards goes for our settings -->
+        <activity
+            android:name=".keyboard.settings.OpenSettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Clippond.Unseen" />
 
         <service
             android:name=".sync.SyncService"

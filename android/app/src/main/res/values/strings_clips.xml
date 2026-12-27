@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The line about sync -->
+    <string name="clips_send_to">Sends to %1$s</string>
+    <plurals name="clips_send_to_many">
+        <item quantity="one">Sends to %1$d device</item>
+        <item quantity="other">Sends to %1$d devices</item>
+    </plurals>
+    <string name="clips_not_sent">Copies aren’t sent by themselves</string>
+
+    <!-- The header -->
+    <string name="clips_search">Search clips</string>
+    <string name="clips_stop_search">Stop searching</string>
+    <string name="clips_clear">Clear all</string>
+    <string name="clips_all">All</string>
+    <string name="clips_text">Text</string>
+    <string name="clips_links">Links</string>
+    <string name="clips_images">Images</string>
+    <string name="clips_pinned">Pinned</string>
+
+    <!-- A clip -->
+    <string name="clips_paste">Paste</string>
+    <string name="clips_more">More actions</string>
+    <string name="clips_less">Close actions</string>
+    <string name="clips_pin">Pin</string>
+    <string name="clips_unpin">Unpin</string>
+    <string name="clips_delete">Delete</string>
+    <string name="clips_copy">Copy</string>
+    <string name="clips_share">Share</string>
+    <string name="clips_sticker">Sticker</string>
+    <string name="clips_make_sticker">Make sticker</string>
+    <string name="clips_other_device">Another device</string>
+    <string name="clips_now">now</string>
+    <string name="clips_minutes">%1$d min</string>
+    <string name="clips_hours">%1$d h</string>
+    <string name="clips_days">%1$d d</string>
+
+    <!-- What became of a tap -->
+    <string name="clips_no_pictures">This field takes no pictures. It’s on the clipboard now.</string>
+    <string name="clips_no_field">Nowhere to type. It’s on the clipboard now.</string>
+    <string name="clips_copied">Copied</string>
+    <string name="clips_refused">Android didn’t take it. It may be too large.</string>
+    <plurals name="clips_deleted">
+        <item quantity="one">Deleted</item>
+        <item quantity="other">%1$d deleted</item>
+    </plurals>
+    <string name="clips_undo">Undo</string>
+
+    <!-- Clear all -->
+    <string name="clips_clear_title">Clear the clipboard history?</string>
+    <string name="clips_clear_text">It goes from this phone only, and can’t be brought back.</string>
+    <plurals name="clips_clear_keep">
+        <item quantity="one">Clear, but keep %1$d pinned</item>
+        <item quantity="other">Clear, but keep %1$d pinned</item>
+    </plurals>
+    <string name="clips_clear_everything">Clear everything</string>
+
+    <!-- When there is nothing to show -->
+    <string name="clips_empty_title">Nothing copied yet</string>
+    <string name="clips_empty_text">What you copy here or on your other devices appears here. Tap a clip to paste it, or hold it for more.</string>
+    <string name="clips_empty_text_only">No text yet</string>
+    <string name="clips_empty_links">No links yet</string>
+    <string name="clips_empty_images">No images yet</string>
+    <string name="clips_empty_pinned">Nothing pinned yet</string>
+    <string name="clips_empty_pinned_text">Hold a clip and pin it. Pinned clips stay until you delete them.</string>
+    <string name="clips_not_found">Nothing found</string>
+    <string name="clips_off_title">The clipboard history is off</string>
+    <string name="clips_off_text">Turn it on to paste what you copied earlier. It stays on this phone.</string>
+    <string name="clips_off_line">The history is off. New clips aren’t kept.</string>
+    <string name="clips_turn_on">Turn on</string>
+    <string name="clips_private">Private mode is on. New clips aren’t kept.</string>
+    <string name="clips_locked_title">Unlock your phone first</string>
+    <string name="clips_locked_text">Your clips can’t be seen until then.</string>
+</resources>

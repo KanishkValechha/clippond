@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Setting it up -->
+    <string name="setup_offer">Send copies by themselves</string>
+    <string name="setup_offer_text">Android lets only the keyboard in use see what you copy. Turn on Clippond’s keyboard, and every copy reaches your other devices.</string>
+    <string name="setup_start">Set up</string>
+    <string name="setup_no_thanks">No thanks</string>
+    <string name="setup_lost">Another keyboard is in use now</string>
+    <string name="setup_lost_text">So copies aren’t sent by themselves any more. An update of the phone can cause this.</string>
+    <string name="setup_switch_back">Switch back</string>
+    <string name="setup_title">Clippond’s keyboard</string>
+    <string name="setup_why">Android lets only the keyboard in use see what you copy. Once that is Clippond’s, every copy reaches your other devices by itself.</string>
+    <string name="setup_warning">Android will warn you</string>
+    <string name="setup_warning_text">It says that a keyboard may collect all you type, and it says so about every keyboard. This is what Clippond’s does:</string>
+    <string name="setup_switch">You can turn off sending in the keyboard’s settings.</string>
+    <string name="setup_turn_on">1. Turn it on</string>
+    <string name="setup_turn_on_text">Turn on Clippond in Android’s list of keyboards, then come back.</string>
+    <string name="setup_open_list">Open the list</string>
+    <string name="setup_choose">2. Choose it</string>
+    <string name="setup_choose_text">Pick Clippond as the keyboard to use.</string>
+    <string name="setup_choose_button">Choose keyboard</string>
+    <string name="setup_works">Clippond’s keyboard is in use</string>
+    <string name="setup_works_text">What you copy now goes to your other devices by itself.</string>
+    <string name="setup_works_not_sending">Sending copies is turned off in its settings.</string>
+    <string name="setup_good_to_know">Good to know</string>
+    <string name="setup_spare">Leave another keyboard turned on as a spare.</string>
+    <string name="setup_secure">For passwords, some phones by Samsung, Xiaomi, OPPO, OnePlus, realme and vivo show the maker’s own secure keyboard instead. That is the phone’s doing. Many of them have a switch for it in Android’s settings.</string>
+    <string name="setup_updates">An update of the phone may switch to another keyboard. Clippond then says so when you open it.</string>
+
+    <!-- The main page -->
+    <string name="set_keyboard">Keyboard</string>
+    <string name="set_keyboard_in_use">In use</string>
+    <string name="set_not_in_use">Not in use</string>
+    <string name="set_not_in_use_text">Another keyboard is in use now.</string>
+    <string name="set_search">Search settings</string>
+    <string name="set_search_clear">Clear search</string>
+    <string name="set_search_nothing">Nothing found. Try another word.</string>
+    <string name="set_try_it">Try it here</string>
+    <string name="set_try_it_other">This opens the keyboard in use, which isn’t Clippond’s.</string>
+    <string name="set_preview">Preview of the keyboard</string>
+    <string name="set_reset">Reset to defaults</string>
+    <string name="set_reset_question">Reset to defaults?</string>
+    <string name="set_reset_text">Languages, look, typing, touch, toolbar and emoji go back to how they were at first. Your shortcuts, clips and learned words stay, and so does what you set under Clipboard and Privacy.</string>
+    <string name="set_reset_yes">Reset</string>
+    <string name="set_erase">Erase</string>
+    <string name="set_none">None</string>
+    <string name="set_as_phone">As the phone</string>
+    <string name="set_percent">%1$d%%</string>
+    <string name="set_dp">%1$d dp</string>
+    <string name="set_milliseconds">%1$d ms</string>
+
+    <!-- Languages -->
+    <string name="set_languages">Languages</string>
+    <string name="set_your_languages">Languages and letters</string>
+    <string name="set_add_language">Add a language</string>
+    <string name="set_no_words">Without suggestions for now</string>
+    <string name="set_arrangement">Letters for %1$s: %2$s</string>
+    <string name="set_mix_languages">Mix languages</string>
+    <string name="set_mix_languages_note">Suggests words of all your languages at once.</string>
+    <string name="set_move_or_remove">Move or remove %1$s</string>
+    <string name="set_move_up">Move up</string>
+    <string name="set_move_down">Move down</string>
+
+    <!-- Look -->
+    <string name="set_look">Look</string>
+    <string name="set_look_note">Theme, photo, size, keys</string>
+    <string name="set_group_colours">Colours</string>
+    <string name="set_theme">Theme</string>
+    <string name="set_theme_system">As the phone</string>
+    <string name="set_theme_light">Light</string>
+    <string name="set_theme_dark">Dark</string>
+    <string name="set_theme_black">Black</string>
+    <string name="set_theme_wallpaper">From wallpaper</string>
+    <string name="set_theme_contrast">High contrast</string>
+    <string name="set_accent">Accent</string>
+    <string name="set_accent_blue">Blue</string>
+    <string name="set_accent_teal">Teal</string>
+    <string name="set_accent_green">Green</string>
+    <string name="set_accent_orange">Orange</string>
+    <string name="set_accent_pink">Pink</string>
+    <string name="set_accent_purple">Purple</string>
+    <string name="set_accent_grey">Grey</string>
+    <string name="set_photo">Own photo</string>
+    <string name="set_photo_choose">Choose</string>
+    <string name="set_photo_change">Change</string>
+    <string name="set_photo_failed">That photo can’t be used. Try another one.</string>
+    <string name="set_photo_dim">Dim the photo</string>
+    <string name="set_photo_dim_note">More makes the letters easier to read.</string>
+    <string name="set_group_size">Size and place</string>
+    <string name="set_shape">Shape</string>
+    <string name="set_shape_full">Full width</string>
+    <string name="set_shape_left">Left hand</string>
+    <string name="set_shape_right">Right hand</string>
+    <string name="set_shape_split">Split</string>
+    <string name="set_shape_floating">Floating</string>
+    <string name="set_height">Height</string>
+    <string name="set_bottom_gap">Gap below</string>
+    <string name="set_bottom_gap_note">Moves the keys away from the edge of the phone.</string>
+    <string name="set_text_size">Text on the keys</string>
+    <string name="set_group_keys">Keys</string>
+    <string name="set_number_row">Number row</string>
+    <string name="set_hints">Symbols on letters</string>
+    <string name="set_hints_note">A long press types the small symbol in the corner.</string>
+    <string name="set_key_borders">Key borders</string>
+
+    <!-- Typing -->
+    <string name="set_typing">Typing</string>
+    <string name="set_typing_note">Suggestions, autocorrect, swiping, shortcuts</string>
+    <string name="set_group_words">Words</string>
+    <string name="set_suggestions">Suggestions</string>
+    <string name="set_next_words">Suggest the next word</string>
+    <string name="set_autocorrect">Autocorrect</string>
+    <string name="set_autocorrect_note">Fixes a word when you press space. Delete brings back what you typed.</string>
+    <string name="set_group_swipe">Swiping</string>
+    <string name="set_swipe">Swipe to type</string>
+    <string name="set_swipe_note">Slide from letter to letter without lifting your finger.</string>
+    <string name="set_swipe_trail">Show the trail</string>
+    <string name="set_group_automatic">By itself</string>
+    <string name="set_capitals">Capital at the start of a sentence</string>
+    <string name="set_double_space">Full stop after two spaces</string>
+    <string name="set_space_after_word">Space after a chosen suggestion</string>
+    <string name="set_shortcuts">Shortcuts</string>
+    <string name="set_shortcuts_note">Type “omw” to get “On my way!”</string>
+    <string name="set_shortcuts_text">Type the short text and a space, and the long one takes its place. Delete brings back the short one.</string>
+    <string name="set_shortcut_short">Short text</string>
+    <string name="set_shortcut_long">Long text</string>
+    <string name="set_shortcut_add">Add</string>
+    <string name="set_remove_one">Remove %1$s</string>
+
+    <!-- Touch -->
+    <string name="set_touch">Touch</string>
+    <string name="set_touch_note">Vibration, sound, long press, gestures</string>
+    <string name="set_group_feel">When you press a key</string>
+    <string name="set_vibration">Vibrate</string>
+    <string name="set_vibration_strength">Strength</string>
+    <string name="set_sound">Sound</string>
+    <string name="set_sound_volume">Volume</string>
+    <string name="set_popup">Show the letter larger</string>
+    <string name="set_popup_note">Above your finger, while you press it.</string>
+    <string name="set_group_gestures">Hold and slide</string>
+    <string name="set_long_press">Time for a long press</string>
+    <string name="set_long_press_note">How long to hold a key for its accents and symbols.</string>
+    <string name="set_slide_on_space">Slide on space</string>
+    <string name="set_slide_on_space_note">Moves the cursor.</string>
+    <string name="set_slide_on_delete">Slide on delete</string>
+    <string name="set_slide_on_delete_note">Deletes whole words.</string>
+
+    <!-- Toolbar -->
+    <string name="set_toolbar">Toolbar</string>
+    <string name="set_toolbar_note">Buttons above the keys</string>
+    <string name="set_tools">Buttons and their order</string>
+    <string name="set_tools_hidden">Not on the toolbar</string>
+
+    <!-- Clipboard -->
+    <string name="set_clipboard">Clipboard</string>
+    <string name="set_clipboard_note">Send copies, history</string>
+    <string name="set_send_copies">Send copies</string>
+    <string name="set_send_copies_note">Everything you copy goes to your paired devices. Copies marked as private never do.</string>
+    <string name="set_offer_copied">Offer what you just copied</string>
+    <string name="set_offer_copied_note">Above the keys, to paste it with one tap.</string>
+    <string name="set_group_history">History</string>
+    <string name="set_keep_clips">Keep clips</string>
+    <string name="set_keep_clips_note">On this phone, to paste them again later.</string>
+    <string name="set_keep_images">Keep images too</string>
+    <string name="set_keep_for">Delete after</string>
+    <string name="set_keep_for_note">Older clips are deleted. Pinned ones stay.</string>
+    <string name="set_keep_hour">An hour</string>
+    <string name="set_keep_day">A day</string>
+    <string name="set_keep_week">A week</string>
+    <string name="set_keep_month">A month</string>
+    <string name="set_keep_always">Never</string>
+    <string name="set_erase_clips">Erase history</string>
+    <string name="set_erase_clips_question">Erase the history?</string>
+    <string name="set_erase_clips_text">All clips kept on this phone are deleted, pinned ones too. Your other devices keep theirs.</string>
+
+    <!-- Emoji -->
+    <string name="set_emoji">Emoji</string>
+    <string name="set_emoji_note">Skin tone, size, emoji key</string>
+    <string name="set_skin_tone">Skin tone</string>
+    <string name="set_skin_yellow">Yellow</string>
+    <string name="set_skin_light">Light</string>
+    <string name="set_skin_medium_light">Medium light</string>
+    <string name="set_skin_medium">Medium</string>
+    <string name="set_skin_medium_dark">Medium dark</string>
+    <string name="set_skin_dark">Dark</string>
+    <string name="set_emoji_size">Size</string>
+    <string name="set_emoji_key">Emoji key beside space</string>
+    <string name="set_emoji_key_note">Hold it for the comma.</string>
+
+    <!-- Privacy -->
+    <string name="set_privacy">Privacy</string>
+    <string name="set_privacy_note">What stays here, learned words, private mode</string>
+    <string name="set_what_stays">What stays on this phone</string>
+    <string name="set_stays_typed">What you type never leaves this phone.</string>
+    <string name="set_stays_copied">Only what you copy is sent, and only to your paired devices.</string>
+    <string name="set_stays_private">Copies that an app marks as private, such as passwords, are never sent or kept.</string>
+    <string name="set_private">Private mode</string>
+    <string name="set_private_note">Nothing is learned and no clip is kept until you turn it off. This changes nothing about sending copies.</string>
+    <string name="set_learn">Learn words you use</string>
+    <string name="set_learn_note">For better suggestions, on this phone only.</string>
+    <string name="set_learned_words">Learned words</string>
+    <string name="set_no_learned_words">Nothing learned yet.</string>
+    <string name="set_erase_learned">Erase everything learned</string>
+    <string name="set_erase_learned_question">Erase everything learned?</string>
+    <string name="set_erase_learned_text">The keyboard forgets the words it learned from you and your recent emoji. Your shortcuts stay.</string>
+
+    <!-- Licences -->
+    <string name="licences">Licences</string>
+    <string name="licences_used">What Clippond uses</string>
+    <string name="licences_full">The licences in full</string>
+
+    <!-- Other words to find a setting by, never shown -->
+    <string name="find_languages">layout arrangement qwerty azerty qwertz dvorak add order input</string>
+    <string name="find_mix_languages">bilingual multilingual several two</string>
+    <string name="find_theme">dark mode light night material you appearance color colour skin</string>
+    <string name="find_accent">color colour</string>
+    <string name="find_photo">picture image background wallpaper custom</string>
+    <string name="find_shape">one-handed one handed floating split left right layout tablet</string>
+    <string name="find_height">size taller smaller resize</string>
+    <string name="find_text_size">font letters bigger large</string>
+    <string name="find_key_borders">outline edges flat</string>
+    <string name="find_suggestions">prediction predictive strip</string>
+    <string name="find_autocorrect">auto-correction automatic correct spelling fix mistakes</string>
+    <string name="find_swipe">glide gesture flow slide</string>
+    <string name="find_capitals">auto capitalization capitalisation uppercase shift</string>
+    <string name="find_double_space">period dot punctuation</string>
+    <string name="find_shortcuts">dictionary text replacement expansion snippets abbreviations</string>
+    <string name="find_vibration">haptic feedback</string>
+    <string name="find_sound">click noise keypress</string>
+    <string name="find_long_press">hold delay accents</string>
+    <string name="find_tools">bar icons tools reorder</string>
+    <string name="find_send_copies">sync share devices computer</string>
+    <string name="find_keep_clips">clipboard manager save</string>
+    <string name="find_keep_images">pictures screenshots photos</string>
+    <string name="find_erase">delete clear remove forget</string>
+    <string name="find_what_stays">data collect security internet</string>
+    <string name="find_private">incognito secret</string>
+    <string name="find_learn">personal dictionary personalised personalized</string>
+</resources>

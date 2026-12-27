@@ -1,0 +1,56 @@
+# Deutsche Wörter, die in den Korpora fehlen oder zu selten sind. Die Form steht in shared.txt.
+
+[400]
+ok okay hallo danke bitte ja nein
+
+[1500]
+Handy App Apps WLAN tschüss super cool haha genau klar naja echt halt mal gerade gleich morgen Mama Papa Oma Opa
+
+[4000]
+lol btw omg hahaha hihi hmm ups juhu geil krass nice sorry hey hi na jo nee nö jep yes ey boah puh tja
+Screenshot Screenshots Selfie Selfies Emoji Emojis Laptop Handys Smartphone Smartphones Tablet Akku Ladekabel Link
+Links Passwort Benutzername Login E-Mail Mail Mails Video Videos Podcast Podcasts Playlist Chat Chats Sprachnachricht
+Sprachnachrichten Kopfhörer Update Updates online offline Homeoffice Meeting Meetings Termin Termine Feierabend
+Wochenende Geburtstag Arzttermin Zahnarzt Supermarkt Einkaufsliste Kita Oma's
+
+[10000]
+kannste haste biste willste gibt's geht's hab's war's ist's wie's was'n ne nen nem ner aufm ausm fürs übers unterm
+vorm hinterm zum zur ins ans aufs hab hätt wär würd find denk glaub sag mach schreib komm schau guck weiß meld geh
+googeln googelt gegoogelt whatsappen runterladen hochladen heruntergeladen hochgeladen herunterladen einloggen
+ausloggen eingeloggt ausgeloggt anmelden abmelden abonnieren abonniert liken gelikt posten gepostet teilen geteilt
+chatten gechattet streamen gestreamt skypen zoomen updaten downloaden scannen gescannt gescrollt scrollen löschen
+gelöscht kopieren kopiert einfügen eingefügt Zwischenablage Tastatur Autokorrektur Startseite Webseite Webseiten
+Website Websites Blog Blogs Influencer Follower Hashtag Hashtags Meme Memes GIF Router Hotspot Bildschirm Touchscreen
+Drucker Datei Dateien Ordner Speicherplatz Cloud Server Browser Suchmaschine Newsletter Spam Postfach Anhang Betreff
+Corona Coronavirus Lockdown Quarantäne Impfung Impfungen geimpft Maske Schnelltest Homeschooling Kurzarbeit
+Bahnhof Hauptbahnhof Verspätung S-Bahn U-Bahn Straßenbahn Tankstelle Parkplatz Führerschein Elektroauto E-Auto E-Bike
+Fitnessstudio Yoga Pilates Döner Pommes Currywurst Brötchen Brezel Spätzle Sushi Pizza Falafel Hummus Avocado vegan
+vegetarisch glutenfrei laktosefrei Kaffee Cappuccino Espresso Latte Macchiato Feierabendbier Grillen Weihnachtsmarkt
+Krankschreibung krankgeschrieben Rechnung Überweisung überwiesen Kontonummer Miete Mietvertrag Nebenkosten Vermieter
+Wohnung Umzug Waschmaschine Spülmaschine Staubsauger Kühlschrank Mülltonne Steuererklärung Krankenkasse Finanzamt
+Elternabend Hausaufgaben Klassenarbeit Abitur Semester Klausur Klausuren Vorlesung Bachelorarbeit Masterarbeit Praktikum
+
+[25000]
+Schatz Schatzi Liebling Süße Süßer Maus Bussi Küsschen Mausi Bruder Digga Alter Kumpel Kollege Kollegin Chef Chefin
+Kindergeburtstag Geburtstagsgeschenk Geburtstagsfeier Geburtstagskuchen Hochzeit Junggesellenabschied Einweihungsparty
+Haustürschlüssel Haustür Wohnungstür Schlüsselbund Regenschirm Sonnencreme Sonnenbrille Badehose Bikini Flip-Flops
+Zahnbürste Zahnpasta Duschgel Toilettenpapier Taschentücher Spülmittel Waschmittel Glühbirne Verlängerungskabel
+Deadline Workflow Feedback Brainstorming Teammeeting Videocall Videokonferenz Bildschirmfreigabe Kalendereintrag
+Besprechung Protokoll Stundenzettel Urlaubsantrag Gehaltsabrechnung Kündigung Bewerbung Lebenslauf Anschreiben
+Vorstellungsgespräch Probezeit Dienstreise Backend Frontend Datenbank Schnittstelle Entwickler Entwicklerin
+Datenschutz Datenschutzerklärung DSGVO AGB GmbH GEZ ADAC TÜV BAföG ARD ZDF SPD CDU CSU FDP AfD EU USA DDR BRD LKW PKW
+Müller Schmidt Schneider Fischer Weber Meyer Wagner Becker Schulz Hoffmann Schäfer Koch Bauer Richter Klein Wolf
+Schröder Neumann Schwarz Zimmermann Braun Krüger Hofmann Hartmann Lange Werner Krause Lehmann Köhler Maier Huber
+Hannah Leonie Lilly Amelie Johanna Charlotte Marie Luisa Greta Frieda Ida Mathilda Matilda Katharina Christina Stefanie
+Sabine Claudia Petra Monika Susanne Birgit Heike Silke Anja Katja Tanja Sandra Nadine Jennifer Jessica Melanie Nicole
+Moritz Emil Anton Jakob Henry Matteo Philipp Julian Tim Tobias Sebastian Christian Stefan Matthias Jan Jens Uwe Jürgen
+Klaus Dieter Wolfgang Holger Torsten Thorsten Markus Oliver Patrick Dennis Marcel Kevin Fabian Florian Dominik
+München Hamburg Köln Frankfurt Stuttgart Düsseldorf Leipzig Dortmund Essen Bremen Dresden Hannover Nürnberg Duisburg
+Bochum Wuppertal Bielefeld Bonn Münster Mannheim Karlsruhe Augsburg Wiesbaden Mönchengladbach Aachen Freiburg Kiel
+Lübeck Erfurt Rostock Mainz Kassel Saarbrücken Potsdam Oldenburg Heidelberg Regensburg Würzburg Ulm Wien Graz Linz
+Salzburg Innsbruck Zürich Genf Basel Bern Österreich Schweiz Mallorca
+
+[drop]
+th st nd I s the and of to is you for that have with this what are not
+bischen Geburstag Haupstadt Komission Gefägnis Voces standart warscheinlich vieleicht villeicht nähmlich entgültig
+Reperatur Addresse Rythmus Maschiene Packet nich vorraus vorraussichtlich Vorraussetzung Strasse Strassen

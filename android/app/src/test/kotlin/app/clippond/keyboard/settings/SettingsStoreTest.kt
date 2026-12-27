@@ -1,0 +1,76 @@
+package app.clippond.keyboard.settings
+
+import android.content.Context
+import android.content.Intent
+import android.os.UserManager
+import app.clippond.keyboard.keys.Language
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowLooper
+
+@RunWith(RobolectricTestRunner::class)
+class SettingsStoreTest {
+    private val context = RuntimeEnvironment.getApplication()
+    private val user = shadowOf(context.getSystemService(UserManager::class.java))
+
+    @Test
+    fun `starts with the language of the phone`() {
+        assertEquals(listOf(Language.ENGLISH), SettingsStore(context).now.value.languages)
+    }
+
+    @Test
+    fun `keeps what was set`() {
+        SettingsStore(context).change { copy(theme = Theme.BLACK, shortcuts = mapOf("omw" to "On my way!")) }
+        val now = SettingsStore(context).now.value
+        assertEquals(Theme.BLACK, now.theme)
+        assertEquals(mapOf("omw" to "On my way!"), now.shortcuts)
+    }
+
+    @Test
+    fun `shortcuts wait for the first unlock`() {
+        SettingsStore(context).change { copy(numberRow = true, shortcuts = mapOf("adr" to "1 Some Street")) }
+        user.setUserUnlocked(false)
+        val store = SettingsStore(context)
+        assertEquals(true, store.now.value.numberRow)
+        assertEquals(emptyMap<String, String>(), store.now.value.shortcuts)
+        store.change { copy(sound = true) }
+
+        user.setUserUnlocked(true)
+        context.sendBroadcast(Intent(Intent.ACTION_USER_UNLOCKED))
+        ShadowLooper.idleMainLooper()
+        assertEquals(mapOf("adr" to "1 Some Street"), store.now.value.shortcuts)
+        assertEquals(true, store.now.value.sound)
+    }
+
+    @Test
+    fun `storage that is open before the unlock never holds a shortcut`() {
+        SettingsStore(context).change { copy(shortcuts = mapOf("adr" to "1 Some Street")) }
+        val open = context.createDeviceProtectedStorageContext().getSharedPreferences("keyboard", Context.MODE_PRIVATE)
+        assertFalse(open.getString("settings", "")!!.contains("Some Street"))
+    }
+
+    @Test
+    fun `counts each time that sending is turned off`() {
+        val store = SettingsStore(context)
+        for (on in listOf(true, false, false, true, false)) store.change { copy(sendCopies = on) }
+        assertEquals(2, store.timesSendingStopped)
+    }
+
+    @Test
+    fun `a reset leaves clips, privacy and shortcuts alone`() {
+        val store = SettingsStore(context)
+        val kept = KeyboardSettings(
+            languages = listOf(Language.ENGLISH),
+            shortcuts = mapOf("omw" to "On my way!"),
+            sendCopies = false, keepClips = false, keepFor = KeepFor.ALWAYS, learn = false, private = true,
+        )
+        store.change { kept.copy(theme = Theme.DARK, height = 120, tools = emptyList()) }
+        store.reset()
+        assertEquals(kept, store.now.value)
+    }
+}

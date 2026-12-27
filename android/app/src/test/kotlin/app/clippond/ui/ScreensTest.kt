@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import app.clippond.device
 import app.clippond.home.HomeActions
 import app.clippond.home.HomeScreen
+import app.clippond.keyboard.setup.KeyboardOffer
 import app.clippond.pairing.EnterCodeScreen
 import app.clippond.pairing.LinkScreen
 import app.clippond.pairing.PairedScreen
@@ -55,6 +56,8 @@ class ScreensTest {
         getLastClip = { calls += "get $it" },
         remove = { device, introduced -> calls += "remove $device $introduced" },
         dismiss = { calls += "dismiss $it" },
+        acceptKeyboard = { calls += "keyboard" },
+        dismissKeyboard = { calls += "no keyboard" },
     )
     private val mac = device("MacBook Air")
     private val away = device("Office PC", DeviceState.NOT_REACHABLE, Unreachable.NOT_RUNNING)
@@ -74,13 +77,13 @@ class ScreensTest {
 
     @Test
     fun welcome() {
-        show { HomeScreen(view(), arrivals, actions) }
+        show { HomeScreen(view(), KeyboardOffer.NONE, arrivals, actions) }
         picture()
     }
 
     @Test
     fun home() {
-        show { HomeScreen(busy, arrivals, actions) }
+        show { HomeScreen(busy, KeyboardOffer.NONE, arrivals, actions) }
         picture()
         compose.onNodeWithText("Send clipboard").performClick()
         compose.onNodeWithText("Sync").performClick()
@@ -90,24 +93,33 @@ class ScreensTest {
 
     @Test
     fun `home dark`() {
-        show(dark = true) { HomeScreen(busy, arrivals, actions) }
+        show(dark = true) { HomeScreen(busy, KeyboardOffer.NONE, arrivals, actions) }
         picture()
     }
 
     @Test
     fun `home large text`() {
         RuntimeEnvironment.setFontScale(2f)
-        show { HomeScreen(view(mac, away), arrivals, actions) }
+        show { HomeScreen(view(mac, away), KeyboardOffer.NONE, arrivals, actions) }
         picture()
     }
 
     @Test
     fun `home opened device`() {
-        show { HomeScreen(view(away), arrivals, actions) }
+        show { HomeScreen(view(away), KeyboardOffer.NONE, arrivals, actions) }
         compose.onNodeWithText("Office PC").performClick()
         picture()
         compose.onNodeWithText("Remove").performClick()
         assertEquals("it asks first", emptyList<String>(), calls)
+    }
+
+    @Test
+    fun `home offers the keyboard`() {
+        show { HomeScreen(view(mac), KeyboardOffer.SET_UP, arrivals, actions) }
+        picture()
+        compose.onNodeWithText("Set up").performClick()
+        compose.onNodeWithText("No thanks").performClick()
+        assertEquals(listOf("keyboard", "no keyboard"), calls)
     }
 
     @Test
@@ -135,34 +147,34 @@ class ScreensTest {
 
     @Test
     fun paired() {
-        show { PairedScreen(view(mac), mac.id, MutableSharedFlow(), {}, {}) }
+        show { PairedScreen(view(mac), mac.id, MutableSharedFlow(), KeyboardOffer.SET_UP, {}, {}, {}) }
         picture()
     }
 
     @Test
     fun `settings dark`() {
-        show(dark = true) { SettingsScreen(view(mac), {}, {}) }
+        show(dark = true) { SettingsScreen(view(mac), false, {}, {}, {}, {}) }
         picture()
     }
 
     @Test
     fun `paired large text`() {
         RuntimeEnvironment.setFontScale(2f)
-        show { PairedScreen(view(mac), mac.id, MutableSharedFlow(), {}, {}) }
+        show { PairedScreen(view(mac), mac.id, MutableSharedFlow(), KeyboardOffer.SET_UP, {}, {}, {}) }
         picture()
     }
 
     @Test
     fun `settings large text`() {
         RuntimeEnvironment.setFontScale(2f)
-        show { SettingsScreen(view(mac), {}, {}) }
+        show { SettingsScreen(view(mac), false, {}, {}, {}, {}) }
         picture()
     }
 
     @Test
     fun `last clip is asked for and says what became of it`() {
         val older = device("MacBook Air", hasOlderClip = true)
-        show { HomeScreen(view(older), arrivals, actions) }
+        show { HomeScreen(view(older), KeyboardOffer.NONE, arrivals, actions) }
         compose.onNodeWithText("MacBook Air").performClick()
         compose.onNodeWithText("Get last clip").performClick()
         compose.onNodeWithText("The last clip is on its way…").assertExists()

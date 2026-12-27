@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboard_name">Clippond</string>
+
+    <!-- Said by TalkBack for keys without a word on them -->
+    <string name="key_letters">Letters</string>
+    <string name="key_numbers">Numbers</string>
+    <string name="key_symbols">Symbols</string>
+    <string name="key_space">Space, %1$s</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_language">Next language</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_shift_on">Shift, on</string>
+    <string name="key_shift_locked">Caps lock, on</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_go">Go</string>
+    <string name="key_search">Search</string>
+    <string name="key_send">Send</string>
+    <string name="key_next">Next</string>
+    <string name="key_previous">Previous</string>
+    <string name="sign_stop">Full stop</string>
+    <string name="sign_comma">Comma</string>
+    <string name="sign_apostrophe">Apostrophe</string>
+    <string name="sign_quote">Quotation mark</string>
+    <string name="sign_colon">Colon</string>
+    <string name="sign_semicolon">Semicolon</string>
+    <string name="sign_minus">Minus</string>
+    <string name="sign_underscore">Underscore</string>
+    <string name="sign_exclamation">Exclamation mark</string>
+    <string name="sign_question">Question mark</string>
+    <string name="sign_open">Open bracket</string>
+    <string name="sign_close">Close bracket</string>
+    <string name="sign_slash">Slash</string>
+    <string name="sign_backslash">Backslash</string>
+    <string name="sign_bar">Vertical bar</string>
+    <string name="sign_backtick">Backtick</string>
+    <string name="sign_caret">Caret</string>
+    <string name="sign_tilde">Tilde</string>
+
+    <!-- Changing text -->
+    <string name="edit_left">Left</string>
+    <string name="edit_right">Right</string>
+    <string name="edit_up">Up</string>
+    <string name="edit_down">Down</string>
+    <string name="edit_start">Start</string>
+    <string name="edit_end">End</string>
+    <string name="edit_select">Select</string>
+    <string name="edit_select_all">Select all</string>
+    <string name="edit_cut">Cut</string>
+    <string name="edit_copy">Copy</string>
+    <string name="edit_paste">Paste</string>
+    <string name="edit_undo">Undo</string>
+    <string name="edit_redo">Redo</string>
+
+    <!-- The bar above the keys -->
+    <string name="tool_clips">Clipboard</string>
+    <string name="tool_emoji">Emoji</string>
+    <string name="tool_stickers">Stickers and GIFs</string>
+    <string name="tool_edit">Move and edit</string>
+    <string name="tool_numbers">Number pad</string>
+    <string name="tool_voice">Voice typing</string>
+    <string name="tool_one_hand">One hand</string>
+    <string name="tool_float">Floating</string>
+    <string name="tool_private">Private mode</string>
+    <string name="tool_settings">Keyboard settings</string>
+    <string name="bar_tools">Show tools</string>
+    <string name="bar_words">Show words</string>
+    <string name="bar_close">Close</string>
+    <string name="bar_keep">Keep “%1$s”</string>
+    <string name="bar_correct">%1$s, correction</string>
+    <string name="bar_forget_question">Stop suggesting “%1$s”?</string>
+    <string name="bar_forget">Stop</string>
+    <string name="bar_paste">Paste “%1$s”</string>
+    <string name="bar_private_on">Private mode is on. Turn it off</string>
+    <string name="bar_copied_image">Image</string>
+    <string name="wide_keyboard">Full width</string>
+    <string name="other_side">Move to the other side</string>
+    <string name="move_keyboard">Move the keyboard</string>
+    <string name="picture_on_clipboard">This app takes no pictures here. It is on the clipboard now.</string>
+    <string name="no_password_copy">Passwords can’t be copied from here.</string>
+    <string name="copied_gone">This can’t be pasted any more. Copy it again.</string>
+    <string name="no_voice">No voice typing is turned on. You find it in Android’s keyboard settings.</string>
+    <string name="no_pictures_here">This app takes no pictures here.</string>
+    <string name="unlock_first">Unlock your phone first.</string>
+</resources>

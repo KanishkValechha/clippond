@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emoji_recents">Recently used</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">People</string>
+    <string name="emoji_animals">Animals and nature</string>
+    <string name="emoji_food">Food and drink</string>
+    <string name="emoji_places">Travel and places</string>
+    <string name="emoji_activities">Activities</string>
+    <string name="emoji_objects">Objects</string>
+    <string name="emoji_symbols">Symbols</string>
+    <string name="emoji_flags">Flags</string>
+    <string name="emoji_page">Emoji</string>
+    <string name="emoji_faces">Text faces</string>
+    <string name="emoji_stickers">Stickers</string>
+    <string name="emoji_gifs">GIFs</string>
+    <string name="emoji_letters">Back to letters</string>
+    <string name="emoji_delete">Delete</string>
+    <string name="emoji_tones">Skin tones</string>
+    <string name="emoji_close">Close</string>
+    <string name="emoji_search">Search emoji</string>
+    <string name="emoji_search_close">Close search</string>
+    <string name="emoji_search_clear">Clear search</string>
+    <string name="emoji_none">No emoji found</string>
+
+    <!-- What TalkBack calls the text faces -->
+    <string name="face_shrug">Shrug</string>
+    <string name="face_happy">Happy face</string>
+    <string name="face_love">Face in love</string>
+    <string name="face_hug">Hug</string>
+    <string name="face_wink">Winking face</string>
+    <string name="face_cool">Cool face</string>
+    <string name="face_magic">Magic</string>
+    <string name="face_animal">Animal</string>
+    <string name="face_music">Music and dance</string>
+    <string name="face_sad">Sad face</string>
+    <string name="face_angry">Angry face</string>
+    <string name="face_table">Table flip</string>
+    <string name="face_surprised">Surprised face</string>
+    <string name="face_shy">Shy face</string>
+    <string name="face_tired">Tired face</string>
+
+    <!-- Stickers and GIFs -->
+    <string name="sticker_add">Add stickers</string>
+    <string name="sticker_add_gifs">Add GIFs</string>
+    <string name="sticker_none">Turn your pictures into stickers. Choose some here, or share one from another app to “Add sticker”. They stay on this phone.</string>
+    <string name="sticker_no_gifs">Add GIFs that are on this phone, or share one from another app to “Add sticker”. They stay on this phone.</string>
+    <string name="sticker_number">Sticker %1$d</string>
+    <string name="sticker_gif_number">GIF %1$d</string>
+    <string name="sticker_favourite">favourite</string>
+    <string name="sticker_more">Options</string>
+    <string name="sticker_make_favourite">Add to favourites</string>
+    <string name="sticker_no_favourite">Remove from favourites</string>
+    <string name="sticker_delete">Delete</string>
+    <string name="sticker_deleted">Sticker deleted</string>
+    <string name="sticker_gif_deleted">GIF deleted</string>
+    <string name="sticker_undo">Undo</string>
+
+    <!-- The editor, and what became of the pictures -->
+    <string name="sticker_share">Add sticker</string>
+    <string name="sticker_edit">New sticker</string>
+    <string name="sticker_cancel">Cancel</string>
+    <string name="sticker_save">Save</string>
+    <string name="sticker_square">Square</string>
+    <string name="sticker_round">Round</string>
+    <string name="sticker_outline">Cut out</string>
+    <string name="sticker_move_help">Move the picture with one finger, zoom with two.</string>
+    <string name="sticker_outline_help">Draw around what you want to keep. Move and zoom with two fingers.</string>
+    <string name="sticker_outline_done">Draw again to change it.</string>
+    <string name="sticker_text">Text on the sticker (optional)</string>
+    <string name="sticker_picture">Picture for the sticker</string>
+    <plurals name="sticker_added">
+        <item quantity="one">Added %1$d sticker</item>
+        <item quantity="other">Added %1$d stickers</item>
+    </plurals>
+    <plurals name="sticker_gif_added">
+        <item quantity="one">Added %1$d GIF</item>
+        <item quantity="other">Added %1$d GIFs</item>
+    </plurals>
+    <string name="sticker_not_picture">Not added: that isn’t a picture Android can read.</string>
+    <string name="sticker_too_large">Not added: that picture is too large.</string>
+    <string name="sticker_no_room">Not added: there is no more room. Delete some stickers first.</string>
+</resources>

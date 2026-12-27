@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shlex
+import struct
 import subprocess
 import time
 import xml.etree.ElementTree as ElementTree
@@ -20,7 +21,8 @@ PROBE = Path(__file__).resolve().parents[1] / "probe/build/outputs/apk/debug/pro
 
 
 class Phone:
-    def __init__(self, release=False):
+    def __init__(self, release=False, avd="clippond"):
+        self.avd = avd
         self.package = "app.clippond" if release else "app.clippond.debug"
         self.apk = OUTPUT / ("release/app-release.apk" if release else "debug/app-debug.apk")
         self.emulator = None
@@ -28,7 +30,7 @@ class Phone:
 
     def start(self, *options):
         """Without a window, on a port that no other emulator takes by itself."""
-        command = [SDK / "emulator/emulator", "-avd", "clippond", "-port", SERIAL.split("-")[1],
+        command = [SDK / "emulator/emulator", "-avd", self.avd, "-port", SERIAL.split("-")[1],
                    "-no-window", "-no-audio", "-no-boot-anim", "-no-snapshot-save", "-memory", "1536", "-cores", "3",
                    "-gpu", "swiftshader_indirect", "-no-metrics", *options]
         self.emulator = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -161,6 +163,13 @@ class Phone:
         if self.screenshots:
             time.sleep(0.5)
             (self.screenshots / f"{name}.png").write_bytes(self.adb("exec-out", "screencap -p", text=False))
+
+    def left_edge(self):
+        """The colours down the left side of the screen, the last one first."""
+        screen = self.adb("exec-out", "screencap", text=False)
+        width, height = struct.unpack("<II", screen[:8])
+        rows = screen[-width * height * 4:]
+        return [rows[y * width * 4:][:3] for y in reversed(range(height))]
 
 
 # Names are wrapped in these, so that they can't garble the text around them.
