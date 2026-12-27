@@ -1,0 +1,1928 @@
+tono de piel claro
+tono de piel claro medio
+tono de piel medio
+tono de piel oscuro medio
+tono de piel oscuro
+cara sonriendo|divertido|sonrisa|feliz
+cara sonriendo con ojos grandes|divertido|risa
+cara sonriendo con ojos sonrientes|abierta|sonrisa
+cara radiante con ojos sonrientes|sonrisa|risa
+cara sonriendo con los ojos cerrados|abierta|boca|risa
+cara sonriendo con sudor frío|risa
+cara revolviéndose de la risa|ojos cerrados|carcajada
+cara llorando de risa|felicidad|lágrima
+cara sonriendo ligeramente|sonrisa
+cara al revés
+cara derritiéndose|desaparecer|derretirse|derretido|fundirse|líquido|calor
+cara resquebrajándose|transformación|resiliencia|desmoronar|enmascarar|revelar|tensión|romper
+cara guiñando el ojo|guiño
+cara feliz con ojos sonrientes|sonrisa|rubor
+cara sonriendo con aureola|sonrisa|ángel|halo
+cara sonriendo con corazones|enamorada|enamorado|adorar|amor
+cara sonriendo con ojos de corazón|sonrisa|amor
+cara sonriendo con estrellas|sonrisa
+cara lanzando un beso
+cara besando|beso
+cara sonriente|contorno|relajado|sonrisa
+cara besando con los ojos cerrados|beso
+cara besando con ojos sonrientes|sonrisa|beso
+cara sonriente con lágrima|agradecido|emocionado|orgulloso|aliviado|sonrisa
+cara saboreando comida|delicioso|hambre|rico
+cara sacando la lengua
+cara sacando la lengua y guiñando un ojo|guiño
+cara de loco|pequeño|grande|ojo
+cara con ojos cerrados y lengua fuera|sabor
+cara con lengua de dinero|boca
+cara con manos abrazando|sonrisa|abrazo
+cara con mano sobre la boca|ostras|vaya|uy
+cara con ojos abiertos y boca tapada|increíble|vergüenza|alucinar|sorpresa|asombro
+cara tapada con ojo espiando|fascinado|vistazo|espiar|mirar
+cara pidiendo silencio|callado
+cara pensativa|pensando|duda
+cara saludando|ejército|saludo|orden|vale|sol|sí
+cara con la boca cerrada con cremallera
+cara con ceja alzada|desconfiado|escéptico
+cara neutral|inexpresivo
+cara sin expresión|inexpresión|inexpresiva|inexpresivo
+cara sin boca|silencio|callado
+cara con línea de puntos|introvertido|desaparecer|esconderse|depresivo|deprimido|invisible
+cara entre las nubes|ausente
+cara sonriendo con superioridad|listillo
+cara de desaprobación|insatisfacción|rechazo
+cara con ojos en blanco|frustración|vueltos
+cara haciendo una mueca
+cara exhalando|resoplido|bocanada|exhalar|alivio|jadear|silbar
+cara de mentiroso|pinocho|nariz
+cara temblorosa|terremoto|temblar|vibrar|shock
+cabeza negando|negar|no
+cabeza asintiendo|asentir|sí
+cara de alivio|aliviado
+cara desanimada|desanimado|pensativo|alicaído
+cara de sueño|dormir
+cara babeando|baba
+cara durmiendo|dormido|sueño|zzz
+cara con ojeras|agotamiento|extenuación|cansancio|extenuado|agotado|cansado|sueño|ojos
+cara con mascarilla médica|enfermo|máscara|malo
+cara con termómetro|enfermo|malo
+cara con la cabeza vendada|herida|dolor
+cara de náuseas|vomitar
+cara vomitando|enfermo|vomitar|malo
+cara estornudando|estornudar|estornudo|pañuelo
+cara con calor|roja|fiebre|sudor
+cara con frío|congelada|congelado|helado
+cara de grogui|intoxicado|atontado|entonado|mareado
+cara mareada|mareo
+cara con ojos en espiral|hipnotizado|indispuesto|problema|mareado|mareo
+cabeza explotando|explosión
+cara con sombrero de vaquero|vaquera
+cara de fiesta|celebración|matasuegras|capirote|gorro
+cara disfrazada|incógnito|disimulo|careta|gafas|nariz
+cara sonriendo con gafas de sol|guay
+cara de empollón|friqui|friki
+cara con monóculo|aristocrático|estirado
+cara de confusión|confuso
+cara con boca diagonal|decepcionado|decepción|escéptico|inseguro|vaya|jo
+cara preocupada|preocupación|preocupado
+cara con el ceño ligeramente fruncido
+cara con el ceño fruncido
+cara con la boca abierta
+cara estupefacta|estupefacto|sorprendido|alucinado
+cara asombrada|alucinado|asombrado|pasmado
+cara sonrojada|sonrojado|colorado
+cara deformada|conmocionado|sorprendido|vulnerable|ansiedad|hinchado|pánico
+cara suplicante|ojos adorables|por favor|implorar|piedad
+cara aguantándose las lágrimas|emocionado|orgulloso|resistir|emoción|llorar|triste
+cara con el ceño fruncido y la boca abierta
+cara angustiada|angustiado
+cara asustada|asustado|miedoso
+cara con ansiedad y sudor|frío
+cara triste pero aliviada|decepcionado|menos mal|aliviado
+cara llorando|lágrima|llorar|triste
+cara llorando fuerte|lágrima|llorar|triste
+cara gritando de miedo|asustado|pánico
+cara de frustración|frustrado
+cara desesperada|desesperación|frustración
+cara decepcionada|decepcionado|decepción
+cara con sudor frío
+cara agotada|agotado|cansado
+cara cansada|cansado
+cara de bostezo|aburrido|cansado|dormido|sueño
+cara resoplando|cabreo|enfado
+cara cabreada|enfadado|cabreo|furia
+cara enfadada|histérico|enfadado
+cara con símbolos en la boca|palabrota|maldecir
+cara sonriendo con cuernos|demonio|sonrisa
+cara enfadada con cuernos|demonio|diablo
+calavera|monstruo|cuento|muerte|cara
+calavera y huesos cruzados|muerte|cara
+caca con ojos|mierda|cómic|mojón
+cara de payaso
+demonio japonés oni|cuernos|sonrisa|cuento|cara
+demonio japonés tengu|fantasía|monstruo|cuento|cara
+fantasma|criatura|monstruo|cuento|cara
+alienígena|extraterrestre|criatura|cara|ovni
+monstruo alienígena|extraterrestre|criatura|cara|ovni
+robot|monstruo|cara
+gato sonriendo|alegre|feliz|sonrisa|cara
+gato sonriendo con ojos sonrientes|sonrisa|cara
+gato llorando de risa|lágrima|cara
+gato sonriendo con ojos de corazón|enamorado|cara
+gato haciendo una mueca|irónico|sonrisa|cara
+gato besando|cariñoso|beso|cara
+gato asustado|preocupación|sorpresa|pánico|cara
+gato llorando|lágrima|triste|cara|pena
+gato enfadado|cara
+mono con los ojos tapados|prohibido|cara|mal
+mono con los oídos tapados|prohibido|cara|mal
+mono con la boca tapada|prohibido|cara|mal
+carta de amor|corazón|correo
+corazón con flecha|emoción|amor
+corazón con lazo|san valentín|emoción
+corazón brillante|emoción|amor
+corazón creciente|emocionado|nervioso|latido
+corazón latiendo|emoción|latido|amor
+corazones giratorios|corazón
+dos corazones|amantes|corazón|amor
+adorno de corazón
+exclamación de corazón|puntuación
+corazón roto|emoción|partido
+corazón en llamas|lujuria|pasión|fuego|amor
+corazón vendado|recuperación|curarse|mejorar|salud|bien
+corazón rojo|emoción
+corazón rosa|bonito|gustar|amor
+corazón naranja|emoción
+corazón amarillo|emoción
+corazón verde|emoción
+corazón azul|emoción
+corazón azul claro|celeste|cián
+corazón morado|emoción
+corazón marrón|emoción
+corazón negro
+corazón gris|pizarra|plata
+corazón blanco|emoción
+marca de beso|romance|labios
+cien puntos|pleno|100
+símbolo de enfado|enfadado|cómic
+nube de pelea|desacuerdo|altercado|discusión|alboroto|bronca|lucha
+colisión|cómic
+símbolo de mareo|estrella|emoción|cómic
+gotas de sudor|emoción|cómic
+salir corriendo|carrera|correr|cómic|humo
+agujero|orificio
+bocadillo de diálogo|conversación|cómic
+ojo en bocadillo de texto|testigo
+bocadillo de diálogo por la izquierda|conversación|burbuja
+bocadillo de enfado por la derecha|cabreo|rabia
+bocadillo de pensamiento|burbuja|cómic
+símbolo de sueño|dormir|cómic|zzz
+mano saludando|saludar|agitar|saludo
+dorso de la mano|levantado
+mano abierta|dedo
+mano levantada
+saludo vulcano|spock|mano
+mano hacia la derecha
+mano hacia la izquierda
+mano con la palma hacia abajo|descartar|rechazar|bajar|fuera|quita|no
+mano con la palma hacia arriba|acércate|ofrecer|dame|trae|ven
+mano empujando hacia la izquierda|rechazar|detener|empujar|stop
+mano empujando hacia la derecha|rechazar|detener|empujar|stop
+señal de aprobación con la mano|ok
+dedos juntos apuntando hacia arriba|italiano|sarcasmo|gesto|mano
+mano pellizcando|pellizco|poquito|poco
+mano con señal de victoria
+dedos cruzados|cruzar|suerte|mano
+mano con dedo índice y pulgar cruzados|chasquido|corazón|dinero|amor|caro
+gesto de te quiero|mano
+mano haciendo el signo de cuernos|dedo|rock
+mano haciendo el gesto de llamar|meñique|pulgar
+dorso de mano con índice a la izquierda|dedo
+dorso de mano con índice a la derecha|dedo
+dorso de mano con índice hacia arriba|apuntar|dedo
+dedo corazón hacia arriba|peineta|mano
+dorso de mano con índice hacia abajo|apuntar|dedo
+dedo índice hacia arriba|apuntar|mano
+dedo índice apuntándote a ti|apuntar|tú
+pulgar hacia arriba|señal|mano
+pulgar hacia abajo|señal|mano
+pulgar hacia la izquierda|agarrar|neutral|señalar|esto|eso
+pulgar hacia la derecha|agarrar|neutral|señalar|esto|eso
+puño en alto|puñetazo|cerrado|mano
+puño cerrado|puñetazo
+puño hacia la izquierda
+puño hacia la derecha
+manos aplaudiendo|aplaudir|palmas|señal
+manos levantadas celebrando|celebración|gesto|hurra
+manos formando un corazón|amor
+manos abiertas
+palmas hacia arriba juntas|oración
+apretón de manos|acuerdo
+manos en oración|por favor|gracias|rezar|orar
+mano escribiendo|escribir|lápiz
+pintarse las uñas|cosmética|manicura|esmalte
+selfi|autofoto|teléfono|cámara|selfie
+bíceps flexionado|músculo|fuerte|cómic
+brazo mecánico|accesibilidad|ortopedia|prótesis
+pierna mecánica|accesibilidad|ortopedia|prótesis
+pierna|extremidad|patada
+pie|pisotón|patada
+oreja|cuerpo
+oreja con audífono|prótesis auditiva|accesibilidad|sordo
+nariz|cuerpo
+cerebro|inteligente
+corazón humano|cardiología|anatomía|latido|órgano|pulso
+pulmones|respiración|respirar|exhalar|inhalar|órgano
+diente|dentista|molar|muela
+hueso|esqueleto
+ojos|cara
+ojo|cuerpo
+lengua|cuerpo
+boca|labios
+labio mordido|preocupado|incómodo|nervioso|ansioso|ligar|miedo
+bebé|joven|niño
+infante|género|neutro|joven|crío
+niño|joven
+niña|chica|joven
+persona adulta|género|neutro
+persona adulta rubia|rubias|rubios
+hombre|adulto
+persona con barba|barbudo|barbas
+hombre: barba
+mujer: barba
+hombre: pelo pelirrojo|adulto
+hombre: pelo rizado|adulto
+hombre: pelo blanco|adulto
+hombre: sin pelo|adulto
+mujer|adulta
+mujer: pelo pelirrojo|adulta
+persona adulta: pelo pelirrojo|género|neutro
+mujer: pelo rizado|adulta
+persona adulta: pelo rizado|género|neutro
+mujer: pelo blanco|adulta
+persona adulta: pelo blanco|género|neutro
+mujer: sin pelo|adulta
+persona adulta: sin pelo|género|neutro
+mujer rubia|rubiales
+hombre rubio|rubiales
+persona mayor|género neutro|adulto|maduro
+anciano|hombre|mayor
+anciana|mayor|mujer
+persona frunciendo el ceño|fruncido|gesto
+hombre frunciendo el ceño|fruncido|gesto
+mujer frunciendo el ceño|fruncido|gesto
+persona haciendo pucheros|gesto
+hombre haciendo pucheros|gesto
+mujer haciendo pucheros|gesto
+persona haciendo el gesto de "no"|prohibido|mano
+hombre haciendo el gesto de "no"|prohibido|mano
+mujer haciendo el gesto de "no"|prohibido|mano
+persona haciendo el gesto de "de acuerdo"|mano|vale|ok
+hombre haciendo el gesto de "de acuerdo"|mano|vale|ok
+mujer haciendo el gesto de "de acuerdo"|mano|vale|ok
+persona de mostrador de información|mano
+empleado de mostrador de información|hombre|mano
+empleada de mostrador de información|mujer|mano
+persona con la mano levantada|levantar|feliz|gesto
+hombre con la mano levantada|levantar|gesto
+mujer con la mano levantada|levantar|gesto
+persona sorda|accesibilidad|escuchar|sordera|oído|oír
+hombre sordo|sordera
+mujer sorda|sordera
+persona haciendo una reverencia|disculpa|perdón|gesto
+hombre haciendo una reverencia|disculpa|perdón|gesto
+mujer haciendo una reverencia|disculpa|perdón|gesto
+persona con la mano en la frente|incredulidad|facepalm
+hombre con la mano en la frente|incredulidad|facepalm
+mujer con la mano en la frente|incredulidad|facepalm
+persona encogida de hombros|indiferencia|encogerse|duda
+hombre encogido de hombros|indiferencia|encogerse|duda
+mujer encogida de hombros|indiferencia|encogerse|duda
+profesional sanitario|enfermero|terapeuta|doctor|médico|salud
+profesional sanitario hombre|terapeuta|enfermero|doctor|médico
+profesional sanitario mujer|terapeuta|enfermera|sanitaria|doctora|médica
+estudiante|universitario|licenciado|graduado
+estudiante hombre|universitario|licenciado|graduado
+estudiante mujer|universitaria|licenciada|graduada
+docente|instructor|enseñanza|educador|profesor|maestro
+docente hombre|instructor|educador|profesor|maestro
+docente mujer|instructora|educadora|profesora|maestra
+fiscal|magistrado|juicio|juez
+fiscal hombre|magistrado|justicia|juez
+fiscal mujer|magistrada|justicia|jueza
+profesional de la agricultura|agricultor|cultivador|jardinero|granjero|labrador
+profesional de la agricultura hombre|agricultor|granjero|labrador|campo
+profesional de la agricultura mujer|agricultora|labradora|granjera|campo
+chef|cocinillas|guisandero|cocinero|pinche
+chef hombre|cocinero|pinche
+chef mujer|cocinera|pinche
+profesional de la mecánica|electricista|fontanero|mecánico|operario|técnico
+profesional de la mecánica hombre|electricista|fontanero|mecánico|operario
+profesional de la mecánica mujer|electricista|fontanera|operaria
+profesional industrial|trabajador|operario|fábrica|montaje|obrero
+profesional industrial hombre|trabajador|operario|fábrica|montaje|obrero
+profesional industrial mujer|trabajadora|operaria|fábrica|montaje|obrera
+oficinista|arquitecto|ejecutivo|director|empresa
+oficinista hombre|ejecutivo|director|empresa|oficina
+oficinista mujer|directora|ejecutiva|empresa|oficina
+profesional de la ciencia|investigador|científico|biólogo|químico|físico
+profesional de la ciencia hombre|científico|biólogo|químico|físico
+profesional de la ciencia mujer|científica|bióloga|química|física
+profesional de la tecnología|desarrollador|informático|programador|tecnólogo|software
+profesional de la tecnología hombre|desarrollador|informático|programador|tecnólogo
+profesional de la tecnología mujer|desarrolladora|programadora|informática|tecnóloga
+cantante|estrella|artista|rock
+cantante hombre|estrella|artista|rock
+cantante mujer|estrella|artista|rock
+artista|pinturas|paleta|pintor
+artista hombre|pinturas|paleta|pintor
+artista mujer|pinturas|pintora|paleta
+piloto|capitán|avión|vuelo
+piloto hombre|capitán|avión|vuelo
+piloto mujer|capitana|avión|vuelo
+astronauta|espacio|cohete
+astronauta hombre|espacio|cohete
+astronauta mujer|espacio|cohete
+bombero|manguera|camión
+bombero hombre|apagafuegos|manguera|camión
+bombera|mujera|apagafuegos|manguera|camión
+agente de policía|personas
+agente de policía hombre
+agente de policía mujer
+detective|espía|cara
+detective hombre|investigador|agente|espía
+detective mujer|investigadora|agente|espía
+guardia
+guardia hombre|vigilante
+guardia mujer|vigilante
+ninja|guerrero|luchador|furtivo|oculto|sigilo
+profesional de la construcción|trabajador|obrero|casco
+profesional de la construcción hombre|trabajador|albañil|obrero
+profesional de la construcción mujer|trabajadora|albañila|obrera
+persona con corona|monarquía|majestad|monarca|realeza|noble
+príncipe|corona
+princesa|fantasía|cuento|hadas
+persona con turbante
+hombre con turbante
+mujer con turbante
+persona con gorro chino|gua|mao
+mujer con hiyab|pañuelo
+persona con esmoquin|novio
+hombre con esmoquin
+mujer con esmoquin
+persona con velo|novia|boda
+hombre con velo|novio|boda
+mujer con velo|novia|boda
+mujer embarazada
+hombre embarazado|hinchazón|hinchado|barriga|inflado|lleno
+persona embarazada|gestación|hinchazón|embarazo|barriga
+lactancia materna|amamantar|dar pecho|bebé
+mujer alimentando a bebé|alimentar|amamantar|lactancia
+hombre alimentando a bebé|alimentar|amamantar|lactancia
+persona alimentando a bebé|alimentar|amamantar|lactancia
+bebé ángel|cuento|cara
+Papá Noel|celebración|fantasía|fiestas|navidad|cuento|claus|feliz|padre|santa
+Mamá Noel|celebración|fantasía|fiestas|navidad|cuento|claus|feliz|madre|santa
+Noel|celebración|fantasía|fiestas|navidad|cuento|claus|feliz|santa
+personaje de superhéroe|superheroína|superpoder|heroína|héroe|bien
+superhéroe|superhombre|superpoder|hombre|bueno|héroe
+superheroína|superhéroe|superpoder|heroína|bondad|héroe|mujer
+personaje de supervillano|supervillana|superpoder|villana|villano|mal
+supervillano|malvado|villano|hombre
+supervillana|malvada|villana|mujer
+persona maga|hechicera|hechicero|bruja|brujo
+mago|hechicero|brujo
+maga|hechicera|bruja
+hada|campanilla|titania|oberón|puck
+hada hombre|oberón|puck
+hada mujer|campanilla|titania
+vampiro|muerto viviente|no|drácula
+vampiro hombre|muerto viviente|no|drácula
+vampiresa|muerta viviente|no
+persona sirena|tritón
+sirena hombre|tritón
+sirena
+elfo|mágico
+elfo hombre|mágico
+elfa|mágico|mujer
+genio|lámpara
+genio hombre|lámpara|djinn
+genio mujer|lámpara
+zombi|muerto viviente|no
+zombi hombre|muerto viviente|caminante|no
+zombi mujer|muerta viviente|caminante|no
+trol|fantasía|monstruo
+criatura peluda|sasquatch|críptido|monstruo|bigfoot|gigante|bosque|peludo|yeti
+persona recibiendo masaje|facial|salón|cara
+hombre recibiendo masaje|facial|salón|cara
+mujer recibiendo masaje|facial|salón|cara
+persona cortándose el pelo|peluquero|belleza|corte
+hombre cortándose el pelo|peluquero|belleza|corte
+mujer cortándose el pelo|peluquero|belleza|corte
+persona caminando|caminar|andar
+hombre caminando|caminata|marcha|andar
+mujer caminando|caminata|marcha|andar
+persona caminando: hacia la derecha|caminar|andar
+mujer caminando: hacia la derecha|caminata|marcha|andar
+hombre caminando: hacia la derecha|caminata|marcha|andar
+persona de pie|levantarse|levantada|levantado
+hombre de pie|levantarse|levantado
+mujer de pie|levantarse|levantada
+persona de rodillas|arrodillarse|arrodillada|arrodillado
+hombre de rodillas|arrodillarse|arrodillado
+mujer de rodillas|arrodillarse|arrodillada
+persona de rodillas: hacia la derecha|arrodillarse|arrodillada|arrodillado
+mujer de rodillas: hacia la derecha|arrodillarse|arrodillada
+hombre de rodillas: hacia la derecha|arrodillarse|arrodillado
+persona con bastón|accesibilidad|invidente|ciego
+persona con bastón: hacia la derecha|accesibilidad|invidente|ciego
+hombre con bastón|accesibilidad|invidente|ciego
+hombre con bastón: hacia la derecha|accesibilidad|invidente|ciego
+mujer con bastón|accesibilidad|invidente|ciega
+mujer con bastón: hacia la derecha|accesibilidad|invidente|ciega
+persona en silla de ruedas eléctrica|accesibilidad
+persona en silla de ruedas eléctrica: hacia la derecha|accesibilidad
+hombre en silla de ruedas eléctrica|accesibilidad
+hombre en silla de ruedas eléctrica: hacia la derecha|accesibilidad
+mujer en silla de ruedas eléctrica|accesibilidad
+mujer en silla de ruedas eléctrica: hacia la derecha|accesibilidad
+persona en silla de ruedas manual|accesibilidad
+persona en silla de ruedas manual: hacia la derecha|accesibilidad
+hombre en silla de ruedas manual|accesibilidad
+hombre en silla de ruedas manual: hacia la derecha|accesibilidad
+mujer en silla de ruedas manual|accesibilidad
+mujer en silla de ruedas manual: hacia la derecha|accesibilidad
+persona corriendo|carrera|deporte|maratón
+hombre corriendo|carrera|maratón|correr
+mujer corriendo|carrera|maratón|correr
+persona corriendo: hacia la derecha|carrera|deporte|maratón
+mujer corriendo: hacia la derecha|carrera|maratón|correr
+hombre corriendo: hacia la derecha|carrera|maratón|correr
+bailarina de ballet|bailarín
+mujer bailando|bailar
+hombre bailando|bailar
+persona trajeada levitando|negocios|levitar
+personas con orejas de conejo|bailar|fiesta
+hombres con orejas de conejo|bailar|fiesta
+mujeres con orejas de conejo|bailar|fiesta
+persona en una sauna|vapor
+hombre en una sauna|vapor
+mujer en una sauna|vapor
+persona escalando|alpinista|escalador
+hombre escalando|alpinista|escalador
+mujer escalando|escaladora|alpinista
+persona haciendo esgrima|esgrimista|espada
+carrera de caballos|carreras|jinete
+persona esquiando|esquiador|esquí|nieve
+practicante de snowboard|nieve
+persona jugando al golf|golfista|pelota
+hombre jugando al golf|jugador
+mujer jugando al golf|jugadora
+persona haciendo surf|surfear
+hombre haciendo surf|surfista|surfero
+mujer haciendo surf|surfista|surfera
+persona remando en un bote|barca|remo
+hombre remando en un bote|barca|remo
+mujer remando en un bote|barca|remo
+persona nadando|natación|nadar
+hombre nadando|nadar
+mujer nadando|nadar
+persona botando un balón|pelota|botar
+hombre botando un balón|pelota|botar
+mujer botando un balón|pelota|botar
+persona levantando pesas|halterofilia|levantador|peso
+hombre levantando pesas|halterofilia
+mujer levantando pesas|halterofilia
+persona en bicicleta|ciclismo|ciclista
+hombre en bicicleta|ciclismo|ciclista
+mujer en bicicleta|ciclismo|ciclista
+persona en bicicleta de montaña|mountain bike|ciclista
+hombre en bicicleta de montaña|mountain bike|ciclista
+mujer en bicicleta de montaña|mountain bike|ciclista
+persona haciendo voltereta lateral|acrobacia|gimnasia|pirueta|rueda
+hombre dando una voltereta lateral|gimnasia|deporte|rueda
+mujer dando una voltereta lateral|gimnasia|deporte|rueda
+personas luchando|luchador
+hombres luchando|luchador|deporte
+mujeres luchando|luchadora|deporte
+persona jugando al waterpolo|waterpolista
+hombre jugando al waterpolo|waterpolista|deporte|agua
+mujer jugando al waterpolo|waterpolista|deporte|agua
+persona jugando al balonmano|balonmanista
+hombre jugando al balonmano|balonmanista|deporte
+mujer jugando al balonmano|balonmanista|deporte
+persona haciendo malabares|malabarismo|malabarista|equilibrio
+hombre haciendo malabares|malabarismo|malabarista
+mujer haciendo malabares|malabarismo|malabarista
+persona en posición de loto|meditación|yoga
+hombre en posición de loto|meditación|yoga
+mujer en posición de loto|meditación|yoga
+persona en la bañera|baño
+persona en la cama|dormir|hotel
+dos personas de la mano|pareja
+mujeres de la mano|lesbianas|novias|pareja
+mujer y hombre de la mano|novios|pareja
+hombres de la mano|novios|pareja|gays
+beso|personas|romance
+beso: mujer y hombre|personas|romance
+beso: hombre y hombre|personas|romance
+beso: mujer y mujer|personas|romance
+pareja enamorada|personas enamoradas|amor
+pareja enamorada: mujer y hombre|personas enamoradas|amor
+pareja enamorada: hombre y hombre|personas enamoradas|amor
+pareja enamorada: mujer y mujer|personas enamoradas|amor
+familia: hombre, mujer, niño
+familia: hombre, mujer, niña
+familia: hombre, mujer, niña, niño
+familia: hombre, mujer, niño, niño
+familia: hombre, mujer, niña, niña
+familia: hombre, hombre, niño
+familia: hombre, hombre, niña
+familia: hombre, hombre, niña, niño
+familia: hombre, hombre, niño, niño
+familia: hombre, hombre, niña, niña
+familia: mujer, mujer, niño
+familia: mujer, mujer, niña
+familia: mujer, mujer, niña, niño
+familia: mujer, mujer, niño, niño
+familia: mujer, mujer, niña, niña
+familia: hombre y niño
+familia: hombre, niño, niño
+familia: hombre y niña
+familia: hombre, niña, niño
+familia: hombre, niña, niña
+familia: mujer y niño
+familia: mujer, niño, niño
+familia: mujer y niña
+familia: mujer, niña, niño
+familia: mujer, niña, niña
+cabeza parlante|silueta|hablar|cara
+silueta de busto
+dos siluetas de bustos
+personas abrazándose|despedida|gracias|abrazo|saludo|adiós
+familia
+familia: adulto, adulto, niño
+familia: adulto, adulto, niño, niño
+familia: adulto, niño
+familia: adulto, niño, niño
+huellas de pies
+huella dactilar|digital|detective|identidad|seguridad|misterio|forense|delito|rastro
+cara de mono
+mono|macaco|simio
+gorila|primate|simio
+orangután|primate|simio|mono
+cara de perro|mascota
+perro|cachorro|perrete|perrito
+perro guía|accesibilidad|invidente|lazarillo|ciego
+perro de servicio|accesibilidad|asistencia|apoyo
+caniche|perrito|perro
+lobo|cara
+zorro|cara
+mapache|maquillaje|curioso|astuto|ladino|ojeras
+cara de gato|mascota
+gato|gatete|minino
+gato negro|mala suerte
+león|zodiaco|cara|leo
+cara de tigre
+tigre|felino
+leopardo|felino
+cara de caballo
+alce|ciervo canadiense|mamífero|cuernos|animal|uapití|asta
+burro|mamífero|borrico|animal|terco|asno|mula
+caballo|ecuestre
+unicornio|cara
+cebra|raya
+ciervo|cervatillo|bambi
+bisonte|búfalo|cíbolo
+cara de vaca
+buey|cabestro|zodiaco|tauro
+búfalo de agua
+vaca|bovino|res
+cara de cerdo|gorrino
+cerdo|cochino|gorrino|puerco
+jabalí|cerdo salvaje
+nariz de cerdo|morro|cara
+carnero|morueco|zodiaco|aries
+oveja|borrego|cordero|ovino
+cabra|capricornio|caprino|zodiaco|chivo
+dromedario|desierto|camello|joroba
+camello|dromedario|bactriano|desierto|jorobas
+llama|guanaco|alpaca|vicuña|lana
+jirafa|manchas
+elefante|paquidermo
+mamut|extinguido|colmillo|lanudo
+rinoceronte|paquidermo
+hipopótamo|paquidermo
+cara de ratón
+ratón|roedor
+rata|roedor
+hámster|mascota|cara
+cara de conejo|mascota
+conejo|conejito|gazapo
+ardilla
+castor|roedor
+erizo|espinas|púas
+murciélago|vampiro
+oso|cara
+oso polar|ártico|blanco
+koala|marsupial|cara
+panda|oso|cara
+perezoso|gandul|lento|vago
+nutria|bromista|juguetón|pesca
+mofeta|mal olor|apestar|hedor|peste|tufo
+canguro|marsupial|saltar|salto
+tejón|melero|ratel
+huellas de pezuñas
+pavo|ave
+gallina|gallinácea|pollo|ave
+gallo|gallinácea|gallina|pollo|ave
+pollito rompiendo el cascarón|huevo|pollo|ave
+pollito|polluelo|pollo|ave
+pollito de frente|pollo|ave
+pájaro|pajarillo|ave
+pingüino|ave
+paloma|pájaro|ave|paz
+águila|ave
+pato|ave
+cisne|patito feo|ave
+búho|lechuza|pájaro|ave
+dodo|extinguido|mauricio|dronte|pájaro|ave
+pluma|plumaje|ligero|pájaro|ave
+flamenco|extravangante|ostentoso|tropical
+pavo real|orgulloso|plumas|ave
+loro|papagayo|hablar|pirata|ave
+ala|angelical|mitología|pájaro|ángel|volar|ave
+pájaro negro|cuervo|grajo|mirlo
+oca|graznar|pájaro|ganso|ave
+fénix|reencarnación|ave|fantasía|renacer
+rana|cara
+cocodrilo|caimán
+tortuga|galápago
+lagarto|lagartija|reptil
+serpiente|culebra|reptil|víbora
+cara de dragón|fantasía|cuento
+dragón|fantasía|cuento
+saurópodo|braquiosaurio|brontosaurio|diplodocus
+t-rex|tiranosaurio
+ballena soltando un chorro
+ballena|cachalote|cetáceo
+delfín|cetáceo
+orca|ballena|marino|océano
+foca|león marino
+pez|pececillo|pescado|zodiaco|piscis
+pez tropical
+pez globo
+tiburón|pez
+pulpo|cefalópodo|octópodo
+caracola|espiral|concha
+coral|arrecife|océano
+medusa|invertebrado|picadura|marino|picar
+cangrejo|zodiaco|animal|cáncer
+bogavante|langosta|marisco|pinzas
+gamba|langostino|camarón|marisco|comida
+calamar|molusco|comida
+ostra|buceo|perla
+caracol|caracola|molusco
+mariposa|insecto|bonito
+mariposa monarca|transformación|metamorfosis|esperanza|migración|insecto|cambio|frágil|oruga
+bicho|insecto|gusano
+hormiga|antenas|insecto
+abeja|insecto|miel
+escarabajo|insecto|bicho
+mariquita|cochinilla|insecto
+grillo|saltamontes
+cucaracha|alimaña|insecto|bicho|plaga
+araña|insecto
+tela de araña|telaraña
+escorpión|escorpio|zodiaco
+mosquito|insecto|malaria|fiebre|virus
+mosca|mal olor|podrido|basura|bicho
+gusano|parásito|lombriz|oruga
+microbio|bacteria|germen|ameba|virus
+ramo de flores|bouquet
+flor de cerezo
+flor blanca
+loto|hinduismo|budismo|pureza|flor
+roseta|planta|flor
+rosa|flor
+flor marchita|marchitarse|marchitada
+flor de hibisco
+girasol|flor|sol
+flor
+tulipán|flor
+campanilla|jacinto|lavanda|lupino|flor|lila
+planta joven|plantón
+planta de maceta|crecer|tiesto
+árbol de hoja perenne
+árbol de hoja caduca|caducifolio
+palmera|árbol
+cactus|planta
+espiga de arroz|planta
+hierba|verde|hoja
+trébol|planta
+trébol de cuatro hojas|suerte
+hoja de arce
+hojas caídas
+hojas revoloteando al viento|revolotear|soplar
+nido vacío|anidamiento|anidación|anidar
+nido con huevos|anidamiento|anidación|anidar
+champiñón|hongo|seta
+árbol sin hojas|deshojado|invierno|estéril|madera|muerto|sequía|tronco|ramas
+uvas|agracejo|racimo|fruta
+melón|fruta
+sandía|fruta
+mandarina|naranja|fruta
+limón|cítrico|citrón|fruta
+lima|tropical|cítrico|fruta
+plátano|banana|fruta
+piña|ananás|fruta
+mango|tropical|fruta
+manzana roja|fruta|poma
+manzana verde|fruta|poma
+pera|perilla|fruta
+melocotón|durazno|fruta
+cerezas|guindas|fruta
+fresa|fresón|fruta
+arándanos|mirtilo|azul|baya
+kiwi|comida|fruta
+tomate|ensalada|verdura|fruta
+aceituna|aperitivo|comida|oliva
+coco|piña colada|palmera
+aguacate|comida|fruta
+berenjena|verdura|fruto
+patata|verdura|comida|papa
+zanahoria|verdura|comida
+espiga de maíz|mazorca|mijo
+chile picante|planta
+pimiento|verdura|morrón|chile|rojo|ají
+pepino|pepinillo|verdura|comida
+pepinillo|condimento|aperitivo|encurtido|fermentar|salmuera|pepino
+verdura de hoja verde|bok choy|pak choi|lechuga|kale|col
+brócoli|repollo|col
+ajo|condimento|vampiro
+cebolla|condimento|llorar
+cacahuetes|fruto seco|verdura|comida
+alubias|habichuela roja|habichuelas|judía|legumbre|comida|judías
+castaña|fruto seco|castaño
+raíz de jengibre|garganta|cerveza|especia
+vaina|guisante|legumbre|edamame|verdura|judías|soja
+champiñón marrón|naturaleza|vegetal|comida|hongo|seta
+túberculo comestible|vegetariano|remolacha|chirivía|ensalada|verdura|comida|huerto|rábano|nabo|raíz
+pan de molde|rebanada|tostada
+cruasán|croissant|francés|comida|bollo
+baguete|baguette|francés|comida|barra|pan
+pan sin levadura|tortilla|arepa|naan|pita
+bretzel|galleta salada|pretzel
+bagel|bocadillo|panadería
+tortitas|pancakes|comida|postre|dulce
+gofre|waffle
+cuña de queso|trozo
+carne con hueso|restaurante
+muslo de pollo|restaurante
+corte de carne|chuleta|filete
+beicon|panceta|comida|bacon|carne
+hamburguesa|burger
+patatas fritas|papas|restaurante
+pizza|restaurante|porción
+perrito caliente|salchicha
+sándwich|emparedado|bocadillo|bocata
+taco|mexicano|comida
+burrito|mexicano|tex|comida|wrap
+tamal|mejicano|mexicano|wrap
+pan relleno|falafel|comida|durum|kebab
+falafel|albóndiga|garbanzo
+huevo|comida
+cocinar|sartén|freír|huevo
+paella|comida|arroz
+olla de comida|restaurante|puchero
+fondue|chocolate|queso|suizo|olla
+cuenco con cuchara|desayuno|cereal
+ensalada|comida|verde|bol
+palomitas|maíz
+mantequilla|lácteo
+sal|condimento|salero
+comida enlatada|conserva|lata
+caja de bento|restaurante|comida
+galleta de arroz
+bola de arroz|restaurante|japonés|onigiri
+arroz cocido|restaurante
+arroz con curry|restaurante
+tazón de fideos|calientes|chinos|ramen
+espagueti|restaurante|pasta
+patata asada|restaurante|papa
+brocheta|japonés|marisco|pincho|oden
+sushi|restaurante
+gamba frita|restaurante|frito
+pastel de pescado japonés|comida japonesa
+pastel de luna|festival|yuebing|otoño
+dango|restaurante|japonés|pincho|postre
+dumpling|comida|jiaozi|gyōza|masa
+galleta de la fortuna|superstición|adivinación|profecía
+caja para llevar|restaurante
+cucurucho de helado|restaurante|dulce
+granizado hawaiano|raspado|helado|postre|hielo
+helado|sorbete|postre
+dónut|rosquilla|berlina|pastel
+galleta|postre|dulce|pasta
+tarta de cumpleaños|celebración
+trozo de tarta|restaurante
+magdalena|repostería|cupcake|dulce
+pastel|relleno|masa
+tableta de chocolate|restaurante|barra
+caramelo|chuchería|golosina|dulce
+piruleta|chuchería|golosina|dulce
+flan|pudding|postre|dulce
+tarro de miel|dulce
+biberón|botella|leche|bebé|bibi
+vaso de leche|bebida
+bebida caliente|café|té
+tetera|infusión|bebida|té
+tazón de té|bebida|taza
+sake|restaurante|botella|bebida|tazón|bar
+botella descorchada|corcho|beber|cava|bar
+copa de vino|bebida|vaso|bar
+copa de cóctel|restaurante|bar
+bebida tropical|restaurante|bar
+jarra de cerveza|restaurante|bar
+jarras de cerveza brindando|restaurante|bar
+copas brindando|celebración|brindar|brindis|bebida
+vaso de whisky|chupito|licor|copa
+líquido derramándose|derramar|bebida|verter|vacío|vaso
+vaso con pajita|refresco|zumo
+té de burbujas|bubble tea|leche|perla|boba
+tetrabrik|cartón|envase|brick|zumo
+mate|infusión|bebida
+cubito de hielo|iceberg|frío
+palillos|cubiertos|hashi
+cuchillo y tenedor con un plato|restaurante
+tenedor y cuchillo|restaurante
+cuchara|cucharilla|cubiertos
+cuchillo de cocina|cocinar|arma
+tarro|condimento|recipiente|almacenar|frasco|salsa|vacío
+ánfora|acuario|zodiaco|beber|jarra
+globo terráqueo mostrando Europa y África|planeta|tierra|mundo
+globo terráqueo mostrando América|planeta|tierra|mundo
+globo terráqueo mostrando Asia y Australia|planeta|tierra|mundo
+globo terráqueo con meridianos|tierra|mundo
+mapa mundial|mapamundi|mundo
+mapa de Japón
+brújula|orientación|navegación|magnético|compás
+montaña con nieve|frío
+montaña|monte
+desprendimiento|avalancha|terremoto|desastre|montaña|peligro|rocas|alud
+volcán|erupción volcánica
+monte Fuji|naturaleza|montaña
+camping|campamento|vacaciones|acampada
+playa y sombrilla
+desierto|arena
+isla desierta
+parque nacional
+estadio
+edificio clásico
+construcción|edificio|obra
+ladrillo|arcilla|cemento|pared|muro
+piedra|pedrusco|peñasco|roca
+madera|hoguera|madero|tronco|palos|leña
+cabaña|yurta|casa
+casas|urbanización|edificio
+casa abandonada|deshabitada|inhabitada|vacía
+casa|vivienda
+casa con jardín|construcción|vivienda
+edificio de oficinas|construcción
+oficina de correos japonesa|edificio|japón
+oficina de correos europea|edificio|europa
+hospital|edificio|medicina|doctor|médico
+banco|edificio|banca
+hotel|alojamiento|edificio|turismo
+hotel del amor|edificio
+tienda 24 horas|establecimiento|edificio
+colegio|edificio|escuela
+grandes almacenes|comercio
+fábrica|industria|edificio
+castillo japonés|construcción
+castillo europeo|construcción
+iglesia celebrando boda|romance
+Torre de Tokio
+Estatua de la Libertad|nueva|york|nyc
+iglesia|cristianismo|edificio|religión|cruz
+mezquita|religión|islam
+templo hindú
+sinagoga|judaísmo|religión
+santuario sintoísta|sintoísmo|religión|japón
+Kaaba|musulmán|religión|islam|umrah|hach
+fuente
+tienda de campaña|vacaciones|camping
+bruma|niebla
+noche estrellada|estrellas
+paisaje urbano|edificio|ciudad
+amanecer sobre montañas|salida|sol
+amanecer
+ciudad al atardecer|edificios|paisaje
+puesta del sol|edificios
+puente de noche
+aguas termales|termas|vapor
+caballo de tiovivo|entretenimiento
+tobogán|parque|jugar
+noria de feria|entretenimiento|atracciones
+montaña rusa|entretenimiento|atracciones|parque|feria
+poste de barbero|peluquero|barbería
+carpa de circo|entretenimiento
+locomotora de vapor|vehículo|tren
+vagón|tren eléctrico|ferrocarril|vehículo|tranvía
+tren de alta velocidad|ferrocarril|rápido|ave
+tren bala|shinkansen|velocidad|vehículo
+tren|ferrocarril|vehículo
+metro|subterráneo|transporte|suburbano
+tren ligero|ferrocarril|transporte
+estación de tren
+tranvía|transporte|trolebús
+monorraíl|ferrocarril|monocarril|transporte|tren
+ferrocarril de montaña|vehículo
+vagón de tranvía|vehículo
+autobús|transporte|bus
+autobús próximo|vehículo
+trolebús|transporte|tranvía
+minibús|transporte|autobús|bus
+ambulancia|asistencia médica|transporte|vehículo
+coche de bomberos|vehículo|camión|fuego
+coche de policía|patrulla|vehículo
+coche de policía próximo|patrulla|vehículo
+taxi|vehículo|coche
+taxi próximo|vehículo
+coche|automóvil|vehículo
+coche próximo|automóvil|vehículo
+vehículo deportivo utilitario|vacaciones|furgoneta|caravana|camping
+camioneta|ranchera|pickup
+camión de reparto|mercancías|transporte|vehículo
+camión articulado|vehículo|tráiler
+tractor|agricultura|vehículo
+coche de carreras
+moto|motocicleta|carreras|vehículo
+scooter|escúter|moto
+silla de ruedas manual|accesibilidad
+silla de ruedas eléctrica|accesibilidad
+mototaxi|rickshaw|tuk tuk
+bicicleta|vehículo
+patinete
+monopatín|skateboard|tabla
+patines|patín
+parada de autobús
+autopista|carretera
+vía de tren
+barril de petróleo|bidón
+surtidor de gasolina|combustible
+rueda|neumático|círculo|girar|rodar
+luces de policía
+semáforo horizontal|tráfico|luz
+semáforo|vertical|tráfico|luz
+señal de stop|octágono|parada
+obras|construcción|señal
+faro|iluminación|navegación|esperanza|marítimo|baliza|señal|guía|luz
+ancla|gancho|barco
+salvavidas|socorrista|seguridad|flotador|rescate
+velero|barco|yate
+canoa|piragua|barca|barco
+lancha motora|vehículo|barco
+barco de pasajeros|vehículo
+ferri|barco|ferry
+barco a motor|vehículo
+barco|vehículo
+avión|aeroplano
+avioneta|avión
+avión despegando|aeroplano|salida
+avión aterrizando|aeroplano|llegada
+paracaídas|paracaidismo|ala delta|paravela|volar
+asiento de transporte|plaza|silla
+helicóptero|vehículo|rotores|aspas|volar
+ferrocarril de suspensión|vehículo
+teleférico de montaña|funicular|vehículo|cable
+teleférico|vehículo|tranvía|aéreo
+satélite|vehículo|espacio
+cohete|vehículo|espacio
+platillo volante|ovni
+timbre de hotel|campanilla|botones
+equipaje|maleta|viajar
+reloj de arena sin tiempo|temporizador
+reloj de arena con tiempo|temporizador
+reloj
+reloj despertador|alarma
+cronómetro|reloj
+temporizador|reloj
+reloj de sobremesa
+12 en punto|00|reloj|doce
+doce y media|12 30|reloj
+1 en punto|reloj|00|una
+una y media|reloj|1 30
+2 en punto|reloj|00|dos
+dos y media|reloj|2 30
+3 en punto|reloj|00|tres
+tres y media|reloj|3 30
+4 en punto|cuatro|reloj|00
+cuatro y media|reloj|4 30
+5 en punto|cinco|reloj|00
+cinco y media|reloj|5 30
+6 en punto|reloj|00|seis
+seis y media|reloj|6 30
+7 en punto|reloj|siete|00
+siete y media|reloj|7 30
+8 en punto|reloj|00|ocho
+ocho y media|reloj|8 30
+9 en punto|nueve|reloj|00
+nueve y media|reloj|9 30
+10 en punto|00|reloj|diez
+diez y media|10 30|reloj
+11 en punto|00|reloj|once
+once y media|11 30|reloj
+luna nueva|oscuridad
+luna creciente|espacio|cuarto
+luna en cuarto creciente|espacio
+luna gibosa creciente
+luna llena|plenilunio
+luna gibosa menguante
+luna en cuarto menguante
+luna menguante
+luna|creciente|espacio
+luna nueva con cara|espacio
+luna de cuarto creciente con cara|espacio
+luna de cuarto menguante con cara|creciente|espacio
+termómetro|temperatura
+sol|espacio|soleado|rayos
+luna llena con cara
+sol con cara|brillante
+planeta con anillos|saturnino|saturno
+estrella|estelar
+estrella brillante|resplandeciente
+estrella fugaz|lluvia
+Vía Láctea|espacio|galaxia
+nube|tiempo
+sol detrás de una nube
+nube con rayo y lluvia|trueno
+sol detrás de una nube pequeña
+sol detrás de una nube grande
+sol detrás de una nube con lluvia
+nube con lluvia
+nube con nieve|frío
+nube con rayo
+tornado|torbellino|nube
+niebla|nube
+cara de viento|soplar|nube
+ciclón|tornado|mareo|tifón
+arcoíris|colores|lluvia
+paraguas cerrado|accesorios|lluvia
+paraguas|abierto|lluvia
+paraguas con gotas de lluvia
+sombrilla en la arena|sol
+alto voltaje|electricidad|peligro
+copo de nieve|frío
+muñeco de nieve con nieve
+muñeco de nieve
+cometa espacial|meteorito|espacio
+meteorito|apocalipsis|estrella|gravedad|espacio|caída|roca
+fuego|llama
+gota|cómic|sudor|agua
+ola de mar|océano
+calabaza de Halloween|celebración|linterna
+árbol de Navidad|celebración
+fuegos artificiales|celebración
+bengala|fuegos artificiales|celebración
+petardo|fuegos artificiales|explosivo|dinamita
+chispas|estrellas|bengala
+globo|celebración
+cañón de confeti|celebración|fiesta
+bola de confeti|celebración
+árbol de tanabata|celebración|festividad
+decoración de pino|celebración|kadomatsu|bambú
+muñecas japonesas|celebración|hinamatsuri|festival
+banderín de carpas|celebración|koinobori
+campanilla de viento|furin
+ceremonia de contemplación de la luna|celebración|tsukimi
+sobre rojo|buena suerte|hóngbāo|lai see|regalo
+lazo|celebración
+regalo|envuelto|celebración|envoltorio|presente
+lazo conmemorativo
+entradas|admisión|acceso|evento
+tique|admisión|acceso
+medalla militar|celebración
+trofeo|premio
+medalla deportiva|premio
+medalla de oro|primero
+medalla de plata|segundo
+medalla de bronce|tercero
+balón de fútbol
+béisbol|baseball|pelota|balón
+pelota de softball|bola
+balón de baloncesto|canasta|deporte
+pelota de voleibol|balón|juego
+balón de fútbol americano|deporte
+balón de rugby|deporte
+pelota de tenis|deporte
+disco volador|frisbee
+bolos|juego|bola
+críquet|pelota|juego
+hockey sobre hierba|pelota|juego|palo
+hockey sobre hielo|disco|palo
+lacrosse|raqueta|pelota|bola|palo
+tenis de mesa|ping pong|pelota|juego
+bádminton|raqueta|volante|pluma
+guante de boxeo|deporte
+uniforme de artes marciales|taekwondo|kárate|judo
+portería|deporte|red
+banderín en hoyo|golf
+patín de hielo
+caña de pescar|entretenimiento|esparcimiento|pez
+máscara de buceo|esnórquel|bucear|buzo|tubo
+camiseta sin mangas|deporte|banda
+esquís|esquíes|nieve
+trineo
+piedra de curling|juego|roca
+diana|blanco|juego
+yoyó|fluctuar|juguete|efecto|dieta
+cometa|juguete|planear|viento|volar
+pistola de agua|juguete|verano
+bola negra de billar|ocho|juego|8
+bola de cristal|buena fortuna|adivinación
+varita mágica|prestidigitación|hechicero|bruja|magia|mago
+mando de videoconsola|videojuego|juego
+joystick|videojuego|palanca|juego|mando
+máquina tragaperras|juego
+dado|juego
+pieza de puzle|rompecabezas|conectar|pista
+osito de peluche|juguete|oso
+piñata|celebración|caballito|fiesta
+bola de espejos|discoteca|brillar|bailar|fiesta
+muñeca rusa|matrioska|babushka|mamushka|rusia
+palo de picas|carta|juego
+palo de corazones|carta|juego
+palo de diamantes|carta|juego
+palo de tréboles|carta|juego
+peón de ajedrez
+comodín|joker
+dragón rojo de mahjong|juego
+cartas de flores|naipe japonés|hanafuda
+máscaras de teatro|artes escénicas|entretenimiento|actuación
+cuadro enmarcado|marco|museo
+paleta de pintor|artista|pintura|arte
+hilo|carrete|costura|aguja|coser
+aguja de coser|bordado|hilar|punto|tejer
+ovillo|croché|punto|tejer|bola
+nudo|enredar|trenzar|anudar|atar
+gafas|accesorios|ropa|ojo
+gafas de sol|oscuras|ojo
+gafas de protección|ocular|soldar|nadar
+bata de laboratorio|experimento|científico|doctor|médico
+chaleco de seguridad|emergencia
+corbata|accesorio|ropa
+camiseta|ropa
+vaqueros|pantalones|ropa
+bufanda|abrigo|cuello
+guantes|mano
+abrigo|chaquetón
+calcetines|pies|ropa
+vestido|mujer|ropa
+kimono|japonés|ropa
+sari|vestido|prenda|ropa
+traje de baño de una pieza|bañador
+ropa interior|calzoncillos|braguitas|bañador|bragas|slip
+pantalones cortos|ropa interior|calzoncillos|bermudas|bañador|shorts
+bikini|playa|baño|ropa
+ropa de mujer|femenina|camisa|blusa
+abanico abierto|flamenco|airear|bailar|calor|feria
+monedero|complementos|accesorios|cartera
+bolso|complementos|accesorios
+bolso de mano|complementos|accesorios|cartera
+bolsas de compras
+mochila escolar|colegio
+chancla|chancleta|sandalia|chinela
+zapato de hombre|calzado|ropa
+zapatilla deportiva|calzado|correr|tenis|ropa
+bota de senderismo|mochilero|camping
+bailarina|calzado|zapato
+zapato de tacón|mujer
+sandalia de mujer|calzado|ropa
+zapatillas de ballet|bailar|danza|balé
+bota de mujer|calzado|ropa
+peineta|afro|pelo
+corona|complementos|accesorios|reina|rey
+sombrero de mujer|accesorio|ropa
+sombrero de copa|chistera|ropa
+birrete|celebración|graduación|gorro
+gorra con visera|béisbol
+casco militar|ejército|guerrero|soldado|guerra
+casco con una cruz blanca|ayuda|cara
+rosario|religión|cuentas|collar
+pintalabios|maquillaje|cosmética|labios|barra
+anillo|diamante
+piedra preciosa|diamante|gema|joya
+altavoz silenciado|silencio|mute
+altavoz a volumen bajo
+altavoz a volumen medio
+altavoz a volumen alto
+altavoz de mano|comunicación
+megáfono|comunicación
+corneta de posta
+campana
+campana con signo de cancelación|ruido
+pentagrama|partitura|música
+nota musical|música
+notas musicales|música
+micrófono de estudio|música
+control de volumen|fader
+ruedas de control|potenciómetros|diales|música
+micrófono|entretenimiento|karaoke|micro
+auricular|cascos
+radio
+saxofón|instrumento musical|música
+trompeta|instrumento musical|música
+trombón|instrumento|música|triste|viento|metal|jazz
+acordeón|concertina
+guitarra|instrumento musical|música
+teclado musical|instrumento|música|piano
+violín|instrumento musical|música
+banjo|instrumento|cuerda|música|banyo
+tambor|baquetas|música
+tamboril|conga|ritmo
+maracas|instrumento|movimiento|percusión|agitar|brasil|música
+flauta|instrumento|flautín|música
+arpa|instrumento|orquesta|cupido|música|harpa|amor
+teléfono móvil|celular
+móvil con una flecha|teléfono|llamada|recibir
+teléfono
+auricular de teléfono|comunicación
+busca|comunicación|localizador
+máquina de fax|comunicación
+pila|batería
+batería baja|energía|electrónico|carga|pila
+enchufe eléctrico|electricidad|corriente
+ordenador portátil|personal|pc
+ordenador de sobremesa
+impresora|ordenador
+teclado|ordenador
+ratón de ordenador
+bola de desplazamiento|ordenador|trackball
+minidisc|disco|md
+disquete|disco
+disco óptico|cd
+disco DVD
+ábaco|matemáticas|cálculo|contar
+cámara de cine|entretenimiento|película
+fotograma de película|cine
+proyector de cine|película
+claqueta|entretenimiento|película|cine
+televisión|tv
+cámara de fotos
+cámara con flash
+videocámara|cámara|vídeo
+cinta de vídeo
+lupa orientada hacia la izquierda|buscar
+lupa orientada hacia la derecha|buscar
+vela|luz
+bombilla|electricidad|cómic|idea|luz
+linterna|luz
+lámpara japonesa|linterna|izakaya|roja|restaurante
+lámpara de aceite|diya
+cuaderno con tapa decorativa|decoración
+libro cerrado
+libro abierto
+libro verde
+libro azul
+libro naranja
+libros
+cuaderno|libreta
+libro de contabilidad|cuaderno
+página doblada|documento
+pergamino
+página hacia arriba|documento|anverso
+periódico|diario
+periódico enrollado|noticias|papel
+marcadores|pestañas
+marcapáginas|marcador
+etiqueta
+moneda|dinero|tesoro|metal|plata|oro
+bolsa de dinero
+cofre de tesoro|piedras preciosas|riqueza|dinero|premio|botín|joyas|plata|oro
+billete de yen|dinero
+billete de dólar|dinero
+billete de euro|dinero
+billete de libra|dinero
+billete con alas|dinero
+tarjeta de crédito
+recibo|contabilidad|testimonio|prueba
+mercado al alza|alcista|tabla
+sobre|correo|carta
+correo electrónico|comunicación|sobre
+sobre entrante|correo electrónico|comunicación|carta
+sobre con flecha|correo electrónico|comunicación|carta
+bandeja de salida|comunicación|enviado|correo
+bandeja de entrada|comunicación|recibido|correo
+paquete|caja
+buzón cerrado con la bandera levantada|contenido
+buzón cerrado con la bandera bajada|vacío
+buzón abierto con la bandera levantada|contenido
+buzón abierto con la bandera bajada|vacío
+buzón|cartas|correo
+urna con papeleta|voto
+lápiz|escribir|lapicero|escolar
+pluma negra|bolígrafo|escribir|tinta
+estilográfica|bolígrafo|escribir|pluma|tinta
+bolígrafo|escribir|boli
+pincel|pintar
+lápiz de cera
+cuaderno de notas|comunicación
+goma de borrar|equivocación|corrección|deshacer|eliminar|escribir|dibujar|quitar|error
+maletín|documentos|cartera
+carpeta de archivos
+carpeta de archivos abierta
+separador de fichas|fichero
+calendario|fecha
+calendario recortable|fecha
+bloc de notas de espiral|cuaderno
+calendario de espiral
+organizador de fichas|tarjetas|cartera
+gráfica de evolución ascendente|tendencia|gráfico
+gráfica de evolución descendente|tendencia|gráfico
+gráfico de barras
+portapapeles|papeles|pinza|tabla
+chincheta|tachuela
+chincheta redonda
+clip
+clips unidos|unión
+regla
+escuadra|regla triangular|triángulo
+tijeras|herramienta|cortar
+archivador de tarjetas|archivo|caja
+archivador|organizador|archivos|oficina
+papelera|basura|cubo
+candado cerrado|cerrar
+candado abierto|abrir
+candado con pluma estilográfica|privacidad|cerrado
+candado cerrado y llave|seguro
+llave|contraseña
+llave antigua
+red con mango|cazamariposas|capturar|atrapar|pescar|cazar|malla
+martillo|herramienta
+hacha|hachuela|dividir|cortar|madera|talar
+pico|herramienta|mina
+martillo y pico|herramienta
+martillo y llave inglesa|herramienta
+puñal|cuchillo|arma|daga
+espadas cruzadas|arma
+bomba|emoción|cómic
+bumerán|boomerang|rebotar
+arco y flecha|sagitario|arquero|zodiaco
+escudo|defensa
+sierra de carpintería|herramienta|carpintero|talar
+llave inglesa|herramienta
+destornillador|atornillador|herramienta|tornillo
+tornillo y tuerca|herramienta
+engranaje|herramienta
+tornillo de banco|herramienta
+balanza|justicia|zodiaco|libra|peso
+bastón|accesibilidad|invidente|ceguera|ciega|ciego
+eslabón
+cadena rota|libertad|esposas|romper|rotura
+cadenas
+gancho|agarrar|anzuelo|atrapar|garfio
+caja de herramientas|mecánico|armario
+imán|atracción|herradura|magnético
+escalera|escalerilla|escalar|escalón|peldaño
+pala|enterrar|agujero|excavar|huerto|planta|cavar|nieve|hoyo
+alambique|herramienta|química
+tubo de ensayo|experimento|laboratorio|ciencia|química|químico
+placa de petri|laboratorio|bacterias|biología|biólogo|cultivo
+adn|evolución|genética|biólogo|vida
+microscopio|instrumento|laboratorio
+telescopio|instrumento|astronomía
+antena de satélite|comunicación
+jeringuilla|medicina|jeringa|médico|aguja
+gota de sangre|donar|medicina|herida
+píldora|comprimido|medicina|pastilla|médico
+tirita|apósito
+muleta|discapacidad|bastón|lesión|palo
+estetoscopio|fonendoscopio|medicina|corazón|doctor|latido|médico
+radiografía|esqueleto|doctora|huesos|médico|rayos
+puerta
+ascensor|accesibilidad|montacargas|elevador
+espejo|reflector|espéculo|reflejo
+ventana|transparente|abertura|apertura|cristal|marco|vista
+cama|dormir|hotel
+sofá y lámpara|hotel
+silla|sentarse|asiento
+inodoro|váter|baño|wc
+desatascador|fontanero|servicio|retrete|succión
+ducha|agua|baño
+bañera|baño
+trampa de ratones|ratonera|engañar|ratón|cebo|cepo
+cuchilla de afeitar|afeitado|afilado|barbero|navaja
+bote de crema|protector solar|hidratante|champú
+imperdible|punk rock|pañal
+escoba|barrer|fregar|bruja
+cesta|cosecha|colada|pícnic
+rollo de papel|absorbente|higiénico
+cubo|barreño|cubeta|balde|cuba
+jabón|enjabonarse|jabonera|pastilla|bañarse|lavarse
+burbujas|eructar|limpiar|jabón
+cepillo de dientes|servicio|higiene|dental|limpio
+esponja|absorbente|limpiar|poroso
+extintor|extinguir|incendio|apagar
+carrito de la compra|supermercado|carro
+cigarrillo|cigarro|fumar
+ataúd|muerte
+lápida|cementario|sepulcro|estela|tumba
+urna funeraria|muerte
+ojo turco|talismán|amuleto|nazar
+hamsa|amuleto|fátima|miriam|jamsa|maría|mano
+estatua moái|pascua
+letrero|pancarta|anuncio|cartel|aviso|poste
+carné de identidad|identificación|credenciales|seguridad|permiso
+señal de cajero automático|banco|atm
+señal de usar papelera|basura
+agua potable
+símbolo de silla de ruedas|acceso|señal
+aseo para hombres|servicio|señal|baño
+señal de aseo para mujeres|servicio|baño
+señal de aseos|servicios|wc
+señal de bebé|lactancia|cambiar
+aseos|servicios|lavabo|wc
+control de pasaportes
+aduana
+recogida de equipajes|maleta
+consigna|depósito|equipaje
+advertencia|cuidado|señal
+niños cruzando|señal
+dirección prohibida|prohibido|señal|no
+prohibido|prohibición|entrar|pasar|no
+bicicletas prohibidas|prohibido|vehículo
+prohibido fumar|señal|no
+prohibido tirar basura|señal
+agua no potable
+prohibido el paso de peatones|peatón|señal
+prohibido el uso de móviles|teléfono
+prohibido para menos de 18 años
+radiactivo|radioactividad|radiactividad|radioactivo|señal
+riesgo biológico|peligro|señal
+flecha hacia arriba|dirección|norte
+flecha hacia la esquina superior derecha|dirección|noreste|arriba
+flecha hacia la derecha|dirección|este
+flecha hacia la esquina inferior derecha|dirección|sudeste|abajo
+flecha hacia abajo|dirección|sur
+flecha hacia la esquina inferior izquierda|dirección|suroeste|abajo
+flecha hacia la izquierda|oeste
+flecha hacia la esquina superior izquierda|dirección|noroeste|arriba
+flecha arriba y abajo|dirección
+flecha izquierda y derecha|dirección
+flecha derecha curvándose a la izquierda|dirección|curva
+flecha izquierda curvándose a la derecha|dirección|curva
+flecha derecha curvándose hacia arriba|dirección|curva
+flecha derecha curvándose hacia abajo|dirección|curva
+flechas verticales en sentido horario
+flechas en sentido antihorario|dirección
+flecha BACK|atrás
+flecha END|final
+flecha ON!|señal
+flecha SOON
+flecha TOP|arriba
+lugar de culto|religión
+símbolo de átomo
+om|religión|hindú
+estrella de David|judaísmo|religión|judío
+rueda del dharma|religión|budismo
+yin yang|religión|taoísmo
+cruz latina|cristianismo|religión
+cruz ortodoxa|religión
+media luna y estrella|religión|islam
+símbolo de la paz
+menorá|candelabro|religión
+estrella de seis puntas|buena fortuna|adivinación
+khanda|religión|sijismo|sikh
+Aries|horóscopo|carnero|zodiaco
+Tauro|horóscopo|zodiaco|buey|toro
+Géminis|horóscopo|gemelos|zodiaco
+Cáncer|horóscopo|cangrejo|zodiaco
+Leo|horóscopo|zodiaco|león
+Virgo|horóscopo|zodiaco
+Libra|horóscopo|justicia|balanza|zodiaco|escala
+Escorpio|escorpión|horóscopo|zodiaco
+Sagitario|horóscopo|arquero|zodiaco
+Capricornio|horóscopo|zodiaco|cabra
+Acuario|horóscopo|zodiaco|agua
+Piscis|horóscopo|pescado|zodiaco|pez
+Ofiuco|horóscopo|serpiente|portador|zodiaco
+reproducción aleatoria|flechas entrecruzadas|cruzado
+repetir|repetición|flechas
+repetir una vez|repetición|flechas|uno
+reproducir|triángulo|flecha
+avance rápido|avanzar|flecha|doble
+pista siguiente|raya vertical|triángulos
+reproducir o pausa|triángulo
+retroceso|izquierda|triángulo
+retroceso rápido|rebobinado|izquierda|rebobinar|flecha
+pista anterior|escena|triángulo|atrás
+triángulo hacia arriba|botón
+triángulo doble hacia arriba|flecha
+triángulo hacia abajo|botón
+triángulo doble hacia abajo
+pausa|vertical|barras|botón
+detener|cuadrado|botón|parar
+grabar|círculo|botón
+expulsar|botón
+cine|entretenimiento|película
+brillo bajo|tenue
+brillo alto|brillante
+barras de cobertura|teléfono|celular|antena|móvil|señal
+wifi|inalámbrica|conexión|internet|fi|red
+modo vibración|teléfono celular|móvil
+teléfono móvil apagado|celular
+signo femenino|símbolo|mujer
+signo masculino|símbolo|hombre
+símbolo de transgénero
+multiplicación|prohibido|cancelar|marca|x
+más|signo|suma|+
+menos|resta|signo
+división|signo
+signo igual grueso|equivalencia|matemáticas|igualdad|mates
+infinito|ilimitado|universal|siempre
+exclamación doble|puntuación|sorpresa
+exclamación e interrogación
+interrogación roja|puntuación|pregunta
+interrogación blanca|puntuación|pregunta
+exclamación blanca|puntuación
+exclamación roja|puntuación
+guion ondulado
+cambio de divisas|dinero|moneda
+símbolo de dólar|dinero
+símbolo de medicina|esculapio|serpiente|asclepio
+símbolo de reciclaje|universal|reciclar|señal
+flor de lis
+emblema de tridente|ancla
+etiqueta identificativa|nombre
+símbolo japonés para principiante|amarillo|verde
+círculo rojo hueco|aro|o
+botón de marca de verificación|selección
+casilla con marca de verificación|selección
+marca de verificación|selección
+marca de cruz|cancelar|tachar|x
+botón con marca de cruz|casilla|x
+bucle|tirabuzón|giro
+bucle doble
+marca de alternancia
+asterisco de ocho puntas
+estrella de ocho puntas
+chispa
+copyright|símbolo
+marca registrada
+símbolo de marca comercial
+salpicadura|salpicar|líquido|manchar|pintura|gotear|tinta
+Teclas: #
+Teclas: *
+tecla: 0|cero
+tecla: 1|uno
+tecla: 2|dos
+tecla: 3|tres
+tecla: 4|cuatro
+tecla: 5|cinco
+tecla: 6|seis
+tecla: 7|siete
+tecla: 8|ocho
+tecla: 9|nueve
+Teclas: 10
+letras latinas mayúsculas|abcd
+letras latinas minúsculas|abcd
+números|dígitos|1234
+símbolos
+alfabeto latino|abc
+grupo sanguíneo A|tipo
+grupo sanguíneo AB|tipo
+grupo sanguíneo B|tipo
+borrar|símbolo
+botón COOL|mola
+botón FREE|símbolo gratis
+información
+símbolo de identificación|identidad
+m en círculo
+botón NEW|nuevo
+botón NG|nuevo
+grupo sanguíneo tipo O
+botón OK
+aparcamiento|parking
+símbolo de socorro|ayuda|sos
+botón UP!|información|novedad|símbolo|arriba
+botón VS|frente a|símbolo|contra|versus
+ideograma japonés para "aquí"|katakana
+ideograma japonés para "de cortesía"|katakana
+ideograma japonés para "cantidad mensual"|kanji
+ideograma japonés para "de pago"|kanji
+ideograma japonés para "reservado"|kanji
+ideograma japonés para "ganga"|kanji
+ideograma japonés para "descuento"|kanji
+ideograma japonés para "gratis"|kanji
+ideograma japonés para "prohibido"|kanji
+ideograma japonés para "aceptable"|kanji
+ideograma japonés para "aplicación"|kanji
+ideograma japonés para "aprobado"|kanji
+ideograma japonés para "vacante"|kanji
+ideograma japonés para "enhorabuena"|kanji
+ideograma japonés para "secreto"|kanji
+ideograma japonés para "abierto"|kanji
+ideograma japonés para "completo"|kanji|lleno
+círculo rojo|geometría
+círculo naranja
+círculo amarillo
+círculo verde
+círculo azul|geometría
+círculo morado|púrpura|lila
+círculo marrón
+círculo negro|geometría
+círculo blanco|geometría
+cuadrado rojo
+cuadrado naranja
+cuadrado amarillo
+cuadrado verde
+cuadrado azul
+cuadrado morado|púrpura|lila
+cuadrado marrón
+cuadrado negro grande|geometría
+cuadrado blanco grande|geometría
+cuadrado negro mediano|geometría
+cuadrado blanco mediano|geometría
+cuadrado negro mediano-pequeño|geometría
+cuadrado blanco mediano-pequeño|geometría
+cuadrado negro pequeño|geometría
+cuadrado blanco pequeño|geometría
+rombo naranja grande|geometría
+rombo azul grande|geometría
+rombo naranja pequeño|geometría
+rombo azul pequeño|geometría
+triángulo rojo hacia arriba|geometría
+triángulo rojo hacia abajo|geometría
+rombo con pétalo|geometría|flor
+botón de opción
+botón cuadrado con borde blanco
+botón cuadrado con borde negro
+bandera de cuadros|carreras|deporte|motor
+bandera triangular|localización
+banderas cruzadas|celebración|japón
+bandera negra|ondear
+bandera blanca|ondear
+bandera del arcoíris
+bandera transgénero|blanco|azul|lgtb|rosa
+bandera pirata|jolly roger|tesoro|botín
+Bandera: Isla de la Ascensión
+Bandera: Andorra
+Bandera: Emiratos Árabes Unidos
+Bandera: Afganistán
+Bandera: Antigua y Barbuda
+Bandera: Anguila
+Bandera: Albania
+Bandera: Armenia
+Bandera: Angola
+Bandera: Antártida
+Bandera: Argentina
+Bandera: Samoa Americana
+Bandera: Austria
+Bandera: Australia
+Bandera: Aruba
+Bandera: Islas Aland
+Bandera: Azerbaiyán
+Bandera: Bosnia y Herzegovina
+Bandera: Barbados
+Bandera: Bangladés
+Bandera: Bélgica
+Bandera: Burkina Faso
+Bandera: Bulgaria
+Bandera: Baréin
+Bandera: Burundi
+Bandera: Benín
+Bandera: San Bartolomé
+Bandera: Bermudas
+Bandera: Brunéi
+Bandera: Bolivia
+Bandera: Caribe neerlandés
+Bandera: Brasil
+Bandera: Bahamas
+Bandera: Bután
+Bandera: Isla Bouvet
+Bandera: Botsuana
+Bandera: Bielorrusia
+Bandera: Belice
+Bandera: Canadá
+Bandera: Islas Cocos
+Bandera: República Democrática del Congo
+Bandera: República Centroafricana
+Bandera: Congo
+Bandera: Suiza
+Bandera: Côte d’Ivoire
+Bandera: Islas Cook
+Bandera: Chile
+Bandera: Camerún
+Bandera: China
+Bandera: Colombia
+Bandera: Isla Clipperton
+Bandera: Sark
+Bandera: Costa Rica
+Bandera: Cuba
+Bandera: Cabo Verde
+Bandera: Curazao
+Bandera: Isla de Navidad
+Bandera: Chipre
+Bandera: Chequia
+Bandera: Alemania
+Bandera: Diego García
+Bandera: Yibuti
+Bandera: Dinamarca
+Bandera: Dominica
+Bandera: República Dominicana
+Bandera: Argelia
+Bandera: Ceuta y Melilla
+Bandera: Ecuador
+Bandera: Estonia
+Bandera: Egipto
+Bandera: Sáhara Occidental
+Bandera: Eritrea
+Bandera: España
+Bandera: Etiopía
+Bandera: Unión Europea
+Bandera: Finlandia
+Bandera: Fiyi
+Bandera: Islas Malvinas
+Bandera: Micronesia
+Bandera: Islas Feroe
+Bandera: Francia
+Bandera: Gabón
+Bandera: Reino Unido
+Bandera: Granada
+Bandera: Georgia
+Bandera: Guayana Francesa
+Bandera: Guernesey
+Bandera: Ghana
+Bandera: Gibraltar
+Bandera: Groenlandia
+Bandera: Gambia
+Bandera: Guinea
+Bandera: Guadalupe
+Bandera: Guinea Ecuatorial
+Bandera: Grecia
+Bandera: Islas Georgia del Sur y Sandwich del Sur
+Bandera: Guatemala
+Bandera: Guam
+Bandera: Guinea-Bisáu
+Bandera: Guyana
+Bandera: RAE de Hong Kong (China)
+Bandera: Islas Heard y McDonald
+Bandera: Honduras
+Bandera: Croacia
+Bandera: Haití
+Bandera: Hungría
+Bandera: Canarias
+Bandera: Indonesia
+Bandera: Irlanda
+Bandera: Israel
+Bandera: Isla de Man
+Bandera: India
+Bandera: Territorio Británico del Océano Índico
+Bandera: Irak
+Bandera: Irán
+Bandera: Islandia
+Bandera: Italia
+Bandera: Jersey
+Bandera: Jamaica
+Bandera: Jordania
+Bandera: Japón
+Bandera: Kenia
+Bandera: Kirguistán
+Bandera: Camboya
+Bandera: Kiribati
+Bandera: Comoras
+Bandera: San Cristóbal y Nieves
+Bandera: Corea del Norte
+Bandera: Corea del Sur
+Bandera: Kuwait
+Bandera: Islas Caimán
+Bandera: Kazajistán
+Bandera: Laos
+Bandera: Líbano
+Bandera: Santa Lucía
+Bandera: Liechtenstein
+Bandera: Sri Lanka
+Bandera: Liberia
+Bandera: Lesoto
+Bandera: Lituania
+Bandera: Luxemburgo
+Bandera: Letonia
+Bandera: Libia
+Bandera: Marruecos
+Bandera: Mónaco
+Bandera: Moldavia
+Bandera: Montenegro
+Bandera: San Martín
+Bandera: Madagascar
+Bandera: Islas Marshall
+Bandera: Macedonia del Norte
+Bandera: Mali
+Bandera: Myanmar (Birmania)
+Bandera: Mongolia
+Bandera: RAE de Macao (China)
+Bandera: Islas Marianas del Norte
+Bandera: Martinica
+Bandera: Mauritania
+Bandera: Montserrat
+Bandera: Malta
+Bandera: Mauricio
+Bandera: Maldivas
+Bandera: Malaui
+Bandera: México
+Bandera: Malasia
+Bandera: Mozambique
+Bandera: Namibia
+Bandera: Nueva Caledonia
+Bandera: Níger
+Bandera: Isla Norfolk
+Bandera: Nigeria
+Bandera: Nicaragua
+Bandera: Países Bajos
+Bandera: Noruega
+Bandera: Nepal
+Bandera: Nauru
+Bandera: Niue
+Bandera: Nueva Zelanda
+Bandera: Omán
+Bandera: Panamá
+Bandera: Perú
+Bandera: Polinesia Francesa
+Bandera: Papúa Nueva Guinea
+Bandera: Filipinas
+Bandera: Pakistán
+Bandera: Polonia
+Bandera: San Pedro y Miquelón
+Bandera: Islas Pitcairn
+Bandera: Puerto Rico
+Bandera: Territorios Palestinos
+Bandera: Portugal
+Bandera: Palaos
+Bandera: Paraguay
+Bandera: Catar
+Bandera: Reunión
+Bandera: Rumanía
+Bandera: Serbia
+Bandera: Rusia
+Bandera: Ruanda
+Bandera: Arabia Saudí
+Bandera: Islas Salomón
+Bandera: Seychelles
+Bandera: Sudán
+Bandera: Suecia
+Bandera: Singapur
+Bandera: Santa Elena
+Bandera: Eslovenia
+Bandera: Svalbard y Jan Mayen
+Bandera: Eslovaquia
+Bandera: Sierra Leona
+Bandera: San Marino
+Bandera: Senegal
+Bandera: Somalia
+Bandera: Surinam
+Bandera: Sudán del Sur
+Bandera: Santo Tomé y Príncipe
+Bandera: El Salvador
+Bandera: Sint Maarten
+Bandera: Siria
+Bandera: Esuatini
+Bandera: Tristán de Acuña
+Bandera: Islas Turcas y Caicos
+Bandera: Chad
+Bandera: Territorios Australes Franceses
+Bandera: Togo
+Bandera: Tailandia
+Bandera: Tayikistán
+Bandera: Tokelau
+Bandera: Timor-Leste
+Bandera: Turkmenistán
+Bandera: Túnez
+Bandera: Tonga
+Bandera: Turquía
+Bandera: Trinidad y Tobago
+Bandera: Tuvalu
+Bandera: Taiwán
+Bandera: Tanzania
+Bandera: Ucrania
+Bandera: Uganda
+Bandera: Islas menores alejadas de EE. UU.
+Bandera: Naciones Unidas
+Bandera: Estados Unidos
+Bandera: Uruguay
+Bandera: Uzbekistán
+Bandera: Ciudad del Vaticano
+Bandera: San Vicente y las Granadinas
+Bandera: Venezuela
+Bandera: Islas Vírgenes Británicas
+Bandera: Islas Vírgenes de EE. UU.
+Bandera: Vietnam
+Bandera: Vanuatu
+Bandera: Wallis y Futuna
+Bandera: Samoa
+Bandera: Kosovo
+Bandera: Yemen
+Bandera: Mayotte
+Bandera: Sudáfrica
+Bandera: Zambia
+Bandera: Zimbabue
+Bandera: Inglaterra
+Bandera: Escocia
+Bandera: Gales

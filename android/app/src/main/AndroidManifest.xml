@@ -80,6 +80,29 @@
             android:taskAffinity=""
             android:theme="@style/Theme.Clippond.Unseen" />
 
+        <!-- The share sheet reaches only the alias, so that no other app can name a file of ours. -->
+        <activity
+            android:name=".keyboard.stickers.AddStickersActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Clippond.Unseen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity-alias
+            android:name=".keyboard.stickers.ShareSticker"
+            android:exported="true"
+            android:icon="@drawable/ic_sticker_page"
+            android:label="@string/sticker_share"
+            android:targetActivity=".keyboard.stickers.AddStickersActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".send.SendTile"
             android:exported="true"

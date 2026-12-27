@@ -1,0 +1,913 @@
++1	👍 👌
+-1	👎 🙅
+100	💯
+:'(	😢 😭
+:(	🙁
+:)	🙂
+:*	😘 💋
+:-(	🙁
+:-)	🙂
+:-d	😄
+:-p	😛
+:d	😄
+:o	😮 😲 😮 😲
+:p	😛
+;)	😉
+;-)	😉
+<3	❤️ 🥰 😍
+=d	😄
+^^	😊 😄
+abacus	🧮
+accordion	🪗
+adhesive	🩹
+admission	🎟️
+airplane	✈️
+alarm	⏰
+alembic	⚗️
+alien	👽 👾
+ambulance	🚑
+amphora	🏺
+amulet	🧿
+anchor	⚓
+angel	👼
+angry	😠 😡
+anguished	😧
+ant	🐜
+antenna	📡
+applause	👏
+apple	🍎 🍏
+arm	🦾
+arrival	🛬
+arrow	💘 📩 🏹
+astonished	😲
+automobile	🚗 🚘
+avocado	🥑
+awkward	😳
+axe	🪓
+baby	👶
+backpack	🎒
+bacon	🥓
+badger	🦡
+badminton	🏸
+bag	👝 💰
+bagel	🥯
+bags	🛍️
+baguette	🥖
+ballet	🩰
+balloon	🎈 💬 💭
+banana	🍌
+bandage	🩹
+banjo	🪕
+bank	🏦
+banknote	💴 💵 💶
+barber	💈
+baseball	⚾
+basket	🧺
+basketball	🏀
+bat	🦇
+bath	🛀
+bathtub	🛁
+battery	🔋 🪫
+bday	🎂 🎉 🎈
+beach	🏖️ ☀️
+beads	📿
+beans	🫘
+bear	🐻 🧸
+beard	🧔
+beaver	🦫
+bed	🛏️ 🛌
+beer	🍺 🍻
+beetle	🪲 🐞
+bell	🔔 🫑 🛎️
+bellhop	🛎️
+bento	🍱
+beverage	☕ 🧃
+biceps	💪
+bicycle	🚲
+bike	🚲
+biking	🚴 🚵
+bikini	👙
+bird	🐦
+birthday	🎂 🎉 🎈
+bison	🦬
+blond	👱
+blossom	🌼 🌸
+blowfish	🐡
+blueberries	🫐
+boar	🐗
+boat	🛥️ 🚣
+bomb	💣
+bone	🦴 🍖
+book	📚 📖
+bookmark	🔖 📑
+books	📚 📖
+boomerang	🪃
+boot	🥾 👢
+bottle	🍼 🧴
+bouquet	💐
+bowling	🎳
+boxing	🥊
+boy	👦
+brain	🧠
+bravo	👏
+bread	🍞 🥖
+breakfast	🥐 ☕
+breast	🤱
+breast-feeding	🤱
+brick	🧱
+bridge	🌉
+briefcase	💼
+briefs	🩲
+broccoli	🥦
+broom	🧹
+bubbles	🫧
+bucket	🪣
+buffalo	🐃
+bug	🐛
+bulb	💡
+bullet	🚅
+bullseye	🎯
+buoy	🛟
+burrito	🌯
+bus	🚌 🚍 🚏
+busts	👥
+butter	🧈
+butterfly	🦋
+bye	👋
+cableway	🚠
+cactus	🌵
+cake	🥮 🎂
+calendar	📅 🗓️ 📆
+call	🤙
+camel	🐪 🐫
+camera	📷 🎥 📹
+camping	🏕️
+candle	🕯️
+candy	🍬
+cane	🦯
+canoe	🛶
+car	🚗 🚙
+cards	🎴
+carousel	🎠
+carp	🎏
+carpentry	🪚
+carrot	🥕
+cart	🛒
+cartwheeling	🤸
+castle	🏰 🏯
+cat	🐱 🐈
+celebrate	🎉 🥳
+chair	🪑
+cheers	🥂 🍻
+cheese	🧀
+cherries	🍒
+cherry	🌸
+chess	♟️
+chestnut	🌰
+chick	🐣 🐤
+chicken	🐔
+chime	🎐
+chipmunk	🐿️
+chocolate	🍫
+chopsticks	🥢
+christmas	🎄 🎅
+church	⛪
+cigarette	🚬
+circus	🎪
+cityscape	🏙️ 🌆
+clamp	🗜️
+clap	👏
+clapper	🎬
+claus	🎅 🤶
+climbing	🧗
+clipboard	📋
+clothes	👚
+clover	🍀
+clown	🤡
+clutch	👝
+coaster	🎢
+coat	🧥 🥼
+cockroach	🪳
+cocktail	🍸
+coconut	🥥
+coffee	☕
+coffin	⚰️
+coin	🪙
+cold	🥶 ❄️
+comet	☄️
+compass	🧭
+computer	🖥️ 🖱️ 💽
+confetti	🎊
+confused	😕
+congrats	🎉 🥳
+congratulations	🎉 🥳
+construction	🚧 👷 🏗️
+cookie	🍪 🥠
+cooking	🍳
+cool	😎
+coral	🪸
+corn	🌽
+couch	🛋️
+couple	💑
+cow	🐄 🐮
+cowboy	🤠
+crab	🦀
+crap	💩
+crayon	🖍️
+cream	🍨 🍦
+crescent	🌙 🌒 🌘
+cricket	🦗 🏏
+crocodile	🐊
+croissant	🥐
+crossbones	☠️
+crown	👑 🫅
+crutch	🩼
+cry	😢 😭
+crying	😢 😭
+crystal	🔮
+cucumber	🥒
+cupcake	🧁
+curling	🥌
+curry	🍛
+custard	🍮
+cyclone	🌀
+dagger	🗡️
+dance	💃 🕺
+dancing	💃 🕺
+dango	🍡
+deadline	⏰ ⏳
+deaf	🧏
+deer	🦌
+delicious	😋 🍽️
+departure	🛫
+desert	🏜️ 🏝️
+detective	🕵️
+diamond	♦️
+dinner	🍽️
+disappointed	😞
+diya	🪔
+dna	🧬
+dodo	🦤
+dog	🐶 🐕
+doggy	🐶 🐕
+dollar	💵
+dolls	🎎 🪆
+dolphin	🐬
+done	✅ ✔️
+donkey	🫏
+door	🚪
+doughnut	🍩
+dove	🕊️
+dragon	🐉 🐲 🀄
+drink	🍹
+drooling	🤤
+droplet	💧
+droplets	💦
+duck	🦆
+dumpling	🥟
+dunno	🤷
+dusk	🌆
+dvd	📀
+e-mail	📧
+eagle	🦅
+ear	👂 🌽
+egg	🥚
+eggplant	🍆
+eggs	🪺
+elephant	🐘
+elevator	🛗
+elf	🧝
+embarrassed	😳
+enraged	😡
+envelope	✉️ 🧧 📨
+eraser	🪌
+euro	💶
+evergreen	🌲
+evil	😈
+ewe	🐑
+exploding	🤯
+extinguisher	🧯
+eye	👁️
+eyeroll	🙄
+eyes	👀
+facepalm	🤦
+factory	🏭
+fairy	🧚
+falafel	🧆
+family	👪
+fan	🪭
+fax	📠
+fear	😱 😨
+fearful	😨
+feather	🪶
+fencing	🤺
+ferris	🎡
+ferry	⛴️
+fever	🤒 😷
+fight	🫯
+film	🎞️ 📽️
+fingerprint	🫆
+fingers	🤌 🤞
+fire	🔥
+firecracker	🧨
+fireworks	🎆
+fish	🐟 🐠
+fishing	🎣
+fist	✊ 👊 🤛
+flag	⛳
+flamingo	🦩
+flashlight	🔦
+flatbread	🫓 🥙
+flight	✈️
+flower	💮 🥀 🎴
+flu	🤒 😷
+flute	🪈
+fly	🪰
+flying	🛸 🥏
+fog	🌫️
+foggy	🌁
+fondue	🫕
+food	🥫 😋 🍲
+football	⚽
+footprints	👣
+fork	🍴
+fortune	🥠
+fountain	⛲ 🖋️
+fox	🦊
+freezing	🥶 ❄️
+fried	🍤
+fries	🍟
+frog	🐸
+frowning	☹️ 🙍 🙁
+fruit	🥝
+fuel	⛽
+fuji	🗻
+funeral	⚱️
+funny	😂 🤣
+furious	😠 😡
+garden	🏡
+garlic	🧄
+gear	⚙️
+genie	🧞
+gesture	🤟
+gesturing	🙆
+ghost	👻
+gibbous	🌔 🌖
+gift	🎁
+ginger	🫚
+giraffe	🦒
+girl	👧
+glad	😊 😄
+glasses	👓 🥂
+glove	🥊
+gloves	🧤
+goat	🐐
+goblin	👺
+goggles	🥽
+golfing	🏌️
+goodbye	👋
+goodnight	🌙 😴
+goose	🪿
+gorilla	🦍
+graduation	🎓
+grapes	🍇
+grey	🩶
+grimacing	😬
+grinning	😀 😺 😆
+gross	🤢 🤮
+guitar	🎸
+gym	💪
+haha	😂 🤣
+hahaha	😂 🤣
+hair	🪮
+haircut	💇
+hairy	🫈
+halloween	🎃 👻
+hamburger	🍔
+hammer	🔨 ⚒️ 🛠️
+hamsa	🪬
+hamster	🐹
+handbag	👜
+handball	🤾
+handshake	🤝
+happy	😊 😄
+harp	🪉
+hat	🎩 🤠 👒
+hatching	🐣
+headphone	🎧
+headscarf	🧕
+headstone	🪦
+heart	❤️ 💕 💖
+heartbreak	💔
+heartbroken	💔
+hearts	❤️ 💕 💖
+hedgehog	🦔
+helicopter	🚁
+hello	👋
+helmet	🪖
+herb	🌿
+hey	👋
+hi	👋
+hibiscus	🌺
+hiking	🥾
+hilarious	😂 🤣
+hindu	🛕
+hippopotamus	🦛
+hmm	🤔
+hockey	🏑 🏒
+holiday	🏖️ ☀️
+home	🏠 🏡
+honey	🍯
+honeybee	🐝
+horse	🐎 🏇 🐴
+hospital	🏥
+hot	🥵 ☀️
+hotel	🏨 🏩
+hourglass	⌛ ⏳
+house	🏠 🏡
+houses	🏘️
+hug	🤗 🫂
+hugging	🫂
+hugs	🤗 🫂
+hump	🐫
+hundred	💯
+hungry	😋 🍽️
+hurry	⏰ ⏳
+hushed	😯
+hut	🛖
+hyacinth	🪻
+idk	🤷
+ill	🤒 😷
+island	🏝️
+japan	🗾
+jar	🫙
+jeans	👖
+jellyfish	🪼
+job	💼 💻
+jogging	🏃
+joker	🃏
+joystick	🕹️
+juggling	🤹
+kaaba	🕋
+kangaroo	🦘
+keyboard	⌨️ 🎹
+kimono	👘
+kiss	😘 💋
+kisses	😘 💋
+kissing	😽
+kitchen	🔪
+kite	🪁
+kitty	🐱 🐈
+kiwi	🥝
+kneeling	🧎
+knife	🔪 🍴
+knobs	🎛️
+koala	🐨
+lacrosse	🥍
+ladder	🪜
+lamp	🪔 🛋️
+landslide	🛘
+lantern	🎃 🏮
+laptop	💻
+launch	🚀
+leaf	🍁 🍂 🍀
+ledger	📒
+lemon	🍋
+leopard	🐆
+liberty	🗽
+lighthouse	🛙
+lightning	🌩️
+lion	🦁
+lipstick	💄
+lit	🔥
+lizard	🦎
+llama	🦙
+lmao	😂 🤣
+lobster	🦞
+locomotive	🚂
+lol	😂 🤣
+lollipop	🍭
+lorry	🚛
+lotion	🧴
+lotus	🪷
+loudspeaker	📢
+love	❤️ 🥰 😍
+luck	🤞 🍀
+luggage	🧳
+lunch	🍽️
+lungs	🫁
+mad	😠 😡
+mage	🧙
+magic	🪄
+magnet	🧲
+mahjong	🀄
+mail	📧
+mammoth	🦣
+mango	🥭
+mantelpiece	🕰️
+map	🗺️ 🗾
+maple	🍁
+maracas	🪇
+massage	💆
+mate	🧉
+megaphone	📣
+melon	🍈
+memo	📝
+meridians	🌐
+merperson	🧜
+meteor	🪋
+metro	🚇
+microbe	🦠
+microphone	🎤 🎙️
+microscope	🔬
+milk	🥛
+mindblown	🤯
+minibus	🚐
+mirror	🪞 🪩
+moai	🗿
+money	💰 🤑
+monkey	🐒 🐵
+monocle	🧐
+monorail	🚝
+monster	👾
+moose	🫎
+morning	🌅 ☀️
+mosque	🕌
+mosquito	🦟
+motorcycle	🏍️
+motorized	🦼
+motorway	🛣️
+mountains	🌄
+mouse	🐁 🐭 🖱️
+movie	🎥
+mug	🍺
+mugs	🍻
+mushroom	🍄
+music	🎵 🎶
+musical	🎼 🎵 🎶
+naughty	😈
+nauseated	🤢
+nazar	🧿
+necktie	👔
+needle	🪡
+nerd	🤓
+nest	🪹 🪺
+newspaper	📰 🗞️
+nib	✒️
+night	🌙 😴
+ninja	🥷
+nope	👎 🙅
+nose	👃 🐽
+notebook	📓
+notepad	🗒️
+notes	🎶
+octopus	🐙
+oden	🍢
+ogre	👹
+ok	👍 👌
+okay	👍 👌
+olive	🫒
+omg	😱 😨
+onion	🧅
+oops	😅
+orange	🧡 📙
+orangutan	🦧
+orca	🫍
+otter	🦦
+owl	🦉
+oyster	🦪
+package	📦
+pager	📟
+paintbrush	🖌️
+palette	🎨
+pancakes	🥞
+panda	🐼
+paperclip	📎
+paperclips	🖇️
+parachute	🪂
+park	🏞️
+parrot	🦜
+party	🎉 🥳
+paw	🐾
+pawn	♟️
+pea	🫛
+peach	🍑
+peacock	🦚
+peanuts	🥜
+pear	🍐
+pencil	✏️
+penguin	🐧
+pensive	😔
+pepper	🌶️ 🫑
+perfect	💯
+persevering	😣
+phew	😅
+phone	📞 📱
+pickle	🫝
+pickup	🛻
+pie	🥧
+pig	🐖 🐷 🐽
+pill	💊
+pinching	🤏
+pine	🎍
+pineapple	🍍
+ping	🏓
+pink	🩷
+pistol	🔫
+pizza	🍕
+piñata	🪅
+placard	🪧
+plane	✈️
+planet	🪐
+playground	🛝
+please	🙏
+plug	🔌
+plunger	🪠
+police	👮 🚓 🚔
+pong	🏓
+poo	💩
+poodle	🐩
+pool	🎱
+poop	💩
+popcorn	🍿
+popper	🎉
+postal	📯
+postbox	📮
+potato	🥔 🍠
+poultry	🍗
+pouting	😾 🙎
+pray	🙏
+prayer	📿
+pregnant	🤰 🫃 🫄
+present	🎁
+pretzel	🥨
+prince	🤴
+princess	👸
+printer	🖨️
+prints	🐾
+projector	📽️
+purple	💜
+purse	👛
+pushpin	📌 📍
+puzzle	🧩
+rabbit	🐇 🐰
+raccoon	🦝
+radio	📻
+railway	🚃 🚞 🛤️
+rain	🌧️ ☔
+rainbow	🌈
+rainy	🌧️ ☔
+ram	🐏
+rat	🐀
+razor	🪒
+reading	📚 📖
+receipt	🧾
+relieved	😌
+rex	🦖
+rhinoceros	🦏
+ribbon	🎀 🎗️ 💝
+rickshaw	🛺
+robot	🤖
+rocket	🚀
+rofl	😂 🤣
+roller	🎢 🛼
+rooster	🐓
+rosette	🏵️
+rugby	🏉
+ruler	📏 📐
+running	🏃
+sad	😢 😭
+sailboat	⛵
+sake	🍶
+salad	🥗
+salt	🧂
+salute	🖖
+saluting	🫡
+sandal	🩴 👡
+sandwich	🥪
+santa	🎅
+sari	🥻
+satellite	🛰️ 📡
+saucer	🛸
+sauropod	🦕
+saxophone	🎷
+scared	😱 😨
+scarf	🧣
+school	🏫 📚
+scissors	✂️
+scooter	🛵 🛴
+scorpion	🦂
+screwdriver	🪛
+scroll	📜
+secret	🤫
+seedling	🌱
+selfie	🤳
+sewing	🪡
+shamrock	☘️
+shark	🦈
+shh	🤫
+shield	🛡️
+shinto	⛩️
+shirt	🎽 👕
+shit	💩
+shocked	😱 😨
+shoes	🩰
+shopping	🛍️ 🛒
+shortcake	🍰
+shorts	🩳
+shovel	🪏
+shower	🚿
+shrimp	🦐 🍤
+shrine	⛩️
+shrugging	🤷
+shushing	🤫
+sick	🤢 🤮
+skate	🛼 ⛸️
+skateboard	🛹
+skier	⛷️
+skis	🎿
+skull	💀 ☠️
+skullcap	👲
+skunk	🦨
+sled	🛷
+sleep	😴 🥱
+sleeping	😴
+sleepy	😴 🥱
+slide	🛝
+slider	🎚️
+sloth	🦥
+smiling	☺️ 🙂
+snail	🐌
+snake	🐍
+sneezing	🤧
+snow	❄️ ☃️
+snowboarder	🏂
+snowflake	❄️
+snowman	☃️ ⛄
+soap	🧼
+soccer	⚽
+socks	🧦
+softball	🥎
+song	🎵 🎶
+sorry	😔 🙏
+spaghetti	🍝
+sparkler	🎇
+sparkles	✨
+speaker	🔇 🔈 🔉
+speedboat	🚤
+spider	🕷️ 🕸️
+sponge	🧽
+spoon	🥄 🥣
+springs	♨️
+stadium	🏟️
+star	⭐ 🤩 🌟
+station	🚉
+statue	🗽
+stethoscope	🩺
+stopwatch	⏱️
+straw	🥤
+strawberry	🍓
+streamer	🎏
+strength	💪
+strong	💪
+study	📚 📖
+sun	☀️ 😎
+sunflower	🌻
+sunglasses	🕶️
+sunny	☀️ 😎
+sunrise	🌅 🌄
+sunset	🌇
+superhero	🦸
+supervillain	🦹
+surfing	🏄
+surprised	😮 😲
+sushi	🍣
+swan	🦢
+sweat	💦
+swimming	🏊
+swimsuit	🩱
+swords	⚔️
+synagogue	🕍
+syringe	💉
+t-rex	🦖
+t-shirt	👕
+taco	🌮
+takeout	🥡
+tamale	🫔
+tanabata	🎋
+tangerine	🍊
+taxi	🚕 🚖
+tea	🍵 🫖
+teacup	🍵
+teapot	🫖
+teddy	🧸
+telephone	☎️ 📞
+telescope	🔭
+television	📺
+temple	🛕
+tennis	🎾
+tent	⛺ 🎪
+thank	🙏 😊
+thanks	🙏 😊
+thermometer	🌡️ 🤒
+thinking	🤔
+thong	🩴
+thread	🧵
+thx	🙏 😊
+ticket	🎫
+tickets	🎟️
+tiger	🐅 🐯
+timer	⏲️
+tired	😴 🥱
+toilet	🚽
+tokyo	🗼
+tomato	🍅
+tongue	👅 😛
+toolbox	🧰
+tooth	🦷
+toothbrush	🪥
+tornado	🌪️
+trackball	🖲️
+tractor	🚜
+train	🚆 🚅 🚄
+tram	🚊 🚋
+tramway	🚡
+trap	🪤
+travel	✈️
+trip	✈️
+troll	🧌
+trolleybus	🚎
+trombone	🪊
+trophy	🏆
+truck	🛻 🚚
+trumpet	🎺
+tulip	🌷
+tumbler	🥃
+turban	👳
+turkey	🦃
+turtle	🐢
+tuxedo	🤵
+umbrella	☂️ 🌂 🏖️
+unamused	😒
+unicorn	🦄
+urn	⚱️
+vacation	🏖️ ☀️
+vampire	🧛
+veil	👰
+vest	🦺
+victory	✌️
+video	🎮 📹
+videocassette	📼
+violin	🎻
+volcano	🌋
+volleyball	🏐
+vomiting	🤮
+vulcan	🖖
+waffle	🧇
+walking	🚶
+wastebasket	🗑️
+watermelon	🍉
+weary	😩 🙀
+wedding	💒
+wedge	🧀
+whale	🐋 🐳
+whatever	🤷
+wheel	🛞 🎡
+wheelchair	🦽 🦼
+whoa	😮 😲
+wilted	🥀
+wind	🌬️ 🎐
+window	🪟
+wine	🍷
+wings	💸
+wink	😉
+winking	😉
+wolf	🐺
+wood	🪵
+woozy	🥴
+work	💼 💻
+worker	👷
+workout	💪
+worm	🪱
+worried	😟
+wow	😮 😲
+wrench	🔧 🛠️
+wrestling	🤼
+writing	✍️
+x-ray	🩻
+xd	😆 😂
+xmas	🎄 🎅
+xoxo	😘 💋
+yarn	🧶
+yawning	🥱
+yen	💴
+yep	👍 👌
+yes	👍 👌
+yo-yo	🪀
+yuck	🤢 🤮
+yummy	😋 🍽️
+zany	🤪
+zebra	🦓
+zipper	🤐
+zombie	🧟
+zzz	😴 🥱
