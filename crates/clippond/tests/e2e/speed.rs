@@ -186,11 +186,7 @@ pub fn startup(r: &mut Report) {
     r.info("clippond --version, p50", version, "ms");
 }
 
-#[cfg(not(target_os = "macos"))]
-pub fn footprint(_: &mut Report) {}
-
 /// With two devices connected and nothing being copied.
-#[cfg(target_os = "macos")]
 pub fn footprint(r: &mut Report) {
     let all = ["alpha", "beta", "gamma"].map(Daemon::start);
     let [a, b, c] = &all;
@@ -219,7 +215,7 @@ pub fn footprint(r: &mut Report) {
     );
     let cpu = most(&|i| per_second(after[i].cpu_ns - before[i].cpu_ns) / 1e7);
     r.info("idle CPU, two devices connected", cpu, "% core");
-    let wakeups = most(&|i| per_second(after[i].wakeups - before[i].wakeups));
+    let wakeups = most(&|i| per_second(after[i].wakeups_since(&before[i])));
     r.info("idle wakeups, two devices connected", wakeups, "/s");
 
     for seed in 0..5 {
@@ -244,39 +240,4 @@ pub fn footprint(r: &mut Report) {
         memory,
         "MB",
     );
-}
-
-#[cfg(target_os = "macos")]
-struct Usage {
-    footprint: u64,
-    cpu_ns: u64,
-    wakeups: u64,
-}
-
-#[cfg(target_os = "macos")]
-fn usage(pid: i32) -> Usage {
-    #[repr(C)]
-    struct Timebase {
-        numer: u32,
-        denom: u32,
-    }
-    unsafe extern "C" {
-        fn mach_timebase_info(info: *mut Timebase) -> libc::c_int;
-    }
-    let mut base = Timebase { numer: 0, denom: 0 };
-    // SAFETY: both calls fill in a struct of the type they expect, and zeroes
-    // are a valid value for it.
-    let info = unsafe {
-        mach_timebase_info(&mut base);
-        let mut info: libc::rusage_info_v4 = std::mem::zeroed();
-        let to = (&raw mut info).cast();
-        assert_eq!(libc::proc_pid_rusage(pid, libc::RUSAGE_INFO_V4, to), 0);
-        info
-    };
-    let ticks = info.ri_user_time + info.ri_system_time;
-    Usage {
-        footprint: info.ri_phys_footprint,
-        cpu_ns: ticks * u64::from(base.numer) / u64::from(base.denom),
-        wakeups: info.ri_interrupt_wkups,
-    }
 }

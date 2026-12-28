@@ -177,7 +177,7 @@
     <string name="error_wrong_code">That code is wrong. Check the other screen and try again.</string>
     <string name="error_too_many_tries">Too many wrong codes. Show a new code on the other device, then enter that one.</string>
     <string name="error_not_ready">Open the pairing screen on the other device, then try again.</string>
-    <string name="error_unreachable">Can’t reach that device. Check that both are on the same network, then try again.</string>
+    <string name="error_unreachable">Can’t reach that device. Check that both are on the same network. If they are, a firewall on that device may be blocking Clippond.</string>
     <string name="error_wrong_device">Another device answered. Scan or copy the link again.</string>
     <string name="error_this_device">That link belongs to this phone.</string>
     <string name="error_needs_update">Update Clippond on both devices, then try again.</string>

@@ -94,7 +94,8 @@ impl Popup {
     ) -> gpui::Div {
         let mut words = what.words();
         let actions = match what {
-            Problem::NetworkRefused => {
+            // Only macOS has a page for it.
+            Problem::NetworkRefused if cfg!(target_os = "macos") => {
                 vec![self.render_settings_button(
                     "fix-network",
                     SettingsPage::LocalNetwork,
@@ -117,7 +118,7 @@ impl Popup {
                 .on_press(cx.listener(|me, _, _, cx| me.allow_clipboard(cx)))
                 .into_any_element(),
             ],
-            Problem::NoPort | Problem::NoClipboard => vec![],
+            Problem::NetworkRefused | Problem::NoPort | Problem::NoClipboard => vec![],
         };
         let icon = Some((Icon::Warning, theme.waiting));
         Self::render_card(what.id(), icon, words.into(), actions, theme)

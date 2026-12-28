@@ -1,5 +1,6 @@
 //! Everything inside the popup. It knows the engine's `View` and what the user
-//! did, and nothing about menu bars, windows or sockets.
+//! did, and nothing about menu bars, windows or sockets. On Linux it has a window
+//! only while it is open, so what may happen to a closed one takes none as well.
 //!
 //! This file has its state and what changes it. Each page has a file of its own,
 //! with what the page does first and what it looks like after that. `render` puts
@@ -7,6 +8,7 @@
 
 mod clips;
 mod devices;
+mod firewall;
 mod first_copy;
 mod join;
 mod notices;
@@ -26,7 +28,7 @@ use crate::{
     controls::Controls,
     field::{Field, FieldEvent},
     system::{AtLogin, System},
-    words::{self, Direction},
+    words::{self, Direction, computer, shortcut},
 };
 use clippond_clipboard::{Access, ByHand};
 use clippond_core::{
@@ -42,6 +44,7 @@ use pairing::{LinkHold, Offer};
 use std::{
     any::Any,
     collections::HashMap,
+    path::PathBuf,
     rc::Rc,
     sync::Arc,
     time::{Duration, SystemTime},
@@ -67,11 +70,13 @@ pub fn keys() -> Vec<KeyBinding> {
         KeyBinding::new("down", NextDevice, Some("Devices")),
         KeyBinding::new("up", PreviousDevice, Some("Devices")),
         KeyBinding::new("escape", Close, None),
-        KeyBinding::new("cmd-w", Close, None),
-        KeyBinding::new("cmd-,", OpenSettings, None),
-        KeyBinding::new("cmd-q", Quit, None),
+        KeyBinding::new(shortcut!("w"), Close, None),
+        KeyBinding::new(shortcut!(","), OpenSettings, None),
+        KeyBinding::new(shortcut!("q"), Quit, None),
     ]
 }
+
+const NAME_LABEL: &str = concat!("Name of this ", computer!());
 
 /// "Last answered 3 minutes ago" grows old on its own.
 const REFRESH_EVERY: Duration = Duration::from_secs(20);
@@ -147,6 +152,10 @@ pub struct Popup {
     copy_next_link: bool,
     /// Whether copying the link worked.
     link_copied: Option<bool>,
+    /// What the system said when the offer came up. `None` if it couldn't tell.
+    firewall_lets_in: Option<bool>,
+    /// Whether copying the command that opens it worked.
+    command_copied: Option<bool>,
 
     // Pairing from here.
     link: Entity<Field>,
@@ -173,12 +182,13 @@ pub struct Popup {
     /// Remove what the device added as well.
     and_introduced: bool,
 
-    // Settings, here and in macOS.
+    // Settings, here and of the system.
     name: Entity<Field>,
-    /// As macOS said when the page came up.
+    /// As the system said when the page came up.
     at_login: AtLogin,
     /// Why it couldn't be changed.
     login_error: Option<&'static str>,
+    licences: Option<PathBuf>,
     /// The user is allowing the clipboard in System Settings.
     waiting_for_access: Option<Task<()>>,
 
@@ -197,24 +207,26 @@ pub struct Popup {
 impl EventEmitter<PopupEvent> for Popup {}
 
 impl Popup {
-    pub fn new(clock: Clock, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    pub fn new(clock: Clock, cx: &mut Context<Self>) -> Self {
         let mut field = |id, label, placeholder, secret| {
             cx.new(|cx| Field::new(id, label, placeholder, secret, cx))
         };
         let link = field("link", "Pairing link or address", "Link or address", true);
         let code = field("code", "Six-digit code", "Six-digit code", true);
-        let name = field("name", "Name of this Mac", "The Mac's own name", false);
+        let name = field(
+            "name",
+            NAME_LABEL,
+            concat!("The ", computer!(), "'s own name"),
+            false,
+        );
         cx.subscribe(&name, |me, _, e, cx| {
             if matches!(e, FieldEvent::Submitted) {
                 me.save_name(cx);
             }
         })
         .detach();
-        let its_focus = name.read(cx).focus_handle(cx);
-        cx.on_blur(&its_focus, window, |me, _, cx| me.save_name(cx))
-            .detach();
         for field in [&link, &code] {
-            cx.subscribe_in(field, window, |me, _, e, _, cx| match e {
+            cx.subscribe(field, |me, _, e, cx| match e {
                 FieldEvent::Changed => {
                     me.mistake = None;
                     me.forget_attempt();
@@ -228,15 +240,6 @@ impl Popup {
             })
             .detach();
         }
-        // Without the focus somewhere, no key does anything.
-        cx.on_focus_lost(window, |me, window, cx| {
-            let gone = window.focused(cx);
-            let instead = gone.and_then(|f| me.controls.next_dismiss(&f));
-            window.focus(&instead.unwrap_or(me.focus.clone()), cx);
-            // This runs at the end of a picture, and GPUI makes no other for it.
-            window.defer(cx, |window, _| window.refresh());
-        })
-        .detach();
         Self {
             engine: Engine::Starting,
             page: Page::Home,
@@ -249,6 +252,8 @@ impl Popup {
             link_hold: None,
             copy_next_link: false,
             link_copied: None,
+            firewall_lets_in: Some(true),
+            command_copied: None,
             link,
             code,
             mistake: None,
@@ -262,6 +267,7 @@ impl Popup {
             and_introduced: false,
             name,
             at_login: AtLogin::Off,
+            licences: None,
             login_error: None,
             waiting_for_access: None,
             controls: Controls::default(),
@@ -272,6 +278,23 @@ impl Popup {
             height: px(0.),
             max_height: Pixels::MAX,
         }
+    }
+
+    /// Call once for each window that has the popup in it.
+    pub fn attach(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let name = self.name.read(cx).focus_handle(cx);
+        cx.on_blur(&name, window, |me, _, cx| me.save_name(cx))
+            .detach();
+        // Without the focus somewhere, no key does anything.
+        cx.on_focus_lost(window, |me, window, cx| {
+            let gone = window.focused(cx);
+            let instead = gone.and_then(|f| me.controls.next_dismiss(&f));
+            window.focus(&instead.unwrap_or(me.focus.clone()), cx);
+            // This runs at the end of a picture, and GPUI makes no other for it.
+            window.defer(cx, |window, _| window.refresh());
+        })
+        .detach();
+        window.focus(&self.first_focus(cx), cx);
     }
 
     pub fn started(
@@ -291,6 +314,10 @@ impl Popup {
             system,
             view,
         };
+        // What the link leads to shows only from now on.
+        if let Page::OpenedLink(_) = &self.page {
+            self.link_readable = Err(self.wait_until_read(cx));
+        }
         self.update_offer(cx);
     }
 
@@ -299,7 +326,12 @@ impl Popup {
         cx.notify();
     }
 
-    pub fn set_view(&mut self, new: Arc<View>, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn set_view<'w>(
+        &mut self,
+        new: Arc<View>,
+        window: impl Into<Option<&'w mut Window>>,
+        cx: &mut Context<Self>,
+    ) {
         let before = (self.page.clone(), self.shows_offer());
         let Engine::Running { view, .. } = &mut self.engine else {
             return;
@@ -394,7 +426,12 @@ impl Popup {
         cx.emit(PopupEvent::Close);
     }
 
-    pub fn go(&mut self, page: Page, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn go<'w>(
+        &mut self,
+        page: Page,
+        window: impl Into<Option<&'w mut Window>>,
+        cx: &mut Context<Self>,
+    ) {
         self.save_name(cx);
         self.mistake = None;
         self.forget_attempt();
@@ -414,7 +451,11 @@ impl Popup {
     }
 
     /// Another page starts at its top, or in its first field.
-    fn enter_page(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    fn enter_page<'w>(
+        &mut self,
+        window: impl Into<Option<&'w mut Window>>,
+        cx: &mut Context<Self>,
+    ) {
         for list in [&self.middle_scroll, &self.nearby_scroll] {
             list.set_offset(point(px(0.), px(0.)));
         }
@@ -429,21 +470,32 @@ impl Popup {
             _ => Ok(()),
         };
         if let (Page::Settings | Page::Paired(_), Some(system)) = (&self.page, self.system()) {
-            self.at_login = system.at_login();
+            (self.at_login, self.licences) = (system.at_login(), system.licences());
         }
         if let (Page::Settings, Some(view)) = (&self.page, self.view().cloned()) {
             self.name.update(cx, |f, cx| f.show(&view.name, cx));
         }
-        let first = match &self.page {
+        if let Some(window) = window.into() {
+            window.focus(&self.first_focus(cx), cx);
+        }
+    }
+
+    fn first_focus(&self, cx: &Context<Self>) -> FocusHandle {
+        match &self.page {
             Page::Join(None) => self.link.read(cx).focus_handle(cx),
             Page::Join(Some(_)) => self.code.read(cx).focus_handle(cx),
             _ => self.focus.clone(),
-        };
-        window.focus(&first, cx);
+        }
     }
 
     /// Call right before the window appears and right after it has gone.
-    pub fn set_shown(&mut self, shown: bool, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn set_shown<'w>(
+        &mut self,
+        shown: bool,
+        window: impl Into<Option<&'w mut Window>>,
+        cx: &mut Context<Self>,
+    ) {
+        let window = window.into();
         self.shown = shown;
         self.refreshing = shown.then(|| {
             cx.spawn(async move |me, cx| {
@@ -468,7 +520,10 @@ impl Popup {
             // The devices may have gone since anyone last looked.
             self.send(Command::Probe);
             let fields = [&self.link, &self.code];
-            let in_one = |f: &Entity<Field>| f.read(cx).focus_handle(cx).is_focused(window);
+            let in_one = |f: &Entity<Field>| {
+                let focus = f.read(cx).focus_handle(cx);
+                window.as_ref().is_some_and(|w| focus.is_focused(w))
+            };
             // The row that says how it went stays open.
             let fetched = self.fetch.is_some();
             if !(fetched || entering && fields.into_iter().any(in_one)) {

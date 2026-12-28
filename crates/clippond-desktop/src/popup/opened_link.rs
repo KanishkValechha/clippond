@@ -7,7 +7,7 @@ use super::{
 use crate::{
     controls::{ButtonKind, Icon, Zone, live_text},
     theme::*,
-    words::{quoted, sentence},
+    words::{computer, quoted, sentence},
 };
 use clippond_core::{api::View, net::PathAddr, pairing::PairLink};
 use gpui::{Context, Role, Task, Window, div, prelude::*};
@@ -20,10 +20,10 @@ impl Popup {
     /// Somebody opened this link in a browser or another app. That may be the doing
     /// of any web page, so it interrupts nothing and only ever asks. True if the
     /// popup should come up.
-    pub fn opened_link(
+    pub fn opened_link<'w>(
         &mut self,
         link: String,
-        window: &mut Window,
+        window: impl Into<Option<&'w mut Window>>,
         cx: &mut Context<Self>,
     ) -> bool {
         if link.parse::<PairLink>().is_err() {
@@ -101,10 +101,15 @@ impl Popup {
         };
         let known = view.devices.iter().find(|d| d.id == leads.key);
         let nothing_new = match known {
-            _ if leads.key == view.me => Some("That link belongs to this Mac.".to_string()),
+            _ if leads.key == view.me => {
+                Some(concat!("That link belongs to this ", computer!(), ".").to_string())
+            }
             Some(d) => {
                 let name = quoted(&d.name);
-                Some(sentence(format!("This Mac and {name} are paired already.")))
+                Some(sentence(format!(
+                    concat!("This ", computer!(), " and {} are paired already."),
+                    name
+                )))
             }
             None => None,
         };

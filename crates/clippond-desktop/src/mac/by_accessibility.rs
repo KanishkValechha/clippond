@@ -2,10 +2,8 @@
 //! app only by what it offers to a screen reader. The popup is clear as glass
 //! meanwhile, so that a test disturbs nobody.
 
-use crate::{
-    app::Message,
-    mac::{icon::MenuBarIcon, panel::Panel, power, screen_reader},
-};
+use super::{icon::MenuBarIcon, panel::Panel, power, screen_reader};
+use crate::app::Message;
 use gpui::AsyncApp;
 use serde::Deserialize;
 use serde_json::{Value, json};

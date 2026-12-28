@@ -17,14 +17,14 @@
 //! - `CLIPPOND_SEED`: repeats the random choices of an earlier run
 //!
 //! Exits with 0 if all is well, 1 if something failed, and 2 if it was started
-//! with a mistake.
+//! with a mistake, or on Linux if there is no way to make a private desktop. All
+//! of it runs inside of one there, see `scripts/private-desktop.sh`.
 
 mod clips;
 mod commands;
 mod faults;
 mod lab;
 mod pairing;
-#[cfg(target_os = "macos")]
 mod pasteboard;
 mod report;
 mod speed;
@@ -63,21 +63,14 @@ const ALL: &[Scenario] = &[
     alone("text", speed::text),
     alone("images", speed::images),
     alone("text-during-image", speed::text_during_an_image),
-    #[cfg(target_os = "macos")]
     alone("pasteboard-text", pasteboard::text),
-    #[cfg(target_os = "macos")]
     alone("pasteboard-images", pasteboard::images),
     alone("startup", speed::startup),
     together("footprint", speed::footprint),
-    #[cfg(target_os = "macos")]
     together("pasteboard-formats", pasteboard::formats),
-    #[cfg(target_os = "macos")]
     together("pasteboard-stuck-app", pasteboard::a_stuck_app),
-    #[cfg(target_os = "macos")]
     together("pasteboard-stress", pasteboard::copies_without_a_break),
-    #[cfg(target_os = "macos")]
     together("pasteboard-crash", pasteboard::crashes),
-    #[cfg(target_os = "macos")]
     together("copied-while-off", pasteboard::copied_while_off),
     together("pairing", pairing::pairing),
     together("commands", commands::commands),
@@ -112,6 +105,13 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    // On Linux a private clipboard needs a desktop, and that has to be private too.
+    #[cfg(target_os = "linux")]
+    if let Some(done) = clippond_clipboard::conformance::run_in_private_desktop() {
+        return done
+            .code()
+            .map_or(ExitCode::FAILURE, |c| ExitCode::from(c as u8));
+    }
     respect_hangups();
     let load = load_average();
     println!(

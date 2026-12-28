@@ -10,7 +10,7 @@ fn every_control_is_a_tab_away(cx: &mut TestAppContext) {
     b.keys("shift-tab");
     assert_eq!(b.focused(), "enter");
     b.keys("space");
-    assert_eq!(b.says("title"), "Pair from this Mac");
+    assert_eq!(b.says("title"), concat!("Pair from this ", computer!()));
     // Straight into the field, and then on from there.
     assert_eq!(b.focused(), "link");
     assert_eq!(b.tab_order(), ["code", "pair", "back", "settings", "link"]);
@@ -185,7 +185,7 @@ mod the_keyboard_goes_on {
         b.clipboard.user_copy(ClipData::text(LINK));
         b.go(Page::Join(None));
         // The paste arrives when the focus has moved on already.
-        b.cx.simulate_keystrokes("cmd-v tab");
+        b.cx.simulate_keystrokes(&format!("{} tab", here("cmd-v")));
         assert!(b.node("code").is_none());
         assert_eq!(b.focused(), "popup");
         b.keyboard_lives();

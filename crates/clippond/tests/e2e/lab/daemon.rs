@@ -40,16 +40,14 @@ impl Setup {
             clipboard,
         }
     }
-    /// With a private pasteboard, looked at this often.
+    /// With a private pasteboard. Where the system doesn't say when something is
+    /// copied, it is looked at this often.
     pub fn on_pasteboard(mut self, app: &OtherApp, every_ms: u64) -> Self {
-        let every = every_ms.to_string();
-        let options = [
-            "--pasteboard",
-            &app.pasteboard,
-            "--clipboard-every-ms",
-            &every,
-        ];
-        self.clipboard = options.map(String::from).into();
+        self.clipboard = vec!["--pasteboard".into(), app.pasteboard.clone()];
+        if cfg!(target_os = "macos") {
+            let every = ["--clipboard-every-ms".into(), every_ms.to_string()];
+            self.clipboard.extend(every);
+        }
         self
     }
     pub fn with(mut self, option: &str, value: &str) -> Self {
@@ -271,7 +269,9 @@ pub fn pair(a: &Daemon, b: &Daemon) {
     let said = cli(&b.dir, &["join"], &p.link);
     assert_eq!(
         (said.code, said.out),
-        (Some(0), format!("Paired with {}.\n", a.name))
+        (Some(0), format!("Paired with {}.\n", a.name)),
+        "{}",
+        said.err
     );
     assert_eq!(p.done(), format!("Paired with {}.", b.name));
     meet(&[a, b]);

@@ -11,8 +11,16 @@ use std::{fmt, time::Duration};
 #[cfg(feature = "testing")]
 pub mod conformance;
 pub mod fake;
+#[cfg(target_os = "linux")]
+pub mod linux;
 #[cfg(target_os = "macos")]
 pub mod macos;
+
+/// The backend for the system this is built for.
+#[cfg(target_os = "linux")]
+pub use linux::LinuxClipboard as SystemClipboard;
+#[cfg(target_os = "macos")]
+pub use macos::MacClipboard as SystemClipboard;
 
 /// Identifies one state of the system clipboard. Compare only for equality.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, Serialize, Deserialize)]

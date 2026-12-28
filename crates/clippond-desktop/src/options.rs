@@ -1,23 +1,53 @@
 //! What the app was started with. People start it with nothing. Everything here
 //! is for development and tests, and means the same as for `clippond daemon`.
 
+use crate::popup;
 use clippond_core::{engine::Mdns, net::PathAddr};
 use lexopt::{Arg, Parser, ValueExt};
 use std::{
-    ffi::OsString, net::IpAddr, num::NonZeroU32, path::PathBuf, str::FromStr, time::Duration,
+    ffi::{OsStr, OsString},
+    net::IpAddr,
+    num::NonZeroU32,
+    path::PathBuf,
+    str::FromStr,
+    time::Duration,
 };
 
 /// The port used unless told otherwise. `clippond daemon` has the same.
-const PORT: u16 = 48653;
+pub const PORT: u16 = 48653;
+
+fn help() -> String {
+    HELP.replace("PASTEBOARD_LINE", PASTEBOARD_HELP)
+        .replace("SYSTEM_LINES", SYSTEM_HELP)
+}
+
+#[cfg(target_os = "macos")]
+const PASTEBOARD_HELP: &str = "  --pasteboard <name>   A private macOS pasteboard\n";
+#[cfg(target_os = "linux")]
+const PASTEBOARD_HELP: &str =
+    "  --pasteboard <socket> The clipboard of a private Wayland desktop\n";
+
+#[cfg(target_os = "macos")]
+const SYSTEM_HELP: &str = "
+  --clipboard-every-ms <n>  Look at the private pasteboard this often
+  --by-accessibility    Work an unseen popup by requests on stdin, the way a
+                        screen reader would. Never takes the keyboard
+";
+#[cfg(target_os = "linux")]
+const SYSTEM_HELP: &str = "
+
+What a desktop starts it with. Neither needs a clipboard to be chosen:
+  --at-login            Start without the popup
+  clippond:<link>       Ask whether to pair with what the link leads to
+";
 
 const HELP: &str = "\
 Clippond, the app. Start it without options to use it.
 
-For development and tests. As soon as there is any option, one of the first
-three has to say which clipboard to use:
+For development and tests. As soon as there is any option, one of the first three
+has to say which clipboard to use:
   --fake-clipboard      A pretend one, driven over the control socket
-  --pasteboard <name>   A private macOS pasteboard
-  --real-clipboard      The one that people copy to
+PASTEBOARD_LINE  --real-clipboard      The one that people copy to
 
   --profile <folder>    Keep keys and settings here
   --name <name>         What other devices call this one
@@ -27,19 +57,15 @@ three has to say which clipboard to use:
   --peer <address>      Try this address for every paired device. Can be repeated
   --mdns <where>        network, loopback or nowhere
   --no-mdns             The same as --mdns nowhere
-  --clipboard-every-ms <n>  Look at the private pasteboard this often
   --clock-skew-ms <n>   Pretend the clock is wrong by this much
-  --no-window           No menu bar icon and no window, ever
+  --no-window           No icon and no window, ever
   --open                Open the popup at the start
   --no-focus            Never take the keyboard from the app in front
-  --by-accessibility    Work an unseen popup by requests on stdin, the way a
-                        screen reader would. Never takes the keyboard
   --measure <file>      Open and close the popup by itself, write how long that
                         took, and quit
   --cycles <n>          How often it does that [default: 5]
   --rest <seconds>      Before each time and at the end, measure memory and
-                        idling for so long [default: 0]
-";
+                        idling for so long [default: 0]SYSTEM_LINES";
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum ClipboardChoice {
@@ -61,6 +87,10 @@ pub struct Options {
     pub clock_skew_ms: i64,
     pub window: bool,
     pub open: bool,
+    /// The system opened it after a login.
+    pub at_login: bool,
+    /// A pairing link to ask about.
+    pub link: Option<String>,
     pub focus: bool,
     pub by_accessibility: bool,
     pub measure: Option<PathBuf>,
@@ -88,6 +118,8 @@ impl Default for Options {
             clock_skew_ms: 0,
             window: true,
             open: false,
+            at_login: false,
+            link: None,
             focus: true,
             by_accessibility: false,
             measure: None,
@@ -106,9 +138,17 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
         .next()
         .map_err(|_| "That makes no sense. See --help.")?
     {
-        any = true;
         let option = match arg {
-            Arg::Long("help") | Arg::Short('h') => return Ok(Start::Print(HELP.into())),
+            // These two come with everyday use. macOS has other ways to say them.
+            Arg::Long("at-login") if cfg!(target_os = "linux") => {
+                o.at_login = true;
+                continue;
+            }
+            Arg::Value(link) if cfg!(target_os = "linux") && is_link(&link) => {
+                o.link = link.into_string().ok();
+                continue;
+            }
+            Arg::Long("help") | Arg::Short('h') => return Ok(Start::Print(help())),
             Arg::Long("version") => {
                 let version = concat!(env!("CARGO_PKG_VERSION"), "\n");
                 return Ok(Start::Print(version.into()));
@@ -116,6 +156,7 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
             Arg::Long(option) => option.to_string(),
             _ => return Err("That is not an option. See --help.".into()),
         };
+        any = true;
         match clipboard_choice(&option, &mut args)? {
             Some(choice) => {
                 if clipboard.replace(choice).is_some() {
@@ -135,6 +176,10 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
     Ok(Start::Run(Box::new(o)))
 }
 
+fn is_link(value: &OsStr) -> bool {
+    value.to_str().is_some_and(popup::is_link)
+}
+
 /// None if this option is about something else.
 fn clipboard_choice(option: &str, args: &mut Parser) -> Result<Option<ClipboardChoice>, String> {
     Ok(Some(match option {
@@ -143,7 +188,7 @@ fn clipboard_choice(option: &str, args: &mut Parser) -> Result<Option<ClipboardC
         "pasteboard" => {
             let name: String = value(args, option)?;
             // One of the system's would be what people copy to.
-            if name.is_empty() || name.starts_with("Apple ") {
+            if name.is_empty() || (cfg!(target_os = "macos") && name.starts_with("Apple ")) {
                 return Err("--pasteboard takes a name of your own.".into());
             }
             ClipboardChoice::Private(name)
@@ -182,6 +227,7 @@ impl Options {
             "no-window" => self.window = false,
             "open" => self.open = true,
             "no-focus" => self.focus = false,
+            #[cfg(target_os = "macos")]
             "by-accessibility" => (self.by_accessibility, self.focus) = (true, false),
             "measure" => self.measure = Some(value(args, option)?),
             "cycles" => self.cycles = value(args, option)?,
@@ -196,6 +242,9 @@ impl Options {
         let real = self.clipboard == ClipboardChoice::Real;
         if self.profile.is_none() && !real {
             return Err("A pretend clipboard needs a --profile of its own.".into());
+        }
+        if self.clipboard_every.is_some() && !cfg!(target_os = "macos") {
+            return Err("--clipboard-every-ms is for macOS.".into());
         }
         if self.clipboard_every.is_some() && !matches!(self.clipboard, ClipboardChoice::Private(_))
         {
@@ -217,8 +266,18 @@ fn value<T: FromStr>(args: &mut Parser, option: &str) -> Result<T, String> {
 
 /// Where `clippond` looks too.
 pub fn usual_profile() -> Option<PathBuf> {
-    let home = std::env::var_os("HOME").filter(|h| !h.is_empty())?;
-    Some(PathBuf::from(home).join("Library/Application Support/Clippond"))
+    let set = |name| {
+        std::env::var_os(name)
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+    };
+    if cfg!(target_os = "macos") {
+        return Some(set("HOME")?.join("Library/Application Support/Clippond"));
+    }
+    // The standard says to ignore a relative path here.
+    let data = set("XDG_DATA_HOME").filter(|p| p.is_absolute());
+    data.or_else(|| Some(set("HOME")?.join(".local/share")))
+        .map(|d| d.join("clippond"))
 }
 
 #[cfg(test)]
@@ -243,9 +302,12 @@ mod tests {
         assert_eq!((o.port, o.advertise.len(), o.window), (0, 2, false));
         assert!(o.bind.is_loopback() && o.mdns == Mdns::Off);
 
-        let o = options("--profile /tmp/x --pasteboard mine --clipboard-every-ms 20").unwrap();
+        let o = options("--profile /tmp/x --pasteboard mine").unwrap();
         assert_eq!(o.clipboard, ClipboardChoice::Private("mine".into()));
-        assert_eq!(o.clipboard_every, Some(Duration::from_millis(20)));
+        let o = options("--profile /tmp/x --pasteboard mine --clipboard-every-ms 20").ok();
+        let every = o.and_then(|o| o.clipboard_every);
+        let macos = cfg!(target_os = "macos");
+        assert_eq!(every, macos.then_some(Duration::from_millis(20)));
     }
 
     #[test]
@@ -268,7 +330,30 @@ mod tests {
         ] {
             assert!(options(line).is_err(), "{line}");
         }
-        let apple = ["--profile", "/tmp/x", "--pasteboard", "Apple something"];
-        assert!(parse(apple.map(OsString::from)).is_err());
+        #[cfg(target_os = "macos")]
+        {
+            let apple = ["--profile", "/tmp/x", "--pasteboard", "Apple something"];
+            assert!(parse(apple.map(OsString::from)).is_err());
+        }
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn what_a_desktop_starts_it_with() {
+        let o = options("--at-login").unwrap();
+        assert!(o.at_login && o.clipboard == ClipboardChoice::Real);
+        let o = options("clippond://pair?v=1").unwrap();
+        assert_eq!(o.link.as_deref(), Some("clippond://pair?v=1"));
+        assert_eq!(o.clipboard, ClipboardChoice::Real);
+        assert!(options("https://example.com").is_err());
+        // Beside these, a test still has to choose.
+        assert!(options("--at-login --open").is_err());
+        assert!(options("clippond://pair --profile /tmp/x").is_err());
+    }
+
+    #[test]
+    fn help_is_complete() {
+        let help = help();
+        assert!(!help.contains("_LINE") && help.ends_with('\n'), "{help}");
     }
 }

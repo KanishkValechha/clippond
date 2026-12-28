@@ -182,7 +182,10 @@ fn fetching_a_clip_says_how_it_goes(cx: &mut TestAppContext) {
     let mut same = connected();
     same.last.as_mut().unwrap().id = ClipId([8; 16]);
     b.view(same);
-    assert!(b.says(&says).starts_with("This Mac has it already"));
+    assert!(
+        b.says(&says)
+            .starts_with(concat!("This ", computer!(), " has it already"))
+    );
 
     // The content is complete, and the clipboard is still to take it.
     ask(&mut b);

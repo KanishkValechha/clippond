@@ -48,13 +48,14 @@ fn daemon_options() {
 
 #[test]
 fn which_clipboard() {
-    let apples = [
-        "clippond",
-        "daemon",
-        "--pasteboard",
-        "Apple CFPasteboard find",
-    ];
-    assert!(parse(apples.map(OsString::from)).is_err());
+    // One of the system's own, and a display that is found by its short name.
+    let public = if cfg!(target_os = "macos") {
+        "Apple CFPasteboard find"
+    } else {
+        "wayland-1"
+    };
+    let public = ["clippond", "daemon", "--pasteboard", public];
+    assert!(parse(public.map(OsString::from)).is_err());
     let of = |line: &str| {
         let Ok(Action::Daemon(d)) = action(line) else {
             panic!("{line}")
@@ -62,20 +63,23 @@ fn which_clipboard() {
         (d.fake_clipboard, d.pasteboard, d.clipboard_every)
     };
     assert_eq!(of("daemon"), (false, None, None));
-    let private = of("daemon --pasteboard x --clipboard-every-ms 100");
-    assert_eq!(
-        private,
-        (false, Some("x".into()), Some(Duration::from_millis(100)))
-    );
+    let private = of("daemon --pasteboard /x/y");
+    assert_eq!(private, (false, Some("/x/y".into()), None));
+    let often = "daemon --pasteboard /x/y --clipboard-every-ms 100";
+    if cfg!(target_os = "macos") {
+        assert_eq!(of(often).2, Some(Duration::from_millis(100)));
+    } else {
+        assert_eq!(action(often).err().map(|f| f.code), Some(2));
+    }
 }
 
 #[test]
 fn mistakes_are_refused() {
     for line in [
-        "daemon --fake-clipboard --pasteboard x",
+        "daemon --fake-clipboard --pasteboard /x",
         "daemon --pasteboard=",
         "daemon --clipboard-every-ms 100",
-        "daemon --pasteboard x --clipboard-every-ms 0",
+        "daemon --pasteboard /x --clipboard-every-ms 0",
         "nonsense",
         "status --port 5",
         "status extra",

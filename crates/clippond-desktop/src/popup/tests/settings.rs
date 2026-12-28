@@ -7,7 +7,10 @@ fn the_name_is_edited_in_place(cx: &mut TestAppContext) {
     let mut b = bench(cx, connected());
     b.keys("cmd-,");
     assert_eq!(b.says("name"), "Studio");
-    assert_eq!(b.tab_order(), ["back", "name", "at-login", "quit"]);
+    assert_eq!(
+        b.tab_order(),
+        ["back", "name", "at-login", "licences", "quit"]
+    );
     b.asked();
     b.tab_to("name");
     b.keys("enter");
@@ -82,6 +85,20 @@ fn open_at_login_is_what_macos_says(cx: &mut TestAppContext) {
     b.view(connected());
     assert_eq!(b.node("at-login").unwrap().on, Some(false));
     assert_eq!(b.system.asked(), nothing);
+}
+
+#[gpui::test]
+fn the_licences_open_in_another_app(cx: &mut TestAppContext) {
+    let mut b = bench(cx, connected());
+    b.keys("cmd-,");
+    b.tab_to("licences");
+    b.keys("enter");
+    assert_eq!(b.system.asked(), ["open: LICENCES.txt"]);
+    assert_eq!(b.said.take(), [PopupEvent::Close]);
+    // A program that was only built has none to show.
+    b.system.licences.set(false);
+    b.go(Page::Settings);
+    assert!(b.node("licences").is_none());
 }
 
 #[gpui::test]

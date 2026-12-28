@@ -32,11 +32,28 @@ objc2-service-management = { version = "0.3.2", default-features = false, featur
 objc2-metal = { version = "0.3.2", default-features = false, features = ["std", "block2", "MTLDrawable"] }
 raw-window-handle = "0.6"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["wayland"] }
+# The icon in the bar. It shares zbus with GPUI.
+ksni = { version = "0.4", default-features = false, features = ["zruntime"] }
+zbus = { version = "6", default-features = false, features = ["default-rt", "proxy"] }
+futures-lite = "2"
+# Only to ask the desktop what it has. GPUI has a connection of its own.
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+
 [dev-dependencies]
 clippond-clipboard = { workspace = true, features = ["testing"] }
 gpui = { version = "=0.3.0", default-features = false, features = ["test-support"] }
 gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "test-support"] }
-# Its text system works without a window server, which pictures need.
-gpui_platform_apple = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 tempfile = "3"
+
+# These two draw text without a display, which pictures need.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+gpui_platform_apple = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+gpui_renderer_wgpu = { version = "=0.3.0", default-features = false }
+# The tests have a bar and a logind of their own.
+zbus = { version = "6", default-features = false, features = ["service"] }

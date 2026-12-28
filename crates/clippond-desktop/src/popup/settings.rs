@@ -1,11 +1,11 @@
 //! The settings.
 
 use super::{
-    Page, Popup,
+    NAME_LABEL, Page, Popup, PopupEvent,
     shared::{MiddleAndBelow, render_section},
 };
 use crate::{
-    controls::{OnPress, Zone, live_text, switch},
+    controls::{ButtonKind, OnPress, Zone, button, live_text, switch},
     system::{AtLogin, SettingsPage},
     theme::*,
 };
@@ -13,7 +13,7 @@ use clippond_core::api::{Command, View};
 use gpui::{Context, Focusable, Role, div, prelude::*, px};
 
 impl Popup {
-    /// An empty name goes back to the Mac's own.
+    /// An empty name goes back to the computer's own.
     pub(super) fn save_name(&mut self, cx: &mut Context<Self>) {
         let Some(view) = self.view().filter(|_| self.page == Page::Settings) else {
             return;
@@ -32,6 +32,14 @@ impl Popup {
         self.login_error = system.set_at_login(on).err();
         self.at_login = system.at_login();
         cx.notify();
+    }
+
+    /// They open in another app, so the popup makes room for it.
+    fn open_licences(&self, cx: &mut Context<Self>) {
+        if let (Some(system), Some(file)) = (self.system(), &self.licences) {
+            system.open(file, cx);
+            cx.emit(PopupEvent::Close);
+        }
     }
 }
 
@@ -72,6 +80,22 @@ impl Popup {
                 d.child(live_text("login-note", more, shown))
             })
             .children(approve.map(|b| div().mt(SPACE_S).flex().child(b)))
+    }
+
+    fn render_licences(&self, theme: &Theme, cx: &mut Context<Self>) -> gpui::Div {
+        let id = self.controls.add("licences", cx);
+        let show = button(id, "Show", ButtonKind::Normal, theme)
+            .aria_label("Show the licences")
+            .on_press(cx.listener(|me, _, _, cx| me.open_licences(cx)));
+        div()
+            .flex()
+            .items_center()
+            .px(SPACE_M)
+            .py(SPACE_S)
+            .border_t_1()
+            .border_color(theme.line)
+            .child(div().flex_1().child("Licences"))
+            .child(show)
     }
 
     pub(super) fn render_settings_page(
@@ -116,6 +140,8 @@ impl Popup {
                         .child(value),
                 )
         });
+        let licences = self.licences.is_some();
+        let licences = licences.then(|| self.render_licences(theme, cx));
         let page = div()
             .flex()
             .flex_col()
@@ -125,7 +151,7 @@ impl Popup {
                     .flex()
                     .flex_col()
                     .gap(SPACE_XS)
-                    .child(render_section("name-title", "Name of this Mac", theme))
+                    .child(render_section("name-title", NAME_LABEL, theme))
                     .child(name),
             )
             .child(
@@ -133,7 +159,8 @@ impl Popup {
                     .rounded(CARD_RADIUS)
                     .bg(theme.fill())
                     .child(at_login)
-                    .children(rows),
+                    .children(rows)
+                    .children(licences),
             );
         self.controls.set_zone(Zone::Fixed);
         (page, self.render_quit("Quit Clippond", theme, cx))

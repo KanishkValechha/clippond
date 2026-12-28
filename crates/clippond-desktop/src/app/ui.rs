@@ -1,23 +1,21 @@
 //! The icon and the popup while the app runs: opening, closing, and passing on what
 //! happens.
 
-use super::{Message, Sender, fade::Fade};
+use super::{Message, Sender};
 use crate::{
     engine_host::{EngineEvent, RunningEngine},
-    mac::{
-        colours,
-        icon::{MenuBarEvent, MenuBarIcon, uptime},
-        panel::{Anchor, Panel},
-    },
-    measure,
     options::Options,
-    popup::{self, Backend, Page, Popup, PopupEvent},
+    platform::{
+        icon::{MenuBarEvent, MenuBarIcon, uptime},
+        measure,
+        window::{Anchor, PopupWindow},
+    },
+    popup::{self, Backend, Page, PopupEvent},
     system::opens_by_itself,
-    theme::FADE_MS,
 };
 use clippond_core::api::{Command, View};
-use gpui::{AsyncApp, FutureExt, WindowHandle, prelude::*, px};
-use std::{cell::Cell, path::PathBuf, rc::Rc, sync::Arc, time::Duration};
+use gpui::{AsyncApp, FutureExt};
+use std::{path::PathBuf, rc::Rc, sync::Arc, time::Duration};
 use tokio::sync::watch;
 
 /// How long the popup may wait for the QR code before it opens without one. It
@@ -25,21 +23,15 @@ use tokio::sync::watch;
 const OFFER_LIMIT: Duration = Duration::from_millis(50);
 
 pub(super) struct Ui {
-    pub(super) icon: Rc<MenuBarIcon>,
-    pub(super) panel: Panel,
-    pub(super) popup: WindowHandle<Popup>,
-    pub(super) running: Option<RunningEngine>,
-    pub(super) shown: bool,
+    icon: Rc<MenuBarIcon>,
+    window: PopupWindow,
+    running: Option<RunningEngine>,
+    shown: bool,
     /// When a click somewhere else closed it.
-    pub(super) lost_focus_at: f64,
-    pub(super) fades: Rc<Cell<u64>>,
-    pub(super) focus: bool,
-    /// Not to be seen, for `--by-accessibility`.
-    pub(super) clear: bool,
-    pub(super) height: f64,
+    lost_focus_at: f64,
     /// What the icon says at the moment.
-    pub(super) status: (bool, String),
-    pub(super) tell: Sender,
+    status: (bool, String),
+    tell: Sender,
 }
 
 /// A click on the icon while the popup is open takes the focus away first, which
@@ -49,8 +41,20 @@ fn same_click(clicked_at: f64, lost_focus_at: f64) -> bool {
 }
 
 impl Ui {
+    pub(super) fn new(icon: Rc<MenuBarIcon>, window: PopupWindow, tell: Sender) -> Self {
+        Self {
+            icon,
+            window,
+            running: None,
+            shown: false,
+            lost_focus_at: 0.,
+            status: Default::default(),
+            tell,
+        }
+    }
+
     pub(super) async fn failed(&mut self, why: String, at_login: bool, cx: &mut AsyncApp) {
-        let _ = self.popup.update(cx, |p, _, cx| p.failed(why, cx));
+        self.window.update(cx, |p, _, cx| p.failed(why, cx));
         self.update_icon(cx);
         if !at_login {
             self.show(self.icon.anchor(), cx).await;
@@ -69,7 +73,7 @@ impl Ui {
         let alone = first.devices.is_empty();
         let (backend, by_hand) = (Rc::new(r.clone()), r.by_hand.clone());
         let system = r.system();
-        let _ = self.popup.update(cx, |p, _, cx| {
+        self.window.update(cx, |p, _, cx| {
             p.started(backend, by_hand, system, first, cx)
         });
         self.running = Some(r);
@@ -84,20 +88,20 @@ impl Ui {
     }
 
     fn follow_views(&self, mut views: watch::Receiver<Arc<View>>, cx: &AsyncApp) {
-        let popup = self.popup;
+        let window = self.window.clone();
         cx.spawn(async move |cx| {
             while views.changed().await.is_ok() {
                 let view = views.borrow_and_update().clone();
-                let _ = popup.update(cx, |p, window, cx| p.set_view(view, window, cx));
+                window.update(cx, |p, window, cx| p.set_view(view, window, cx));
             }
         })
         .detach();
     }
 
     fn measure_and_quit(&self, file: PathBuf, times: (u32, Duration), cx: &AsyncApp) {
-        let (icon, panel, tell) = (self.icon.clone(), self.panel.clone(), self.tell.clone());
+        let (icon, window, tell) = (self.icon.clone(), self.window.clone(), self.tell.clone());
         cx.spawn(async move |cx| {
-            measure::run(&icon, &panel, times, &file, cx).await;
+            measure::run(&icon, &window, times, &file, cx).await;
             let _ = tell.send(Message::Popup(PopupEvent::Quit));
         })
         .detach();
@@ -121,33 +125,22 @@ impl Ui {
                 }
             }
             Message::Engine(EngineEvent::Delivered(device, direction)) => {
-                let _ = self
-                    .popup
+                self.window
                     .update(cx, |p, _, cx| p.clip_delivered(device, direction, cx));
             }
             Message::Engine(EngineEvent::Received(device)) => {
-                let _ = self
-                    .popup
+                self.window
                     .update(cx, |p, _, cx| p.clip_received(device, cx));
             }
             Message::Engine(EngineEvent::Show) if !self.shown => {
                 self.show(self.icon.anchor(), cx).await
             }
-            Message::Links(urls) => {
-                // Only one can be asked about.
-                if let Some(link) = urls.into_iter().find(|u| popup::is_link(u)) {
-                    let asks = self
-                        .popup
-                        .update(cx, |p, window, cx| p.opened_link(link, window, cx));
-                    if asks.unwrap_or(false) && !self.shown {
-                        self.show(self.icon.anchor(), cx).await;
-                    }
-                }
-            }
+            Message::Engine(EngineEvent::OpenLink(link)) => self.open_link(vec![link], cx).await,
+            Message::Links(links) => self.open_link(links, cx).await,
             Message::Changed => {
                 self.update_icon(cx);
-                if self.shown && self.measure_content(cx) {
-                    self.panel.set_height(self.height);
+                if self.shown {
+                    self.window.fit(cx);
                 }
             }
             Message::Popup(PopupEvent::Close) => self.hide(true, cx),
@@ -155,16 +148,27 @@ impl Ui {
                 self.lost_focus_at = uptime();
                 self.hide(false, cx);
             }
-            Message::Faded(turn) if turn == self.fades.get() => self.gone(cx),
             // The icon may be somewhere else now.
             Message::Displays => self.hide(true, cx),
             _ => {}
         }
     }
 
+    async fn open_link(&mut self, links: Vec<String>, cx: &mut AsyncApp) {
+        // Only one can be asked about.
+        let Some(link) = links.into_iter().find(|l| popup::is_link(l)) else {
+            return;
+        };
+        let asks = self
+            .window
+            .update(cx, |p, window, cx| p.opened_link(link, window, cx));
+        if asks.unwrap_or(false) && !self.shown {
+            self.show(self.icon.anchor(), cx).await;
+        }
+    }
+
     async fn go(&mut self, page: Page, cx: &mut AsyncApp) {
-        let _ = self
-            .popup
+        self.window
             .update(cx, |p, window, cx| p.go(page, window, cx));
         if !self.shown {
             self.show(self.icon.anchor(), cx).await;
@@ -173,33 +177,19 @@ impl Ui {
 
     async fn show(&mut self, anchor: Option<Anchor>, cx: &mut AsyncApp) {
         // Without an icon there is no place for it.
-        let Some(anchor) = anchor else { return };
+        let Some(anchor) = anchor.filter(|_| !self.shown) else {
+            return;
+        };
         measure::mark("heard of the press");
         self.shown = true;
-        // Ends a fade that is under way.
-        self.fades.set(self.fades.get() + 1);
-        let _ = self.popup.update(cx, |p, window, cx| {
-            p.set_max_height(px(anchor.room() as f32));
-            p.set_shown(true, window, cx);
-        });
+        self.window.prepare(anchor, cx);
         self.wait_for_offer(cx).await;
-        self.measure_content(cx);
-        measure::mark("laid out");
-        // All there at once, as a menu is.
-        let alpha = if self.clear { 0. } else { 1. };
-        self.panel
-            .show(anchor.frame(self.height), alpha, self.focus);
-        measure::mark("given to macOS");
-        if measure::on() {
-            let _ = self
-                .popup
-                .update(cx, |_, window, _| measure::draw_again(window, 6));
-        }
+        self.window.show(anchor, cx).await;
     }
 
     /// So that the popup opens with its QR code, if it is about to show one.
     async fn wait_for_offer(&self, cx: &mut AsyncApp) {
-        let waits = self.popup.read_with(cx, |p, _| p.waits_for_offer());
+        let waits = self.window.update(cx, |p, _, _| p.waits_for_offer());
         let Some(r) = self.running.as_ref().filter(|_| waits.unwrap_or(false)) else {
             return;
         };
@@ -210,63 +200,21 @@ impl Ui {
             Ok(Ok(view)) => view.clone(),
             _ => return,
         };
-        let _ = self
-            .popup
+        self.window
             .update(cx, |p, window, cx| p.set_view(view, window, cx));
     }
 
     /// `at_once` when it still has the keyboard: whatever is typed next belongs to
-    /// the app behind it, and would be lost during the fade.
+    /// the app behind it, and would be lost during a fade.
     pub(super) fn hide(&mut self, at_once: bool, cx: &mut AsyncApp) {
-        if !self.shown {
-            return;
+        if std::mem::take(&mut self.shown) {
+            self.window.hide(at_once, cx);
         }
-        self.shown = false;
-        let turn = self.fades.get() + 1;
-        self.fades.set(turn);
-        if at_once || self.clear || colours::reduce_motion() {
-            return self.gone(cx);
-        }
-        let fade = Fade {
-            panel: self.panel.clone(),
-            turn,
-            turns: self.fades.clone(),
-            from: uptime(),
-        };
-        let _ = self.popup.update(cx, |_, window, _| fade.next(window));
-        // Not up to the frames, because a covered window gets none.
-        let tell = self.tell.clone();
-        cx.spawn(async move |cx| {
-            cx.background_executor()
-                .timer(Duration::from_millis(FADE_MS))
-                .await;
-            let _ = tell.send(Message::Faded(turn));
-        })
-        .detach();
-    }
-
-    fn gone(&mut self, cx: &mut AsyncApp) {
-        self.panel.hide();
-        let _ = self
-            .popup
-            .update(cx, |p, window, cx| p.set_shown(false, window, cx));
-        // Once more, or a screen reader would still find what was in it.
-        self.measure_content(cx);
-    }
-
-    /// Lays the popup out as it is now. True if its height has changed.
-    fn measure_content(&mut self, cx: &mut AsyncApp) -> bool {
-        let _ = cx.update_window(self.popup.into(), |_, window, cx| window.draw(cx).clear(cx));
-        let height = self
-            .popup
-            .read_with(cx, |p, _| p.height())
-            .map_or(0., f32::from);
-        std::mem::replace(&mut self.height, height.into()) != f64::from(height)
     }
 
     fn update_icon(&mut self, cx: &mut AsyncApp) {
-        let status = self.popup.read_with(cx, |p, _| p.status());
-        if let Ok(status) = status
+        let status = self.window.update(cx, |p, _, _| p.status());
+        if let Some(status) = status
             && status != self.status
         {
             self.icon.update(status.0, &status.1);

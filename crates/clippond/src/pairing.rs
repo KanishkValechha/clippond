@@ -8,6 +8,7 @@ use crate::{
 use clippond_core::{
     api::{Command, PairingAttempt, PairingError, View},
     control::Request,
+    identity::DeviceId,
     pairing::PairLink,
 };
 use std::{
@@ -23,6 +24,7 @@ pub fn pair(dir: &Path) -> Outcome {
     // A device can be paired again, so go by the notice and not by the list.
     let newest = |v: &View| v.notices.iter().map(|n| n.id).max().unwrap_or(0);
     let seen = newest(&first);
+    let known = ids(&first);
     let mut shown = None;
     let mut view = first;
     loop {
@@ -35,7 +37,7 @@ pub fn pair(dir: &Path) -> Outcome {
                 DeviceAdded { name, by: None, .. } => Some(name),
                 _ => None,
             });
-        if let Some(name) = added {
+        if let Some(name) = added.or(paired_since(&known, None, &view)) {
             println!("Paired with {name}.");
             return Ok(());
         }
@@ -53,6 +55,23 @@ pub fn pair(dir: &Path) -> Outcome {
     }
 }
 
+/// The app takes its news away as soon as its own window says the same, perhaps
+/// before we have seen it. The device stays in the list. A link says which one to
+/// wait for, and someone may be pairing another at the same time.
+fn paired_since<'a>(
+    known: &[DeviceId],
+    wanted: Option<DeviceId>,
+    view: &'a View,
+) -> Option<&'a String> {
+    let mut by_hand = view.devices.iter().filter(|d| d.introduced_by.is_none());
+    let new = by_hand.find(|d| !known.contains(&d.id) && wanted.is_none_or(|w| w == d.id))?;
+    Some(&new.name)
+}
+
+fn ids(view: &View) -> Vec<DeviceId> {
+    view.devices.iter().map(|d| d.id).collect()
+}
+
 /// Uses the link or the code of another device. Asks for what isn't given.
 pub fn join(dir: &Path, target: Option<String>, code: Option<String>) -> Outcome {
     // Before asking the user to type anything.
@@ -61,41 +80,44 @@ pub fn join(dir: &Path, target: Option<String>, code: Option<String>) -> Outcome
         Some(t) => t,
         None => ask("Link or address from the other device: ")?,
     };
-    let command = if target.contains("://") {
+    let (command, wanted) = if target.contains("://") {
         by_link(target, code)?
     } else {
-        by_code(&target, code)?
+        (by_code(&target, code)?, None)
     };
 
     // The view may still show how an earlier attempt went.
     let mut watch = watch(dir, &Request::Watch)?;
     tell(dir, Command::CancelPairing)?;
-    until(&mut watch, |v| v.attempt.is_none().then_some(()))?;
+    let known = until(&mut watch, |v| v.attempt.is_none().then(|| ids(v)))?;
     tell(dir, command)?;
     loop {
         // The app has time limits of its own for each step.
         let v = next_view(&mut watch, Some(Instant::now() + Duration::from_secs(30)))?;
-        match v.attempt {
-            Some(PairingAttempt::Paired { name, .. }) => {
-                println!("Paired with {name}.");
-                return Ok(());
-            }
+        let paired = match &v.attempt {
+            Some(PairingAttempt::Paired { name, .. }) => Some(name),
             Some(PairingAttempt::Failed { why }) => {
-                return Err(Failure::new(show::pairing_error(why)));
+                return Err(Failure::new(show::pairing_error(*why)));
             }
-            Some(PairingAttempt::Connecting) | None => {}
+            Some(PairingAttempt::Connecting) => None,
+            None => paired_since(&known, wanted, &v),
+        };
+        if let Some(name) = paired {
+            println!("Paired with {name}.");
+            return Ok(());
         }
     }
 }
 
-fn by_link(link: String, code: Option<String>) -> Outcome<Command> {
+/// Also says which device the link is from.
+fn by_link(link: String, code: Option<String>) -> Outcome<(Command, Option<DeviceId>)> {
     if code.is_some() {
         return Err(Failure::usage("A link needs no code."));
     }
-    if link.parse::<PairLink>().is_err() {
+    let Ok(PairLink { key, .. }) = link.parse() else {
         return Err(Failure::new(show::pairing_error(PairingError::BadLink)));
-    }
-    Ok(Command::PairWithLink { link })
+    };
+    Ok((Command::PairWithLink { link }, Some(key)))
 }
 
 fn by_code(address: &str, code: Option<String>) -> Outcome<Command> {
@@ -159,6 +181,27 @@ fn with_port(target: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_link_waits_for_its_own_device() {
+        let id = |n| DeviceId([n; 32]);
+        let device = |n: u8, name: &str| {
+            json!({ "id": id(n), "name": name, "platform": "Linux", "state": "connected",
+                    "paused": false, "has_older_clip": false })
+        };
+        let view = json!({
+            "me": id(0), "name": "me", "paused": false, "clipboard": "Allowed",
+            "devices": [device(1, "old"), device(2, "other"), device(3, "from the link")],
+            "nearby": [], "notices": [],
+        });
+        let view = serde_json::from_value(view).unwrap();
+        let since = |wanted| paired_since(&[id(1)], wanted, &view).map(String::as_str);
+        assert_eq!(since(Some(id(3))), Some("from the link"));
+        assert_eq!(since(Some(id(4))), None);
+        // A code doesn't say whose it is.
+        assert_eq!(since(None), Some("other"));
+    }
 
     #[test]
     fn addresses_get_the_usual_port() {

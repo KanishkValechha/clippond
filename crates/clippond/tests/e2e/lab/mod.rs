@@ -8,6 +8,7 @@ mod process;
 mod programs;
 mod proxy;
 mod story;
+mod usage;
 
 pub use command_line::{Pairing, Running, cli};
 pub use daemon::{Copied, Daemon, Setup, meet, pair};
@@ -16,6 +17,7 @@ pub use process::{Process, folder, free_port, leftovers};
 pub use programs::*;
 pub use proxy::Proxy;
 pub use story::Story;
+pub use usage::usage;
 
 use clippond_core::clock::trace_ns;
 use std::time::Duration;

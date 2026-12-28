@@ -25,7 +25,8 @@ mod pair_link;
 #[cfg(test)]
 mod tests;
 
-pub use exchange::{host, join_with_code, join_with_link};
+pub(crate) use exchange::host_while_open;
+pub use exchange::{join_with_code, join_with_link};
 pub use offer::{OFFER_MS, Offer};
 pub use pair_link::PairLink;
 

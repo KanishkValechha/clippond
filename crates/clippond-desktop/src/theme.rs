@@ -1,7 +1,7 @@
-//! Every colour, distance and text size. Colours come from macOS, so accent,
-//! light and dark, and Increase Contrast are followed without lists of our own.
+//! Every colour, distance and text size. Colours come from the system, so accent,
+//! light and dark, and more contrast are followed without lists of our own.
 
-use gpui::{App, Global, Hsla, Pixels, px};
+use gpui::{App, Global, Hsla, Pixels, SharedString, px};
 
 /// The popup is this wide. Its height follows what is in it.
 pub const POPUP_WIDTH: Pixels = px(320.);
@@ -18,16 +18,18 @@ pub const SPACE_L: Pixels = px(16.);
 
 pub const RADIUS: Pixels = px(6.);
 pub const CARD_RADIUS: Pixels = px(10.);
+/// macOS gives the popup its shape. Elsewhere it is ours to draw.
+pub const POPUP_RADIUS: Pixels = if cfg!(target_os = "macos") {
+    px(0.)
+} else {
+    px(10.)
+};
 pub const CONTROL_HEIGHT: Pixels = px(28.);
 
-pub const FONT: &str = ".SystemUIFont";
 pub const SMALL_TEXT: Pixels = px(11.);
 pub const BODY_TEXT: Pixels = px(13.);
 pub const TITLE_TEXT: Pixels = px(15.);
 pub const CODE_TEXT: Pixels = px(30.);
-
-/// The fade when the popup closes. It opens at once, as menus do.
-pub const FADE_MS: u64 = 120;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Theme {
@@ -47,6 +49,19 @@ pub struct Theme {
 }
 
 impl Global for Theme {}
+
+/// The font of the interface. Without one it is what GPUI takes for the system's.
+#[derive(Clone)]
+pub struct Font(pub SharedString);
+
+impl Global for Font {}
+
+impl Font {
+    pub fn get(cx: &App) -> SharedString {
+        cx.try_global::<Font>()
+            .map_or(".SystemUIFont".into(), |f| f.0.clone())
+    }
+}
 
 impl Theme {
     pub fn get(cx: &App) -> Theme {

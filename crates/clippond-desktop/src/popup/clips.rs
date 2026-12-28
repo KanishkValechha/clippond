@@ -1,7 +1,7 @@
 //! Clips that came or went, and what came of "Get last clip".
 
 use super::Popup;
-use crate::words::Direction;
+use crate::words::{Direction, computer};
 use clippond_clipboard::ClipId;
 use clippond_core::{
     api::{Command, DeviceState, View},
@@ -109,7 +109,11 @@ impl Popup {
             Some(d) if !matches!(d.state, DeviceState::Connected | DeviceState::Checking) => {
                 Fetch::Failed("The connection was lost. Try again later.")
             }
-            _ if other => Fetch::Failed("This Mac has it already, or something newer."),
+            _ if other => Fetch::Failed(concat!(
+                "This ",
+                computer!(),
+                " has it already, or something newer."
+            )),
             _ => return,
         };
     }

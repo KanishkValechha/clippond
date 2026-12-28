@@ -34,9 +34,10 @@ fn what_only_a_picture_shows() {
         (page(Page::Remove(phone)), 132.),
         (page(Page::Paired(phone)), 148.),
     ] {
+        // Those are for the Mac's font. Elsewhere it may be any, and wider.
+        let from = from * if cfg!(target_os = "macos") { 1. } else { 1.15 };
         let image = draw(cx, &shown, theme);
-        let ground = *image.get_pixel(1, 1);
-        let blank = image::RgbaImage::from_pixel(image.width(), image.height(), ground);
+        let blank = blank(&image);
         let more = differ(&image, &blank, from, 16., 280. - from, 28.);
         let title = differ(&image, &blank, 16., 16., from - 16., 28.);
         assert!(
@@ -56,8 +57,7 @@ fn what_only_a_picture_shows() {
     };
     let (a, b) = (long(&"W".repeat(60)), long(&"W".repeat(61)));
     assert_eq!(differ(&a, &b, 0., 0., 320., 44.), 0);
-    let ground = *a.get_pixel(1, 1);
-    let blank = image::RgbaImage::from_pixel(a.width(), a.height(), ground);
+    let blank = blank(&a);
     // The last ten points are the question mark, which is no wider.
     let mark = differ(&a, &blank, 294., 16., 10., 28.);
     assert!((20..200).contains(&mark), "{mark}");
@@ -77,11 +77,23 @@ fn what_only_a_picture_shows() {
     assert_eq!(differ(&short, &long, 0., bottom, 110., 60.), 0);
 }
 
+/// Nothing but the ground. It is taken from the top, where no corner is round.
+fn blank(like: &image::RgbaImage) -> image::RgbaImage {
+    let ground = *like.get_pixel(40, 8);
+    image::RgbaImage::from_pixel(like.width(), like.height(), ground)
+}
+
 #[test]
 #[ignore = "writes docs/screenshots"]
 fn pictures() {
     let cx = &mut drawing();
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/screenshots");
+    // The documentation shows the Mac.
+    let to = if cfg!(target_os = "macos") {
+        "../../docs/screenshots"
+    } else {
+        "../../target/screenshots"
+    };
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(to);
     std::fs::create_dir_all(&dir).unwrap();
     let nearby = |n: usize| View {
         nearby: [

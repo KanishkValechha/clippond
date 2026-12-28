@@ -19,16 +19,13 @@ use crate::{
     identity::Identity,
 };
 use clippond_clipboard::fake::FakeClipboard;
+use std::os::unix::fs::PermissionsExt;
 use std::{
     fs,
     io::{self, Write},
     path::{Path, PathBuf},
-    sync::Arc,
+    sync::{Arc, Mutex},
     time::{Duration, Instant},
-};
-use std::{
-    os::unix::fs::PermissionsExt,
-    sync::atomic::{AtomicBool, Ordering::SeqCst},
 };
 use tokio::time::timeout;
 
@@ -128,9 +125,10 @@ async fn the_window_is_asked_to_show() {
     let tmp = tempfile::tempdir().unwrap();
     let lock = ProfileLock::take(tmp.path()).unwrap().unwrap();
     let engine = engine(tmp.path(), FakeClipboard::new()).await;
-    let shown = Arc::new(AtomicBool::new(false));
+    let shown = Arc::<Mutex<Vec<Option<String>>>>::default();
     let s = shown.clone();
-    let show: Box<dyn Fn() + Send + Sync> = Box::new(move || s.store(true, SeqCst));
+    let show: Box<dyn Fn(Option<String>) + Send + Sync> =
+        Box::new(move |link| s.lock().unwrap().push(link));
     let _server = serve(
         &lock,
         App {
@@ -142,10 +140,13 @@ async fn the_window_is_asked_to_show() {
     let dir = tmp.path().to_path_buf();
     aside(move || {
         assert_eq!(client(&dir).ask(&Request::Show).unwrap(), Reply::Done);
+        let link = Request::OpenLink("clippond://pair".into());
+        assert_eq!(client(&dir).ask(&link).unwrap(), Reply::Done);
         assert!(client(&dir).ask(&Request::Fake(Fake::Contents)).is_err());
     })
     .await;
-    assert!(shown.load(SeqCst));
+    let shown = shown.lock().unwrap();
+    assert_eq!(*shown, [None, Some("clippond://pair".into())]);
 }
 
 #[tokio::test(flavor = "multi_thread")]

@@ -11,7 +11,7 @@ use crate::{
     },
     qr::Qr,
     theme::*,
-    words::{self, Problem, quoted, sentence},
+    words::{self, Problem, computer, quoted, sentence},
 };
 use clippond_core::{
     api::{Command, Nearby, View},
@@ -53,6 +53,9 @@ impl Popup {
     /// The engine offers pairing only while someone can see the code.
     pub(super) fn update_offer(&mut self, cx: &mut Context<Self>) {
         let wanted = self.shown && self.shows_offer();
+        if wanted && self.pairing_hold.is_none() {
+            self.check_firewall();
+        }
         match &self.engine {
             Engine::Running { backend, .. } if wanted => {
                 if self.pairing_hold.is_none() {
@@ -162,7 +165,8 @@ impl Popup {
             .flex()
             .flex_col()
             .gap(SPACE_M)
-            .children(self.render_problems(view, theme, cx));
+            .children(self.render_problems(view, theme, cx))
+            .children(self.render_firewall(view, theme, cx));
         // Such as that another device has removed this one.
         let notices = view
             .devices
@@ -282,7 +286,7 @@ impl Popup {
                 Some(live_text("copied", words, words).into_any_element())
             }
             (None, Some(address)) => {
-                let words = format!("This Mac: {address}");
+                let words = format!(concat!("This ", computer!(), ": {}"), address);
                 Some(text("address", words).truncate().into_any_element())
             }
             (None, None) => None,

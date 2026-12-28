@@ -143,8 +143,7 @@ async fn a_refusal_is_told_apart_from_other_trouble() {
         assert!(!p.refused, "{kind:?}");
     }
     p.backoff = Backoff::default();
-    // EHOSTUNREACH
-    p.not_sent(&io::Error::from_raw_os_error(65), now);
+    p.not_sent(&io::Error::from_raw_os_error(libc::EHOSTUNREACH), now);
     assert!(p.refused);
     // Soon, however often it has failed.
     assert_eq!(p.backoff.retry_at, Some(now + REFUSED_RETRY));
@@ -152,7 +151,7 @@ async fn a_refusal_is_told_apart_from_other_trouble() {
     assert!(!p.refused && p.backoff.retry_at.is_none());
 
     // Whatever goes wrong next, it is no longer that.
-    let refusal = || io::Error::from_raw_os_error(65);
+    let refusal = || io::Error::from_raw_os_error(libc::EHOSTUNREACH);
     p.not_sent(&refusal(), now);
     p.not_sent(&io::ErrorKind::NetworkDown.into(), now);
     assert!(!p.refused);

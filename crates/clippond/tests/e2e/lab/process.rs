@@ -23,12 +23,19 @@ struct Guard {
     root: PathBuf,
 }
 
+/// On Linux this is part of the private desktop, which is taken away as a whole.
+/// It ends together with this process, and the guard may not get that far.
+fn temporary() -> PathBuf {
+    let private = std::env::var_os("XDG_RUNTIME_DIR").filter(|_| cfg!(target_os = "linux"));
+    private.map_or_else(std::env::temp_dir, PathBuf::from)
+}
+
 fn guard() -> &'static Guard {
     static GUARD: OnceLock<Guard> = OnceLock::new();
     GUARD.get_or_init(|| {
         // Short, as the path of a socket may not be long.
         let names = (0..100).map(|n| format!("cs{}.{n}", std::process::id()));
-        let mut folders = names.map(|n| std::env::temp_dir().join(n));
+        let mut folders = names.map(|n| temporary().join(n));
         let private = |p: &PathBuf| DirBuilder::new().mode(0o700).create(p).is_ok();
         let root = folders.find(private).expect("a new folder");
         // `pkill` spares the shell that runs it.
@@ -101,6 +108,32 @@ impl Process {
         // SAFETY: it has no preconditions, and the process has not been waited
         // for, so the number still belongs to it.
         assert_eq!(unsafe { libc::kill(self.pid(), signal) }, 0);
+    }
+    /// Returns once it does nothing any more. On Linux the signal takes effect only
+    /// when the thread that gets it has its turn, and until then the others go on.
+    pub fn freeze(&self) {
+        self.signal(libc::SIGSTOP);
+        #[cfg(target_os = "linux")]
+        {
+            let start = Instant::now();
+            while !self.has_stopped() {
+                assert!(
+                    start.elapsed() < Duration::from_secs(5),
+                    "it doesn't freeze"
+                );
+                std::thread::sleep(Duration::from_micros(200));
+            }
+        }
+    }
+    #[cfg(target_os = "linux")]
+    fn has_stopped(&self) -> bool {
+        let threads = std::fs::read_dir(format!("/proc/{}/task", self.pid())).unwrap();
+        threads.flatten().all(|t| {
+            // One that is gone has stopped as well.
+            let stat = std::fs::read_to_string(t.path().join("stat")).unwrap_or_default();
+            stat.rsplit_once(") ")
+                .is_none_or(|(_, s)| s.starts_with('T'))
+        })
     }
     pub fn wait(&mut self, limit: Duration) -> ExitStatus {
         let start = Instant::now();

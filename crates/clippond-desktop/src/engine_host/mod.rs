@@ -11,7 +11,7 @@ use crate::{
     system::{self, System},
     words::Direction,
 };
-use clippond_clipboard::{ByHand, fake::FakeClipboard, macos::MacClipboard};
+use clippond_clipboard::{ByHand, SystemClipboard, fake::FakeClipboard};
 use clippond_core::{
     api::{Command, Event, Stage, View},
     control::{self, App, PairingWindow, ProfileLock},
@@ -27,7 +27,7 @@ use tokio::{
     time::{sleep, timeout},
 };
 
-/// How long the Mac is kept awake for our goodbye.
+/// How long the computer is kept awake for our goodbye.
 const SLEEP_LIMIT: Duration = Duration::from_secs(1);
 /// How long the main thread may take to go once the engine has stopped.
 const MAIN_THREAD_LIMIT: Duration = Duration::from_millis(100);
@@ -36,6 +36,8 @@ const MAIN_THREAD_LIMIT: Duration = Duration::from_millis(100);
 pub enum EngineEvent {
     /// Someone started the app again.
     Show,
+    /// Someone opened a pairing link, and the system started the app again for it.
+    OpenLink(String),
     /// A clip has arrived there or here for certain. The view may never show it, as
     /// it gives only how things stand.
     Delivered(DeviceId, Direction),
@@ -52,15 +54,15 @@ pub struct RunningEngine {
     /// For copying and pasting in the popup.
     pub by_hand: Arc<dyn ByHand>,
     fake: Option<FakeClipboard>,
-    system: (ClipboardChoice, Option<Arc<MacClipboard>>),
+    system: (ClipboardChoice, Option<Arc<SystemClipboard>>),
     runtime: Handle,
 }
 
 impl RunningEngine {
     /// For the main thread.
     pub fn system(&self) -> Rc<dyn System> {
-        let (choice, mac) = &self.system;
-        system::of(choice, mac.clone(), self.fake.clone())
+        let (choice, real) = &self.system;
+        system::of(choice, real.clone(), self.fake.clone())
     }
     /// Blocks until the other devices know, for a second at most.
     pub fn go_to_sleep(&self) {
@@ -173,7 +175,11 @@ async fn run(
 
     let show = can_show.then(|| {
         let app = app.clone();
-        Box::new(move || drop(app.send(EngineEvent::Show))) as Box<dyn Fn() + Send + Sync>
+        let show = move |link: Option<String>| {
+            let event = link.map_or(EngineEvent::Show, EngineEvent::OpenLink);
+            drop(app.send(event));
+        };
+        Box::new(show) as Box<dyn Fn(Option<String>) + Send + Sync>
     });
     let served = App {
         engine: running.engine.clone(),

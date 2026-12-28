@@ -1,6 +1,6 @@
 //! Who is there, and how things stand with them.
 
-use super::{Problem, quoted, sentence};
+use super::{Problem, computer, quoted, sentence};
 use clippond_core::{
     api::{Device, DeviceState, Unreachable, View},
     net::PathClass,
@@ -44,7 +44,7 @@ pub fn device_line(d: &Device, now_ms: u64) -> String {
             Unreachable::Closed => "Closed on that device",
             Unreachable::WrongDevice => "Another device has its address",
             Unreachable::Version => "One of the two needs an update",
-            Unreachable::NotTrusted => "No longer trusts this Mac",
+            Unreachable::NotTrusted => concat!("No longer trusts this ", computer!()),
         }),
         _ => parts.push(&last),
     }
@@ -83,7 +83,7 @@ pub fn device_detail(d: &Device, all: &[Device], now_ms: u64) -> Vec<String> {
         lines.push(d.platform.clone());
     }
     lines.push(match d.introduced_by {
-        None => "Paired on this Mac".into(),
+        None => concat!("Paired on this ", computer!()).into(),
         Some(by) => match all.iter().find(|o| o.id == by) {
             Some(by) => sentence(format!("Added by {}", quoted(&by.name))),
             None => "Added by another device".into(),

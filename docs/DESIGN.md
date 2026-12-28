@@ -6,10 +6,10 @@ This file says how the parts work together and why they are as they are. Change 
 
 | Crate | Owns |
 |---|---|
-| `clippond-clipboard` | The `Clipboard` trait, `fake`, `macos`, and two binaries: `clippond-clipboard-helper` (shipped) and `clippond-other-app` (tests only) |
+| `clippond-clipboard` | The `Clipboard` trait, `fake`, `macos`, `linux`, and two binaries: `clippond-clipboard-helper` (shipped, macOS only) and `clippond-other-app` (tests only). `SystemClipboard` is the one for this system |
 | `clippond-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
 | `clippond` | Command line, headless daemon, and the fault-injecting proxy for tests |
-| `clippond-desktop` | The macOS app: icon, popup and pairing screen |
+| `clippond-desktop` | The app for macOS and Linux: icon, popup and pairing screen |
 | `clippond-android` | What the Android app in `android/` sees of the engine |
 
 ## Core modules
@@ -191,8 +191,9 @@ impl Offer {
 }
 pub struct PairLink { pub key: DeviceId, pub addrs: Vec<PathAddr>, pub expires_unix_s: u64, /* secret */ }
 // All three run over a finished `clippond-pair/1` TLS stream and return the new device.
-pub async fn host(stream: server::TlsStream<BoxIo>, me: &dyn PairSide, offer: &Mutex<Offer>, clock: &dyn Clock)
-    -> Result<DeviceId, PairingError>;
+/// None if the window closed before anybody was added.
+pub(crate) async fn host_while_open(stream: server::TlsStream<BoxIo>, me: &dyn PairSide, offer: &Mutex<Offer>, clock: &dyn Clock,
+    closed: &Latch) -> Option<Result<DeviceId, PairingError>>;
 pub async fn join_with_link(stream: client::TlsStream<BoxIo>, me: &dyn PairSide, link: &PairLink) -> Result<DeviceId, PairingError>;
 pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide, code: &str) -> Result<DeviceId, PairingError>;
 ```
@@ -204,7 +205,7 @@ pub async fn join_with_code(stream: client::TlsStream<BoxIo>, me: &dyn PairSide,
 - Every proof covers a label, both public keys and the TLS exporter value (RFC 9266), so a proof can't be moved to another connection.
 - **QR.** The joiner pins the key from the code, then proves it holds the secret.
 - **Code.** SPAKE2 over the code, both keys and the exporter value. The joiner proves the key first. The host counts a wrong proof as a try and sends its own proof only after a right one, so a stranger learns nothing.
-- Any number of exchanges may run side by side, so nobody can hold up the others by stalling. They share the three tries, and only the first to finish adds a device. The host waits 2 s at each step, and the joiner 10 s in all. Neither limits its own saving, or it could report a failure for a device that was saved. The host's saving does count towards the joiner's 10 s. An offer that was used is replaced however its exchange ends. Three wrong codes cancel the code but not the QR secret. Both last two minutes and are renewed while the window stays open. After about ten wrong codes no more are shown until the user opens it again, so a window left open gives nobody guesses for ever.
+- Any number of exchanges may run side by side, so nobody can hold up the others by stalling. They share the three tries, and only the first to finish adds a device. The host waits 2 s at each step, and the joiner 10 s in all. Neither limits its own saving, or it could report a failure for a device that was saved. The host's saving does count towards the joiner's 10 s. Closing the window ends every exchange that has not added its device yet. One that has goes on to the end, because the window often closes for that very reason, and the joiner still waits for the host's `Info`. An offer that was used is replaced however its exchange ends. Three wrong codes cancel the code but not the QR secret. Both last two minutes and are renewed while the window stays open. After about ten wrong codes no more are shown until the user opens it again, so a window left open gives nobody guesses for ever.
 - Nothing is saved until the proofs check out.
 
 ### The device list
@@ -243,7 +244,8 @@ Anybody on the network can feed `Engine::discovered`. It takes 8 addresses for e
 - Each line is one JSON message. A `Request` gets one `Reply`: `"view"`, `{"do":{"cmd":"probe"}}`, `"show"`. `"watch"` and `"pair"` turn the connection into a stream of views and events. A client that falls behind on events is told how many it `missed`.
 - Up to 64 clients are served at once. One that asks for nothing for 2 s is hung up on, and so is one that takes no data for 5 s. `clippond watch` connects again after that and says that it missed some news.
 - `PairingWindow` counts who has the pairing window open: each connection that sent `"pair"`, and the app's own screen, which calls `hold()` and keeps the result for as long as it shows. The first opens the window, the last to go closes it, and all of them show the same link and code. A client that dies lets go too. The app must not send `StopPairing` itself, and the socket refuses both pairing commands. Someone who joins after three wrong codes gets a new code. `clippond pair` ends if the link and code go away.
-- `App.show` runs on one of the engine's threads and the client waits for it. It must only post a message to the main thread.
+- `{"open_link":"clippond://…"}` has the app ask about a pairing link, for systems that start a program once more for each link. macOS hands links to the running app, so there nobody sends it.
+- `App.show` runs on one of the engine's threads and the client waits for it. It must only post a message to the main thread. It gets the link, if there is one.
 - Clip content never travels here. The only exception is the pretend clipboard's, which exists only with `--fake-clipboard`.
 - `ProfileLock::take` refuses a folder that holds other things, because a profile folder is made private and that could break someone's shared folder. New, empty and earlier profile folders are fine. A folder counts as an earlier profile if its `device.key` really is such a key. After a crash during the very first start there is none yet. Then it needs our empty `lock` file, and nothing beside it that we don't make.
 - `ProfileLock` is a file lock, which the system releases however the process ends. Whoever holds it owns the socket, so an old socket file can be removed safely. `serve` only borrows it, so an app can go on without a socket if that fails. Dropping the `Server` hangs up on every client.
@@ -299,21 +301,46 @@ The helper must lie beside the program that uses it, so in the app it goes into 
 
 `src/conformance/` holds the behaviour that every backend shares. `clippond-other-app` plays the apps that copy and paste, bad manners included. It can also stand in for the helper: the same code, but with a pretended user, screen and access, read from a file. So tests can lock the screen without locking it. Its notifications go to private notification centres. `tests/cost.rs` measures delay, CPU, wakeups and memory: `cargo test --release -p clippond-clipboard --features testing --test cost -- <part>`.
 
+## The Linux clipboard
+
+On Wayland the desktop says when something is copied, and content comes through pipes that can be read without waiting. So there is no second program. `LinuxClipboard` in `src/linux/` has one thread, `clipboard`, which does everything and sleeps until something happens. It opens no window, so it can't take the focus.
+
+It needs a desktop that lets programs use the clipboard in the background, through `ext-data-control-v1` or the older `wlr-data-control`. Hyprland and sway have both. GNOME has neither, and X11 is something else altogether. There `access()` says `Unsupported` with a reason for people, and `clippond daemon` prints it and ends, with 1. If the desktop goes away later, the same happens, and nothing tries to connect again, because the session is over. `thread/protocol.rs` hides which of the two is spoken. Of several seats the first is used, and text that is only highlighted is ignored.
+
+- **Which display** is an enum, as on the Mac. For the clipboard, the user's own is looked up in `display.rs` only, and `tests/real_clipboard.rs` fails if anything new does that. A private one is named by the full path of its socket. It is refused if it lies in the user's runtime folder or is the user's own by another name, links included, except in the private desktop described below.
+- **Waiting.** The thread waits for the desktop, for orders and for all pipes at once. Whatever needs an answer from the desktop goes into a queue of steps, and the desktop answers in order. So an app that never hands over its data holds up neither a write nor the next event nor a paste somewhere else. The engine still does one thing at a time, so a clip from another device waits up to 2 s for a read that is stuck.
+- **Generations** are counted by us, one for each time the desktop says that the clipboard has changed. Nobody says when the user last pressed a key, so `since_input` is `None`, and the guard against programs that rewrite each other's clips has only the time to go by. Three copies within a second of receiving a clip, in 10 s, look like such a program even if a person made them.
+- **Before a copy is reported**, two small things may be read, for 1 s at most: the password hint and the ID of a clip of ours. `x-kde-passwordManagerHint` keeps a clip here unless it holds `public`. An app that says nothing clear, or not in time, or offers two spellings of it, may well hold a password. If the names of a copy take more than 64 KB, all of it counts as something unknown, because the one left out could be the hint.
+- **Files or links.** Browsers and file managers both use `text/uri-list`. So up to 64 KB of it are read as well. One web address is a link. Several are nothing that we can send. If there is a file in it, or it can't be read, it stays here as files.
+- **Reading** has one time limit for everything. At the end the desktop is asked once more, so what is returned was still on the clipboard. Otherwise the answer is `Changed`. Text comes in whichever of five names the app offers, the best first, and images only as PNG.
+- **Writing** asks the desktop first, so that every earlier copy is known, and answers `Superseded` if there was one. If the answer takes more than 2 s, the clip is given up, or it could later replace something newer. Then it offers the clip and waits until the desktop confirms. A copy made in the instant between is covered. We notice, because its event comes before ours, and say so on standard error.
+- **A pause** takes back the writes that still wait for the desktop. When it ends, the desktop is asked once more before anything is watched. So what was copied during the pause never passes for a new copy, however late the desktop tells of it.
+- **Pasting.** Each app that pastes gets a pipe of its own with its own progress, and the content is never copied for it. At most 64 go on at once. One more gets nothing if it is larger than 4 KB, and one that takes nothing for 60 s is dropped. The pipes are made 1 MB large if the system allows it.
+- **Our clip lives as long as we do.** Wayland asks the program that copied something for the data at each paste. When that program ends, the clipboard is empty, unless a clipboard manager steps in. This goes for our clips and for those of other apps.
+- **The sink** runs on that same thread, which also serves pastes. So it has to be quick, and it must not call `read` or `write`.
+
+**Tests** need a desktop for each clipboard. `scripts/private-desktop.sh` starts one that nobody can see, in a space without the user's sockets, screens, keyboards and network. A test that needs one runs itself again in there, so `cargo test` works from any terminal. If `bwrap`, `sway` or `dbus-run-session` is missing, the script says so and those tests count as skipped. Inside, every test starts another such desktop for a clipboard of its own. `DESKTOP=hyprland` uses Hyprland in place of sway.
+
 ## The macOS app
+## The app
 
 `clippond-desktop` runs the engine in its own process, on two threads beside the main one. Everything that happens to the app becomes a message, and one task on the main thread takes them in order. AppKit calls back into GPUI at any moment, also from calls that we make, so that task holds no borrow of GPUI while it talks to AppKit.
 
 | Module | Job |
 |---|---|
-| `app/` | Takes every message in order. Makes the icon and the popup, shows and hides them |
+| `app/` | Takes every message in order, and has the popup shown and hidden |
 | `engine_host/` | Runs the engine inside the app and carries its news to the main thread |
 | `popup/` | What the popup knows and does, with a file for each page |
 | `controls/`, `field/` | Buttons, text and icons, and the text field |
 | `words/` | Everything the app says |
-| `mac/` | What only macOS has |
-| `system.rs`, `quitting.rs` | macOS behind a trait, and the one way out |
+| `mac/`, `linux/` | What only one system has, under the same names. The rest calls it `platform` |
+| `system.rs`, `quitting.rs` | The system behind a trait, and the one way out |
 
-- **Icon.** An `NSStatusItem` of our own. `tray-icon` puts its own view over the button, so a press by VoiceOver never arrives, and it gives the icon's place in the pixels of one screen only. Linux can still use it.
+**What both must offer:** `application`, `open` and `NAME` in `mod.rs`, `window::{PopupWindow, Anchor}`, `icon::{MenuBarIcon, MenuBarEvent, uptime}`, `clipboard::start`, `login::{RealSystem, launched_at_login}`, `power::{on_sleep, on_battery}`, `process::{prepare, hurry_this_thread, QUIT_THE_OTHER}` and `measure::{mark, run}`. Shared code never asks which system it is on, except for words, keys and the shape of the popup.
+
+What follows holds for both, unless it names something of macOS. [The app on Linux](#the-app-on-linux) says what is different there.
+
+- **Icon.** An `NSStatusItem` of our own. `tray-icon` puts its own view over the button, so a press by VoiceOver never arrives, and it gives the icon's place in the pixels of one screen only. 
 - **Popup.** A GPUI window made hidden at launch and never closed. Each opening lays it out first, asks for its height, places it, and has AppKit draw it in the transaction that brings it up. So no old picture is seen. It appears at once, as menus do, and fades only when it closes. Escape closes it without the fade, because until it is gone it still has the keyboard, and what is typed next belongs to the app behind it. It is never higher than the screen: the title and the last row stay, and the middle scrolls.
 - **Focus.** GPUI drops the focus when its control disappears, and then no key works. `Controls` in `controls/mod.rs` keeps the order of all controls, and from one "Dismiss" the focus goes to the next. From anything else it goes to the popup itself, because whoever has just pressed Return may press it again, and nothing should change by that. Every control has to be made with a `Control` from there. It gets its action with `on_press` and not `on_click`: GPUI turns a press by a screen reader into a click at the middle of the control, which would hit something else if the control is scrolled out of sight.
 - **Closing by the icon.** A click on the icon takes the focus away first, which closes the popup, and is reported second. A click no later than the last loss of focus is therefore ignored.
@@ -338,7 +365,28 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
+**The licences of the libraries** come with the app, and Settings opens them. Both packaging scripts have `scripts/licences.sh` collect them from the sources that Cargo builds, so the file always fits the program. If a library has no licence text, packaging stops until somebody has found it. The texts found so far are in `scripts/licences/`.
+
 **How fast the popup opens** depends on the display, as most of the time is spent waiting for its next refreshes. The app itself needs about 3 ms. `--measure` prints the refresh rate beside the times. A time without it says nothing.
+
+## The app on Linux
+
+- **Popup.** Wayland has no way to hide a window, and no program can say where one goes. So each opening makes a new layer over the desktop, with `wlr-layer-shell`, and closing removes it. The popup itself, a GPUI entity, stays. That is why everything in `popup/` that may happen while it is closed takes no window, and `Popup::attach` ties it to a new one.
+- **The layer covers the whole screen** below the bar, and is clear apart from the popup in its upper right corner. A click beside the popup closes it, as with any menu. A layer the size of the popup would lose the keyboard on Hyprland as soon as the mouse left it. `sheet.rs` draws it.
+- **Rehearsal.** The first picture needs the graphics driver, the fonts and the shaders, which took up to 150 ms. So the app draws the popup once at launch, for 50 ms, behind all windows and too faint to see.
+- **The keyboard.** Some desktops give it to a new layer, take it back and give it again. A loss in the first 0.3 s therefore counts only if it still lasts at the end of them.
+- **Icon.** `ksni` offers it to the bar as a `StatusNotifierItem`. The bar doesn't tell where it draws the icon, so the popup is always in the corner. Without a bar the app waits for one, and opening Clippond again brings up the popup.
+- **Links and a second start.** The desktop starts the program again with the link. It hands over the link or `"show"` through the control socket and ends. With `--at-login` it only sees whether the other one answers, as nobody has asked for the popup.
+- **Firewall.** Omarchy has ufw on from the start, and then no phone can scan its way in. Only root may ask ufw what it lets in, but its files say it, and on Arch anyone may read them. So `firewall.rs` looks there each time the code comes up. If nothing lets others in to our port, the page says so, with the command to run. Where the rules can't be read, it says so only until something is paired. The app never changes a firewall itself.
+- **Look.** Light or dark, accent, contrast and font come from the desktop's portal, now and whenever they change. GPUI draws a font that has all its weights in one file with only the first of them, and Adwaita Sans is such a font. Headings would not stand out. So if the desktop's font has no bold face of its own, the first of a short list that does is used.
+- **Open at login** is an entry in the autostart folder, with `--at-login` in it. It counts as on only if it opens this very program and nothing in it says that it is off. Large desktops read that folder themselves, and elsewhere systemd does if `xdg-desktop-autostart.target` is active. If neither is so, the settings say that this desktop opens nothing by itself. `systemctl` may be slow, so it is asked in the background.
+- **Sleep and battery** come from logind and UPower. The app holds a `delay` lock and lets go once the other devices know. Without the two services nothing breaks. The engine then notices sleep by itself, a little later.
+- **NVIDIA.** Looking for a graphics card loads the driver of each one, and wakes a card that laptops keep off. So `desktop.rs` asks which card the desktop draws with, and if that isn't NVIDIA's, `process.rs` keeps its Vulkan driver out, and the card is never opened. Its EGL library is still loaded, for about 7 MB of memory. Apps that Clippond opens may use every card.
+- **Desktops that won't do.** `process.rs` looks for the layer and for one of the two clipboard protocols before anything else starts. If something is missing, as on GNOME and X11, the app says so in a notification and on the terminal, and ends.
+- **Memory.** glibc keeps freed blocks of the size of an image, which was up to 60 MB after five of them. `process.rs` has it give back whatever is above 1 MB at once. A 10 MB image takes about 4 ms longer for it.
+- **One dependency is held back.** `blocking` 1.7.0 keeps its idle threads for ever and wakes each of them twice a second. `Cargo.lock` has 1.6.2, which doubled the time between wakeups.
+
+`tests/linux_desktop.rs` runs the real program in a private desktop, with a bar and a logind of its own. `scripts/package-arch.sh` makes a package for Arch Linux and Omarchy.
 
 ## The Android app
 
@@ -370,7 +418,7 @@ It is a part of the app and not an app of its own, because the right to read the
 
 ## Testing whole processes
 
-`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clippond-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPPOND_BIN` points it at another build, and `CLIPPOND_RESULTS` writes the results as JSON. All variables are listed in `crates/clippond/tests/e2e/main.rs`.
+`scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clippond-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPPOND_BIN` points it at another build, and `CLIPPOND_RESULTS` writes the results as JSON. All variables are listed in `crates/clippond/tests/e2e/main.rs`. On Linux all of it runs in a private desktop.
 
 The faults are judged by the `View` and by `clippond status`, because those are what people see. Whether speed is judged depends on what the program under test says about its own build.
 
@@ -381,7 +429,7 @@ The same scenarios can run against the desktop app. `CLIPPOND_DAEMON` names its 
 and must do this:
 
 - Accept those options with the meaning they have for `clippond daemon`, where a later `--mdns` wins over an earlier `--no-mdns`, use the pretend clipboard, and open no window, not even for `"show"`.
-- Accept `--pasteboard <name> --clipboard-every-ms <n>` in place of `--fake-clipboard`, for the scenarios whose names begin with `pasteboard-`. Then there is no `App.fake`. The helper is looked for beside that program.
+- Accept `--pasteboard <name> --clipboard-every-ms <n>` in place of `--fake-clipboard`, for the scenarios whose names begin with `pasteboard-` and for `copied-while-off`. Then there is no `App.fake`. The helper is looked for beside that program. On Linux the name is the path of a socket, and the second option is left out.
 - Serve the control socket in that folder from the same process, with `App.fake` set, within 10 s.
 - Exit with 0 within 1 s of SIGTERM, SIGINT, SIGHUP or `Shutdown`, having said goodbye to the other devices.
 - When started a second time with the same folder, exit within 5 s and leave the first one alone.

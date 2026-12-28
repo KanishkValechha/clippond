@@ -128,6 +128,16 @@ pub fn commands(r: &mut Report) {
         );
         r.passed("a port that is taken is reported");
     }
+    if is_own_daemon() && cfg!(target_os = "linux") {
+        let mut deaf = Setup::new("deaf");
+        // No desktop listens there.
+        let socket = a.dir.join("device.key").display().to_string();
+        deaf.clipboard = vec!["--pasteboard".into(), socket];
+        let deaf = Running::start(&mut deaf.command());
+        deaf.line("This needs a Wayland desktop.", secs(5));
+        assert_eq!(deaf.end().1, Some(1));
+        r.passed("a missing clipboard is reported");
+    }
 
     assert_eq!(cli(&a.dir, &["remove", "nobody"], "").code, Some(1));
     assert_eq!(cli(&a.dir, &["remove", "Beta"], "").code, Some(0));
@@ -143,7 +153,7 @@ pub fn watch_after_being_cut_off(r: &mut Report) {
     pair(&a, &b);
     let watch = Running::cli(&a.dir, "watch");
     watch.line("beta: Connected", secs(5));
-    watch.process.signal(libc::SIGSTOP);
+    watch.process.freeze();
     for i in 0..300 {
         a.copy_text(format!("news {i}"));
     }
@@ -197,7 +207,7 @@ pub fn shutdown(r: &mut Report) {
     r.passed("each said goodbye and could start again at once");
 
     // The other side can't take part in the goodbye.
-    a.process.signal(libc::SIGSTOP);
+    a.process.freeze();
     let start = Instant::now();
     b.process.signal(libc::SIGTERM);
     assert_eq!(b.process.wait(secs(5)).code(), Some(0));
@@ -215,7 +225,7 @@ pub fn a_panic_leaves_nothing_running(r: &mut Report) {
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let d = Daemon::start("alpha");
         pid = d.process.pid();
-        d.process.signal(libc::SIGSTOP);
+        d.process.freeze();
         std::panic::resume_unwind(Box::new("on purpose"));
     }));
     assert!(result.is_err());

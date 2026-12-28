@@ -54,8 +54,11 @@ pub(super) fn bench(cx: &mut TestAppContext, view: View) -> Bench<'_> {
         cx.set_global(Theme::standard(false));
     });
     let clock = now.clone();
-    let (popup, cx) =
-        cx.add_window_view(move |window, cx| Popup::new(Rc::new(move || clock.get()), window, cx));
+    let (popup, cx) = cx.add_window_view(move |window, cx| {
+        let mut popup = Popup::new(Rc::new(move || clock.get()), cx);
+        popup.attach(window, cx);
+        popup
+    });
     let heard = said.clone();
     cx.update(|_, cx| {
         cx.subscribe(&popup, move |_, a: &PopupEvent, _| {
@@ -259,9 +262,9 @@ impl Bench<'_> {
         assert_eq!(self.says("title"), "Settings");
     }
     /// Down and up again. GPUI's own helper leaves out the second, and buttons
-    /// wait for it.
+    /// wait for it. The tests name the keys of a Mac.
     pub(super) fn keys(&mut self, keys: &'static str) {
-        for key in keys.split(' ') {
+        for key in keys.split(' ').map(here) {
             self.cx.simulate_keystrokes(key);
             let keystroke = Keystroke::parse(key).unwrap();
             self.cx.simulate_event(KeyUpEvent { keystroke });
@@ -282,5 +285,35 @@ impl Bench<'_> {
             }
             all.push(now);
         }
+    }
+}
+
+/// The key that does the same on this system.
+#[cfg(target_os = "macos")]
+pub(super) fn here(key: &'static str) -> &'static str {
+    key
+}
+#[cfg(not(target_os = "macos"))]
+pub(super) fn here(key: &'static str) -> &'static str {
+    match key {
+        "cmd-," => "ctrl-,",
+        "cmd-a" => "ctrl-a",
+        "cmd-c" => "ctrl-c",
+        "cmd-q" => "ctrl-q",
+        "cmd-v" => "ctrl-v",
+        "cmd-w" => "ctrl-w",
+        "cmd-x" => "ctrl-x",
+        "cmd-z" => "ctrl-z",
+        "cmd-shift-z" => "ctrl-shift-z",
+        "cmd-left" | "ctrl-a" => "home",
+        "ctrl-e" => "end",
+        "ctrl-k" => "ctrl-shift-delete",
+        "cmd-backspace" => "ctrl-shift-backspace",
+        "alt-backspace" => "ctrl-backspace",
+        "alt-left" => "ctrl-left",
+        "alt-right" => "ctrl-right",
+        "alt-shift-left" => "ctrl-shift-left",
+        "alt-shift-right" => "ctrl-shift-right",
+        key => key,
     }
 }

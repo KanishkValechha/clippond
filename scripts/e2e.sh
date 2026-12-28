@@ -23,11 +23,15 @@ if [ -z "${CLIPPOND_BIN:-}" ]; then
     # The tests need features that don't ship, and building with them replaces
     # the program. So test a copy of the real one.
     cargo build --release -p clippond --bin clippond
-    cargo build --release -p clippond-clipboard --bin clippond-clipboard-helper
-    copy=$(mktemp -d)
+    # The private desktop on Linux has a /tmp of its own.
+    copy=$(mktemp -d "$PWD/target/e2e.XXXXXX")
     trap 'rm -rf "$copy"' EXIT
     trap 'exit 130' INT TERM
-    cp target/release/clippond target/release/clippond-clipboard-helper "$copy/"
+    cp target/release/clippond "$copy/"
+    if [ "$(uname)" = Darwin ]; then
+        cargo build --release -p clippond-clipboard --bin clippond-clipboard-helper
+        cp target/release/clippond-clipboard-helper "$copy/"
+    fi
     export CLIPPOND_BIN="$copy/clippond"
 fi
 cargo build --release -p clippond-clipboard --features testing --bin clippond-other-app

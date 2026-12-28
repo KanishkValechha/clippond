@@ -1,19 +1,21 @@
-//! What the popup wants from macOS itself. Runs with a test clipboard get a
-//! pretend one, so that no test can touch the login items or open a window of
-//! System Settings.
+//! What the popup wants from the system itself. Runs with a test clipboard get a
+//! pretend one, so that no test can touch what opens at login or open a window of
+//! another app.
 
 use crate::{
-    mac::login::{self, RealSystem},
-    options::ClipboardChoice,
+    options::{ClipboardChoice, Options},
+    platform::login::{self, RealSystem},
 };
-use clippond_clipboard::{Access, fake::FakeClipboard, macos::MacClipboard};
+use clippond_clipboard::{Access, SystemClipboard, fake::FakeClipboard};
+use gpui::App;
 use std::{
     cell::{Cell, RefCell},
+    path::{Path, PathBuf},
     rc::Rc,
     sync::Arc,
 };
 
-/// Whether the app opens at login. Only macOS knows, so nothing is stored.
+/// Whether the app opens at login. Only the system knows, so nothing is stored.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum AtLogin {
     Off,
@@ -40,14 +42,36 @@ pub trait System {
     fn ask_for_clipboard(&self);
     /// Looks every second whether that was allowed.
     fn watch_clipboard(&self, on: bool);
+    /// The licences of Clippond and its libraries, if they came with it.
+    fn licences(&self) -> Option<PathBuf> {
+        licences_near(&std::env::current_exe().ok()?)
+    }
+    /// Whether the firewall lets other devices in to this port. `None` if it is on and
+    /// won't say. macOS asks the user by itself, so there it is never in the way.
+    fn firewall_lets_in(&self, _port: u16) -> Option<bool> {
+        Some(true)
+    }
+    /// Opens a file in whatever app the user has for it.
+    fn open(&self, file: &Path, cx: &App) {
+        cx.open_with_system(file);
+    }
+}
+
+/// The packages put them there. A program that was only built has none.
+fn licences_near(program: &Path) -> Option<PathBuf> {
+    let above = program.parent()?.parent()?;
+    ["Resources", "share/licenses/clippond"]
+        .map(|folder| above.join(folder).join("LICENCES.txt"))
+        .into_iter()
+        .find(|file| file.is_file())
 }
 
 pub fn of(
     choice: &ClipboardChoice,
-    mac: Option<Arc<MacClipboard>>,
+    real: Option<Arc<SystemClipboard>>,
     fake: Option<FakeClipboard>,
 ) -> Rc<dyn System> {
-    match RealSystem::new(choice, mac) {
+    match RealSystem::new(choice, real) {
         Some(real) => Rc::new(real),
         None => Rc::new(FakeSystem::new(fake)),
     }
@@ -58,6 +82,8 @@ pub fn of(
 pub struct FakeSystem {
     pub at_login: Cell<AtLogin>,
     pub refuses: Cell<Option<&'static str>>,
+    pub licences: Cell<bool>,
+    pub firewall_lets_in: Cell<Option<bool>>,
     asked: RefCell<Vec<String>>,
     fake: Option<FakeClipboard>,
 }
@@ -67,6 +93,8 @@ impl FakeSystem {
         Self {
             at_login: Cell::new(AtLogin::Off),
             refuses: Cell::default(),
+            licences: Cell::new(true),
+            firewall_lets_in: Cell::new(Some(true)),
             asked: RefCell::default(),
             fake,
         }
@@ -106,6 +134,15 @@ impl System for FakeSystem {
     fn watch_clipboard(&self, on: bool) {
         self.note(format!("watch the clipboard: {on}"));
     }
+    fn licences(&self) -> Option<PathBuf> {
+        self.licences.get().then(|| "LICENCES.txt".into())
+    }
+    fn firewall_lets_in(&self, _: u16) -> Option<bool> {
+        self.firewall_lets_in.get()
+    }
+    fn open(&self, file: &Path, _: &App) {
+        self.note(format!("open: {}", file.display()));
+    }
 }
 
 /// Whether the popup opens by itself when the app starts. After a login nobody
@@ -114,8 +151,8 @@ pub fn opens_by_itself(launched_at_login: bool, no_devices: bool) -> bool {
     no_devices && !launched_at_login
 }
 
-pub fn launched_at_login() -> bool {
-    login::launched_at_login()
+pub fn launched_at_login(o: &Options) -> bool {
+    login::launched_at_login(o)
 }
 
 #[cfg(test)]
@@ -129,6 +166,22 @@ mod tests {
             ClipboardChoice::Private("mine".into()),
         ] {
             assert!(RealSystem::new(&choice, None).is_none(), "{choice:?}");
+        }
+    }
+
+    #[test]
+    fn licences_are_found_where_the_packages_put_them() {
+        let root = tempfile::tempdir().unwrap();
+        for (program, folder) in [
+            ("usr/bin/clippond-desktop", "usr/share/licenses/clippond"),
+            ("Contents/MacOS/Clippond", "Contents/Resources"),
+        ] {
+            let (program, folder) = (root.path().join(program), root.path().join(folder));
+            assert_eq!(licences_near(&program), None);
+            std::fs::create_dir_all(&folder).unwrap();
+            let file = folder.join("LICENCES.txt");
+            std::fs::write(&file, "MIT").unwrap();
+            assert_eq!(licences_near(&program), Some(file));
         }
     }
 

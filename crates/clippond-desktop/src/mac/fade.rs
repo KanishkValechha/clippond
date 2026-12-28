@@ -1,11 +1,10 @@
 //! The popup fades out when it closes.
 
-use crate::{
-    mac::{icon::uptime, panel::Panel},
-    measure,
-    theme::FADE_MS,
-};
+use super::{icon::uptime, measure, panel::Panel};
 use std::{cell::Cell, rc::Rc, time::Duration};
+
+/// How long it takes when the popup closes. It opens at once, as menus do.
+pub(super) const FADE_MS: u64 = 120;
 
 /// How much of the popup is still there.
 fn opacity(since: Duration) -> f64 {

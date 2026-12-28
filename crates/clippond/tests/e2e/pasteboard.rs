@@ -2,14 +2,34 @@
 
 use crate::{
     lab::*,
-    report::{Report, limits},
+    report::{Limits, Report, limits},
     speed::percentile,
 };
-use clippond_clipboard::conformance::{Act, Content, Did, OtherApp};
+use clippond_clipboard::conformance::{Act, Content, Did, OtherApp, names};
 use clippond_core::api::{Delivery, DeviceState, NotSent, NoticeKind, Stage};
+use names::TEXT;
+#[cfg(target_os = "macos")]
 use std::process::Command;
 
-const TEXT: &str = "public.utf8-plain-text";
+/// What an app adds to a clip that should stay here, and what is in it.
+#[cfg(target_os = "macos")]
+const MARKERS: &[(&str, &str)] = &[
+    ("org.nspasteboard.ConcealedType", ""),
+    ("org.nspasteboard.TransientType", ""),
+];
+#[cfg(target_os = "linux")]
+const MARKERS: &[(&str, &str)] = &[(names::PASSWORD_HINT, "secret")];
+
+/// How often it looks, how many clips to copy, and how long they may take.
+type Round = (u64, usize, Option<Limits>);
+
+/// The first is how often it looks while somebody uses the computer. It is more
+/// often while Command is held, or right after a click.
+#[cfg(target_os = "macos")]
+const ROUNDS: [Round; 2] = [(100, 240, Some(limits(120.0, 180.0))), (25, 100, None)];
+/// It is told, so there is nothing to try out.
+#[cfg(target_os = "linux")]
+const ROUNDS: [Round; 1] = [(100, 240, Some(limits(10.0, 20.0)))];
 
 struct Side {
     // The daemon goes first, or its helper would bring the pasteboard back.
@@ -30,6 +50,7 @@ fn two(every_ms: u64) -> (Side, Side) {
     pair(&a.daemon, &b.daemon);
     a.is_watching();
     b.is_watching();
+    like_a_person();
     (a, b)
 }
 
@@ -37,6 +58,15 @@ fn wait_for(text: &str, limit_ms: u64) -> Act {
     Act::AwaitText {
         text: text.into(),
         within_ms: limit_ms,
+    }
+}
+
+/// Lets as much time go by as somebody needs to copy something in reply. Only a
+/// Mac can tell that from a program that rewrites every clip it sees, and too much
+/// of that is held back.
+fn like_a_person() {
+    if cfg!(not(target_os = "macos")) {
+        std::thread::sleep(ms(1100));
     }
 }
 
@@ -55,6 +85,13 @@ impl Side {
     fn counts(&self) -> (usize, usize) {
         self.daemon.look(|s| (s.writes(), s.copies.len()))
     }
+    /// The same, once this many were written. An app can paste a clip before its
+    /// daemon has told us that it is there.
+    fn counts_after(&self, writes: usize) -> (usize, usize) {
+        let enough = |s: &Story| (s.writes() >= writes).then_some(());
+        self.daemon.until("it says so", secs(5), enough);
+        self.counts()
+    }
     fn pastes(&mut self, text: &str, limit_ms: u64) -> Did {
         self.app.act(wait_for(text, limit_ms))
     }
@@ -65,6 +102,7 @@ impl Side {
             .find(|(n, ..)| n == name)
             .map(|(_, len, print)| (len, print))
     }
+    #[cfg(target_os = "macos")]
     fn helper(&self) -> i32 {
         let out = Command::new("pgrep")
             .args([
@@ -89,7 +127,11 @@ struct Trip {
     parts: [f64; 4],
 }
 const PARTS: [&str; 4] = [
-    "until noticed, 20 ms of it to settle",
+    if cfg!(target_os = "macos") {
+        "until noticed, 20 ms of it to settle"
+    } else {
+        "until noticed"
+    },
     "reading",
     "engine and network",
     "writing and seeing it",
@@ -126,9 +168,7 @@ fn trip(a: &mut Side, b: &mut Side, text: &str) -> Trip {
 }
 
 pub fn text(r: &mut Report) {
-    // The first is how often it looks while somebody uses the computer. It is
-    // more often while Command is held, or right after a click.
-    for (every, n, limit) in [(100, 240, Some(limits(120.0, 180.0))), (25, 100, None)] {
+    for (every, n, limit) in ROUNDS {
         let (mut a, mut b) = two(every);
         let mut dice = Dice::new("pasteboard-text");
         let (written, noticed) = b.counts();
@@ -145,7 +185,11 @@ pub fn text(r: &mut Report) {
             all
         };
         let whole = sorted(&|t| t.whole);
-        let what = format!("copy to paste, looks fixed at {every} ms, x{n}");
+        let what = if cfg!(target_os = "macos") {
+            format!("copy to paste, looks fixed at {every} ms, x{n}")
+        } else {
+            format!("copy to paste, x{n}")
+        };
         r.info(format!("{what}, p50"), percentile(&whole, 50), "ms");
         match limit {
             Some(l) => r.speed(format!("{what}, p95"), percentile(&whole, 95), "ms", l),
@@ -157,30 +201,25 @@ pub fn text(r: &mut Report) {
             r.info(format!("  {part}, p50"), percentile(&times, 50), "ms");
             r.info(format!("  {part}, p95"), percentile(&times, 95), "ms");
         }
-        assert_eq!(b.counts(), (written + n, noticed), "echoes or repeats");
+        let expected = (written + n, noticed);
+        assert_eq!(b.counts_after(expected.0), expected, "echoes or repeats");
     }
 }
 
 pub fn images(r: &mut Report) {
     let (mut a, mut b) = two(100);
-    for (what, kind, content) in &[
-        (
-            "PNG of 1700x1200",
-            "public.png",
-            Content::Png {
-                width: 1700,
-                height: 1200,
-            },
-        ),
-        (
-            "TIFF of 3000x2000",
-            "public.tiff",
-            Content::Tiff {
-                width: 3000,
-                height: 2000,
-            },
-        ),
-    ] {
+    let (width, height) = (3000, 2000);
+    // Apps on a Mac offer large pictures as TIFF, and elsewhere as PNG.
+    let large = if cfg!(target_os = "macos") {
+        let content = Content::Tiff { width, height };
+        ("TIFF of 3000x2000", "public.tiff", content)
+    } else {
+        let content = Content::Png { width, height };
+        ("PNG of 3000x2000", names::PNG, content)
+    };
+    let (width, height) = (1700, 1200);
+    let small = Content::Png { width, height };
+    for (what, kind, content) in &[("PNG of 1700x1200", names::PNG, small), large] {
         let mut times = Vec::new();
         for i in 0..10 {
             let before = b.daemon.look(Story::writes);
@@ -207,7 +246,7 @@ pub fn images(r: &mut Report) {
             });
             times.push(between(copied, at));
         }
-        let (len, _) = b.has("public.png").expect("an image");
+        let (len, _) = b.has(names::PNG).expect("an image");
         times.sort_by(f64::total_cmp);
         r.info(format!("{what}, its size as PNG"), len as f64 / 1e6, "MB");
         r.info(
@@ -228,24 +267,26 @@ pub fn formats(r: &mut Report) {
         let html = format!("<b>round {round}</b>");
         a.app.copy(&[
             (TEXT, say(&text)),
-            ("public.html", say(&html)),
-            ("public.rtf", say("{\\rtf1}")),
+            (names::HTML, say(&html)),
+            (names::RTF, say("{\\rtf1}")),
         ]);
         b.pastes(&text, 5000);
-        for name in [TEXT, "public.rtf"] {
+        for name in [TEXT, names::RTF] {
             assert_eq!(b.has(name), a.has(name), "{name}");
         }
-        let (len, _) = b.has("public.html").expect("HTML as well");
+        let (len, _) = b.has(names::HTML).expect("HTML as well");
         assert_eq!(len, html.len() + "<meta charset=\"utf-8\">".len());
         std::mem::swap(&mut a, &mut b);
+        like_a_person();
     }
     r.passed("text, HTML and RTF, both ways");
 
-    for marker in [
-        "org.nspasteboard.ConcealedType",
-        "org.nspasteboard.TransientType",
-    ] {
-        a.app.copy(&[(marker, say("")), (TEXT, say("hunter2"))]);
+    // Since the last clip, which has been pasted, everyone has had time to say so.
+    std::thread::sleep(ms(200));
+    let sent = b.daemon.look(Story::writes);
+    for (marker, content) in MARKERS {
+        a.app
+            .copy(&[(marker, say(content)), (TEXT, say("hunter2"))]);
         std::thread::sleep(ms(200));
     }
     a.app.act(Act::CopyFiles(vec!["/tmp/some file".into()]));
@@ -259,14 +300,10 @@ pub fn formats(r: &mut Report) {
         })
         .then_some(())
     });
-    let sent = b.daemon.look(Story::writes);
     a.app.copy_text("harmless");
     b.pastes("harmless", 5000);
-    assert_eq!(
-        b.daemon.look(Story::writes),
-        sent + 1,
-        "something private was sent"
-    );
+    let (writes, _) = b.counts_after(sent + 1);
+    assert_eq!(writes, sent + 1, "something private was sent");
     r.passed("passwords, passing things and files stay");
 }
 
@@ -274,6 +311,7 @@ pub fn a_stuck_app(r: &mut Report) {
     let (mut a, mut b) = two(100);
     let mut times = Vec::new();
     for round in 0..3 {
+        like_a_person();
         let since = now();
         a.app.act(Act::Promise {
             names: vec![TEXT.into()],
@@ -334,6 +372,7 @@ pub fn copies_without_a_break(r: &mut Report) {
         .and_then(|s| s.parse().ok());
     let time: u64 = set.unwrap_or(20);
     let (mut a, mut b) = two(100);
+    #[cfg(target_os = "macos")]
     let helpers = [a.helper(), b.helper()];
     let times = time * 50;
     a.app.begin(&Act::Flood {
@@ -345,6 +384,7 @@ pub fn copies_without_a_break(r: &mut Report) {
         .act(wait_for(&format!("flood {times}"), (time + 10) * 1000))
         .done_ns;
     let copied = a.app.finish().done_ns;
+    #[cfg(target_os = "macos")]
     assert_eq!([a.helper(), b.helper()], helpers, "a helper crashed");
     r.info(
         format!("{time} s of copying every 20 ms, the last one"),
@@ -359,10 +399,8 @@ pub fn copies_without_a_break(r: &mut Report) {
     r.passed("no crash, and the last clip was not lost");
 }
 
-pub fn crashes(r: &mut Report) {
-    let (mut a, mut b) = two(100);
-    let (written, _) = b.counts();
-    // A helper dies, and nobody notices.
+#[cfg(target_os = "macos")]
+fn a_helper_dies(r: &mut Report, a: &mut Side, b: &mut Side) {
     let helper = a.helper();
     // SAFETY: no preconditions, and the process is one of ours.
     assert_eq!(unsafe { libc::kill(helper, libc::SIGKILL) }, 0);
@@ -373,15 +411,11 @@ pub fn crashes(r: &mut Report) {
         there.done_ns.saturating_sub(there.began_ns) as f64 / 1e6,
         "ms",
     );
-    b.app.copy_text("back again");
-    a.pastes("back again", 3000);
-    let id = a
-        .daemon
-        .look(|s| s.view.as_ref().unwrap().last.as_ref().unwrap().id);
-    b.daemon.until("it is shown as delivered", secs(5), |s| {
-        s.first_delivery(id, a.daemon.id, |d| *d == Delivery::OnClipboard)
-    });
-    // The daemon dies, and takes its helper along.
+}
+
+/// Takes its helper along.
+#[cfg(target_os = "macos")]
+fn kill_daemon(r: &mut Report, a: Side) -> (Setup, OtherApp) {
     let helper = a.helper();
     let killed = std::time::Instant::now();
     let again = a.daemon.kill();
@@ -395,14 +429,54 @@ pub fn crashes(r: &mut Report) {
         killed.elapsed().as_secs_f64() * 1e3,
         "ms",
     );
-    // It finds its own last clip there, and doesn't take it for a new copy.
-    let daemon = again.start();
+    (again, a.app)
+}
+
+/// Takes the clip along that it had put there. On Wayland a clip lives in the
+/// program that offers it.
+#[cfg(target_os = "linux")]
+fn kill_daemon(_: &mut Report, mut a: Side) -> (Setup, OtherApp) {
+    let again = a.daemon.kill();
+    assert_eq!(a.app.act(Act::Contents).contents, []);
+    (again, a.app)
+}
+
+pub fn crashes(r: &mut Report) {
+    let (mut a, mut b) = two(100);
+    let (written, _) = b.counts();
+    // Nobody notices.
+    #[cfg(target_os = "macos")]
+    a_helper_dies(r, &mut a, &mut b);
+    #[cfg(not(target_os = "macos"))]
+    {
+        a.app.copy_text("first");
+        b.pastes("first", 3000);
+    }
+    let (_, noticed) = b.counts();
+    b.app.copy_text("back again");
+    a.pastes("back again", 3000);
+    let id = b.daemon.until("the copy is noticed", secs(5), |s| {
+        s.copies.get(noticed).map(|(id, _)| *id)
+    });
+    b.daemon.until("it is shown as delivered", secs(5), |s| {
+        s.first_delivery(id, a.daemon.id, |d| *d == Delivery::OnClipboard)
+    });
+    let (again, mut app) = kill_daemon(r, a);
+    // If it finds its own last clip there, it doesn't take it for a new copy.
+    let mut daemon = again.start();
     meet(&[&daemon, &b.daemon]);
     std::thread::sleep(secs(1));
     assert_eq!(b.counts().0, written + 1, "an old clip was sent again");
-    a.app.copy_text("alive");
+    app.copy_text("alive");
     b.pastes("alive", 3000);
     r.passed("everything works after each");
+
+    // The app has windows on the same desktop, and ends with them.
+    if cfg!(target_os = "linux") && is_own_daemon() {
+        drop(app);
+        assert_eq!(daemon.process.wait(secs(3)).code(), Some(1));
+        r.passed("the daemon ends with its desktop, and says so");
+    }
 }
 
 /// What the user copied while the app was off is newer than what another device

@@ -1,11 +1,21 @@
-//! What the helper costs, and how long it holds out. Run it as it ships:
+//! What the clipboard costs: on macOS the helper, and how long it holds out, on
+//! Linux the thread. Run it as it ships:
 //!
 //!   cargo test --release -p clippond-clipboard --features testing --test cost
 //!
 //! Names of parts can follow after `--`. `CLIPPOND_STRESS_SECS` sets how long the
-//! stress lasts, 20 if unset. Private pasteboards only.
+//! stress on macOS lasts, 20 if unset. Private clipboards only.
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
+#[path = "cost/linux.rs"]
+mod linux;
+
+#[cfg(target_os = "linux")]
+fn main() -> std::process::ExitCode {
+    linux::main()
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
 fn main() {}
 
 #[cfg(target_os = "macos")]
