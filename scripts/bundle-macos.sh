@@ -18,8 +18,9 @@ fi
 separator=$(printf '\037')
 flags="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 flags="$flags$separator--remap-path-prefix=$PWD=/clippond"
+packages="-p clippond-desktop -p clippond-clipboard"
 CARGO_ENCODED_RUSTFLAGS="$flags" \
-    cargo build --release -p clippond-desktop -p clippond-clipboard --bins
+    cargo build --release $packages --bins
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/clippond-bundle.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -39,6 +40,7 @@ for size in 16 32 128 256 512; do
     done
 done
 iconutil -c icns "$work/icon.iconset" -o "$app/Contents/Resources/icon.icns"
+sh scripts/licences.sh $packages >"$app/Contents/Resources/LICENCES.txt"
 
 cat >"$app/Contents/Info.plist" <<END
 <?xml version="1.0" encoding="UTF-8"?>

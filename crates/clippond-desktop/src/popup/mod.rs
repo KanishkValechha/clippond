@@ -44,6 +44,7 @@ use pairing::{LinkHold, Offer};
 use std::{
     any::Any,
     collections::HashMap,
+    path::PathBuf,
     rc::Rc,
     sync::Arc,
     time::{Duration, SystemTime},
@@ -187,6 +188,7 @@ pub struct Popup {
     at_login: AtLogin,
     /// Why it couldn't be changed.
     login_error: Option<&'static str>,
+    licences: Option<PathBuf>,
     /// The user is allowing the clipboard in System Settings.
     waiting_for_access: Option<Task<()>>,
 
@@ -265,6 +267,7 @@ impl Popup {
             and_introduced: false,
             name,
             at_login: AtLogin::Off,
+            licences: None,
             login_error: None,
             waiting_for_access: None,
             controls: Controls::default(),
@@ -467,7 +470,7 @@ impl Popup {
             _ => Ok(()),
         };
         if let (Page::Settings | Page::Paired(_), Some(system)) = (&self.page, self.system()) {
-            self.at_login = system.at_login();
+            (self.at_login, self.licences) = (system.at_login(), system.licences());
         }
         if let (Page::Settings, Some(view)) = (&self.page, self.view().cloned()) {
             self.name.update(cx, |f, cx| f.show(&view.name, cx));

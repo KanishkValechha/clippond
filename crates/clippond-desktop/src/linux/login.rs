@@ -1,12 +1,13 @@
 //! Open at login, as an entry in the user's autostart folder. This is the only file
 //! that names the folder, and tests/clipboard.rs sees to it.
 
-use super::firewall;
+use super::{firewall, process};
 use crate::{
     options::{ClipboardChoice, Options, PORT},
     system::{AtLogin, SettingsPage, System},
 };
 use clippond_clipboard::linux::LinuxClipboard;
+use gpui::App;
 use std::{
     fs, io,
     path::{Path, PathBuf},
@@ -113,6 +114,13 @@ impl System for RealSystem {
         } else {
             Some(true)
         }
+    }
+
+    fn open(&self, file: &Path, _: &App) {
+        let mut opener = process::for_the_user("xdg-open");
+        opener.arg(file).stdin(Stdio::null());
+        // It may last as long as the app that it opens.
+        std::thread::spawn(move || opener.status());
     }
 }
 

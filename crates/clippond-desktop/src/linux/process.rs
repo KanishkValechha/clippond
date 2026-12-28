@@ -3,7 +3,12 @@
 
 use super::desktop::Desktop;
 use crate::options::{ClipboardChoice, Options};
-use std::{collections::HashMap, time::Duration};
+use std::{
+    collections::HashMap,
+    process::Command,
+    sync::atomic::{AtomicBool, Ordering},
+    time::Duration,
+};
 use zbus::Variant;
 
 /// How to end one that no longer answers.
@@ -15,6 +20,10 @@ const NO_WAYLAND: &str = "It needs a Wayland desktop, and works on Hyprland and 
 const NOT_THIS_DESKTOP: &str = "This desktop lacks what Clippond needs to watch the clipboard \
                                 and to show its popup. Clippond works on Hyprland and Sway. \
                                 GNOME isn't supported yet.";
+/// Switches off the drivers of graphics cards that it names.
+const NO_DRIVER: &str = "VK_LOADER_DRIVERS_DISABLE";
+/// Whether that was done here, and not by the user.
+static NVIDIA_IS_OFF: AtomicBool = AtomicBool::new(false);
 /// How long a desktop may take to show a message that also goes to the terminal.
 const NOTICE_LIMIT: Duration = Duration::from_secs(1);
 
@@ -60,11 +69,21 @@ fn why_not(desktop: Option<&Desktop>, clipboard: &ClipboardChoice) -> Option<&'s
 /// takes a fifth of a second and 25 MB, and wakes a card that laptops keep off to
 /// save the battery. The desktop has shown that another one will do.
 fn leave_nvidia_asleep() {
-    const NAME: &str = "VK_LOADER_DRIVERS_DISABLE";
-    if std::env::var_os(NAME).is_none() {
+    if std::env::var_os(NO_DRIVER).is_none() {
         // SAFETY: called at the start of `main`, while there is no other thread.
-        unsafe { std::env::set_var(NAME, "*nvidia*") };
+        unsafe { std::env::set_var(NO_DRIVER, "*nvidia*") };
+        NVIDIA_IS_OFF.store(true, Ordering::Relaxed);
     }
+}
+
+/// To start another app for the user. It may well want the card that this one leaves
+/// alone.
+pub(super) fn for_the_user(program: &str) -> Command {
+    let mut command = Command::new(program);
+    if NVIDIA_IS_OFF.load(Ordering::Relaxed) {
+        command.env_remove(NO_DRIVER);
+    }
+    command
 }
 
 async fn notify(why: &str) -> zbus::Result<()> {
@@ -114,5 +133,20 @@ mod tests {
         let half = desktop(true, false);
         assert_eq!(why_not(Some(&half), &real), Some(NOT_THIS_DESKTOP));
         assert_eq!(why_not(Some(&half), &fake), None);
+    }
+
+    #[test]
+    fn other_apps_may_use_every_card() {
+        let changes = || {
+            let command = for_the_user("true");
+            command
+                .get_envs()
+                .map(|(n, v)| (n == NO_DRIVER, v.is_none()))
+                .collect::<Vec<_>>()
+        };
+        // What the user has set stays.
+        assert_eq!(changes(), []);
+        NVIDIA_IS_OFF.store(true, Ordering::Relaxed);
+        assert_eq!(changes(), [(true, true)]);
     }
 }

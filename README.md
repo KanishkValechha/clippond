@@ -144,4 +144,4 @@ Bug reports and pull requests are welcome. Please open an issue before a large c
 
 ## License
 
-The code is under the [MIT licence](LICENSE). The keyboard's word lists and emoji data come from other projects and keep their own licences. They are listed in [android/words/README.md](android/words/README.md#sources) and at the top of [android/emoji/build.py](android/emoji/build.py).
+The code is under the [MIT licence](LICENSE). The licences of the libraries come with each app and open from its settings. The keyboard's word lists and emoji data come from other projects and keep their own licences. They are listed in [android/words/README.md](android/words/README.md#sources) and at the top of [android/emoji/build.py](android/emoji/build.py).

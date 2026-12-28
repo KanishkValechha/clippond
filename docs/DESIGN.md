@@ -365,6 +365,8 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
+**The licences of the libraries** come with the app, and Settings opens them. Both packaging scripts have `scripts/licences.sh` collect them from the sources that Cargo builds, so the file always fits the program. If a library has no licence text, packaging stops until somebody has found it. The texts found so far are in `scripts/licences/`.
+
 **How fast the popup opens** depends on the display, as most of the time is spent waiting for its next refreshes. The app itself needs about 3 ms. `--measure` prints the refresh rate beside the times. A time without it says nothing.
 
 ## The app on Linux
@@ -379,7 +381,7 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 - **Look.** Light or dark, accent, contrast and font come from the desktop's portal, now and whenever they change. GPUI draws a font that has all its weights in one file with only the first of them, and Adwaita Sans is such a font. Headings would not stand out. So if the desktop's font has no bold face of its own, the first of a short list that does is used.
 - **Open at login** is an entry in the autostart folder, with `--at-login` in it. It counts as on only if it opens this very program and nothing in it says that it is off. Large desktops read that folder themselves, and elsewhere systemd does if `xdg-desktop-autostart.target` is active. If neither is so, the settings say that this desktop opens nothing by itself. `systemctl` may be slow, so it is asked in the background.
 - **Sleep and battery** come from logind and UPower. The app holds a `delay` lock and lets go once the other devices know. Without the two services nothing breaks. The engine then notices sleep by itself, a little later.
-- **NVIDIA.** Looking for a graphics card loads the driver of each one, and wakes a card that laptops keep off. So `desktop.rs` asks which card the desktop draws with, and if that isn't NVIDIA's, `process.rs` keeps its Vulkan driver out, and the card is never opened. Its EGL library is still loaded, for about 7 MB of memory.
+- **NVIDIA.** Looking for a graphics card loads the driver of each one, and wakes a card that laptops keep off. So `desktop.rs` asks which card the desktop draws with, and if that isn't NVIDIA's, `process.rs` keeps its Vulkan driver out, and the card is never opened. Its EGL library is still loaded, for about 7 MB of memory. Apps that Clippond opens may use every card.
 - **Desktops that won't do.** `process.rs` looks for the layer and for one of the two clipboard protocols before anything else starts. If something is missing, as on GNOME and X11, the app says so in a notification and on the terminal, and ends.
 - **Memory.** glibc keeps freed blocks of the size of an image, which was up to 60 MB after five of them. `process.rs` has it give back whatever is above 1 MB at once. A 10 MB image takes about 4 ms longer for it.
 - **One dependency is held back.** `blocking` 1.7.0 keeps its idle threads for ever and wakes each of them twice a second. `Cargo.lock` has 1.6.2, which doubled the time between wakeups.

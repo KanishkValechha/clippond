@@ -39,8 +39,8 @@ crates/
     src/mac/, linux/          what only one system has, under the same names
   clippond-android/         what Kotlin sees of the engine, through UniFFI
 android/                    the Android app. Read android/AGENTS.md before you change it
-scripts/                    bundle and package, end-to-end tests, a private desktop for
-                            tests on Linux, and the full test run
+scripts/                    bundle and package, licences of the libraries, end-to-end tests, a
+                            private desktop for tests on Linux, and the full test run
 ```
 
 ## Build and test
@@ -56,6 +56,7 @@ scripts/bundle-macos.sh                                               # dist/Cli
 scripts/test-macos.sh [part]                                          # all of it, about ten minutes
 scripts/test-linux.sh [part]                                          # the same on Linux
 scripts/package-arch.sh                                               # a package for Arch and Omarchy
+scripts/licences.sh -p clippond-desktop                               # the licences that go into a package
 scripts/private-desktop.sh <command>                                  # a Wayland desktop nobody can see
 ```
 

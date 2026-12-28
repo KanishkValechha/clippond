@@ -12,8 +12,9 @@ export CARGO_TARGET_DIR="$root/target/package"
 separator=$(printf '\037')
 flags="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 flags="$flags$separator--remap-path-prefix=$root=/clippond"
+packages="-p clippond-desktop -p clippond"
 CARGO_ENCODED_RUSTFLAGS="$flags" \
-    "${CARGO:-cargo}" build --release --locked -p clippond-desktop -p clippond --bins
+    "${CARGO:-cargo}" build --release --locked $packages --bins
 for program in clippond-desktop clippond; do
     if strings -a "$CARGO_TARGET_DIR/release/$program" | grep -q "$HOME"; then
         echo "The path of your home folder is in $program" >&2
@@ -25,6 +26,7 @@ work=$(mktemp -d /tmp/clippond-package.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 cp "$CARGO_TARGET_DIR/release/clippond-desktop" "$CARGO_TARGET_DIR/release/clippond" "$work/"
 cp crates/clippond-desktop/assets/icon.svg LICENSE "$work/"
+sh scripts/licences.sh $packages >"$work/LICENCES.txt"
 
 cat >"$work/app.clippond.desktop" <<'END_OF_ENTRY'
 [Desktop Entry]
@@ -57,7 +59,8 @@ arch=($(uname -m))
 url="https://github.com/KanishkValechha/clippond"
 license=(MIT)
 depends=(gcc-libs glibc hicolor-icon-theme libxkbcommon vulkan-driver vulkan-icd-loader)
-optdepends=("inter-font: for the popup, where the desktop's own font has no bold letters")
+optdepends=("inter-font: for the popup, where the desktop's own font has no bold letters"
+            "xdg-utils: to open the licences from the settings")
 options=(!strip !debug)
 END_OF_BUILD
 cat >>"$work/PKGBUILD" <<'END_OF_BUILD'
@@ -66,7 +69,7 @@ package() {
     install -Dm755 clippond-desktop clippond -t "$pkgdir/usr/bin"
     install -Dm644 app.clippond.desktop -t "$pkgdir/usr/share/applications"
     install -Dm644 icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/app.clippond.svg"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/clippond"
+    install -Dm644 LICENSE LICENCES.txt -t "$pkgdir/usr/share/licenses/clippond"
     install -Dm644 clippond.ufw "$pkgdir/etc/ufw/applications.d/clippond"
 }
 END_OF_BUILD
