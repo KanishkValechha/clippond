@@ -37,7 +37,7 @@ impl SyncState {
 
     /// Should we take this clip? `age_ms` is how long ago it was copied.
     pub fn offer(&mut self, m: &ClipMeta, now: u64, age_ms: u64) -> Verdict {
-        use wire::Refusal::{Clipboard, Older, Stale, TooLarge};
+        use wire::Refusal::{Clipboard, Damaged, Older, Stale, TooLarge};
         self.last = self.last.max(m.stamp);
         if self.looking_since.is_some() {
             // It is offered again as soon as we say what we found.
@@ -55,6 +55,14 @@ impl SyncState {
             }
             if m.rank() < cur.rank() {
                 return Verdict::No(Older);
+            }
+            // The hash covers formats and sizes too, so no content can fit this
+            // offer, and there is no point in asking for it.
+            if let Some(ours) = &cur.clip
+                && ours.meta.hash == m.hash
+                && ours.meta.parts != m.parts
+            {
+                return Verdict::No(Damaged);
             }
         }
         if m.size() > wire::CLIP_MAX {
