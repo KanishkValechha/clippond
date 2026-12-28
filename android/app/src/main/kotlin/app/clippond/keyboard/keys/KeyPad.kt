@@ -20,7 +20,8 @@ interface KeyTarget {
     fun type(text: String, x: Float, y: Float)
     fun space()
     fun enter()
-    fun delete(wholeWord: Boolean)
+    /** False if nothing was deleted. */
+    fun delete(wholeWord: Boolean): Boolean
     fun selectWords(count: Int)
     fun deleteSelection()
     fun moveCursor(steps: Int)
@@ -174,8 +175,9 @@ class KeyPad(
     }
 
     override fun onDelete(times: Int) {
-        if (times > 0) feedback.step(view)
-        target.delete(wholeWord = times >= Fingers.FAST_AFTER)
+        val deleted = target.delete(wholeWord = times >= Fingers.FAST_AFTER)
+        // The press itself has been felt already.
+        if (deleted && times > 0) feedback.step(view)
     }
 
     override fun onLongPress(key: PlacedKey): Boolean {

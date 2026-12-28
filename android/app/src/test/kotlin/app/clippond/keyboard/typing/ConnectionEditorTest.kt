@@ -233,6 +233,31 @@ class ConnectionEditorTest {
     }
 
     @Test
+    fun `only an app that tells can say that nothing is left to delete`() {
+        open(App(), "ab ")
+        assertEquals(listOf(true, true, true, false, false), List(5) { typist.delete().also { report() } })
+
+        // Too busy to answer
+        val app = Moody()
+        open(app)
+        app.answers = { null }
+        assertTrue(typist.delete())
+        app.answers = { it }
+        assertFalse(typist.delete())
+
+        open(App(), saysCursor = false)
+        assertTrue(typist.delete())
+
+        // A game that takes the letters and keeps none of them in its field
+        val game = Moody()
+        open(game, field = Field(suggests = false))
+        game.answers = { "" }
+        typist.type("a")
+        assertTrue(typist.delete())
+        assertEquals(KeyEvent.KEYCODE_DEL, game.keys.last().keyCode)
+    }
+
+    @Test
     fun `half an emoji is none`() {
         open(App(), "👋x👋")
         assertEquals("", editor.before(1))

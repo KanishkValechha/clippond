@@ -23,10 +23,11 @@ class FakeEditor(private val field: () -> Field = { Field() }) : Editor {
         }
     }
 
-    override fun before(length: Int) = text.substring((start - length).coerceAtLeast(0), start)
+    override fun beforeOrNull(length: Int) = text.substring((start - length).coerceAtLeast(0), start)
     override fun after(length: Int) = text.substring(end, (end + length).coerceAtMost(text.length))
     override val hasSelection get() = start != end
     override val knowsCursor = true
+    override val isAtStart get() = end == 0
 
     private fun replace(new: String): Int {
         val from = word?.first ?: start

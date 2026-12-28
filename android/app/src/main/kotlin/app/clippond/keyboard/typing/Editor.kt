@@ -2,11 +2,15 @@ package app.clippond.keyboard.typing
 
 /** The text field of the app, as far as typing needs it. */
 interface Editor {
-    fun before(length: Int): String
+    /** Null if the app doesn't answer. */
+    fun beforeOrNull(length: Int): String?
+    fun before(length: Int): String = beforeOrNull(length).orEmpty()
     fun after(length: Int): String
     val hasSelection: Boolean
     /** Some apps never say where their cursor is, or only later. */
     val knowsCursor: Boolean
+    /** The cursor is known to be at the very start of the text. */
+    val isAtStart: Boolean
 
     /**
      * Shows this as the word that is being typed, in place of what it was. False if the

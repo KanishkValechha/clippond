@@ -231,7 +231,18 @@ class Typist(
         look()
     }
 
-    fun delete(wholeWord: Boolean = false): Unit = inTurn {
+    /**
+     * False if nothing was deleted, or not yet, as it waits for a drawn word. True as well
+     * where the app doesn't let us know.
+     */
+    fun delete(wholeWord: Boolean = false): Boolean {
+        var deleted = false
+        inTurn { deleted = deleteNow(wholeWord) }
+        return deleted
+    }
+
+    private fun deleteNow(wholeWord: Boolean): Boolean {
+        var nothingLeft = false
         ownSpace = false
         lastSpace = Long.MIN_VALUE / 2
         val back = undo
@@ -256,13 +267,18 @@ class Typist(
             back != null && editor.before(back.corrected.length + back.sign.length) == back.corrected + back.sign ->
                 bringBack(back)
             else -> {
-                val left = editor.before(LONGEST_CHARACTER)
-                val from = if (wholeWord) lengthOfWords(editor.before(LONG), 1) else left.length - startOfLastCharacter(left, locale)
+                val answer = editor.beforeOrNull(if (wholeWord) LONG else LONGEST_CHARACTER)
+                val left = answer.orEmpty()
+                // An app that keeps its text to itself says the same, but its cursor is seldom at the start.
+                nothingLeft = answer == "" && editor.isAtStart
+                val from = if (wholeWord) lengthOfWords(left, 1) else left.length - startOfLastCharacter(left, locale)
+                // Even then the app may do something, such as removing a bullet.
                 if (from > 0) editor.deleteBefore(from) else editor.press(android.view.KeyEvent.KEYCODE_DEL)
                 resume()
             }
         }
         if (!isTyping) capitalIfNeeded()
+        return !nothingLeft
     }
 
     /** They want what they typed, and not our word for it. */
