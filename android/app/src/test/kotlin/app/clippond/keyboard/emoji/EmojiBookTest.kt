@@ -126,6 +126,19 @@ class EmojiBookTest {
     }
 
     @Test
+    fun `a search works if the font lacks the last emoji`() {
+        val last = context.assets.open("emoji/list.txt").bufferedReader().use { it.readLines() }.last()
+        assertEquals("🏴󠁧󠁢󠁷󠁬󠁳󠁿", last)
+        val lacking = EmojiFinder(context, EmojiFont(context) { it != last })
+        runBlocking { lacking.loadNames(listOf(ENGLISH)) }
+        val book = lacking.book.value!!
+        assertEquals(emptyList<String>(), book.search("wales", listOf(ENGLISH)).map(Emoji::text))
+        // With a typing mistake, too.
+        assertEquals(emptyList<String>(), book.search("walse", listOf(ENGLISH)).map(Emoji::text))
+        assertEquals("🇩🇪", book.search("flag germany", listOf(ENGLISH)).first().text)
+    }
+
+    @Test
     fun `it is quick`() {
         val book = book(ENGLISH, GERMAN)
         val languages = listOf(ENGLISH, GERMAN)
