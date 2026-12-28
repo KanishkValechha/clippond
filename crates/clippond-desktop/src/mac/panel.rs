@@ -81,6 +81,16 @@ impl Panel {
         }
     }
 
+    /// Whether it is right below a menu bar of this height.
+    pub fn hangs_from(&self, bar: f64) -> bool {
+        let top = |r: NSRect| r.origin.y + r.size.height;
+        let screen = self.window.screen();
+        screen.is_some_and(|s| {
+            let below = top(s.frame()) - top(self.window.frame());
+            (below - bar).abs() <= GAP
+        })
+    }
+
     /// How often the display it is on shows a new picture, at the most. Nothing about
     /// the speed of the popup means much without it.
     pub fn refresh_rate(&self) -> f64 {
