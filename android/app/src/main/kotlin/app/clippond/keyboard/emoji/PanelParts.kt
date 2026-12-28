@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +25,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -34,6 +37,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
+import app.clippond.R
+import app.clippond.keyboard.keys.Does
+import app.clippond.keyboard.settings.KeyboardSettings
+import app.clippond.keyboard.typing.Feedback
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -88,27 +95,37 @@ internal fun TabKey(
     )
 }
 
-/** Goes on for as long as it is held. */
+/**
+ * Goes on for as long as it is held, and feels like the one among the letters. `onDelete`
+ * says false if there was nothing to delete.
+ */
 @Composable
-internal fun RepeatKey(@DrawableRes icon: Int, label: String, modifier: Modifier = Modifier, onPress: () -> Unit) {
-    val press by rememberUpdatedState(onPress)
+internal fun DeleteKey(settings: KeyboardSettings, modifier: Modifier = Modifier, onDelete: () -> Boolean) {
+    val view = LocalView.current
+    val feedback by rememberUpdatedState(remember(view, settings) { Feedback(view.context, settings) })
+    val delete by rememberUpdatedState(onDelete)
+    val label = stringResource(R.string.emoji_delete)
+    val press = { again: Boolean ->
+        if (!again) feedback.key(view, Does.Delete)
+        if (delete() && again) feedback.step(view)
+    }
     Box(
         modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .semantics {
                 contentDescription = label
                 role = Role.Button
-                onClick { press(); true }
+                onClick { press(false); true }
             }
             .pointerInput(Unit) {
                 coroutineScope {
                     awaitEachGesture {
                         awaitFirstDown().consume()
-                        press()
+                        press(false)
                         val repeating = launch {
                             delay(400)
                             while (isActive) {
-                                press()
+                                press(true)
                                 delay(60)
                             }
                         }
@@ -119,7 +136,7 @@ internal fun RepeatKey(@DrawableRes icon: Int, label: String, modifier: Modifier
             },
         Alignment.Center,
     ) {
-        Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.onSurface)
+        Icon(painterResource(R.drawable.ic_emoji_delete), null, tint = MaterialTheme.colorScheme.onSurface)
     }
 }
 
