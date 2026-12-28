@@ -24,12 +24,12 @@
 Clippond works like Apple's Universal Clipboard, for devices that aren't all made by Apple. It is written in Rust and does one thing: keep your clipboard the same everywhere.
 
 > [!NOTE]
-> This is an early version. There are no downloads yet, so you build it yourself.
+> This is an early version. [Download it](https://github.com/KanishkValechha/clippond/releases/latest) for macOS, Android and Arch Linux.
 
 | | Status |
 |---|---|
-| macOS 13 or later | Works |
-| Android 13 or later | Works. With Clippond's keyboard, copies go by themselves. Without it, sending takes a tap |
+| macOS 13 or later, on Apple silicon | Works. Not on Intel Macs |
+| Android 13 or later, on 64-bit ARM | Works. With Clippond's keyboard, copies go by themselves. Without it, sending takes a tap |
 | Linux on Hyprland or Sway | Works in our tests. Not on GNOME or X11 |
 | Windows | Planned |
 
@@ -38,72 +38,79 @@ Clippond works like Apple's Universal Clipboard, for devices that aren't all mad
 - **Text and images.** Links, formatted text and pictures arrive ready to paste.
 - **Fast.** In tests on one Mac, text arrived within about 0.12 seconds of being copied, and usually sooner.
 - **Pair once.** Scan a QR code or type six digits. A new device is then introduced to all your others.
-- **Private.** Everything is encrypted between your devices. Nothing goes through a server of ours, because there isn't one. No tracking.
+- **Private.** What you copy is encrypted between your devices. Nothing goes through a server of ours, because there isn't one. No tracking.
 - **Leaves passwords alone.** What an app marks as private, as password managers do, is not sent.
 - **Tells the truth.** "Received by Phone" appears only after the phone has said so, and a device that has gone away doesn't stay "Connected".
 - **Light.** The Mac app is about 12 MB and uses about 30 MB of memory.
 
 ## Install
 
+Every file is on the [page of the latest release](https://github.com/KanishkValechha/clippond/releases/latest), under "Assets".
+
 ### macOS
 
-You need a current [Rust](https://rustup.rs) and Xcode. If the build says that the Metal toolchain is missing, run `xcodebuild -downloadComponent MetalToolchain`.
+You need a Mac with Apple silicon and macOS 13 or later.
 
-```sh
-git clone https://github.com/KanishkValechha/clippond.git
-cd clippond
-scripts/bundle-macos.sh
-open "dist/Clippond.app"
-```
+1. Download the file that ends in `macos-arm64.zip` and open it. Safari may have unpacked it already.
+2. Move Clippond to your Applications folder and open it. macOS blocks it, because Apple hasn't checked this app: it isn't notarized. Close the warning, and don't click "Move to Trash".
+3. Open System Settings, then Privacy & Security. Scroll down to Security. Click "Open" if there is such a button, and then "Open Anyway". They are there for about an hour after you tried to open the app.
+4. Confirm that you want to open it, and enter your login password if macOS asks for it.
 
-Clippond then sits in the menu bar. To keep it, move it to your Applications folder.
+Clippond then sits in the menu bar, and its window opens below the icon. If you see no window, click the icon, and once more if nothing happens. If macOS asks whether it may find devices on your local network, allow it. If it asks about the clipboard, choose "Always Allow".
+
+Apple describes these steps in [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). To update, quit Clippond, replace it with the new version and do the same again.
+
+### Android
+
+You need Android 13 or later and a 64-bit ARM phone, which nearly all of them are.
+
+1. On the phone, download the file that ends in `android-arm64.apk` and open it.
+2. The first time, Android says that your browser, or the app you opened the file with, may not install apps. Tap "Settings", turn on "Allow from this source" and go back. You can turn it off again afterwards.
+3. Tap "Install", then open Clippond and [pair it](#pair-your-devices) with a computer.
+
+On a Samsung phone, Auto Blocker may refuse the installation. Turn it off under Settings, Security and privacy, Auto Blocker, and open the file again. Turn it back on once Clippond is installed. If Android says that the developer isn't verified, [Google explains how to allow the app](https://support.google.com/android/answer/17588095). That takes a day.
+
+To update, download the next APK and open it. It is installed over the old version, and your devices stay paired.
+
+What you copy on another device is on the phone's clipboard by itself. For the other way there are two ways:
+
+- **Use Clippond's keyboard.** In the background, Android lets only the keyboard in use notice what is copied. So with it your copies go by themselves. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. To turn it on, open Clippond's settings, tap "Keyboard" and then "Set up". It takes you to Android's list of keyboards, where you turn on Clippond, and then lets you choose it. Android warns you there that a keyboard may collect what you type, as it does for every keyboard. What you type with this one never leaves the phone.
+- **Keep your keyboard and tap once.** Add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
 
 ### Linux
 
 It needs a Wayland desktop that lets programs use the clipboard in the background. Hyprland and Sway do. GNOME and X11 aren't supported yet.
 
-On Arch, and on Omarchy, build a package and install it. You need a current Rust.
+There is a package for Arch and Omarchy, on 64-bit Intel and AMD computers. It is built on a current Arch, so update your system first. Download the file that ends in `x86_64.pkg.tar.zst`, delete any older one from that folder, and install it:
 
 ```sh
-git clone https://github.com/KanishkValechha/clippond.git
-cd clippond
-scripts/package-arch.sh
-sudo pacman -U dist/clippond-*.pkg.tar.zst
+sudo pacman -U ~/Downloads/clippond-*-x86_64.pkg.tar.zst
 ```
 
-Then open Clippond from your launcher. Its icon goes into the tray, and opening it again shows its window as well.
+Then open Clippond from your launcher. Its icon goes into the tray, and opening it again shows its window as well. To update, install the next package in the same way, then quit Clippond and open it again.
 
-If a firewall is on, other devices can't reach this computer. Omarchy has ufw on from the start. Run `sudo ufw allow clippond`, or open TCP port 48653. Clippond shows that command when you pair a device and ufw is in the way. Without it, this computer can only pair and sync with devices that can be reached from here.
-
-### Android
-
-You need JDK 21 or later, the Android SDK, and Rust with the Android target. Set `ANDROID_HOME` to the SDK's folder. Then turn on USB debugging on the phone, connect it, and run:
+A firewall can keep other devices from reaching this computer. Omarchy has ufw on from the start. Run this once:
 
 ```sh
-rustup target add aarch64-linux-android
-git clone https://github.com/KanishkValechha/clippond.git
-cd clippond/android
-./gradlew installDebug
+sudo ufw allow clippond
 ```
 
-Gradle names any missing part of the SDK.
-
-What you copy on another device is on the phone's clipboard by itself. For the other way there are two ways:
-
-- **Use Clippond's keyboard.** Android lets only the keyboard in use notice what is copied, so with it every copy goes by itself. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. Turn it on in the app. What you type never leaves the phone.
-- **Keep your keyboard and tap once.** Add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
+With another firewall, open TCP port 48653. Clippond shows the ufw command when you pair a device and ufw is in the way. Without it, this computer can only pair and sync with devices that can be reached from here.
 
 ## Pair your devices
 
-1. Open Clippond on both devices.
-2. With a phone, scan the QR code. With another computer, type the six-digit code.
-3. Copy something.
-
 Both devices need to be on the same network, or both on [Tailscale](https://tailscale.com). With Tailscale it also works away from home.
+
+1. Open Clippond on a computer. It shows a QR code and six digits. If it already has a device, click "Pair another device" first.
+2. Open Clippond on the other device.
+   - On a phone, tap "Scan the code on your computer" and scan the QR code.
+   - On another computer, choose the first one from the list of computers nearby and type its six digits.
+   - If the first computer isn't in the list, as over Tailscale, click "Copy link" there. Then click "Enter a link or code" on the other one and paste the link.
+3. Copy something on the computer and paste it on the other device.
 
 ## How it works
 
-Computers announce themselves on your network with mDNS, and devices talk over TLS 1.3. Each one has its own key, and accepts only the keys of devices you have paired. If two devices copy at about the same time, the later copy wins everywhere. If one device can't reach another, a third one passes the clip on.
+Computers announce themselves on your network with mDNS, and devices talk over TLS 1.3. Each one has its own key, and accepts only the keys of devices you have paired. If two devices copy at about the same time, the later copy normally wins everywhere. If one device can't reach another, a third one passes the clip on.
 
 [docs/DESIGN.md](docs/DESIGN.md) explains all of it, and why.
 
@@ -112,7 +119,7 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 - All devices should run the same version.
 - Clearing the clipboard on one device doesn't clear it on the others.
 - Files aren't synced yet, only text and images, up to 50 MB.
-- A clip that is more than five minutes old isn't sent by itself to a device that comes back. "Get last clip" fetches it.
+- A clip that is more than five minutes old isn't sent by itself to a device that comes back. "Get last clip" fetches it. A phone that was only asleep still gets what was copied meanwhile.
 - If an app marks a copy as private only after a moment, Clippond may already have sent it.
 - On battery, a computer can show a device as connected for up to 17 seconds after it has vanished.
 - Android: without Clippond's keyboard, a copy that you haven't sent can be replaced by the next one from another device.
@@ -120,16 +127,49 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 - Android: stickers and GIFs are your own pictures. There is no online search.
 - Android: some phones show their maker's keyboard for passwords, and an update may switch back to it. On Android 13 the keyboard can vanish once on the first password screen after a restart. A tap on the field brings it back.
 - Android: the keyboard has been used on a Samsung phone and tested on emulators. Phones of other makers haven't been tried.
-- Linux: tested on Hyprland and Sway, in desktops made for the tests. It hasn't been used with a real Mac or phone yet. KDE Plasma has what it needs, but nobody has tried it.
+- Linux: tested on Hyprland and Sway, in desktops made for the tests, and used on one Omarchy computer with a real phone. It hasn't been used with a real Mac yet. KDE Plasma has what it needs, but nobody has tried it.
 - Linux: when you quit Clippond, a clip that came from another device leaves the clipboard. On Wayland the program that copied something has to be there for each paste.
 - Linux: pictures are sent only from apps that offer them as PNG.
 - Linux: the window is always in the upper right, as the bar doesn't tell where its icon is.
 - On a computer, any program you run can control Clippond, as it can read your clipboard anyway.
 - The six-digit pairing uses the `spake2` library, which has never had an independent audit. Neither has Clippond.
 
+## Build it yourself
+
+You need a current [Rust](https://rustup.rs) and the code:
+
+```sh
+git clone https://github.com/KanishkValechha/clippond.git
+cd clippond
+```
+
+**macOS.** You need Xcode. If the build says that the Metal toolchain is missing, run `xcodebuild -downloadComponent MetalToolchain`.
+
+```sh
+scripts/bundle-macos.sh
+open "dist/Clippond.app"
+```
+
+**Arch and Omarchy.**
+
+```sh
+scripts/package-arch.sh
+sudo pacman -U dist/clippond-*.pkg.tar.zst
+```
+
+**Android.** You need JDK 21 or later and the Android SDK. Set `ANDROID_HOME` to the SDK's folder. Then turn on USB debugging on the phone, connect it, and run:
+
+```sh
+rustup target add aarch64-linux-android
+cd android
+./gradlew installDebug
+```
+
+Gradle names any missing part of the SDK. This build is an app of its own, beside the one from the releases page.
+
 ## Command line
 
-`clippond` runs without a window, for scripts and computers without a screen:
+`clippond` runs without a window, for scripts and for the terminal. On Linux it still needs a desktop with a clipboard. The Linux package has it. Elsewhere, build it:
 
 ```sh
 cargo build --release -p clippond -p clippond-clipboard
