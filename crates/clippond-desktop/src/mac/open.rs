@@ -70,6 +70,8 @@ pub fn open(
         panel.show(panel.window.frame(), 0., false);
         cx.background_executor().timer(REHEARSAL).await;
         panel.hide();
+        // From here on something may open the popup.
+        icon.placed(cx).await;
         let changed = cx.clone();
         colours::on_change(move || {
             changed.spawn(async |cx| cx.update(set_theme)).detach();

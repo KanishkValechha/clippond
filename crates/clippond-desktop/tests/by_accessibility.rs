@@ -315,6 +315,28 @@ fn says_what_everything_is() {
     });
 }
 
+/// The first start opens the popup by itself, while macOS is still putting the icon
+/// in its place. More than once, because it is a matter of milliseconds.
+#[test]
+#[ignore = "puts an icon in the menu bar"]
+fn opens_in_its_place_right_after_the_start() {
+    for _ in 0..20 {
+        // Without waiting for the engine, so that the press is there first.
+        let how = ["--by-accessibility", "--fake-clipboard"];
+        let mut me = Listener::to(Device::launch("alpha", &how, folder()));
+        me.opens();
+        me.hears("QR code. Scan it");
+        until("the popup has its height", || {
+            (me.elements()[1]["has_place"] == true).then_some(())
+        });
+        assert_eq!(
+            me.ask(json!("read"))["at_menu_bar"],
+            true,
+            "it hangs somewhere else"
+        );
+    }
+}
+
 /// The popup, macOS, a signal and the control socket. Each has to say goodbye,
 /// or the other device would call this one "Not reachable" without knowing why.
 #[test]

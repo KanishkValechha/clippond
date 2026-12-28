@@ -42,6 +42,7 @@ pub async fn run(icon: &MenuBarIcon, panel: &Panel, tell: impl Fn(Message), cx: 
             Ok(Request::Read) => json!({
                 "icon": icon.spoken(),
                 "open": panel.window.isVisible(),
+                "at_menu_bar": icon.bar_height().is_some_and(|bar| panel.hangs_from(bar)),
                 "focused": screen_reader::focused(panel),
                 "elements": screen_reader::read(panel),
             }),
