@@ -1,6 +1,7 @@
 package app.clippond.keyboard.settings
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +40,15 @@ class SettingsTest {
             assertEquals(resources.getString(toggle.name), !was, toggle.get(after))
             assertEquals(before, toggle.set(after, was))
         }
+    }
+
+    @Test
+    fun `turning the history on doesn't make the keyboard anew`() {
+        val off = KeyboardSettings(keepClips = false)
+        assertEquals(off.forView(), off.copy(keepClips = true).forView())
+        // What shows on the keyboard still makes it anew.
+        assertNotEquals(off.forView(), off.copy(numberRow = true).forView())
+        assertNotEquals(off.forView(), off.copy(private = true).forView())
     }
 
     @Test

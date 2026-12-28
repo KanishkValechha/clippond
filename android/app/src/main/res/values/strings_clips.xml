@@ -39,6 +39,7 @@
     <string name="clips_no_pictures">This field takes no pictures. It’s on the clipboard now.</string>
     <string name="clips_no_field">Nowhere to type. It’s on the clipboard now.</string>
     <string name="clips_copied">Copied</string>
+    <string name="clips_turned_on">The history is on.</string>
     <string name="clips_refused">Android didn’t take it. It may be too large.</string>
     <plurals name="clips_deleted">
         <item quantity="one">Deleted</item>

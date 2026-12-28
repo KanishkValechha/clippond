@@ -261,6 +261,33 @@ def tells_nothing_on_a_locked_phone(phone, mac):
     arrives(mac, "copied after the restart")
 
 
+def history_is_turned_on_where_it_is_missing(phone, mac):
+    keys = Keys(phone)
+    # Without any clip, the page has no filters.
+    phone.copy("kept from before")
+    keys.field("text")
+    keys.tap("Keyboard settings")
+    phone.tap("Clipboard")
+    phone.tap("Keep clips")
+    keys.field("text")
+    keys.tap("Clipboard")
+    keys.tap("Links")
+    keys.sees("No links yet")
+    phone.screenshot("keyboard-history-off")
+    keys.tap("Turn on")
+    until("the history is on", 10, lambda: not keys.find("Turn on"))
+    time.sleep(1)
+    # The panel is still there to show it.
+    keys.sees("No links yet")
+    assert not keys.find("Turn on"), "the history is still off"
+    phone.screenshot("keyboard-history-on")
+    phone.copy("https://example.com/kept")
+    keys.field("text")
+    keys.tap("Clipboard")
+    keys.tap("Links")
+    keys.sees("https://example.com/kept")
+
+
 ALL = [
     keyboard_is_set_up,
     copies_go_by_themselves,
@@ -275,4 +302,6 @@ ALL = [
     sending_can_be_turned_off,
     keyboard_survives_a_crash,
     tells_nothing_on_a_locked_phone,
+    # Last, because the history stays off if this fails halfway.
+    history_is_turned_on_where_it_is_missing,
 ]

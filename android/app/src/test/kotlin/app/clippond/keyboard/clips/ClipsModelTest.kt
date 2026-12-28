@@ -52,7 +52,7 @@ class ClipsModelTest {
         override val editorInfo = EditorInfo()
         override fun say(text: String) { said += text }
         override fun makeSticker(picture: Picture) = Unit
-        override fun turnOnHistory() = Unit
+        override fun turnOnHistory() { settings.value = settings.value.copy(keepClips = true) }
     }
     private val model =
         ClipsModel(context, history, PhoneClipboard(context), settings, MutableStateFlow(SyncState.Starting), scope, host)
@@ -150,6 +150,25 @@ class ClipsModelTest {
         runBlocking { history.restore(listOf(first.id)) }
         assertNull(model.state.clips)
         assertEquals("clip 98", runBlocking { history.page(Filter.ALL, "", 0, 1) }.single().start)
+    }
+
+    @Test
+    fun `turning the history on is said, and the filter stays`() {
+        settings.value = KeyboardSettings(keepClips = false)
+        model.actions.filter(Filter.LINKS)
+        until("showing that it is off") { !model.state.keeps && model.state.filter == Filter.LINKS && shown().isEmpty() }
+        model.actions.turnOn()
+        assertEquals(listOf("The history is on."), said)
+        until("showing that it is on") { model.state.keeps }
+        assertEquals(Filter.LINKS, model.state.filter)
+    }
+
+    @Test
+    fun `in private mode, turning the history on doesn't say that clips are kept`() {
+        settings.value = KeyboardSettings(keepClips = false, private = true)
+        model.actions.turnOn()
+        assertTrue(settings.value.keepClips)
+        assertEquals(listOf("Private mode is on. New clips aren’t kept."), said)
     }
 
     @Test

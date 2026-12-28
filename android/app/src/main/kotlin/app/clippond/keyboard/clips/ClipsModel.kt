@@ -81,7 +81,12 @@ class ClipsModel(
         filter = { filter -> wanted.update { Wanted(filter, it.search) } },
         // By half as many again, so that the end of a long history isn't read over and over.
         more = { wanted.update { it.copy(count = it.count + max(PAGE, it.count / 2)) } },
-        turnOn = host::turnOnHistory,
+        turnOn = {
+            host.turnOnHistory()
+            // Only a line goes away in the panel, and TalkBack tells nobody of that.
+            val private = settings.value.private
+            host.say(context.getString(if (private) R.string.clips_private else R.string.clips_turned_on))
+        },
     )
 
     /** Keeps the state right for as long as the panel is there. */
