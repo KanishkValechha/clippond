@@ -55,7 +55,7 @@ internal object Nobody : KeyTarget, BarListener {
     override fun type(text: String, x: Float, y: Float) = Unit
     override fun space() = Unit
     override fun enter() = Unit
-    override fun delete(wholeWord: Boolean) = Unit
+    override fun delete(wholeWord: Boolean) = true
     override fun selectWords(count: Int) = Unit
     override fun deleteSelection() = Unit
     override fun moveCursor(steps: Int) = Unit

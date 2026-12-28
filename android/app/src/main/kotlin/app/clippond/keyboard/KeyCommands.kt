@@ -36,8 +36,11 @@ class KeyCommands(
         if (!search.active) typist.enter()
     }
 
-    override fun delete(wholeWord: Boolean) {
-        if (search.active) search.text = search.text.dropLast(1) else typist.delete(wholeWord)
+    override fun delete(wholeWord: Boolean): Boolean {
+        if (!search.active) return typist.delete(wholeWord)
+        val deleted = search.text.isNotEmpty()
+        search.text = search.text.dropLast(1)
+        return deleted
     }
 
     override fun selectWords(count: Int) {

@@ -1,12 +1,15 @@
 package app.clippond.keyboard.emoji
 
 import android.app.Application
+import android.view.HapticFeedbackConstants
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -35,12 +38,14 @@ import app.clippond.keyboard.stickers.with
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** What the panel looks like and does. `recordRoborazziDebug` makes the pictures anew. */
@@ -53,6 +58,9 @@ class EmojiPanelTest {
     private val context = getApplicationContext<Application>()
     private val calls = mutableListOf<String>()
     private val search = PanelSearch()
+    /** How often delete finds something. */
+    private var left = 0
+    private lateinit var view: View
     private var time = 0L
     private val history = EmojiHistory(context) { time++ }
     private val book = EmojiFinder(context).run {
@@ -69,11 +77,12 @@ class EmojiPanelTest {
         stickers: List<Sticker> = emptyList(),
     ) {
         compose.setContent {
+            view = LocalView.current
             KeyboardTheme(colorsFor(context, settings)) {
                 Box(Modifier.fillMaxWidth().height(height).background(MaterialTheme.colorScheme.background)) {
                     EmojiPanel(
                         book, history, stickers, search, settings, private,
-                        EmojiActions({ calls += it }, { calls += "delete" }, { calls += "back" }),
+                        EmojiActions({ calls += it }, { calls += "delete"; left-- > 0 }, { calls += "back" }),
                         StickerActions(
                             { calls += "insert ${it.mime}" },
                             { calls += "add $it" },
@@ -119,6 +128,31 @@ class EmojiPanelTest {
         compose.onNodeWithContentDescription("Delete").performTouchInput { down(center); up() }
         assertEquals(listOf("😀", "back", "delete"), calls)
         assertEquals("😀", history.recents.first())
+    }
+
+    @Test
+    fun `holding delete is felt until nothing is left`() {
+        show(start = EmojiPage.STICKERS)
+        val felt = { shadowOf(view).lastHapticFeedbackPerformed() }
+        val key = compose.onNodeWithContentDescription("Delete")
+        key.performTouchInput { down(center) }
+        assertEquals(HapticFeedbackConstants.KEYBOARD_TAP, felt())
+        // To see whether anything comes after it.
+        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        compose.mainClock.advanceTimeBy(1000)
+        assertEquals(HapticFeedbackConstants.CONFIRM, felt())
+        assertTrue(calls.size > 5)
+        key.performTouchInput { up() }
+
+        left = 3
+        key.performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(HapticFeedbackConstants.CLOCK_TICK, felt())
+        compose.mainClock.advanceTimeBy(500)
+        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(HapticFeedbackConstants.CONFIRM, felt())
+        key.performTouchInput { up() }
     }
 
     @Test

@@ -94,8 +94,8 @@ class ConnectionEditor(private val connection: () -> InputConnection?) : Editor 
     /** Where the word that is being typed begins, or else what is selected. */
     private val from get() = (selected?.start ?: 0) - word.length
 
-    override fun before(length: Int): String {
-        val text = connection()?.getTextBeforeCursor(length, 0)?.toString().orEmpty()
+    override fun beforeOrNull(length: Int): String? {
+        val text = connection()?.getTextBeforeCursor(length, 0)?.toString() ?: return null
         // The app may have cut a character in two.
         return if (text.firstOrNull()?.isLowSurrogate() == true) text.drop(1) else text
     }
@@ -107,6 +107,7 @@ class ConnectionEditor(private val connection: () -> InputConnection?) : Editor 
 
     override val hasSelection get() = selected?.let { it.start != it.end } == true
     override val knowsCursor get() = selected != null
+    override val isAtStart get() = selected == Range(0, 0)
 
     override fun compose(text: String): Boolean {
         connection()?.setComposingText(text, 1)

@@ -51,8 +51,8 @@ enum class EmojiPage { EMOJI, FACES, STICKERS, GIFS }
 class EmojiActions(
     /** An emoji or a text face goes into the app. */
     val type: (String) -> Unit,
-    /** Deletes one character. It is called again and again while the key is held. */
-    val delete: () -> Unit,
+    /** Deletes one character, or says false if there is none. It is called again and again while the key is held. */
+    val delete: () -> Boolean,
     /** Shows the letters again. */
     val back: () -> Unit,
 )
@@ -139,12 +139,7 @@ fun EmojiPanel(
                     for (other in EmojiPage.entries) {
                         PageTab(other, other == page, if (wide) Modifier else Modifier.weight(1f)) { page = other }
                     }
-                    RepeatKey(
-                        R.drawable.ic_emoji_delete,
-                        stringResource(R.string.emoji_delete),
-                        if (wide) Modifier else Modifier.weight(1f),
-                        actions.delete,
-                    )
+                    DeleteKey(settings, if (wide) Modifier else Modifier.weight(1f), actions.delete)
                 }
             }
         }

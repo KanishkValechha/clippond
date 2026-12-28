@@ -2,6 +2,7 @@ package app.clippond.keyboard.keys
 
 import android.app.Activity
 import android.os.Looper
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import app.clippond.keyboard.Nobody
 import app.clippond.keyboard.look.colorsFor
@@ -9,6 +10,7 @@ import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.typing.Field
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -21,12 +23,19 @@ class KeysViewTest {
     private val settings = KeyboardSettings(languages = listOf(Language.ENGLISH, Language.GERMAN))
     private val used = ArrayList<Language>()
     private val drawn = ArrayList<List<Float>>()
+    /** How often delete finds something. */
+    private var left = 0
+    private var deletes = 0
     private val target = object : KeyTarget by Nobody {
         override fun swipe(path: FloatArray) {
             drawn += path.toList()
         }
         override fun use(language: Language) {
             used += language
+        }
+        override fun delete(wholeWord: Boolean): Boolean {
+            deletes++
+            return left-- > 0
         }
     }
     private val colors = colorsFor(context, settings)
@@ -56,5 +65,37 @@ class KeysViewTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         touch(MotionEvent.ACTION_UP, 350f, 350f)
         assertEquals(listOf(Language.ENGLISH), used)
+    }
+
+    private val felt get() = shadowOf(keys.view).lastHapticFeedbackPerformed()
+
+    private fun hold(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    @Test
+    fun `holding delete with nothing to delete is felt once`() {
+        touch(MotionEvent.ACTION_DOWN, 950f, 250f)
+        assertEquals(HapticFeedbackConstants.KEYBOARD_TAP, felt)
+        // To see whether anything comes after it.
+        keys.view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        hold(3000)
+        assertEquals(HapticFeedbackConstants.CONFIRM, felt)
+        // The app gets each of them all the same, as it may do something with them.
+        assertTrue(deletes > 20)
+        touch(MotionEvent.ACTION_UP, 950f, 250f)
+    }
+
+    @Test
+    fun `holding delete is felt until nothing is left`() {
+        left = 3
+        touch(MotionEvent.ACTION_DOWN, 950f, 250f)
+        hold(400)
+        assertEquals(HapticFeedbackConstants.CLOCK_TICK, felt)
+        hold(50)
+        assertEquals(3, deletes)
+        keys.view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        hold(1000)
+        assertEquals(HapticFeedbackConstants.CONFIRM, felt)
+        assertTrue(deletes > 3)
+        touch(MotionEvent.ACTION_UP, 950f, 250f)
     }
 }

@@ -13,7 +13,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.clippond.ClippondApp
 import app.clippond.R
@@ -22,11 +21,11 @@ import app.clippond.keyboard.clips.ClipsHost
 import app.clippond.keyboard.clips.ClipsModel
 import app.clippond.keyboard.clips.ClipsPanel
 import app.clippond.keyboard.clips.insertPicture
+import app.clippond.keyboard.emoji.DeleteKey
 import app.clippond.keyboard.emoji.EmojiActions
 import app.clippond.keyboard.emoji.EmojiPage
 import app.clippond.keyboard.emoji.EmojiPanel
 import app.clippond.keyboard.emoji.LettersKey
-import app.clippond.keyboard.emoji.RepeatKey
 import app.clippond.keyboard.look.Colors
 import app.clippond.keyboard.look.KeyboardTheme
 import app.clippond.keyboard.stickers.AddStickersActivity
@@ -120,15 +119,15 @@ class Panels(
     /** With the same keys below it as the emoji have. */
     @Composable
     private fun Clips() = Column {
+        val now by settings.now.collectAsState()
         ClipsPanel(clips, search, Modifier.weight(1f))
         if (!search.active) {
             Row {
                 LettersKey(::close, Modifier.width(72.dp))
                 Spacer(Modifier.weight(1f))
-                RepeatKey(R.drawable.ic_emoji_delete, stringResource(R.string.emoji_delete), Modifier.width(72.dp)) {
-                    typist.delete()
+                DeleteKey(now, Modifier.width(72.dp)) {
                     // The next clip must not take the place of the word that is left.
-                    typist.stop()
+                    typist.delete().also { typist.stop() }
                 }
             }
         }

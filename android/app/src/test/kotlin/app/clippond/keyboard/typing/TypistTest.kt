@@ -1,10 +1,13 @@
 package app.clippond.keyboard.typing
 
 import android.text.InputType
+import android.view.KeyEvent
 import app.clippond.keyboard.settings.KeyboardSettings
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -59,6 +62,29 @@ class TypistTest {
         has("A [teh]|")
         type(" ")
         has("A teh |")
+    }
+
+    @Test
+    fun `delete says when nothing was left, and the app still gets the key`() {
+        assertFalse(typist.delete())
+        assertEquals(listOf(KeyEvent.KEYCODE_DEL), editor.pressed)
+        type("a teh ")
+        // The correction, the space, three letters, the space and the last letter
+        assertEquals(List(7) { true } + false + false, List(9) { typist.delete() })
+        has("|")
+        type("one two ")
+        assertEquals(listOf(true, true, false), List(3) { typist.delete(wholeWord = true) })
+        type("one ")
+        typist.selectWords(1)
+        assertTrue(typist.delete())
+        assertFalse(typist.delete())
+    }
+
+    @Test
+    fun `a field that wants keys never says that nothing is left`() {
+        start(Field(keysOnly = true, suggests = false))
+        assertTrue(List(3) { typist.delete() }.all { it })
+        assertEquals(List(3) { KeyEvent.KEYCODE_DEL }, editor.pressed)
     }
 
     @Test
@@ -247,6 +273,20 @@ class TypistTest {
         has("|")
         while (later.isNotEmpty()) later.removeAt(0)()
         has("Hello [a]|")
+    }
+
+    @Test
+    fun `delete says that nothing went while it waits for a drawn word`() {
+        val later = mutableListOf<() -> Unit>()
+        words.later = later
+        typist.swipe(FloatArray(4))
+        assertEquals(listOf(false, false), List(2) { typist.delete() })
+        type("ab")
+        while (later.isNotEmpty()) later.removeAt(0)()
+        has("[Ab]|")
+        // The first took the word, and the second found nothing.
+        assertEquals(listOf(KeyEvent.KEYCODE_DEL), editor.pressed)
+        assertEquals(listOf(true, true, false), List(3) { typist.delete() })
     }
 
     @Test
