@@ -56,7 +56,7 @@ You need a Mac with Apple silicon and macOS 13 or later.
 3. Open System Settings, then Privacy & Security. Scroll down to Security. Click "Open" if there is such a button, and then "Open Anyway". They are there for about an hour after you tried to open the app.
 4. Confirm that you want to open it, and enter your login password if macOS asks for it.
 
-Clippond then sits in the menu bar, and its window opens below the icon. If you see no window, click the icon, and once more if nothing happens. If macOS asks whether it may find devices on your local network, allow it. If it asks about the clipboard, choose "Always Allow".
+Clippond then sits in the menu bar, and its window opens below the icon. If you see no window, click the icon, and once more if nothing happens. If macOS asks whether it may find devices on your local network, allow it. If Clippond says that it can't read what you copy, click "Allow…" there and choose "Always Allow" for Clippond in System Settings.
 
 Apple describes these steps in [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). To update, quit Clippond, replace it with the new version and do the same again.
 
@@ -72,9 +72,9 @@ On a Samsung phone, Auto Blocker may refuse the installation. Turn it off under 
 
 To update, download the next APK and open it. It is installed over the old version, and your devices stay paired.
 
-What you copy on another device is on the phone's clipboard by itself. For the other way there are two ways:
+What you copy on another device is on the phone's clipboard by itself. To send from the phone, you have two choices:
 
-- **Use Clippond's keyboard.** In the background, Android lets only the keyboard in use notice what is copied. So with it your copies go by themselves. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. To turn it on, open Clippond's settings, tap "Keyboard" and then "Set up". It takes you to Android's list of keyboards, where you turn on Clippond, and then lets you choose it. Android warns you there that a keyboard may collect what you type, as it does for every keyboard. What you type with this one never leaves the phone.
+- **Use Clippond's keyboard.** In the background, Android lets only the keyboard in use notice what is copied. So with it your copies go by themselves. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. To turn it on, open Clippond's settings and tap "Keyboard", "Set up" and "Open the list". Turn on Clippond in that list and come back. Then tap "Choose keyboard" and choose Clippond. Android warns you in its list that a keyboard may collect what you type, as it does for every keyboard. What you type with this one never leaves the phone.
 - **Keep your keyboard and tap once.** Add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
 
 ### Linux
@@ -103,9 +103,9 @@ Both devices need to be on the same network, or both on [Tailscale](https://tail
 
 1. Open Clippond on a computer. It shows a QR code and six digits. If it already has a device, click "Pair another device" first.
 2. Open Clippond on the other device.
-   - On a phone, tap "Scan the code on your computer" and scan the QR code.
-   - On another computer, choose the first one from the list of computers nearby and type its six digits.
-   - If the first computer isn't in the list, as over Tailscale, click "Copy link" there. Then click "Enter a link or code" on the other one and paste the link.
+   - On a phone, tap "Scan the code on your computer", or "Pair another device" if it already has one. Allow the camera and scan the QR code.
+   - On another computer, click "Pair another device" if it already has one. Choose the first computer under "Nearby computers", type its six digits and click "Pair".
+   - If the first computer isn't listed, as over Tailscale, click "Copy link" there and send the link to the other one, for example in a message to yourself. Click "Enter a link or code" on the other one, paste the link and click "Pair". A link works for two minutes.
 3. Copy something on the computer and paste it on the other device.
 
 ## How it works
@@ -119,7 +119,7 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 - All devices should run the same version.
 - Clearing the clipboard on one device doesn't clear it on the others.
 - Files aren't synced yet, only text and images, up to 50 MB.
-- A clip that is more than five minutes old isn't sent by itself to a device that comes back. "Get last clip" fetches it. A phone that was only asleep still gets what was copied meanwhile.
+- A clip that is more than five minutes old isn't sent by itself to a device that comes back. To fetch it there, open the details of the device that has the clip and choose "Get last clip". A phone that has just woken up usually gets what was copied while it slept.
 - If an app marks a copy as private only after a moment, Clippond may already have sent it.
 - On battery, a computer can show a device as connected for up to 17 seconds after it has vanished.
 - Android: without Clippond's keyboard, a copy that you haven't sent can be replaced by the next one from another device.
