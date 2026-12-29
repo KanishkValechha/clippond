@@ -11,6 +11,9 @@ internal class EmojiNames private constructor(
     /** For each word the emoji it leads to, together with how well it says what they are. */
     private val leads: Array<IntArray>,
 ) {
+    /** How many emoji have a name, with those that this phone can't draw. */
+    val size get() = names.size
+
     fun name(index: Int) = names[index]
 
     fun toneName(tone: Int) = tones[tone - 1]

@@ -65,7 +65,8 @@ class EmojiBook internal constructor(
         words.mapValues { (_, all) -> all.entries.associateTo(TreeMap()) { fold(it.key) to it.value } }
     }
 
-    private val size = (emoji.lastOrNull()?.index ?: -1) + 1
+    /** Of the whole list. The names go on after the last emoji that this phone can draw. */
+    private val size = maxOf((emoji.lastOrNull()?.index ?: -1) + 1, names.values.maxOfOrNull { it.size } ?: 0)
 
     /** What people mean by a word comes before what is only named like it. */
     private fun raiseMeant(typed: String, words: TreeMap<String, List<String>>, scores: IntArray) {
