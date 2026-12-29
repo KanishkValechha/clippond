@@ -79,7 +79,7 @@ class AboveKeys(context: Context, private val colors: Colors, private val textSc
     }
 
     private fun drawChoices(canvas: Canvas, c: Choices) {
-        val top = c.top.coerceAtLeast(-keysTop)
+        val top = c.top
         val pad = 3 * density
         box(canvas, c.left - pad, top - pad, c.left + c.width + pad, top + c.height + pad)
         c.texts.forEachIndexed { i, choice ->

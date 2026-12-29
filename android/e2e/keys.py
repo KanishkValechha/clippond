@@ -62,6 +62,17 @@ class Keys:
             moves += [f"input motionevent MOVE {x + (to_x - x) * i // 3} {y + (to_y - y) * i // 3}" for i in (1, 2, 3)]
         self.phone.shell("; ".join([*moves, f"input motionevent UP {points[-1][0]} {points[-1][1]}"]))
 
+    def slide_on_space(self, steps, rest=0.0):
+        """So many characters to the right, or to the left if negative, after resting there for so many seconds."""
+        places = self.places()
+        x, y = next(place for name, place in places.items() if name.startswith("space"))
+        # A step is 0.3 of a letter key. Half of one more, so as not to end right where the next begins.
+        step = (places["w"][0] - places["q"][0]) * 0.3
+        way = round(step * (abs(steps) + 0.5) * (1 if steps > 0 else -1)) if steps else 0
+        moves = [f"input motionevent MOVE {x + way * i // 4} {y}" for i in (1, 2, 3, 4)] if steps else []
+        self.phone.shell("; ".join([f"input motionevent DOWN {x} {y}", f"sleep {rest}", *moves,
+                                    f"input motionevent UP {x + way} {y}"]))
+
     def find(self, name):
         """Where the thing with this name or text is, the keyboard's before Android's own."""
         named = [node for node in self.nodes()

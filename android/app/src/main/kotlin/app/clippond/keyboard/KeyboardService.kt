@@ -219,11 +219,19 @@ class KeyboardService : InputMethodService() {
         val language = languageNow()
         // Without words of its own, those of another language would only be in the way.
         typist.start(field.copy(suggests = field.suggests && language.hasWords), language.locale)
+        // What a panel puts in would take the place of a word that was taken up again.
+        if (panels.open != null) typist.stop()
+    }
+
+    /** The keys for the field, or for the search of a panel. */
+    private fun showKeys() {
+        val searching = panels.search.active
+        shown?.keys?.start(if (searching) SEARCH else field, languageNow(), hasCursor = !searching)
     }
 
     private fun startKeys() {
         val now = shown ?: return
-        now.keys.start(field, languageNow())
+        showKeys()
         now.keys.setShift(typist.shift)
         now.bar.setPrivate(settings.private)
         showCopied()
@@ -339,6 +347,7 @@ class KeyboardService : InputMethodService() {
 
     private fun toggle(page: Page) {
         val keys = shown?.keys ?: return
+        keys.cancel()
         if (keys.page == page) keys.showFirst() else keys.show(page)
     }
 
@@ -354,7 +363,7 @@ class KeyboardService : InputMethodService() {
         override fun use(language: Language) {
             app.keyboardSettings.change { copy(language = language) }
             typist.stop()
-            shown?.keys?.start(field, languageNow())
+            showKeys()
             startTyping()
         }
 
@@ -383,10 +392,8 @@ class KeyboardService : InputMethodService() {
         override fun show(view: View?, searching: Boolean) {
             val now = shown ?: return
             now.frame.showPanel(view, searching)
-            if (searching) {
-                now.keys.start(SEARCH, languageNow())
-            } else if (view == null) {
-                now.keys.start(field, languageNow())
+            if (searching || view == null) showKeys()
+            if (view == null) {
                 // With the rules of the field that is there now, which may be another one.
                 startTyping()
                 // It may have been deleted there.

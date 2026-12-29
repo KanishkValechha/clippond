@@ -154,6 +154,12 @@ val allSettings: Map<KeyboardPage, List<Group>> = mapOf(
                 note = R.string.set_long_press_note,
                 alsoCalled = R.string.find_long_press,
             ),
+            Choice(
+                R.string.set_hold_space, HoldSpace.entries, HoldSpace::label,
+                KeyboardSettings::holdSpace, { copy(holdSpace = it) },
+                note = R.string.set_hold_space_note,
+                alsoCalled = R.string.find_hold_space,
+            ),
             Toggle(
                 R.string.set_slide_on_space, KeyboardSettings::slideOnSpace, { copy(slideOnSpace = it) },
                 note = R.string.set_slide_on_space_note,
@@ -274,6 +280,12 @@ private val Shape.label get() = when (this) {
     Shape.RIGHT -> R.string.set_shape_right
     Shape.SPLIT -> R.string.set_shape_split
     Shape.FLOATING -> R.string.set_shape_floating
+}
+
+private val HoldSpace.label get() = when (this) {
+    HoldSpace.CURSOR -> R.string.set_hold_space_cursor
+    HoldSpace.LANGUAGES -> R.string.set_hold_space_languages
+    HoldSpace.SPACE -> R.string.set_hold_space_space
 }
 
 private val KeepFor.label get() = when (this) {

@@ -147,6 +147,16 @@ class TypistTest {
     }
 
     @Test
+    fun `a space where the cursor was slid to is no second one`() {
+        type("a b ")
+        typist.moveCursor(-2)
+        typist.cursorDone()
+        time += 200
+        typist.space()
+        has("A  |b ")
+    }
+
+    @Test
     fun `no full stop in a password or after another space`() {
         start(Field(kind = FieldKind.PASSWORD, suggests = false, corrects = false, learns = false))
         type("ab ")
@@ -191,6 +201,34 @@ class TypistTest {
         has("A [the]| ")
         typist.choose("then")
         has("A then| ")
+    }
+
+    @Test
+    fun `sliding on space takes up only the word where it ends`() {
+        type("a tea on")
+        assertTrue(typist.moveCursor(-1))
+        has("A tea o|n")
+        typist.moveCursor(-2)
+        has("A tea| on")
+        // Such as an app that reports each step late.
+        typist.moved()
+        has("A tea| on")
+        assertEquals(emptyList<String>(), offer.words)
+        typist.cursorDone()
+        has("A [tea]| on")
+        assertTrue(offer.forWord)
+        typist.moveCursor(-5)
+        assertFalse(typist.moveCursor(-1))
+        typist.cursorDone()
+        has("|A tea on")
+    }
+
+    @Test
+    fun `a finger that rested on space without sliding changes nothing`() {
+        type("teh")
+        typist.cursorDone()
+        type(" ")
+        has("The |")
     }
 
     @Test
@@ -262,6 +300,19 @@ class TypistTest {
         typist.swipe(FloatArray(4))
         type("a")
         has("Hello [a]|")
+    }
+
+    @Test
+    fun `a slide with no way to go changes nothing`() {
+        typist.swipe(FloatArray(4))
+        assertFalse(typist.moveCursor(1))
+        typist.cursorDone()
+        type("teh")
+        has("Hello [teh]|")
+        assertFalse(typist.moveCursor(1))
+        typist.cursorDone()
+        type(" ")
+        has("Hello the |")
     }
 
     @Test

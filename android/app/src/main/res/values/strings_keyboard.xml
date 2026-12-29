@@ -73,6 +73,7 @@
     <string name="bar_paste">Paste “%1$s”</string>
     <string name="bar_private_on">Private mode is on. Turn it off</string>
     <string name="bar_copied_image">Image</string>
+    <string name="other_keyboards">Other keyboards</string>
     <string name="wide_keyboard">Full width</string>
     <string name="other_side">Move to the other side</string>
     <string name="move_keyboard">Move the keyboard</string>

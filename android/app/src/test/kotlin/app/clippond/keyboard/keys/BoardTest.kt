@@ -95,7 +95,7 @@ class BoardTest {
     fun `the choices of a long press stay on the screen`() {
         val board = Board.place(boards(KeyboardSettings(), Language.ENGLISH).rows(Page.LETTERS), 1000f, 400f)
         for (key in board.keys.filter { it.key.more.isNotEmpty() }) {
-            val choices = Choices(key.key.more, key, 110f, 120f, 1000f)
+            val choices = Choices(key.key.more, key, 110f, 120f, 1000f, highest = -80f)
             assertTrue("$key", choices.left >= 0 && choices.left + choices.width <= 1000.1f)
             // The finger is still on the key, and has the most likely one.
             choices.moveTo(key.centerX, key.centerY)

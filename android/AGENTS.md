@@ -62,4 +62,5 @@ A release build is signed if `~/.config/clippond/android-signing.properties` nam
 Ideas only. No code was copied, and `AGENTS.md` in the folder above says to keep it that way. That goes for other keyboards above all: no code, no layout files and no word lists of theirs.
 
 - [clipsync-lab](https://github.com/harshp2008/clipsync-lab), Apache-2.0: sending from a tile through an activity that can't be seen, which reads once it has the focus.
+- The iPhone's keyboard and Samsung Keyboard: hold the space bar, then slide to move the cursor.
 - Code layout and conventions: Now in Android and Firezone (Apache-2.0), Ferrostar and uniffi-starter (BSD-3-Clause), Rayfish (MPL-2.0), Element X (AGPL), Mullvad VPN and KDE Connect (GPL).

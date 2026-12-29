@@ -69,9 +69,14 @@ class FakeEditor(private val field: () -> Field = { Field() }) : Editor {
         start = end - length
     }
 
-    override fun moveCursor(steps: Int) {
-        start = (start + steps).coerceIn(0, text.length)
-        end = start
+    override fun canMove(steps: Int) = (start + steps).coerceIn(0, text.length) != start
+
+    override fun moveCursor(steps: Int): Boolean {
+        if (!canMove(steps)) return false
+        val to = (start + steps).coerceIn(0, text.length)
+        start = to
+        end = to
+        return true
     }
 
     override fun press(keyCode: Int) {

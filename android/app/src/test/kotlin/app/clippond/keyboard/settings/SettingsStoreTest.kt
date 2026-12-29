@@ -32,6 +32,15 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun `settings from before space could be held keep what was chosen`() {
+        context.createDeviceProtectedStorageContext().getSharedPreferences("keyboard", Context.MODE_PRIVATE).edit()
+            .putString("settings", """{"slideOnSpace":false,"languages":["GERMAN"]}""").commit()
+        val now = SettingsStore(context).now.value
+        assertEquals(KeyboardSettings(languages = listOf(Language.GERMAN), slideOnSpace = false), now)
+        assertEquals(HoldSpace.CURSOR, now.holdSpace)
+    }
+
+    @Test
     fun `shortcuts wait for the first unlock`() {
         SettingsStore(context).change { copy(numberRow = true, shortcuts = mapOf("adr" to "1 Some Street")) }
         user.setUserUnlocked(false)

@@ -61,6 +61,9 @@ class Typist(
     /** What was before the cursor when a finger began to slide from delete. */
     private var slidFrom: String? = null
 
+    /** A finger is moving the cursor. What it passes on the way doesn't matter. */
+    private var sliding = false
+
     /** A drawn word is being looked up, and what is typed meanwhile waits for it. */
     private var waiting: ArrayDeque<() -> Unit>? = null
 
@@ -87,6 +90,7 @@ class Typist(
         this.locale = locale
         shift = Shift.OFF
         waiting = null
+        sliding = false
         keepsWords = true
         learning.start()
         reset()
@@ -100,6 +104,7 @@ class Typist(
     /** What is there stays, and nothing more is done to it. */
     fun stop() {
         waiting = null
+        sliding = false
         if (isTyping) editor.finishComposing()
         reset()
         offer(Offer())
@@ -116,7 +121,7 @@ class Typist(
         waiting = null
         if (isTyping) editor.finishComposing()
         reset()
-        settle()
+        if (!sliding) settle()
     }
 
     // Keys
@@ -296,11 +301,28 @@ class Typist(
         slidFrom?.let { editor.selectBefore(lengthOfWords(it, count)) }
     }
 
-    /** For a finger that slides on the space bar. */
-    fun moveCursor(steps: Int): Unit = inTurn {
-        if (isTyping) editor.finishComposing()
-        editor.moveCursor(steps)
-        reset()
+    /** For a finger that slides on the space bar. False if the cursor was at the end already. */
+    fun moveCursor(steps: Int): Boolean {
+        var moved = false
+        inTurn {
+            if (!sliding) {
+                if (!editor.canMove(steps)) return@inTurn
+                if (isTyping) editor.finishComposing()
+                reset()
+                offer(Offer())
+                sliding = true
+                // The next space is somewhere else, and no second one.
+                lastSpace = Long.MIN_VALUE / 2
+            }
+            moved = editor.moveCursor(steps)
+        }
+        return moved
+    }
+
+    fun cursorDone(): Unit = inTurn {
+        // It may have rested there, or there was no way to go. Then the word goes on.
+        if (!sliding) return@inTurn
+        sliding = false
         settle()
     }
 

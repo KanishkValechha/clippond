@@ -70,19 +70,19 @@ class KeysView(context: Context, private val painter: KeyPainter, private val fi
                 // At the end of a drawn word that can be the next key.
                 requestUnbufferedDispatch(event)
                 val i = event.actionIndex
-                fingers.down(event.getPointerId(i), event.getX(i), event.getY(i))
+                fingers.down(event.getPointerId(i), event.getX(i), event.getY(i), event.eventTime)
             }
             MotionEvent.ACTION_MOVE -> for (i in 0 until event.pointerCount) {
                 val id = event.getPointerId(i)
                 // If we were busy there are several, and all of them matter for a drawn word.
                 for (h in 0 until event.historySize) {
-                    fingers.move(id, event.getHistoricalX(i, h), event.getHistoricalY(i, h))
+                    fingers.move(id, event.getHistoricalX(i, h), event.getHistoricalY(i, h), event.getHistoricalEventTime(h))
                 }
-                fingers.move(id, event.getX(i), event.getY(i))
+                fingers.move(id, event.getX(i), event.getY(i), event.eventTime)
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 val i = event.actionIndex
-                fingers.lastPoint(event.getPointerId(i), event.getX(i), event.getY(i))
+                fingers.lastPoint(event.getPointerId(i), event.getX(i), event.getY(i), event.eventTime)
                 fingers.up(event.getPointerId(i))
             }
             MotionEvent.ACTION_CANCEL -> fingers.cancel()
@@ -118,7 +118,8 @@ class KeysView(context: Context, private val painter: KeyPainter, private val fi
             node.className = "android.inputmethodservice.Keyboard\$Key"
             node.isTextEntryKey = key?.key?.does is Does.Type
             node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
-            if (key != null && (key.key.more.isNotEmpty() || key.key.does == Does.Space)) {
+            val offersLanguages = key?.key?.does == Does.Space || key?.key?.does == Does.NextLanguage
+            if (offersLanguages || key?.key?.more.orEmpty().isNotEmpty()) {
                 node.addAction(AccessibilityNodeInfoCompat.ACTION_LONG_CLICK)
             }
         }

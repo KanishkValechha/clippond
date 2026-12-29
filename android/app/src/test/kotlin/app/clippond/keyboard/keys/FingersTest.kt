@@ -49,7 +49,9 @@ class FingersTest {
         }
         override fun onChoiceMove(x: Float, y: Float) { said += "choose" }
         override fun onChoiceDone() { said += "chosen" }
+        override fun onCursorStart(held: Boolean) { said += if (held) "held" else "slid" }
         override fun onCursor(steps: Int) { said += "cursor $steps" }
+        override fun onCursorDone() { said += "cursor done" }
         override fun onDeleteWords(words: Int) { said += "words $words" }
         override fun onDeleteWordsDone() { said += "words gone" }
         override fun onPeek(page: Page) {
@@ -63,6 +65,10 @@ class FingersTest {
     }
     private val fingers: Fingers = Fingers(listener, clock)
 
+    private fun Fingers.down(id: Int, x: Float, y: Float) = down(id, x, y, clock.time)
+    private fun Fingers.move(id: Int, x: Float, y: Float) = move(id, x, y, clock.time)
+    private fun Fingers.lastPoint(id: Int, x: Float, y: Float) = lastPoint(id, x, y, clock.time)
+
     private fun board(page: Page) =
         Board.place(Boards(SETTINGS, Language.ENGLISH, Field(), "$").rows(page), 1000f, 400f)
 
@@ -74,8 +80,11 @@ class FingersTest {
     @Before
     fun start() {
         fingers.board = board(Page.LETTERS)
-        fingers.settings = FingerSettings(300, swipe = true, slideOnSpace = true, slideOnDelete = true)
+        fingers.settings = settings()
     }
+
+    private fun settings(swipe: Boolean = true, holdOnSpace: Boolean = true, slideOnSpace: Boolean = true) =
+        FingerSettings(300, swipe, holdOnSpace, slideOnSpace, slideOnDelete = true)
 
     private fun tap(x: Float, y: Float) {
         fingers.down(0, x, y)
@@ -182,9 +191,127 @@ class FingersTest {
         said()
         fingers.move(0, 560f, 350f)
         fingers.move(0, 592f, 350f)
+        clock.pass(200)
         fingers.move(0, 435f, 350f)
         fingers.up(0)
-        said("cursor 1", "cursor 2", "cursor -5")
+        said("slid", "cursor 1", "cursor 2", "cursor -5", "cursor done")
+    }
+
+    @Test
+    fun `a finger that rests on the space bar moves the cursor from there`() {
+        fingers.down(0, 500f, 350f)
+        // It trembles a little before.
+        fingers.move(0, 540f, 350f)
+        clock.pass(300)
+        said("held")
+        clock.pass(2000)
+        fingers.move(0, 569f, 350f)
+        said()
+        fingers.move(0, 571f, 340f)
+        fingers.move(0, 569f, 340f)
+        clock.pass(100)
+        fingers.move(0, 509f, 200f)
+        said("cursor 1", "cursor -2")
+        // The way of the last step isn't lost if Android tells of it only now.
+        clock.pass(100)
+        fingers.lastPoint(0, 479f, 200f)
+        fingers.up(0)
+        said("cursor -1", "cursor done")
+    }
+
+    @Test
+    fun `resting on the space bar and lifting types nothing`() {
+        fingers.down(0, 500f, 350f)
+        clock.pass(299)
+        fingers.up(0)
+        said("Space")
+        fingers.down(0, 500f, 350f)
+        clock.pass(300)
+        fingers.up(0)
+        said("held", "cursor done")
+    }
+
+    @Test
+    fun `a thumb that rests on the space bar while the other types loses no space`() {
+        fingers.down(0, 500f, 350f)
+        clock.pass(400)
+        fingers.down(1, 50f, 50f)
+        fingers.up(0)
+        fingers.up(1)
+        said("held", "cursor done", "Space", "q")
+        // But once it slides, the other one is a palm.
+        fingers.down(0, 500f, 350f)
+        clock.pass(400)
+        fingers.move(0, 540f, 350f)
+        fingers.down(1, 50f, 50f)
+        fingers.up(1)
+        fingers.up(0)
+        said("held", "cursor 1", "cursor done")
+    }
+
+    @Test
+    fun `letting go of shift leaves the finger on the space bar alone`() {
+        fingers.down(0, 50f, 250f)
+        fingers.down(1, 500f, 350f)
+        clock.pass(200)
+        fingers.up(0)
+        clock.pass(100)
+        fingers.move(1, 540f, 350f)
+        fingers.up(1)
+        said("shift", "shift used", "held", "cursor 1", "cursor done")
+    }
+
+    @Test
+    fun `holding and sliding on the space bar are separate`() {
+        fingers.settings = settings(slideOnSpace = false)
+        fingers.down(0, 500f, 350f)
+        fingers.move(0, 600f, 350f)
+        fingers.up(0)
+        said("Space")
+        fingers.down(0, 500f, 350f)
+        fingers.move(0, 600f, 350f)
+        clock.pass(300)
+        fingers.move(0, 640f, 350f)
+        fingers.up(0)
+        said("held", "cursor 1", "cursor done")
+
+        fingers.settings = settings(holdOnSpace = false)
+        fingers.down(0, 500f, 350f)
+        clock.pass(300)
+        fingers.up(0)
+        said("hold Space", "chosen")
+    }
+
+    @Test
+    fun `the cursor stays where it is when Android takes the touch away`() {
+        fingers.down(0, 500f, 350f)
+        clock.pass(300)
+        fingers.cancel()
+        fingers.move(0, 700f, 350f)
+        fingers.up(0)
+        said("held", "cursor done", "cancel")
+    }
+
+    /** How far a slide of so many pixels brings the cursor. A phone tells of it every 8 ms. */
+    private fun slide(way: Int, ms: Int): Int {
+        fingers.down(0, 260f, 350f)
+        clock.pass(300)
+        for (t in 8..ms step 8) {
+            clock.pass(8)
+            fingers.move(0, 260f + way * t / ms, 350f)
+        }
+        val steps = said.filter { it.startsWith("cursor") }.sumOf { it.removePrefix("cursor ").toInt() }
+        fingers.up(0)
+        said.clear()
+        return steps
+    }
+
+    @Test
+    fun `a quick slide goes further, but only once it has gone some way`() {
+        // Pixels that no step ends at
+        assertEquals(16, slide(490, 800))
+        assertEquals(5, slide(155, 40))
+        assertEquals(23, slide(490, 120))
     }
 
     @Test
@@ -192,7 +319,7 @@ class FingersTest {
         fingers.down(0, 500f, 350f)
         fingers.move(0, 700f, 350f)
         fingers.up(0)
-        said("cursor 6")
+        said("slid", "cursor 6", "cursor done")
         fingers.down(0, 950f, 250f)
         fingers.move(0, 780f, 250f)
         fingers.up(0)
@@ -201,7 +328,7 @@ class FingersTest {
         fingers.down(0, 500f, 350f)
         fingers.lastPoint(0, 700f, 350f)
         fingers.up(0)
-        said("cursor 6")
+        said("slid", "cursor 6", "cursor done")
         fingers.down(0, 950f, 250f)
         fingers.lastPoint(0, 780f, 250f)
         fingers.up(0)
@@ -232,7 +359,7 @@ class FingersTest {
 
     @Test
     fun `without swiping, a finger may slide to the right key`() {
-        fingers.settings = FingerSettings(300, swipe = false, slideOnSpace = true, slideOnDelete = true)
+        fingers.settings = settings(swipe = false)
         fingers.down(0, 50f, 50f)
         fingers.move(0, 150f, 50f)
         fingers.up(0)

@@ -2,6 +2,7 @@ package app.clippond.keyboard
 
 import android.app.Activity
 import android.os.Looper
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
@@ -25,6 +26,7 @@ import app.clippond.keyboard.typing.FieldKind
 import app.clippond.keyboard.typing.Offer
 import app.clippond.keyboard.typing.Shift
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.time.Duration
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +43,7 @@ import org.robolectric.annotation.GraphicsMode
 class KeyboardPicturesTest {
     private val context = Robolectric.buildActivity(Activity::class.java).setup().get().apply { setTheme(R.style.Theme_Clippond) }
     private val plain = KeyboardSettings(languages = listOf(Language.ENGLISH))
+    private val severalLanguages = plain.copy(languages = listOf(Language.ENGLISH, Language.GERMAN))
 
     private fun frame(settings: KeyboardSettings): Pair<KeyboardFrame, KeyPad> {
         val colors = colorsFor(context, settings)
@@ -55,6 +58,8 @@ class KeyboardPicturesTest {
         field: Field = Field(),
         page: Page? = null,
         shift: Shift = Shift.OFF,
+        /** The finger rests there, in letters from the left. */
+        holds: Float? = null,
         bar: Bar.() -> Unit = {},
     ) {
         val (frame, keys) = frame(settings)
@@ -66,6 +71,11 @@ class KeyboardPicturesTest {
         context.setContentView(frame, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         shadowOf(Looper.getMainLooper()).idle()
         frame.viewTreeObserver.dispatchOnPreDraw()
+        holds?.let {
+            val down = MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, keys.view.width * it / 10, keys.view.height - 20f, 0)
+            keys.view.onTouchEvent(down)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        }
         frame.drawToBitmap().captureRoboImage("src/test/screenshots/keys-$name.png")
     }
 
@@ -91,6 +101,9 @@ class KeyboardPicturesTest {
 
     @Config(qualifiers = "w740dp-h360dp-land-xhdpi")
     @Test fun landscape() = picture("landscape", plain.copy(shape = Shape.SPLIT))
+
+    @Test fun movingTheCursor() = picture("cursor", holds = 5f)
+    @Test fun choosingALanguage() = picture("languages", severalLanguages, holds = 3f)
 
     @Test fun words() = picture("words") { offer(Offer(listOf("hello", "help", "held"), typed = "helo", correction = "hello", forWord = true)) }
     @Test fun copied() = picture("copied", plain.copy(theme = Theme.DARK)) { offerCopied("A made-up address, 12 Example Street") }

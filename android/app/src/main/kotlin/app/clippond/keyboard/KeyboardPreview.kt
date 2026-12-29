@@ -58,7 +58,8 @@ internal object Nobody : KeyTarget, BarListener {
     override fun delete(wholeWord: Boolean) = true
     override fun selectWords(count: Int) = Unit
     override fun deleteSelection() = Unit
-    override fun moveCursor(steps: Int) = Unit
+    override fun moveCursor(steps: Int) = true
+    override fun cursorDone() = Unit
     override fun pressShift() = Unit
     override fun releaseShift() = Unit
     override fun swipe(path: FloatArray) = Unit

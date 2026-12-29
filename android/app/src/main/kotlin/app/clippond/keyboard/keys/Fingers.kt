@@ -21,7 +21,10 @@ interface FingerListener {
     /** The finger that opened the choices of a long press moves, then lifts. */
     fun onChoiceMove(x: Float, y: Float)
     fun onChoiceDone()
+    /** From now on the finger moves the cursor. `held` says that it rested on the space bar for that. */
+    fun onCursorStart(held: Boolean)
     fun onCursor(steps: Int)
+    fun onCursorDone()
     /** So many words before the cursor are marked, and go when the finger lifts. */
     fun onDeleteWords(words: Int)
     fun onDeleteWordsDone()
@@ -65,6 +68,9 @@ class Path {
 class FingerSettings(
     val longPressMs: Long,
     val swipe: Boolean,
+    /** The cursor moves once a finger was held on the space bar. */
+    val holdOnSpace: Boolean,
+    /** It also does without holding first. */
     val slideOnSpace: Boolean,
     val slideOnDelete: Boolean,
 )
@@ -80,14 +86,20 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
         set(new) {
             boardOrNull = new
         }
-    var settings = FingerSettings(300, swipe = false, slideOnSpace = true, slideOnDelete = true)
+    var settings = FingerSettings(300, swipe = false, holdOnSpace = true, slideOnSpace = true, slideOnDelete = true)
 
     private enum class Doing { KEY, CHOOSING, CURSOR, WORDS, SWIPE, SHIFT, NOTHING }
 
-    private inner class Finger(val id: Int, val startX: Float, val startY: Float, var key: PlacedKey) {
+    private inner class Finger(
+        val id: Int, val startX: Float, val startY: Float, val downAt: Long, var key: PlacedKey,
+    ) {
         var doing = Doing.KEY
         var typedWhileHeld = false
-        var steps = 0
+        /** Marked for deletion. */
+        var words = 0
+        var cursor: CursorSlide? = null
+        /** Where it was last. */
+        var x = startX
         var peeking = false
         val moved get() = key !== first
         val first = key
@@ -99,14 +111,16 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
     /** Whether the user is in the middle of something, so that the keys should not change under them. */
     val busy get() = fingers.isNotEmpty()
 
-    fun down(id: Int, x: Float, y: Float) {
+    fun down(id: Int, x: Float, y: Float, at: Long) {
+        // A thumb that rested on the space bar while the other one goes on typing meant a space.
+        fingers.filter { it.cursor?.began == false }.forEach(::backToKey)
         // A palm or a second thumb while a word is being drawn or a choice made.
         if (fingers.any { it.doing == Doing.SWIPE || it.doing == Doing.CHOOSING || it.doing == Doing.CURSOR }) return
         fingers.toList().forEach { if (it.doing == Doing.KEY) finish(it) }
         fingers.filter { it.doing == Doing.SHIFT }.forEach { it.typedWhileHeld = true }
 
         val key = board.at(x, y)
-        val finger = Finger(id, x, y, key)
+        val finger = Finger(id, x, y, at, key)
         fingers += finger
         path.clear()
         path.add(x, y)
@@ -124,20 +138,21 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
         }
     }
 
-    fun move(id: Int, x: Float, y: Float) {
+    /** `at` is when it was there, in milliseconds. */
+    fun move(id: Int, x: Float, y: Float, at: Long) {
         val finger = fingers.firstOrNull { it.id == id } ?: return
+        finger.x = x
         when (finger.doing) {
-            Doing.KEY -> slide(finger, x, y)
+            Doing.KEY -> slide(finger, x, y, at)
             Doing.CHOOSING -> listener.onChoiceMove(x, y)
             Doing.CURSOR -> {
-                val steps = ((x - finger.startX) / (board.letterWidth * CURSOR_STEP)).toInt()
-                if (steps != finger.steps) listener.onCursor(steps - finger.steps)
-                finger.steps = steps
+                val steps = finger.cursor?.stepsTo(x, at, board.letterWidth) ?: 0
+                if (steps != 0) listener.onCursor(steps)
             }
             Doing.WORDS -> {
                 val words = ((finger.startX - x) / (board.letterWidth * WORD_STEP)).toInt().coerceAtLeast(0)
-                if (words != finger.steps) listener.onDeleteWords(words)
-                finger.steps = words
+                if (words != finger.words) listener.onDeleteWords(words)
+                finger.words = words
             }
             Doing.SWIPE -> {
                 path.add(x, y)
@@ -148,14 +163,14 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
     }
 
     /** Where a finger lifts. What is drawn or slid goes on to there, but a key or a choice has been picked before. */
-    fun lastPoint(id: Int, x: Float, y: Float) {
+    fun lastPoint(id: Int, x: Float, y: Float, at: Long) {
         val finger = fingers.firstOrNull { it.id == id } ?: return
         when (finger.doing) {
             Doing.SWIPE -> path.add(x, y)
-            Doing.CURSOR, Doing.WORDS -> move(id, x, y)
+            Doing.CURSOR, Doing.WORDS -> move(id, x, y, at)
             Doing.KEY -> when (finger.key.key.does) {
-                Does.Space -> if (settings.slideOnSpace) move(id, x, y)
-                Does.Delete -> move(id, x, y)
+                Does.Space -> if (settings.slideOnSpace) move(id, x, y, at)
+                Does.Delete -> move(id, x, y, at)
                 else -> Unit
             }
             Doing.CHOOSING, Doing.SHIFT, Doing.NOTHING -> Unit
@@ -169,12 +184,16 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
 
     fun cancel() {
         later.cancel()
+        // The cursor stays where it was brought.
+        val moved = fingers.any { it.doing == Doing.CURSOR }
         fingers.clear()
+        if (moved) listener.onCursorDone()
         listener.onCancel()
     }
 
     private fun finish(finger: Finger) {
-        later.cancel()
+        // Only the newest one can be waiting for a long press.
+        if (finger === fingers.lastOrNull()) later.cancel()
         fingers -= finger
         listener.onLetGo()
         when (finger.doing) {
@@ -187,27 +206,27 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
             Doing.WORDS -> listener.onDeleteWordsDone()
             Doing.SWIPE -> listener.onSwipeDone(path)
             Doing.SHIFT -> listener.onShiftUp(finger.typedWhileHeld)
-            Doing.CURSOR, Doing.NOTHING -> Unit
+            Doing.CURSOR -> listener.onCursorDone()
+            Doing.NOTHING -> Unit
         }
         if (finger.peeking) listener.onPeekDone()
     }
 
-    private fun slide(finger: Finger, x: Float, y: Float) {
+    private fun slide(finger: Finger, x: Float, y: Float, at: Long) {
         val dx = x - finger.startX
         val width = board.letterWidth
         val does = finger.key.key.does
         when {
             does == Does.Space && settings.slideOnSpace -> if (abs(dx) > width * SLIDE_START) {
                 later.cancel()
-                finger.doing = Doing.CURSOR
-                listener.onLetGo()
+                startCursor(finger, CursorSlide(finger.startX, finger.downAt), held = false)
                 // It may already have gone some way, and this may be all we hear of it.
-                move(finger.id, x, y)
+                move(finger.id, x, y, at)
             }
             does == Does.Delete -> if (settings.slideOnDelete && dx < -width * SLIDE_START) {
                 later.cancel()
                 finger.doing = Doing.WORDS
-                move(finger.id, x, y)
+                move(finger.id, x, y, at)
             }
             does is Does.Show && !finger.peeking && !finger.key.has(x, y) && does.page != Page.LETTERS -> {
                 finger.peeking = true
@@ -243,9 +262,26 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
     }
 
     private fun waitForLongPress(finger: Finger) = later.run(settings.longPressMs) {
-        if (finger in fingers && finger.doing == Doing.KEY && listener.onLongPress(finger.key)) {
+        if (finger !in fingers || finger.doing != Doing.KEY) return@run
+        if (finger.key.key.does == Does.Space && settings.holdOnSpace) {
+            // Not from where it came down, or the cursor would jump for what the finger moved while it rested.
+            startCursor(finger, CursorSlide(finger.x, finger.downAt), held = true)
+        } else if (listener.onLongPress(finger.key)) {
             finger.doing = Doing.CHOOSING
         }
+    }
+
+    private fun startCursor(finger: Finger, slide: CursorSlide, held: Boolean) {
+        finger.doing = Doing.CURSOR
+        finger.cursor = slide
+        listener.onLetGo()
+        listener.onCursorStart(held)
+    }
+
+    private fun backToKey(finger: Finger) {
+        finger.doing = Doing.KEY
+        finger.cursor = null
+        listener.onCursorDone()
     }
 
     private fun repeatDelete(finger: Finger, times: Int) {
@@ -270,7 +306,6 @@ class Fingers(private val listener: FingerListener, private val later: Later) {
         // In widths of a letter key
         private const val SLIDE_START = 0.5f
         private const val SWIPE_START = 0.75f
-        private const val CURSOR_STEP = 0.3f
         private const val WORD_STEP = 0.8f
         private const val STICKY = 0.12f
     }

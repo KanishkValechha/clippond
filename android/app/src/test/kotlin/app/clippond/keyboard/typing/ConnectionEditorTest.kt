@@ -12,6 +12,7 @@ import app.clippond.keyboard.settings.KeyboardSettings
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -230,6 +231,81 @@ class ConnectionEditorTest {
         report(3, 3)
         typist.moveCursor(-1)
         assertEquals(1, app.start)
+    }
+
+    @Test
+    fun `sliding from selected text lets go of it, also at the ends of the text`() {
+        for ((steps, expected) in listOf(-1 to "xone two", 1 to "one twox")) {
+            val app = App()
+            open(app, "one two")
+            editor.selectBefore(7)
+            assertTrue(typist.moveCursor(steps))
+            assertFalse(typist.moveCursor(steps))
+            typist.cursorDone()
+            typist.type("x")
+            assertEquals(expected, app.toString())
+        }
+    }
+
+    @Test
+    fun `sliding goes on from the edges of what was selected backwards`() {
+        for ((steps, expected) in listOf(-1 to 1, 1 to 6)) {
+            open(App(), "abcdefg")
+            app.setSelection(5, 2)
+            editor.cursorMoved(app.start, app.end, -1)
+            typist.moveCursor(steps)
+            assertEquals(expected, app.start)
+            assertEquals(expected, app.end)
+        }
+    }
+
+    @Test
+    fun `sliding never ends inside of a character`() {
+        val family = "\uD83D\uDC68\uD83C\uDFFD\u200D\uD83D\uDC69\uD83C\uDFFD\u200D\uD83D\uDC67\uD83C\uDFFD\u200D\uD83D\uDC66\uD83C\uDFFD"
+        for (character in listOf(family, "a" + "\u0301".repeat(16))) {
+            open(App(), "x${character}y")
+            typist.moveCursor(-2)
+            assertEquals(1, app.start)
+            typist.moveCursor(1)
+            assertEquals(1 + character.length, app.start)
+        }
+    }
+
+    @Test
+    fun `sliding goes by the text as it is once the word is finished`() {
+        val app = Moody()
+        open(app, "\uD83D\uDC4D ")
+        // Too busy to answer. So the word is there twice until it is finished.
+        app.answers = { null }
+        typist.type("a")
+        typist.type("b")
+        app.answers = { it }
+        assertNotEquals("\uD83D\uDC4D ab", app.toString())
+        typist.moveCursor(-4)
+        assertEquals("\uD83D\uDC4D ab", app.toString())
+        assertEquals(0, app.start)
+    }
+
+    @Test
+    fun `an app that refuses keeps the cursor where it was`() {
+        val stubborn = object : App() {
+            var refuses = true
+            override fun setSelection(start: Int, end: Int) = !refuses && super.setSelection(start, end)
+        }
+        open(stubborn, "one")
+        assertFalse(typist.moveCursor(-2))
+        stubborn.refuses = false
+        assertTrue(typist.moveCursor(-1))
+        assertEquals(2, app.start)
+    }
+
+    @Test
+    fun `a terminal gets arrow keys`() {
+        open(App(), field = Field(keysOnly = true, suggests = false))
+        typist.moveCursor(-2)
+        typist.moveCursor(1)
+        val pressed = app.keys.filter { it.action == KeyEvent.ACTION_DOWN }.map { it.keyCode }
+        assertEquals(listOf(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT), pressed)
     }
 
     @Test
