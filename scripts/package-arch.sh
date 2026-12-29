@@ -58,7 +58,7 @@ pkgdesc="A universal clipboard: copy on one device, paste on another"
 arch=($(uname -m))
 url="https://github.com/KanishkValechha/clippond"
 license=(MIT)
-depends=(gcc-libs glibc hicolor-icon-theme libxkbcommon vulkan-driver vulkan-icd-loader)
+depends=(glibc hicolor-icon-theme libgcc libxkbcommon vulkan-driver vulkan-icd-loader)
 optdepends=("inter-font: for the popup, where the desktop's own font has no bold letters"
             "xdg-utils: to open the licences from the settings")
 options=(!strip !debug)
