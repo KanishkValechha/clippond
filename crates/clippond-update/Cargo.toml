@@ -1,0 +1,28 @@
+[package]
+name = "clippond-update"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Decides whether there is a newer Clippond, and whether a file is what we signed"
+
+[features]
+# The program that makes keys and signs a release. It never ships.
+signing = []
+# Someone who signs releases, for the tests of the apps.
+testing = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+data-encoding = "2"
+# Already here for the connections between devices.
+ring = "0.17"
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "clippond-sign"
+path = "src/bin/sign.rs"
+required-features = ["signing"]

@@ -1147,6 +1147,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "clippond-update"
+version = "0.1.1"
+dependencies = [
+ "data-encoding",
+ "ring",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
