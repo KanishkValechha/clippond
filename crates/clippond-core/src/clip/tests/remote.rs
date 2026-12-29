@@ -198,6 +198,38 @@ fn copying_the_same_again_renames_what_others_hold() {
     assert_eq!(b.offer(&third.meta, 400_002, 0), Verdict::Take);
 }
 
+/// Otherwise we would pass our content on under sizes that don't fit it, or ask
+/// again and again for content that can't exist.
+#[test]
+fn a_known_hash_with_other_formats_or_sizes_is_refused() {
+    let (mut a, mut b) = (fresh(1), fresh(2));
+    let ours = copy(&mut a, "x", 1);
+    let again = copy(&mut a, "x", 1000);
+    let refuses_wrong_ones = |b: &mut SyncState| {
+        for wrong in [
+            vec![(Format::Text, 2)],
+            vec![(Format::Html, 1)],
+            vec![(Format::Text, 1), (Format::Html, 1)],
+        ] {
+            let mut m = again.meta.clone();
+            m.parts = wrong;
+            assert_eq!(b.offer(&m, 1000, 0), Verdict::No(Refusal::Damaged));
+            let held = b.current.as_ref().unwrap().clip.as_ref().unwrap();
+            assert_eq!(held.meta, ours.meta);
+        }
+    };
+    b.accept(ours.meta.clone(), ours.data.clone(), 1, 0);
+    refuses_wrong_ones(&mut b);
+    b.begin_write(&ours.meta.id).unwrap();
+    b.written(ours.meta.id, Generation(4), 1);
+    refuses_wrong_ones(&mut b);
+    b.unwatched = true;
+    refuses_wrong_ones(&mut b);
+    assert_eq!(b.offer(&again.meta, 1000, 0), Verdict::Take);
+    b.unwatched = false;
+    assert_eq!(b.offer(&again.meta, 1000, 0), Verdict::Have);
+}
+
 #[test]
 fn stale_clips_are_refused() {
     let (mut a, mut b) = (fresh(1), fresh(2));
