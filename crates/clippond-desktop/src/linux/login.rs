@@ -1,7 +1,7 @@
 //! Open at login, as an entry in the user's autostart folder. This is the only file
 //! that names the folder, and tests/clipboard.rs sees to it.
 
-use super::{firewall, process};
+use super::{firewall, process, update::program};
 use crate::{
     options::{ClipboardChoice, Options, PORT},
     system::{AtLogin, SettingsPage, System},
@@ -144,16 +144,6 @@ fn is_on(entry: &str) -> bool {
             let line = line.replace(' ', "");
             line == "Hidden=true" || line == "X-GNOME-Autostart-enabled=false"
         })
-}
-
-/// This program. After an update has replaced it, Linux adds a word to its path.
-fn program() -> io::Result<PathBuf> {
-    let path = std::env::current_exe()?;
-    let new = path.to_str().and_then(|p| p.strip_suffix(" (deleted)"));
-    Ok(match new.map(PathBuf::from) {
-        Some(new) if !path.exists() => new,
-        _ => path,
-    })
 }
 
 fn write(entry: &Path, app: &Path) -> io::Result<()> {

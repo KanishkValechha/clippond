@@ -401,3 +401,27 @@ fn holds_up_sleep_only_until_the_others_know() {
         block_on(Login::prepare_for_sleep(&logind, false)).unwrap();
     }
 }
+
+/// Whoever put it in place then brings back the version before.
+#[test]
+fn a_new_version_that_cannot_start_makes_room() {
+    let Some(_turn) = desktop() else { return };
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("device.key"), "damaged").unwrap();
+    let installing = |version: &str| {
+        let trial = format!(r#"{{"installing": "{version}"}}"#);
+        std::fs::write(dir.path().join("updates.json"), trial).unwrap();
+    };
+    // One that never came, so this is the version from before.
+    installing("99.0.0");
+    let mut app = command(&dir, &["--at-login"]).spawn().unwrap();
+    std::thread::sleep(3 * NOTHING_COMES);
+    let ended = app.try_wait().unwrap();
+    app.kill().unwrap();
+    app.wait().unwrap();
+    assert!(ended.is_none(), "it stays and says why");
+
+    installing(env!("CARGO_PKG_VERSION"));
+    let mut app = command(&dir, &["--at-login"]).spawn().unwrap();
+    until("it ends", || app.try_wait().unwrap());
+}

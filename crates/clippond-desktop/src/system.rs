@@ -51,6 +51,10 @@ pub trait System {
     fn firewall_lets_in(&self, _port: u16) -> Option<bool> {
         Some(true)
     }
+    /// Opens a page in the user's browser.
+    fn open_page(&self, url: &str, cx: &App) {
+        cx.open_url(url);
+    }
     /// Opens a file in whatever app the user has for it.
     fn open(&self, file: &Path, cx: &App) {
         cx.open_with_system(file);
@@ -142,6 +146,9 @@ impl System for FakeSystem {
     }
     fn open(&self, file: &Path, _: &App) {
         self.note(format!("open: {}", file.display()));
+    }
+    fn open_page(&self, url: &str, _: &App) {
+        self.note(format!("page: {url}"));
     }
 }
 

@@ -23,6 +23,8 @@ struct Leaving {
 }
 
 static LEAVING: Mutex<Option<Leaving>> = Mutex::new(None);
+#[cfg(target_os = "linux")]
+static THEN: Mutex<Option<Box<dyn FnOnce() + Send>>> = Mutex::new(None);
 
 fn leaving() -> MutexGuard<'static, Option<Leaving>> {
     LEAVING.lock().unwrap_or_else(PoisonError::into_inner)
@@ -54,6 +56,13 @@ pub fn step(what: &'static str) {
     }
 }
 
+/// Has this done right before the process ends. It is the way to another version. On
+/// macOS that is up to a process of its own.
+#[cfg(target_os = "linux")]
+pub fn then(last: impl FnOnce() + Send + 'static) {
+    *THEN.lock().unwrap_or_else(PoisonError::into_inner) = Some(Box::new(last));
+}
+
 /// Ends the process at once, without the destructors that AppKit and GPUI would
 /// run. By now everything worth keeping is saved.
 pub fn finish() -> ! {
@@ -62,6 +71,10 @@ pub fn finish() -> ! {
         && l.began.elapsed() > SLOW
     {
         eprintln!("{}", report(l));
+    }
+    #[cfg(target_os = "linux")]
+    if let Some(last) = THEN.lock().unwrap_or_else(PoisonError::into_inner).take() {
+        last();
     }
     // It stays locked, so that nobody else reports the same.
     // SAFETY: ends the process and nothing else.

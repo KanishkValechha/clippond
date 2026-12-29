@@ -5,6 +5,7 @@ use super::desktop::Desktop;
 use crate::options::{ClipboardChoice, Options};
 use std::{
     collections::HashMap,
+    ffi::OsStr,
     process::Command,
     sync::atomic::{AtomicBool, Ordering},
     time::Duration,
@@ -76,9 +77,9 @@ fn leave_nvidia_asleep() {
     }
 }
 
-/// To start another app for the user. It may well want the card that this one leaves
-/// alone.
-pub(super) fn for_the_user(program: &str) -> Command {
+/// To start another program for the user, or this one again. It may well want the
+/// card that this one leaves alone.
+pub(super) fn for_the_user(program: impl AsRef<OsStr>) -> Command {
     let mut command = Command::new(program);
     if NVIDIA_IS_OFF.load(Ordering::Relaxed) {
         command.env_remove(NO_DRIVER);

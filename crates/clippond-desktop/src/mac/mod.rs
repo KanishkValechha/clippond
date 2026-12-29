@@ -15,6 +15,7 @@ mod panel;
 pub mod power;
 pub mod process;
 mod screen_reader;
+pub mod update;
 pub mod window;
 
 pub use open::{application, open};

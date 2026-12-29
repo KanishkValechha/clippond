@@ -5,6 +5,7 @@
 //! gives the icon's place only in pixels of one screen. A plain button has both.
 
 use super::{notifications, panel::Anchor};
+use crate::popup::Status;
 use block2::RcBlock;
 use gpui::{AsyncApp, FutureExt};
 use objc2::{
@@ -131,7 +132,7 @@ impl MenuBarIcon {
         // SAFETY: `init` is NSObject's designated initialiser.
         let target: Retained<Target> = unsafe { msg_send![super(target), init] };
         if let Some(button) = item.button(mtm) {
-            button.setImage(Some(&picture()));
+            button.setImage(Some(&picture(false)));
             // SAFETY: the target answers this selector and lives as long as `item`.
             unsafe {
                 button.setTarget(Some(&target));
@@ -165,12 +166,13 @@ impl MenuBarIcon {
         Self { target, pause, mtm }
     }
 
-    pub fn update(&self, paused: bool, status: &str) {
-        let title = if paused { "Resume" } else { "Pause" };
+    pub fn update(&self, status: &Status) {
+        let title = if status.paused { "Resume" } else { "Pause" };
         self.pause.setTitle(&NSString::from_str(title));
         if let Some(button) = self.target.ivars().item.button(self.mtm) {
-            button.setAppearsDisabled(paused);
-            let status = NSString::from_str(status);
+            button.setAppearsDisabled(status.paused);
+            button.setImage(Some(&picture(status.has_news)));
+            let status = NSString::from_str(&status.words);
             button.setToolTip(Some(&status));
             button.setAccessibilityHelp(Some(&status));
         }
@@ -358,9 +360,10 @@ fn anchor(
 }
 
 /// Two cards, the front one full and the back one an outline: the same clip in
-/// two places. A template, so macOS gives it the colour of the menu bar.
-fn picture() -> Retained<NSImage> {
-    let draw = RcBlock::new(|_: NSRect| {
+/// two places. A template, so macOS gives it the colour of the menu bar. A `dot`
+/// says that there is something new.
+fn picture(dot: bool) -> Retained<NSImage> {
+    let draw = RcBlock::new(move |_: NSRect| {
         let card = |x, y, w, h, r| {
             let rect = NSRect::new(NSPoint::new(x, y), NSSize::new(w, h));
             NSBezierPath::bezierPathWithRoundedRect_xRadius_yRadius(rect, r, r)
@@ -376,6 +379,10 @@ fn picture() -> Retained<NSImage> {
             context.setCompositingOperation(objc2_app_kit::NSCompositingOperation::SourceOver);
         }
         card(7., 3., 8., 9., 1.75).fill();
+        if dot {
+            // In the corner where the cards leave room.
+            card(12.5, 12.5, 5., 5., 2.5).fill();
+        }
         true.into()
     });
     let image = NSImage::imageWithSize_flipped_drawingHandler(NSSize::new(18., 18.), false, &draw);

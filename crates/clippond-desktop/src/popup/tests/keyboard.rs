@@ -48,7 +48,7 @@ fn devices_work_by_keyboard(cx: &mut TestAppContext) {
     // The parts that don't fit into one line.
     let more = b.node(&detail(4)).unwrap();
     assert!(more.live);
-    assert_eq!(more.value, "macOS. Added by Phone.");
+    assert_eq!(more.value, "macOS. Added by Phone. Clippond 0.1.2.");
     b.keys("space");
     assert!(b.node(&detail(4)).is_none());
     // Tab goes on from the list, and comes back to the same row.

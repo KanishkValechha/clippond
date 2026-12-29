@@ -14,6 +14,7 @@ mod qr;
 mod quitting;
 mod system;
 mod theme;
+mod updates;
 mod words;
 
 use clippond_core::control::{Client, ProfileLock, Request};
@@ -30,6 +31,10 @@ use std::{
 };
 
 fn main() -> ExitCode {
+    #[cfg(target_os = "macos")]
+    if mac::update::last_step() {
+        return ExitCode::SUCCESS;
+    }
     let done = match options::parse(std::env::args_os().skip(1)) {
         Ok(Start::Print(text)) => {
             print!("{text}");
@@ -71,8 +76,9 @@ fn run(o: Options) -> Result<(), String> {
 
 /// None if the app is running already, and shows its popup now.
 fn profile(o: &Options) -> Result<Option<(PathBuf, ProfileLock)>, String> {
-    let dir = o.profile.clone().or_else(options::usual_profile);
-    let dir = dir.ok_or("It can't find your home folder.")?;
+    let dir = o
+        .profile_folder()
+        .ok_or("It can't find your home folder.")?;
     Ok(lock(&dir, o)?.map(|lock| (dir, lock)))
 }
 

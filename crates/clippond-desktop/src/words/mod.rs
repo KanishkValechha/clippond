@@ -5,6 +5,7 @@ mod devices;
 mod notices;
 #[cfg(test)]
 mod tests;
+mod updates;
 
 /// What people call the thing that this runs on. A macro, so that `concat!` takes it.
 #[cfg(target_os = "macos")]
@@ -39,6 +40,7 @@ pub(crate) use shortcut;
 pub use clips::{Direction, clip_kind, clip_status, first_clip, it_works};
 pub use devices::{device_detail, device_line, icon, state, summary};
 pub use notices::{Problem, notice, pairing_error};
+pub use updates::{WHAT_GITHUB_SEES, checked, fetching, news, offer, restart, trouble};
 
 /// A name inside a sentence. The marks around it keep one that is written from
 /// right to left from turning the rest of the sentence around.

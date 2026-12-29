@@ -1117,6 +1117,7 @@ dependencies = [
  "block2 0.6.2",
  "clippond-clipboard",
  "clippond-core",
+ "clippond-update",
  "futures-lite",
  "gpui",
  "gpui_platform",

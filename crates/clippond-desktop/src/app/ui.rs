@@ -1,7 +1,7 @@
 //! The icon and the popup while the app runs: opening, closing, and passing on what
 //! happens.
 
-use super::{Message, Sender};
+use super::{Message, Sender, updates};
 use crate::{
     engine_host::{EngineEvent, RunningEngine},
     options::Options,
@@ -10,7 +10,7 @@ use crate::{
         measure,
         window::{Anchor, PopupWindow},
     },
-    popup::{self, Backend, Page, PopupEvent},
+    popup::{self, Backend, Page, PopupEvent, Status},
     system::opens_by_itself,
 };
 use clippond_core::api::{Command, View};
@@ -30,7 +30,7 @@ pub(super) struct Ui {
     /// When a click somewhere else closed it.
     lost_focus_at: f64,
     /// What the icon says at the moment.
-    status: (bool, String),
+    status: Status,
     tell: Sender,
 }
 
@@ -61,6 +61,10 @@ impl Ui {
         }
     }
 
+    pub(super) fn quits(&self, cx: &mut AsyncApp) {
+        self.window.update(cx, |p, _, cx| p.quits(cx));
+    }
+
     pub(super) async fn started(
         &mut self,
         o: &Options,
@@ -76,6 +80,7 @@ impl Ui {
         self.window.update(cx, |p, _, cx| {
             p.started(backend, by_hand, system, first, cx)
         });
+        updates::start(o, &r, &self.window, &self.tell, cx);
         self.running = Some(r);
         self.follow_views(views, cx);
         self.update_icon(cx);
@@ -213,11 +218,11 @@ impl Ui {
     }
 
     fn update_icon(&mut self, cx: &mut AsyncApp) {
-        let status = self.window.update(cx, |p, _, _| p.status());
+        let status = self.window.update(cx, |p, _, cx| p.status(cx));
         if let Some(status) = status
             && status != self.status
         {
-            self.icon.update(status.0, &status.1);
+            self.icon.update(&status);
             self.status = status;
         }
     }

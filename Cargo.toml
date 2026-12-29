@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 clippond-core = { path = "crates/clippond-core" }
+clippond-update = { path = "crates/clippond-update" }
 clippond-clipboard = { path = "crates/clippond-clipboard" }
 bytes = "1"
 serde = { version = "1", features = ["derive"] }

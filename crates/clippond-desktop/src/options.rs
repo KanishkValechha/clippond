@@ -3,6 +3,7 @@
 
 use crate::popup;
 use clippond_core::{engine::Mdns, net::PathAddr};
+use clippond_update::is_for_a_test;
 use lexopt::{Arg, Parser, ValueExt};
 use std::{
     ffi::{OsStr, OsString},
@@ -139,8 +140,9 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
         .map_err(|_| "That makes no sense. See --help.")?
     {
         let option = match arg {
-            // These two come with everyday use. macOS has other ways to say them.
-            Arg::Long("at-login") if cfg!(target_os = "linux") => {
+            // These two come with everyday use. macOS has other ways to say them, and
+            // the first is there only after an update.
+            Arg::Long("at-login") => {
                 o.at_login = true;
                 continue;
             }
@@ -172,8 +174,16 @@ pub fn parse(args: impl IntoIterator<Item = OsString>) -> Result<Start, String> 
             "Which clipboard? Add --fake-clipboard, --pasteboard <name> or --real-clipboard.",
         )?;
     }
-    o.check()?;
+    o.check(is_for_a_test())?;
     Ok(Start::Run(Box::new(o)))
+}
+
+/// The same again for the version that takes over from this one. The popup stays
+/// shut, and a link has been asked about.
+pub fn for_a_restart(args: impl Iterator<Item = OsString>) -> Vec<OsString> {
+    const QUIETLY: &str = "--at-login";
+    let kept = args.filter(|a| !is_link(a) && a != QUIETLY && a != "--open");
+    kept.chain([QUIETLY.into()]).collect()
 }
 
 fn is_link(value: &OsStr) -> bool {
@@ -237,9 +247,19 @@ impl Options {
         Ok(())
     }
 
-    /// Whether the options go together.
-    fn check(&self) -> Result<(), String> {
+    /// None if this user has no home.
+    pub fn profile_folder(&self) -> Option<PathBuf> {
+        self.profile.clone().or_else(usual_profile)
+    }
+
+    /// Whether the options go together, and with what this program was built for.
+    fn check(&self, for_a_test: bool) -> Result<(), String> {
         let real = self.clipboard == ClipboardChoice::Real;
+        // The system starts it after an update. If the options were lost on the way, it
+        // would take the clipboard and the profile of whoever runs the test.
+        if real && for_a_test {
+            return Err("This one is for tests and never uses the real clipboard.".into());
+        }
         if self.profile.is_none() && !real {
             return Err("A pretend clipboard needs a --profile of its own.".into());
         }
@@ -265,7 +285,7 @@ fn value<T: FromStr>(args: &mut Parser, option: &str) -> Result<T, String> {
 }
 
 /// Where `clippond` looks too.
-pub fn usual_profile() -> Option<PathBuf> {
+fn usual_profile() -> Option<PathBuf> {
     let set = |name| {
         std::env::var_os(name)
             .filter(|v| !v.is_empty())
@@ -330,6 +350,11 @@ mod tests {
         ] {
             assert!(options(line).is_err(), "{line}");
         }
+        for line in ["", "--real-clipboard"] {
+            assert!(options(line).unwrap().check(true).is_err(), "{line}");
+        }
+        let test = options("--profile /tmp/x --fake-clipboard").unwrap();
+        assert!(test.check(true).is_ok());
         #[cfg(target_os = "macos")]
         {
             let apple = ["--profile", "/tmp/x", "--pasteboard", "Apple something"];
@@ -349,6 +374,20 @@ mod tests {
         // Beside these, a test still has to choose.
         assert!(options("--at-login --open").is_err());
         assert!(options("clippond://pair --profile /tmp/x").is_err());
+    }
+
+    #[test]
+    fn another_version_starts_as_this_one_did_but_quietly() {
+        let again = |line: &str| {
+            let args = line.split_whitespace().map(OsString::from);
+            for_a_restart(args).join(OsStr::new(" "))
+        };
+        assert_eq!(again(""), "--at-login");
+        assert_eq!(again("--at-login"), "--at-login");
+        assert_eq!(again("clippond://pair?v=1"), "--at-login");
+        let test = "--fake-clipboard --profile /tmp/x --open";
+        assert_eq!(again(test), "--fake-clipboard --profile /tmp/x --at-login");
+        assert!(options(again(test).to_str().unwrap()).unwrap().at_login);
     }
 
     #[test]

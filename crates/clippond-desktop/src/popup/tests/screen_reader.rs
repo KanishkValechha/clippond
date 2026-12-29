@@ -101,7 +101,11 @@ fn a_reader_hears_what_changes(cx: &mut TestAppContext) {
     }
     assert!(b.says("no-access").contains("System Settings"));
     // The icon says as much to someone who never opens the popup.
-    let (dimmed, help) = b.popup.update(b.cx, |p, _| p.status());
+    let Status {
+        paused: dimmed,
+        words: help,
+        ..
+    } = b.popup.update(b.cx, |p, cx| p.status(cx));
     assert!(dimmed && help.starts_with("Paused."), "{help}");
     assert!(help.contains("doesn't let Clippond read"), "{help}");
 }
@@ -113,7 +117,7 @@ fn says_why_it_cannot_start(cx: &mut TestAppContext) {
     b.popup.update(b.cx, |p, cx| p.failed(why.into(), cx));
     let note = b.node("failed").unwrap();
     assert!(note.live && note.value.contains(why), "{note:?}");
-    let (_, help) = b.popup.update(b.cx, |p, _| p.status());
+    let help = b.popup.update(b.cx, |p, cx| p.status(cx)).words;
     assert_eq!(help, format!("Clippond can't start. {why}"));
     b.tab_to("quit");
     b.keys("enter");

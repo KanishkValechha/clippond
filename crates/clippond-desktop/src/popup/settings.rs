@@ -140,6 +140,9 @@ impl Popup {
                         .child(value),
                 )
         });
+        // Here as well, for whoever has just pressed "Check now".
+        let update = self.render_update(view, theme, cx);
+        let updates = self.render_update_settings(theme, cx);
         let licences = self.licences.is_some();
         let licences = licences.then(|| self.render_licences(theme, cx));
         let page = div()
@@ -161,7 +164,9 @@ impl Popup {
                     .child(at_login)
                     .children(rows)
                     .children(licences),
-            );
+            )
+            .children(update)
+            .children(updates);
         self.controls.set_zone(Zone::Fixed);
         (page, self.render_quit("Quit Clippond", theme, cx))
     }

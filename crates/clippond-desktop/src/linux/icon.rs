@@ -5,6 +5,7 @@
 //! on it: opening Clippond once more brings up the popup as well.
 
 use super::{measure, picture, window::Anchor};
+use crate::popup::Status;
 use gpui::{App, Task};
 use ksni::{Icon, MenuItem, ToolTip, Tray, TrayMethods, menu::StandardItem};
 use std::rc::Rc;
@@ -56,6 +57,7 @@ impl MenuBarIcon {
         let (changes, mut todo) = unbounded_channel::<Change>();
         let item = Item {
             paused: false,
+            has_news: false,
             dark,
             words: "Clippond".into(),
             pressed: Box::new(pressed.clone()),
@@ -78,9 +80,15 @@ impl MenuBarIcon {
         }
     }
 
-    pub fn update(&self, paused: bool, status: &str) {
-        let words = status.into();
-        self.change(move |item| (item.paused, item.words) = (paused, words));
+    pub fn update(&self, status: &Status) {
+        let Status {
+            paused,
+            has_news,
+            words,
+        } = status.clone();
+        self.change(move |item| {
+            (item.paused, item.has_news, item.words) = (paused, has_news, words);
+        });
     }
 
     pub(super) fn set_dark(&self, dark: bool) {
@@ -112,6 +120,7 @@ fn clicked() -> MenuBarEvent {
 /// The icon, as far as the bar is concerned.
 struct Item {
     paused: bool,
+    has_news: bool,
     /// The bar is probably dark, because the desktop is.
     dark: bool,
     words: String,
@@ -126,7 +135,7 @@ impl Tray for Item {
         "Clippond".into()
     }
     fn icon_pixmap(&self) -> Vec<Icon> {
-        picture::draw(self.dark, self.paused)
+        picture::draw(self.dark, self.paused, self.has_news)
     }
     fn tool_tip(&self) -> ToolTip {
         // Some bars show only the title. And the description may hold markup, which
