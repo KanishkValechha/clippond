@@ -14,6 +14,7 @@ import app.clippond.keyboard.settings.SettingsStore
 import app.clippond.keyboard.setup.KeyboardSetup
 import app.clippond.keyboard.words.LearnedWords
 import app.clippond.sync.SyncEngine
+import app.clippond.update.Updater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,6 +26,7 @@ class ClippondApp : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val clipboard by lazy { PhoneClipboard(this) }
     val engine by lazy { SyncEngine(this, clipboard, scope) }
+    val updater by lazy { Updater(this, engine, scope) }
     val keyboardSettings by lazy { SettingsStore(this) }
     val keyboardSetup by lazy { KeyboardSetup(this, KeyboardService.isRunning, scope) }
     val clipHistory by lazy { ClipHistory(this, { keyboardSettings.now.value.keepFor }) }
@@ -49,6 +51,7 @@ class ClippondApp : Application() {
             // The keyboard starts us before that, to type the password.
             unlocked().first { it }
             engine.start()
+            updater.start()
             ImageFiles(this@ClippondApp).deleteOlderThan(now)
         }
     }

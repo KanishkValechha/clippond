@@ -11,7 +11,7 @@ Run them in `android/`. They need JDK 21 or later, `ANDROID_HOME` and `rustup ta
 | Build and lint | `./gradlew assembleDebug lintDebug` |
 | Test on the computer | `./gradlew testDebugUnitTest`, and `cargo test -p clippond-android` for the bindings |
 | Compare the screens with `app/src/test/screenshots` | `./gradlew verifyRoborazziDebug`, or `recordRoborazziDebug` after a change you meant |
-| Test on an emulator | `e2e/run.py`, or `e2e/run.py pause` or `e2e/run.py keyboard` for some of it. Run `e2e/run.py --release` before anybody installs the app, as R8 can break what works in a debug build |
+| Test on an emulator | `e2e/run.py`, or `e2e/run.py pause` or `e2e/run.py keyboard` for some of it. `e2e/run.py update` replaces the app by a newer version, and is not part of the whole run. Run `e2e/run.py --release` before anybody installs the app, as R8 can break what works in a debug build |
 | Measure the keyboard | `e2e/measure.py <emulator>`, with the release build and the probe installed there |
 | Build the APK to install | `./gradlew assembleRelease` |
 
@@ -29,6 +29,7 @@ A release build is signed if `~/.config/clippond/android-signing.properties` nam
   - `clipboard`: reads and writes Android's clipboard
   - `send`: the tile, the share sheet and the text menu
   - `pairing`, `home`, `settings`, `setup`: the screens
+  - `update`: looks for new versions and has Android install them. `docs/DESIGN.md` says what is believed and when
   - `ui`: the theme, shared components, and `Words`, which has every sentence about a state
   - `keyboard`: the keyboard. `KeyboardService` connects its parts, and `docs/DESIGN.md` says why they are as they are:
     - `keys`: which keys there are, drawing them, and turning touches into keys
@@ -43,6 +44,8 @@ A release build is signed if `~/.config/clippond/android-signing.properties` nam
 
 ## Rules
 
+- Never rename `KeyboardService`. After an update Android would choose another keyboard.
+- Raise `versionCode` with every release, or Android takes it for no update. Only the tests of updates use `-PtestVersion`.
 - `SyncEngine` is the only place that starts the engine. The service, tile and screens all share it through `Context.app`.
 - Screens take state and lambdas, so that they can be tested without the engine.
 - Say "connected" only for `DeviceState.CONNECTED`. The Mac app words things the same way in `crates/clippond-desktop/src/words/`; keep the two alike.

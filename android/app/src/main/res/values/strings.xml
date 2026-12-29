@@ -47,6 +47,8 @@
     <string name="advice_version">Update Clippond on both devices.</string>
     <string name="advice_not_trusted">Remove it here, then pair the two again.</string>
     <string name="last_answered">Last answered %1$s</string>
+    <string name="version_there">Clippond %1$s</string>
+    <string name="version_there_old">Clippond 0.1.1 or older</string>
     <string name="not_connected_yet">Not connected yet</string>
     <string name="paired_here">Paired on this phone</string>
     <string name="added_by">Added by %1$s</string>
@@ -210,4 +212,38 @@
     <string name="port">Port</string>
     <string name="port_none">Not listening</string>
     <string name="version">Version</string>
+
+    <!-- New versions. The desktop says the same in crates/clippond-desktop/src/words/updates.rs -->
+    <string name="channel_updates">New versions</string>
+    <string name="update_look">Look for new versions</string>
+    <string name="update_look_text">Once a day, from GitHub. It sees the internet address of this phone and that it runs Clippond.</string>
+    <string name="update_by_itself">Install by itself</string>
+    <string name="update_by_itself_text">While nobody uses the phone and its screen is off.</string>
+    <string name="update_not_allowed_yet">Android doesn’t let Clippond install apps yet.</string>
+    <string name="update_out">Clippond %1$s is out.</string>
+    <string name="update_open">Open Clippond to install it.</string>
+    <string name="update_needs_permission">Android asks first whether Clippond may install apps.</string>
+    <string name="update_then_by_itself">After that, new versions install by themselves.</string>
+    <string name="update_now">Update</string>
+    <string name="update_whats_new">What’s new</string>
+    <string name="update_skip">Skip</string>
+    <string name="update_download">Download</string>
+    <string name="update_fetching">Getting the update, %1$d%%</string>
+    <string name="update_waiting">The update is ready. It waits until no clip is on its way.</string>
+    <string name="update_installing">Android installs the update. Clippond closes for it.</string>
+    <string name="update_was_updated">Clippond was updated to %1$s.</string>
+    <string name="update_offline">GitHub can’t be reached.</string>
+    <string name="update_server">GitHub has no good answer right now. Try again later.</string>
+    <string name="update_cut_off">The connection broke off.</string>
+    <string name="update_not_ours">What came isn’t what Clippond’s makers signed, so it wasn’t used.</string>
+    <string name="update_disk">The update couldn’t be saved. The phone may be full.</string>
+    <string name="update_not_allowed">This phone didn’t let Clippond install it. On a Samsung phone, Auto Blocker may be why.</string>
+    <string name="update_broken">Android can’t install the new version on this phone.</string>
+    <string name="update_check">Check now</string>
+    <string name="update_looking">Looking…</string>
+    <string name="update_newest">This is the newest version.</string>
+    <string name="update_newer">There is a new version.</string>
+    <string name="update_not_for_this">Clippond %1$s is out, but it needs a newer Android.</string>
+    <string name="update_checked">Last checked %1$s</string>
+    <string name="update_not_checked">Not checked yet</string>
 </resources>

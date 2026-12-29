@@ -182,6 +182,18 @@ def pause(phone, mac):
     works_both_ways(phone, mac, "after a pause")
 
 
+def asks_nobody_about_updates(phone, mac):
+    """A debug build has nothing about updates. In a release build they were switched off before the first test."""
+    phone.open()
+    phone.tap("Settings")
+    phone.sees("Port")
+    phone.screenshot("settings")
+    if phone.package != "app.clippond":
+        assert not phone.find("Look for new versions") and not phone.find("Check now")
+    assert not phone.jobs(), "something is planned"
+    phone.shell("input keyevent BACK; input keyevent HOME")
+
+
 def removed_by_the_computer(phone, mac):
     mac.ask({"do": {"cmd": "remove_device", "device": mac.phone()["id"]}})
     until("the notification is gone", 15, lambda: phone.notification() is None)
@@ -234,6 +246,7 @@ ALL = [
     sleeps_with_the_screen,
     says_so_without_notifications,
     pause,
+    asks_nobody_about_updates,
     removed_by_the_computer,
     pair_by_code,
     restarted_phone_comes_back,

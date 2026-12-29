@@ -39,6 +39,9 @@ import app.clippond.sync.SyncService
 import app.clippond.sync.SyncState
 import app.clippond.ui.MessageScreen
 import app.clippond.ui.words
+import app.clippond.update.UpdateCard
+import app.clippond.update.UpdateSettings
+import app.clippond.update.rememberUpdateActions
 import kotlinx.serialization.Serializable
 
 @Serializable private data object Home : NavKey
@@ -92,6 +95,8 @@ private fun Screens(app: ClippondApp, view: View, opened: Opened) {
     val offer by keyboard.offer.collectAsStateWithLifecycle()
     val settings by app.keyboardSettings.now.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { keyboard.look() }
+    val updates by app.updater.view.collectAsStateWithLifecycle()
+    val updateActions = rememberUpdateActions(app.updater)
     // Tapping it again can't put the same page on top of itself.
     val open = { key: NavKey -> if (stack.last() != key) stack.add(key) }
     val pages = remember(app) {
@@ -133,7 +138,9 @@ private fun Screens(app: ClippondApp, view: View, opened: Opened) {
                         },
                         dismissKeyboard = keyboard::dismiss,
                     )
-                    HomeScreen(view, offer, engine.arrivals, actions)
+                    HomeScreen(view, offer, engine.arrivals, actions) {
+                        updates?.let { UpdateCard(it, updateActions) }
+                    }
                 }
                 entry<Settings> {
                     SettingsScreen(
@@ -142,7 +149,10 @@ private fun Screens(app: ClippondApp, view: View, opened: Opened) {
                         onKeyboard = { open(KeyboardSettings) },
                         onLicences = { open(Licences) },
                         onBack = back,
-                    ) { engine.tell { setName(it) } }
+                        onName = { engine.tell { setName(it) } },
+                    ) {
+                        updates?.let { UpdateSettings(it, updateActions) }
+                    }
                 }
                 entry<KeyboardSetup> {
                     SetupScreen(status, settings.sendCopies, { keyboard.openList(context) }, keyboard::choose, back)

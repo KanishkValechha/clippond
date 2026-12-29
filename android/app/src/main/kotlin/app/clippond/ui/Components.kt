@@ -151,7 +151,7 @@ fun Offer(title: Int, text: String, button: Int, onClick: () -> Unit) {
 }
 
 @Composable
-private fun hasLargeText() = LocalDensity.current.fontScale > 1.4f
+fun hasLargeText() = LocalDensity.current.fontScale > 1.4f
 
 /** For TalkBack, when a button alone doesn't say what it is about. */
 @Composable

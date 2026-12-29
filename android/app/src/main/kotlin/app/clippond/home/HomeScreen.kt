@@ -48,13 +48,20 @@ class HomeActions(
 )
 
 @Composable
-fun HomeScreen(view: View, keyboard: KeyboardOffer, arrivals: Flow<Arrival>, actions: HomeActions) {
+fun HomeScreen(
+    view: View,
+    keyboard: KeyboardOffer,
+    arrivals: Flow<Arrival>,
+    actions: HomeActions,
+    updates: @Composable () -> Unit = {},
+) {
     Page(
         title = stringResource(R.string.app_name),
         action = { IconAction(R.drawable.ic_settings, R.string.settings, actions.settings) },
     ) {
         if (view.devices.isEmpty()) {
             Notices(view.notices, actions.dismiss)
+            updates()
             Welcome(actions)
             if (view.paused) SyncSwitch(on = false) { actions.setPaused(!it) }
         } else {
@@ -65,6 +72,7 @@ fun HomeScreen(view: View, keyboard: KeyboardOffer, arrivals: Flow<Arrival>, act
                 style = MaterialTheme.typography.bodyLarge,
             )
             Notices(view.notices, actions.dismiss)
+            updates()
             if (view.port == null) Quiet(stringResource(R.string.no_port))
             Devices(view, arrivals, actions)
             OfferCard(keyboard, actions.acceptKeyboard, actions.dismissKeyboard)

@@ -15,8 +15,11 @@ import app.clippond.rust.PathClass
 import app.clippond.rust.RefusedBecause
 import app.clippond.rust.SendOutcome
 import app.clippond.rust.Unreachable
+import app.clippond.rust.UpdateFound
 import app.clippond.rust.View
 import app.clippond.rust.Way
+import app.clippond.update.Doing
+import app.clippond.update.Trouble
 
 fun View.connected() = devices.filter { it.state == DeviceState.CONNECTED }
 
@@ -92,6 +95,10 @@ class Words(private val res: Resources) {
                     ?: say(R.string.added_by_another)
             }
         )
+        val version = d.version
+        if (version != null) add(say(R.string.version_there, version))
+        // It would have said so otherwise.
+        else if (d.state == DeviceState.CONNECTED) add(say(R.string.version_there_old))
         if (d.hasOlderClip) add(say(R.string.has_older_clip))
     }
 
@@ -121,6 +128,31 @@ class Words(private val res: Resources) {
     private fun lastAnswer(d: Device, nowMs: Long): String {
         val then = d.lastContactMs?.toLong() ?: return say(R.string.not_connected_yet)
         return say(R.string.last_answered, ago(then, nowMs))
+    }
+
+    /** Why an update came to nothing. */
+    fun trouble(why: Trouble) = say(
+        when (why) {
+            Trouble.OFFLINE -> R.string.update_offline
+            Trouble.SERVER -> R.string.update_server
+            Trouble.CUT_OFF -> R.string.update_cut_off
+            Trouble.NOT_OURS -> R.string.update_not_ours
+            Trouble.DISK -> R.string.update_disk
+            Trouble.NOT_ALLOWED -> R.string.update_not_allowed
+            Trouble.BROKEN -> R.string.update_broken
+        }
+    )
+
+    /** How looking for a version stands. "Newest" only right after somebody has looked. */
+    fun checked(doing: Doing, checkedMs: Long?, nowMs: Long): String = when (doing) {
+        Doing.Looking -> say(R.string.update_looking)
+        is Doing.NotLooked -> trouble(doing.why)
+        is Doing.Looked -> when (val found = doing.found) {
+            UpdateFound.Newest -> say(R.string.update_newest)
+            UpdateFound.Newer -> say(R.string.update_newer)
+            is UpdateFound.NotForThisAndroid -> say(R.string.update_not_for_this, found.version)
+        }
+        else -> checkedMs?.let { say(R.string.update_checked, ago(it, nowMs)) } ?: say(R.string.update_not_checked)
     }
 
     /** How long ago, in the largest unit that says enough. */

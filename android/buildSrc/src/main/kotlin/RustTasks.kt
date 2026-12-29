@@ -35,6 +35,9 @@ abstract class BuildRustLibrary : CargoTask() {
     @get:Internal abstract val ndk: DirectoryProperty
     @get:Input abstract val minSdk: Property<Int>
 
+    /** Where a build for tests looks for new versions. Cargo sees it by itself, and Gradle has to be told. */
+    @get:Input abstract val testUpdates: Property<String>
+
     @TaskAction
     fun build() {
         val host = if (System.getProperty("os.name").startsWith("Mac")) "darwin" else "linux"

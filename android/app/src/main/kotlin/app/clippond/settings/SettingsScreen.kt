@@ -39,6 +39,7 @@ fun SettingsScreen(
     onLicences: () -> Unit,
     onBack: () -> Unit,
     onName: (String) -> Unit,
+    updates: @Composable () -> Unit = {},
 ) {
     Page(stringResource(R.string.settings), onBack) {
         NameField(view.name, onName)
@@ -48,6 +49,7 @@ fun SettingsScreen(
         }
         AddTile()
         Permissions()
+        updates()
         Card {
             Fact(stringResource(R.string.port), view.port?.toString() ?: stringResource(R.string.port_none))
             HorizontalDivider()

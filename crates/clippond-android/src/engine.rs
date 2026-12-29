@@ -181,6 +181,11 @@ impl Clippond {
         copied(&self.engine, &self.clipboard, clip);
     }
 
+    /// Whether a clip is on its way, so that ending the app would break it off.
+    pub fn is_busy(&self) -> bool {
+        self.engine.is_busy()
+    }
+
     pub fn pair_with_link(&self, link: String) {
         self.engine.send(Command::PairWithLink { link });
     }

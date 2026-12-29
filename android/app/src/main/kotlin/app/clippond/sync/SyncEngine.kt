@@ -75,6 +75,9 @@ class SyncEngine(
     /** Waits until the engine runs, which is for ever if it can't start. */
     suspend fun running(): Clippond = core.await()
 
+    /** Whether a clip is on its way, so that ending the app would break it off. */
+    suspend fun isBusy() = core.isCompleted && running().isBusy()
+
     /** Does this once the engine runs, in the order asked. */
     fun tell(command: Clippond.() -> Unit) {
         scope.launch(Dispatchers.Main.immediate) { running().command() }
