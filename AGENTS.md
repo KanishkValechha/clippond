@@ -30,9 +30,12 @@ crates/
     src/macos/app/, helper/   the app's half, and the process that touches the pasteboard
     src/linux/, thread/       Wayland, spoken by one thread
     src/conformance/          tests that every backend must pass
+  clippond-update/          whether there is a new version, and whether to believe it
+    src/bin/sign.rs           makes the keys and signs a release
   clippond/                 command line and daemon without a window
     tests/e2e/                real processes against each other
   clippond-desktop/         the app: an icon in the bar, and its popup
+    src/updates/              looks for new versions and has them put in place
     src/app/, engine_host/    messages on the main thread, and the engine beside it
     src/popup/                one file per page
     src/controls/, field/, words/    controls, text field, everything the app says
@@ -56,6 +59,10 @@ scripts/bundle-macos.sh                                               # dist/Cli
 scripts/test-macos.sh [part]                                          # all of it, about ten minutes
 scripts/test-linux.sh [part]                                          # the same on Linux
 scripts/package-arch.sh                                               # a package for Arch and Omarchy
+scripts/test-update.sh                                                # a newer version replaces a running one
+scripts/test-release.sh                                               # a release with throwaway keys (Arch)
+scripts/test-release-phone.sh                                         # whether release.sh knows a good APK (needs ANDROID_HOME)
+scripts/release.sh                                                    # the real one. Only when asked to
 scripts/licences.sh -p clippond-desktop                               # the licences that go into a package
 scripts/private-desktop.sh <command>                                  # a Wayland desktop nobody can see
 ```
@@ -73,6 +80,7 @@ Before a commit: `cargo fmt --all`, clippy without warnings, and the tests of wh
 - **Nothing in the Keychain, no login items, no system packages** without asking.
 - **One heavy job at a time**, builds included, with at most 4 jobs and 4 test threads: `CARGO_BUILD_JOBS=4 nice -n 10 cargo test ... -- --test-threads=4`. Wait while the load average is above 10. Too much at once has brought this Mac down before.
 - **Never log a clip, its hash, a code, a link or a key**, not even in an error.
+- **Never ask GitHub for updates in a test, and never touch the keys in `~/.config/clippond`.** Tests make their own.
 - Leave no processes running.
 
 ## Code
@@ -89,7 +97,7 @@ Before a commit: `cargo fmt --all`, clippy without warnings, and the tests of wh
 - **A bug gets a test that fails without its fix.** Don't loosen a test or a limit to make it pass.
 - **What goes over the wire, into files, or through the socket and options** has names other versions rely on. Don't rename those.
 
-Commits are small and build by themselves: `core: split pairing into the offer, the link and the exchange`. Areas are `core`, `clipboard`, `cli`, `desktop`, `android`, `scripts` and `docs`.
+Commits are small and build by themselves: `core: split pairing into the offer, the link and the exchange`. Areas are `core`, `update`, `clipboard`, `cli`, `desktop`, `android`, `scripts` and `docs`.
 
 ## Where the structure comes from
 
@@ -100,6 +108,9 @@ Ideas only. No code was copied. Keep it that way: learn from other projects and 
 - [zbus](https://github.com/z-galaxy/zbus): both sides of an exchange next to each other, as in `pairing/`, `control/` and `macos/`
 - [GPUI](https://github.com/zed-industries/gpui) and [gpui-component](https://github.com/longbridge/gpui-kit), both Apache-2.0: state apart from drawing, and a folder per component
 - KDE and [Omarchy](https://github.com/omacom/omarchy): how a password manager marks a copy on Linux, and how a clipboard history goes by it
+- [Sparkle](https://github.com/sparkle-project/Sparkle), [Tauri](https://github.com/tauri-apps/plugins-workspace) and [TUF](https://theupdateframework.io): a signed list beside the files, and never back to an older version
+- Zed, Tailscale and Chromium: leave a package to the package manager, notice that it was replaced, and start again
+- [Signal for Android](https://github.com/signalapp/Signal-Android) (AGPL): an update through Android's own installer sessions
 - [clipsync-lab](https://github.com/harshp2008/clipsync-lab), Apache-2.0: the idea behind the Android tile, which opens an activity that can't be seen and reads the clipboard once that has the focus
 
 The Linux app follows published specifications: `ext-data-control` and `wlr-data-control` for the clipboard, and those for tray icons, desktop entries, autostart and the desktop portal.

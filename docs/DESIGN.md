@@ -10,6 +10,7 @@ This file says how the parts work together and why they are as they are. Change 
 | `clippond-core` | Everything between the clipboard and the network. `api.rs` is the only thing a UI needs |
 | `clippond` | Command line, headless daemon, and the fault-injecting proxy for tests |
 | `clippond-desktop` | The app for macOS and Linux: icon, popup and pairing screen |
+| `clippond-update` | Whether there is a new version, when to look, and whether a file is what we signed. `clippond-sign` makes the keys and signs a release |
 | `clippond-android` | What the Android app in `android/` sees of the engine |
 
 ## Core modules
@@ -56,6 +57,7 @@ impl Engine {                               // cheap to clone
     pub fn view(&self) -> watch::Receiver<Arc<View>>;
     pub fn events(&self) -> broadcast::Receiver<Event>;
     pub async fn stopped(&self);            // resolves after Shutdown has said goodbye
+    pub fn is_busy(&self) -> bool;          // a clip is on its way, so this is no moment to end the app
     pub fn discovered(&self, discovery_id: &str, addrs: Vec<PathAddr>);  // the seam for mDNS
 }
 ```
@@ -332,11 +334,12 @@ It needs a desktop that lets programs use the clipboard in the background, throu
 | `engine_host/` | Runs the engine inside the app and carries its news to the main thread |
 | `popup/` | What the popup knows and does, with a file for each page |
 | `controls/`, `field/` | Buttons, text and icons, and the text field |
+| `updates/` | Looks for new versions and has them put in place at a good moment. See [Updates](#updates) |
 | `words/` | Everything the app says |
 | `mac/`, `linux/` | What only one system has, under the same names. The rest calls it `platform` |
 | `system.rs`, `quitting.rs` | The system behind a trait, and the one way out |
 
-**What both must offer:** `application`, `open` and `NAME` in `mod.rs`, `window::{PopupWindow, Anchor}`, `icon::{MenuBarIcon, MenuBarEvent, uptime}`, `clipboard::start`, `login::{RealSystem, launched_at_login}`, `power::{on_sleep, on_battery}`, `process::{prepare, hurry_this_thread, QUIT_THE_OTHER}` and `measure::{mark, run}`. Shared code never asks which system it is on, except for words, keys and the shape of the popup.
+**What both must offer:** `application`, `open` and `NAME` in `mod.rs`, `window::{PopupWindow, Anchor}`, `icon::{MenuBarIcon, MenuBarEvent, uptime}`, `clipboard::start`, `login::{RealSystem, launched_at_login}`, `update::{RealOutside, system_version}`, `power::{on_sleep, on_battery}`, `process::{prepare, hurry_this_thread, QUIT_THE_OTHER}` and `measure::{mark, run}`. Shared code never asks which system it is on, except for words, keys and the shape of the popup.
 
 What follows holds for both, unless it names something of macOS. [The app on Linux](#the-app-on-linux) says what is different there.
 
@@ -361,7 +364,7 @@ The app takes the options of `clippond daemon`. As soon as there is any option, 
 
 **Names in sentences** go through `quoted` and `sentence` in `words/mod.rs`. They add the marks that keep a name written from right to left from turning the sentence around.
 
-`scripts/bundle-macos.sh` makes `dist/Clippond.app`, ad hoc signed with the hardened runtime and without entitlements, so macOS ignores `DYLD_` variables. It builds in `/tmp/clippond-build-<user id>` with remapped paths, because the build path would otherwise be in the program. Apple's shader compiler notes the build folder, and no flag prevents that.
+`scripts/bundle-macos.sh` makes `dist/Clippond.app`, signed with the hardened runtime and without entitlements, so macOS ignores `DYLD_` variables. It builds in `/tmp/clippond-build-<user id>` with remapped paths, because the build path would otherwise be in the program. Apple's shader compiler notes the build folder, and no flag prevents that.
 
 `scripts/test-macos.sh` runs everything a release has to pass against that app, and says for each part how it went, how long it took and how busy the Mac was.
 
@@ -418,6 +421,36 @@ It is a part of the app and not an app of its own, because the right to read the
 
 **Being the keyboard in use.** Android has no reliable answer to whether we are: HyperOS 3 can name another one. That our service runs is proof, since Android runs only the keyboard in use. A phone's update may switch back to the maker's keyboard, and the app then says so and offers the way back.
 
+## Updates
+
+**Who is asked.** `update.json` at the newest release on GitHub, which `releases/latest/download/` leads to, whatever its tag is called. It is a plain file, so GitHub's limits for its API don't matter. Looking and installing by itself are both on from the start, because most people never open the settings, and an app that nobody looks after should still get its repairs. Each has a switch, and beside the first it says what GitHub sees. The app looks a few minutes after its start and then once a day at a random time, so that not all ask at once. When it can't reach GitHub, it tries again after an hour. Once a request is out, GitHub counts as asked, also if it stays silent or leads to a server that can't be reached. The request says "Clippond" and no more: no version, no ID, no model of a phone. Only the address of a download names the new version and the system. The core has no part in this and still talks to nobody but the user's devices.
+
+**What is believed.** The file holds a text and signatures of it, made with ed25519. The public keys are in the program. The text names one version, its notes, and for each system the address, size and SHA-256 of a file, and the oldest system it runs on. An address counts only below our own releases. A file that says less than the newest version seen before is refused, so nobody can offer an old version with a known fault. There is no way to take a release back, only a newer one. What was fetched is kept as it came and checked again each time it is read. If its key is no longer one of ours, it is forgotten, and with it the version that it named. So a stolen key can hold back updates only until a version with new keys is installed by hand.
+
+**Paired devices** say their version in the greeting, and it is shown on their page. Nothing follows from it. A device that made one up could otherwise have us ask GitHub as often as it likes.
+
+**What was skipped** doesn't install by itself any more, and neither does what didn't start or couldn't be put in place on a Mac. "Check now" still offers it, and then it takes a press on "Update". Otherwise a version that doesn't start would come back every day.
+
+**A good moment.** The app goes away for a second, so by itself it does that only if no clip is on its way, nothing was copied for five minutes, nobody pairs, and the popup is shut. After a click it waits only for clips on their way. One that makes no progress for five seconds doesn't count, and after ten minutes without a break none does. Otherwise a paired device could put off every update by announcing one clip after the other.
+
+**macOS.** The app unpacks the new version beside its profile and checks that it meets the requirement by which macOS knows the running one. So the new version keeps what the old one was allowed. That is why every release has to be signed with the same certificate, which is our own and costs nothing, and why an ad hoc build doesn't offer to update itself. Neither does an app on another volume than its profile, because there the two can't change places in one step. The app can't replace itself while it runs. So it starts its own program once more as a process that waits for the lock on the profile, has the two versions change places in one step, opens the new one and watches it. Anybody can start that process, so it replaces only the app that it belongs to itself, and right before that it checks again that the new one has our signature and is newer. The new version removes `installing` from `updates.json` once it has run for five seconds. If it ends before that, or doesn't appear within 20 seconds, the two change places again and the old one says so. Before that the old one is checked too, as it lay where any program of the user could change it. One that hangs is left alone, because ending it could cost a clip. Whenever the computer goes dark, there is a whole app in its place.
+
+**Linux.** pacman puts the files in place, and the app never does. It notices that its own program has been replaced, waits until pacman is done and for a good moment, and starts the new one in the same process. On Wayland a clip leaves the clipboard with the program that offers it, so a clip from another device also counts as a reason to wait. `scripts/package-arch.sh` makes the two lists that turn a release into a repository for pacman.
+
+**Android.** `Updater` does the work and `UpdateJobs` has Android choose the moment: any network to look, Wi-Fi to fetch, a phone that rests to install. The last two only if updates install by themselves and Android lets the app install others. That permission is asked for with the first press on "Update", and until then a quiet notification says that there is a new version. Without the two the file is fetched once somebody presses "Update". A job that runs isn't planned anew, because Android would end it for that. Copying the file to Android takes a while, so the screen and the clips are looked at once more right before the last step. Android checks the signature again, ends the app and puts the new version in place, or leaves the old one. It keeps the chosen keyboard as long as `KeyboardService` keeps its name. `BootReceiver` then starts the service again. Android may want to ask the user, which only works while they are looking. Android 16 does so if another app has claimed the updates of this one, and else not even the first time. If it asks at another time, the installation is taken back, and a quiet notification says that there is a new version.
+
+**A release** has all files or doesn't happen. `scripts/release.sh` signs, checks everything as the devices would, down to the keys inside each program and whether each file is signed like the one in the last release, uploads a draft, compares it, and only then makes it public. Without the lists for pacman, `pacman -Syu` would fail for everybody who has our repository. The keys are in `~/.config/clippond` on the computer that signs:
+
+| Key | If it is lost | If somebody else has it |
+|---|---|---|
+| `updates.key` | Sign with `updates-spare.key`, which the apps believe as well, and put a new one into the next version | With our GitHub account as well, they could name a file or a version that doesn't exist, and so hold back updates. To have a program installed they would also need the key of the app |
+| `updates-spare.key` | Put a new one into the next version | The same |
+| `macos-signing.pem` | The Mac app can't update itself any more. Everybody has to install the next version by hand and allow it again | They could make an app that macOS takes for ours |
+| `packages.key` | Everybody on Arch has to add a new key by hand | They could make a package that those systems accept |
+| Android's | Nobody can update without installing anew | They could make an app that replaces ours |
+
+**Tests** never ask GitHub. A run with a pretend clipboard has no updates at all, unless it was built with `CLIPPOND_TEST_UPDATES="<address> <public key>"` for that very test. `scripts/test-update.sh` replaces a running app, `android/e2e/run.py update` does that on an emulator, `scripts/test-release.sh` publishes to a pretend GitHub and updates from it with pacman, `scripts/test-release-phone.sh` has the release script look at good and bad APKs, and the scenario `other-version` in `scripts/e2e.sh` takes the program of an older release.
+
 ## Testing whole processes
 
 `scripts/e2e.sh` builds the release program and drives real daemons over the command line and the control socket. Traffic goes through `clippond-test-proxy`, which is `testing/shaper.rs` over real TCP. `CLIPPOND_BIN` points it at another build, and `CLIPPOND_RESULTS` writes the results as JSON. All variables are listed in `crates/clippond/tests/e2e/main.rs`. On Linux all of it runs in a private desktop.
@@ -441,7 +474,7 @@ The command line still comes from `CLIPPOND_BIN`.
 
 ## Files in a profile folder
 
-`device.key` (0600), `devices.json`, `settings.json`, `last-clip.json`, `control.sock`, `lock`. No clip content is written anywhere. `last-clip.json` holds the random ID, the stamp and the time of the last clip we put on the clipboard, and no hash of it.
+`device.key` (0600), `devices.json`, `settings.json`, `last-clip.json`, `updates.json`, `control.sock`, `lock`, and the folder `update` while a new version is prepared. No clip content is written anywhere. `last-clip.json` holds the random ID, the stamp and the time of the last clip we put on the clipboard, and no hash of it.
 
 A file is written only when it changes. What devices say about themselves is saved once a minute at most, and when the app quits. `last-clip.json` is written as soon as the clip changes, on another thread and without waiting for the disk. It only matters if we crash, as the clipboard doesn't outlive the computer either.
 
@@ -451,4 +484,6 @@ A damaged `device.key` stops the engine from starting, and the app says which fi
 
 If the disk refuses a save, the change stays in force, a `NotSaved` notice says that a restart would lose it, and the engine tries again every 5 s. A device that learns it was removed forgets its pairings but keeps its records of other removed devices, so that pairing again can't bring those back.
 
-The key lives in a file for now. macOS ties a Keychain item to the app's signature, and every ad-hoc build has a new one, so each update would bring up a password prompt. Move it to the Keychain when there is a fixed signing identity.
+A damaged `updates.json` counts as missing, so both switches for updates are on again. If the disk doesn't take a change, the app tries again later.
+
+The key lives in a file for now. macOS ties a Keychain item to the app's signature, and an ad hoc build has a new one each time.
