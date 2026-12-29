@@ -15,7 +15,8 @@ use std::{
 };
 
 /// A process that waits for this one to end, kills whatever is left of the
-/// process group they were all put in, and removes the profiles.
+/// process group they were all put in or runs from its folder, and removes the
+/// profiles.
 struct Guard {
     shell: Child,
     /// Closed by the system when this process ends, which wakes the guard.
@@ -40,7 +41,11 @@ fn guard() -> &'static Guard {
         let root = folders.find(private).expect("a new folder");
         // `pkill` spares the shell that runs it.
         let mut child = Command::new("/bin/sh")
-            .args(["-c", "read -r _; pkill -9 -g $$; rm -rf \"$1\"", "guard"])
+            .args([
+                "-c",
+                "read -r _; pkill -9 -g $$; pkill -9 -f \"$1/\"; rm -rf \"$1\"",
+                "guard",
+            ])
             .arg(&root)
             .process_group(0)
             .stdin(Stdio::piped())
