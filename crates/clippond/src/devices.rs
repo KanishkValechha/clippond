@@ -123,6 +123,7 @@ mod tests {
             introduced_by: None,
             introduced: Vec::new(),
             why: None,
+            version: None,
         };
         let all = [
             device(1, "Studio"),

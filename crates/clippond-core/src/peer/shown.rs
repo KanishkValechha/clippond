@@ -3,6 +3,8 @@
 use super::{
     Peer,
     dialling::Trouble,
+    receiving::IncomingClip,
+    sending::OutgoingClip,
     state::{BULK, State, best},
 };
 use crate::{
@@ -14,6 +16,7 @@ use crate::{
     wire::Leaving,
 };
 use clippond_clipboard::ClipId;
+use std::{sync::atomic::Ordering::Acquire, time::Duration};
 use tokio::time::Instant;
 
 impl Peer {
@@ -90,7 +93,22 @@ impl Peer {
             has_older_clip: st.has_older_clip(core, now),
             introduced_by: m.introduced_by,
             introduced: Vec::new(),
+            version: st.version.clone(),
         }
+    }
+
+    /// Whether a clip is on its way there or here, and gets on. A device that only
+    /// says that one is coming could otherwise keep us busy for ever.
+    pub fn is_busy(&self, stall: Duration) -> bool {
+        let st = lock(&self.state);
+        let comes = |i: &IncomingClip| i.at.elapsed() < stall;
+        let goes = |o: &OutgoingClip| {
+            o.sent_at.elapsed() < stall || o.push.as_ref().is_some_and(|p| !p.is_over())
+        };
+        st.connections.iter().any(|c| c.is_checking.load(Acquire))
+            || !st.connections.is_empty()
+                && (st.incoming.as_ref().is_some_and(|(_, i)| comes(i))
+                    || st.outgoing.as_ref().is_some_and(goes))
     }
 
     pub fn delivery(&self, id: &ClipId) -> Option<Delivery> {

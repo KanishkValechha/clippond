@@ -79,13 +79,16 @@ fn refuse_other_folders(dir: &Path) -> io::Result<()> {
 
 /// Do we ever make a file with this name in a profile?
 fn is_ours(name: &str) -> bool {
-    const KEPT: [&str; 6] = [
+    const KEPT: [&str; 8] = [
         "lock",
         "control.sock",
         "device.key",
         "devices.json",
         "settings.json",
         "last-clip.json",
+        // The desktop app's: what it knows of new versions, and a download.
+        "updates.json",
+        "update",
     ];
     if KEPT.contains(&name) {
         return true;
@@ -96,7 +99,7 @@ fn is_ours(name: &str) -> bool {
     };
     let number = extension.strip_prefix("tmp").unwrap_or_default();
     let being_written = !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit());
-    ["device", "devices", "settings", "last-clip"].contains(&stem)
+    ["device", "devices", "settings", "last-clip", "updates"].contains(&stem)
         && (being_written || extension == "damaged")
 }
 

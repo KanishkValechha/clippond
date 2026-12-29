@@ -12,7 +12,7 @@ use crate::{
     net::PathClass,
     wire::{self, Leaving, Msg},
 };
-use std::sync::Arc;
+use std::sync::{Arc, atomic::Ordering::Release};
 
 /// How many connections of one kind may be open. Two while one replaces another.
 const MAX_ALIKE: usize = 2;
@@ -56,6 +56,7 @@ impl Peer {
             );
             their_clip = h.clip.as_ref().and_then(|c| core.learn_clip_state(c));
         }
+        let version = wire::clean_version(&h.version);
         let (paused, looking, we_greeted) = (h.paused, is_looking(h), g.we_greeted);
         let (conn, frames) = Connection::new(core.next_number(), bulk, g);
         core.callers.device_seen(self.id, conn.remote_ip);
@@ -73,6 +74,7 @@ impl Peer {
         st.connections.push(conn.clone());
         st.said_goodbye = None;
         if !bulk {
+            st.version = version;
             st.set_taking_part(paused, looking);
         }
         let slot = if bulk { BULK } else { slot_of(conn.class) };
@@ -139,7 +141,10 @@ impl Peer {
                 let Some(msg) = msg else { continue };
                 match self.handle(&core, &conn, msg) {
                     Ok(None) => {}
-                    Ok(Some(done)) => self.check_content(&core, done).await,
+                    Ok(Some(done)) => {
+                        self.check_content(&core, done).await;
+                        conn.is_checking.store(false, Release);
+                    }
                     Err(HangUp) => return,
                 }
             }

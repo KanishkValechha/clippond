@@ -18,7 +18,10 @@ use std::{
     io::{self, IoSlice},
     net::{IpAddr, SocketAddr},
     pin::Pin,
-    sync::{Arc, Mutex, atomic::Ordering::Relaxed},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering::Relaxed},
+    },
     task::{Context, Poll, Waker, ready},
     time::Duration,
 };
@@ -123,6 +126,8 @@ pub(crate) struct Connection {
     /// Which run of the other side's program it belongs to.
     pub session: u64,
     pub heard: Arc<LastHeard>,
+    /// A large clip has come in whole, and isn't with the clipboard yet.
+    pub is_checking: AtomicBool,
     outbox: Mutex<Outbox>,
     drained: Notify,
     pings: Mutex<Pings>,
@@ -143,6 +148,7 @@ impl Connection {
             suspensions: g.suspensions,
             session: g.theirs.session,
             heard: g.frames.heard.clone(),
+            is_checking: AtomicBool::new(false),
             outbox: Mutex::new(Outbox {
                 io: g.out,
                 queue: VecDeque::new(),

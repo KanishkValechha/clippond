@@ -157,6 +157,14 @@ impl Engine {
         self.core.stopped.wait().await;
     }
 
+    /// Whether a clip is on its way, to a connected device or from one, or between
+    /// us and the clipboard. Stopping now would break that off.
+    pub fn is_busy(&self) -> bool {
+        let peers = self.core.all_peers();
+        peers.iter().any(|p| p.is_busy(self.core.timings.stall))
+            || !lock(&self.core.jobs.todo).is_empty()
+    }
+
     /// Where discovery hands over what it found. `addrs` replaces what it said
     /// before about the device with this `discovery_id`, and an empty list
     /// means it has gone. Unknown devices are remembered in case they pair.

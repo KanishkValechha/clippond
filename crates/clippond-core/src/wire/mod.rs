@@ -89,6 +89,9 @@ pub struct Hello {
     /// always tell, and both must agree which connections are duplicates.
     #[prost(bool, tag = "12")]
     pub vpn: bool,
+    /// Of the app, such as "0.1.2". Up to 0.1.1 it went without saying.
+    #[prost(string, tag = "13")]
+    pub version: String,
 }
 
 /// What a device holds, and whether it shares at all. Without an ID it holds
@@ -406,6 +409,12 @@ pub fn clean_name(s: &str) -> String {
     } else {
         s.into()
     }
+}
+
+/// The version a device says it runs, if that is one. It ends up on the screen.
+pub fn clean_version(s: &str) -> Option<String> {
+    let plain = s.bytes().all(|b| b.is_ascii_digit() || b == b'.');
+    (plain && (1..=20).contains(&s.len())).then(|| s.into())
 }
 
 /// `s` as one line, without anything that can't be seen or that changes how the

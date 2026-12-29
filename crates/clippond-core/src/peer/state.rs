@@ -17,6 +17,8 @@ pub(super) struct State {
     /// Every open connection, newest last.
     pub(super) connections: Vec<Arc<Connection>>,
     pub(super) session: Option<u64>,
+    /// Of Clippond there, as it says.
+    pub(super) version: Option<String>,
     pub(super) slots: [DialSlot; 3],
     /// Attempts at addresses that discovery has just come up with, beside the
     /// ones in the slots.

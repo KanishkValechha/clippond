@@ -49,6 +49,57 @@ async fn the_right_certificate_with_the_wrong_key_is_refused_both_ways() {
     .await;
 }
 
+/// It ends up on the screen, and older versions don't say it.
+#[tokio::test(start_paused = true)]
+async fn a_device_says_its_version_or_nothing() {
+    let (_lab, a, b, host, me) = with_raw().await;
+    let ours = Some(env!("CARGO_PKG_VERSION").to_string());
+    assert_eq!((&a.sees(&b).version, &b.sees(&a).version), (&ours, &ours));
+    for (session, says, shown) in [
+        (1, "9.8.7", Some("9.8.7")),
+        (2, "", None),
+        (3, "9.8.7, get it at example.com", None),
+    ] {
+        let hello = wire::Hello {
+            name: "raw".into(),
+            session,
+            version: says.into(),
+            ..Default::default()
+        };
+        let _raw = Raw::greet(&host, &me, &a, hello).await;
+        a.until("its version", secs(1), |v| {
+            let raw = find(v, me.id).unwrap();
+            raw.state == DeviceState::Connected && raw.version.as_deref() == shown
+        })
+        .await;
+    }
+}
+
+/// An update waits until no clip is on its way, and mustn't wait for ever.
+#[tokio::test(start_paused = true)]
+async fn a_device_that_only_promises_a_clip_keeps_nobody_busy() {
+    let (_lab, a, _b, host, me) = with_raw().await;
+    let mut raw = Raw::connect(&host, &me, &a, false).await;
+    let mut bulk = Raw::connect(&host, &me, &a, true).await;
+    let mut stays_busy = async |bulk: &mut Raw, what: &str| {
+        assert!(a.engine.is_busy(), "{what}");
+        for _ in 0..6 {
+            assert!(raw.answers().await && bulk.answers().await, "{what}");
+            sleep(secs(1)).await;
+        }
+        a.engine.is_busy()
+    };
+    // Nobody confirms this one, although both connections are fine.
+    a.copy("ours");
+    sleep(ms(500)).await;
+    assert!(!stays_busy(&mut bulk, "one was sent").await);
+    let large = ClipData::png(png(1_000_000, 1));
+    let promise = Msg::Clip(clip_of(me.id, &large, 0).1);
+    bulk.write(promise).await;
+    sleep(ms(100)).await;
+    assert!(!stays_busy(&mut bulk, "one is announced").await);
+}
+
 #[tokio::test(start_paused = true)]
 async fn an_unknown_key_is_refused_before_any_message() {
     let (_lab, a, b, host, _) = with_raw().await;

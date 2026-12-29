@@ -9,7 +9,7 @@ use crate::{
     lock,
     wire::{self, Leaving, Msg},
 };
-use std::sync::{Arc, MutexGuard};
+use std::sync::{Arc, MutexGuard, atomic::Ordering::Release};
 use tokio::time::Instant;
 
 impl Peer {
@@ -92,6 +92,7 @@ impl Peer {
         if end < i.meta.size() {
             return Ok(None);
         }
+        conn.is_checking.store(true, Release);
         Ok(st.incoming.take().map(|(_, i)| i))
     }
 

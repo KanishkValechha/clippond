@@ -35,6 +35,8 @@ pub(super) struct Todo {
     changed: Option<NoticedCopy>,
     write: Option<WriteJob>,
     activity: Option<Activity>,
+    /// The thread is at one of these.
+    working: bool,
     pub(super) stop: bool,
 }
 
@@ -50,6 +52,12 @@ pub(super) struct WriteJob {
     pub(super) meta: ClipMeta,
     pub(super) peer: Arc<Peer>,
     pub(super) receipt: Receipt,
+}
+
+impl Todo {
+    pub(super) fn is_empty(&self) -> bool {
+        self.changed.is_none() && self.write.is_none() && !self.working
+    }
 }
 
 impl Core {
@@ -148,6 +156,7 @@ impl Core {
     pub(super) fn clipboard_thread(self: Arc<Self>) {
         loop {
             let mut todo = lock(&self.jobs.todo);
+            todo.working = false;
             let (changed, write, activity) = loop {
                 if todo.stop {
                     return;
@@ -169,6 +178,7 @@ impl Core {
                     .wait(todo)
                     .unwrap_or_else(std::sync::PoisonError::into_inner);
             };
+            todo.working = true;
             drop(todo);
             self.catching_panics(|| {
                 if let Some(c) = changed {

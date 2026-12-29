@@ -79,7 +79,7 @@ struct Marks {
 
 impl Push {
     /// Everything has arrived, or nothing more will.
-    fn is_over(&self) -> bool {
+    pub(super) fn is_over(&self) -> bool {
         let answered = || lock(&self.marks).unanswered.is_empty();
         !self.conn.is_open() || (self.written.load(Relaxed) && answered())
     }
