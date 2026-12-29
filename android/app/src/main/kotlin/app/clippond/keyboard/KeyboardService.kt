@@ -35,6 +35,7 @@ import app.clippond.keyboard.settings.KeyboardPhoto
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Shape
 import app.clippond.keyboard.settings.Tool
+import app.clippond.keyboard.settings.forView
 import app.clippond.keyboard.settings.keyboardSettingsIntent
 import app.clippond.keyboard.typing.BackgroundWords
 import app.clippond.keyboard.typing.ConnectionEditor
@@ -121,8 +122,7 @@ class KeyboardService : InputMethodService() {
     }
 
     private fun followSettings() = scope.launch {
-        // The language on the space bar changes nothing else.
-        app.keyboardSettings.now.map { it.copy(language = null) }.distinctUntilChanged().drop(1).collect {
+        app.keyboardSettings.now.map { it.forView() }.distinctUntilChanged().drop(1).collect {
             val before = shown ?: return@collect
             before.keys.cancel()
             panels.close()

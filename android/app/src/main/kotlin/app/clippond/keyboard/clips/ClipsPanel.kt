@@ -94,7 +94,7 @@ fun ClipsPanel(
                     }
                     when {
                         clips == null -> Unit
-                        clips.isEmpty() -> Empty(state, search)
+                        clips.isEmpty() -> Empty(state, search, actions.turnOn)
                         search.active -> Results(state, clips, actions, now) {
                             actions.paste(it)
                             search.stop()
@@ -218,7 +218,7 @@ private fun About(state: ClipsState, turnOn: () -> Unit) {
 }
 
 @Composable
-private fun Empty(state: ClipsState, search: PanelSearch) {
+private fun Empty(state: ClipsState, search: PanelSearch, turnOn: () -> Unit) {
     if (search.active) {
         if (search.text.isNotBlank()) {
             Quiet(
@@ -229,7 +229,7 @@ private fun Empty(state: ClipsState, search: PanelSearch) {
         return
     }
     Column {
-        Box(Modifier.padding(horizontal = 8.dp)) { About(state) {} }
+        Box(Modifier.padding(horizontal = 8.dp)) { About(state, turnOn) }
         when (state.filter) {
             Filter.ALL -> Message(R.string.clips_empty_title, R.string.clips_empty_text)
             Filter.TEXT -> Message(R.string.clips_empty_text_only)

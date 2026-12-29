@@ -57,7 +57,10 @@ class ClipsPanelTest {
         clear = { calls += "clear, keep pinned $it" },
         filter = { calls += "filter $it" },
         more = { calls += "more" },
-        turnOn = { calls += "turn on" },
+        turnOn = {
+            calls += "turn on"
+            state = state.copy(keeps = true)
+        },
     )
 
     private fun clip(id: Long, text: String, age: Long, device: String? = null, pinned: Boolean = false) =
@@ -219,6 +222,29 @@ class ClipsPanelTest {
         picture()
         compose.onNodeWithText("Turn on").performClick()
         assertEquals(listOf("turn on"), calls)
+    }
+
+    @Test
+    fun `off, with nothing of the chosen kind`() {
+        state = state.copy(clips = emptyList(), keeps = false)
+        show()
+        val off = "The history is off. New clips aren’t kept."
+        val nothing = mapOf(
+            Filter.TEXT to "No text yet",
+            Filter.LINKS to "No links yet",
+            Filter.IMAGES to "No images yet",
+            Filter.PINNED to "Nothing pinned yet",
+        )
+        for ((filter, text) in nothing) {
+            state = state.copy(filter = filter, keeps = false)
+            compose.onNodeWithText(off).assertIsDisplayed()
+            compose.onNodeWithText("Turn on").performClick()
+            assertEquals("$filter", listOf("turn on"), calls)
+            calls.clear()
+            compose.onNodeWithText(off).assertDoesNotExist()
+            compose.onNodeWithText("Turn on").assertDoesNotExist()
+            compose.onNodeWithText(text).assertIsDisplayed()
+        }
     }
 
     @Test

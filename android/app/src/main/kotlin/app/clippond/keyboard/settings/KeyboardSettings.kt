@@ -78,6 +78,13 @@ data class KeyboardSettings(
     val private: Boolean = false,
 )
 
+/**
+ * Without the language on the space bar and whether clips are kept, which change nothing about how
+ * the keyboard is made. After any other change it is made anew, and that closes an open panel. The
+ * history is turned on in one, which then has to stay to show that it worked.
+ */
+internal fun KeyboardSettings.forView() = copy(language = null, keepClips = true)
+
 @Serializable enum class Theme { SYSTEM, LIGHT, DARK, BLACK, WALLPAPER, CONTRAST }
 
 @Serializable enum class Accent { BLUE, TEAL, GREEN, ORANGE, PINK, PURPLE, GREY }
