@@ -28,6 +28,7 @@ class KeysViewTest {
     private var spaces = 0
     /** How far the cursor can still go. */
     private var room = 0
+    private var slidesDone = 0
     private val drawn = ArrayList<List<Float>>()
     /** How often delete finds something. */
     private var left = 0
@@ -46,6 +47,9 @@ class KeysViewTest {
             spaces++
         }
         override fun moveCursor(steps: Int) = (room > 0).also { room -= steps }
+        override fun cursorDone() {
+            slidesDone++
+        }
         override fun delete(wholeWord: Boolean): Boolean {
             deletes++
             return left-- > 0
@@ -119,7 +123,9 @@ class KeysViewTest {
         keys.view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         touch(MotionEvent.ACTION_MOVE, SPACE + 93, 350f)
         assertEquals(HapticFeedbackConstants.CONFIRM, felt)
+        assertEquals(0, slidesDone)
         touch(MotionEvent.ACTION_UP, SPACE + 93, 350f)
+        assertEquals(1, slidesDone)
         assertEquals(1f, keys.view.alpha)
         assertEquals(0, spaces + picker + used.size)
     }

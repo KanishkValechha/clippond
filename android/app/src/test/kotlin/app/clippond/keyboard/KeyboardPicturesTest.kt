@@ -104,6 +104,9 @@ class KeyboardPicturesTest {
 
     @Test fun movingTheCursor() = picture("cursor", holds = 5f)
     @Test fun choosingALanguage() = picture("languages", severalLanguages, holds = 3f)
+    /** The narrowest menu with the most names, and the largest ones. */
+    @Test fun choosingOneOfAllLanguages() =
+        picture("languages-all", plain.copy(languages = Language.entries, shape = Shape.LEFT, textSize = 150), holds = 3f)
 
     @Test fun words() = picture("words") { offer(Offer(listOf("hello", "help", "held"), typed = "helo", correction = "hello", forWord = true)) }
     @Test fun copied() = picture("copied", plain.copy(theme = Theme.DARK)) { offerCopied("A made-up address, 12 Example Street") }
