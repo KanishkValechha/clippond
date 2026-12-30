@@ -28,7 +28,7 @@ class ClippondApp : Application() {
     val engine by lazy { SyncEngine(this, clipboard, scope) }
     val updater by lazy { Updater(this, engine, scope) }
     val keyboardSettings by lazy { SettingsStore(this) }
-    val keyboardSetup by lazy { KeyboardSetup(this, KeyboardService.isRunning, scope) }
+    val keyboardSetup by lazy { KeyboardSetup(this, KeyboardService.isRunning, keyboardSettings, scope) }
     val clipHistory by lazy { ClipHistory(this, { keyboardSettings.now.value.keepFor }) }
     /** One for all times that the keyboard runs, so that a slow picture from before can't overtake a newer copy. */
     val copyWatcher by lazy {

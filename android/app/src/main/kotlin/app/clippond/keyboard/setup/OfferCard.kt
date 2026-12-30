@@ -18,18 +18,19 @@ import app.clippond.ui.Quiet
 import app.clippond.ui.SmallButton
 import app.clippond.ui.about
 
-/** Offers the keyboard, or says that another one took its place. `onDismiss` is null where it can't be put away. */
+/** Offers the keyboard or Hinglish on it, or says that another one took its place. `onDismiss` is null where it can't be put away. */
 @Composable
 fun OfferCard(offer: KeyboardOffer, onAccept: () -> Unit, onDismiss: (() -> Unit)?) {
     val (title, text, accept) = when (offer) {
         KeyboardOffer.NONE -> return
         KeyboardOffer.SET_UP -> Triple(R.string.setup_offer, R.string.setup_offer_text, R.string.setup_start)
         KeyboardOffer.SWITCH_BACK -> Triple(R.string.setup_lost, R.string.setup_lost_text, R.string.setup_switch_back)
+        KeyboardOffer.HINGLISH -> Triple(R.string.setup_hinglish, null, R.string.setup_add)
     }
     Card {
         Column(Modifier.padding(16.dp)) {
             Text(stringResource(title))
-            Quiet(stringResource(text))
+            if (text != null) Quiet(stringResource(text))
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 12.dp),
                 Arrangement.spacedBy(8.dp, Alignment.End),
