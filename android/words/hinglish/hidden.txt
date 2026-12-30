@@ -1,0 +1,58 @@
+# Slurs and vulgar words that the keyboard knows but never suggests, in the spellings people use. They are in rot13, so that
+# nobody has to read them here. A hash wouldn't do, as no corpus has most of them.
+anchafnx anzneqba arrteb avteb chqv cnnqq cnnqqh cnqqh crygr cryh cryhatn cryqb cryqhatn cryqr cryqvln cvyyh eaqv enaq
+enaqjn enaqjr enaqjv enaqncn enaqnnc enaqrr enaqv enaqvlb enaqvlba enaqvln enaqvonm enaqvonnm enaqvonwv enaqvpubq enaqvxn
+enaqvxr enaqvxunan enaqvxunar enaqvxv ennaq ennaqjn ennaqjv ennaqrr ennaqu ennaqv ennaqvlb ennaqvlba ennaqvln ennaqvxr
+ennaqvxunan ennaqvxunar enxunvy enxury fgnab fgnaba fhne fhnne fnnynnxhggn fnnynxhggn fnnynxhggr fnnynxhggv fnnyrxhggn
+fnnyvxhggn fnynxhggn fnzoubt frkrrxnunav frkvxnunav frxfv gggb gggba gggn gggnn gggr gggrr gggv gnggb gnggba gnggn gnggnn
+gnggr gnggrr gnggv gnjnlns gnnggb gnnggba gnnggn gnnggnn gnnggr gnnggrr gnnggv grevzna grevznxv grevznxvpuhg irfln irfuln
+jrfuln lbav npubbg npuhg npuubbg npuuhg oapubq obbepubqv obfqv obfqvjnyr obfqvxn obfqvxr ofqx ofqxr ohepubqv ohepuqv
+onapubbq onapubq onapuhq onpxpubq onpxpubqr onpxpubqv onvapubq onxpubbq onxpubq onxpubqb onxpubqba onxpubqh onxpubqn
+onxpubqr onxpubqrr onxpubqv onxpubqvlb onxpubqvln onxpubqvlna onxpuhq onyngxne onyngxnevlb onyngxnevlba onyngxnne onynngxne
+onynngxnne opzp orapubq orapubqb orapubqba orapubqh orapubqr ouapubq ouapubqq ouapuq ouatv oubfev oubfevjnyr oubfevxr
+oubfnqcncch oubfnqn oubfnqr oubfnqv oubfnqvjnyn oubfnqvjnyr oubfnqvxn oubfnqvxr oubfqn oubfqnn oubfqr oubfqrr oubfqrrxr
+oubfqv oubfqvjnnyn oubfqvjnnyr oubfqvjnyn oubfqvjnyr oubfqvjnyv oubfqvxn oubfqvxr oubfqvxrl oubfqvxv oubfqx oubfqxr oufqx
+ounapubq ounatrr ounatv ounatvlb ounatvlba ounein ouneinn ouneir ounejn ounejnn ounejr ounouvpubqnv ounouvpuhqnv ounqhn
+ounqhr ounqib ounqin ounqinn ounqir ounqiv ounqjb ounqjn ounqjnn ounqjntvev ounqjr ounqjv oununapubq oununapubqb
+oununapubqba oununapubqh oununapubqr ounurapubq ounurapubqb ounurapubqba ounurapubqh ounurapubqr ounvapubq ounvapubqb
+ounvapubqba ounvapubqh ounvapubqr ourapubbq ourapubbqb ourapubbqba ourapubbqh ourapubbqr ourapubq ourapubqb ourapubqba
+ourapubqh ourapubqr ourapuhq ourapuhqb ourapuhqba ourapuhqh ourapuhqr ourarpubq ourarpubqb ourarpubqba ourarpubqh ourarpubqr
+ouravpubq ouravpubqb ouravpubqba ouravpubqh ouravpubqr ouraxrybqn ouraxrybqr ouraxrynhq ouraxrynhqr ouruapubq ouruapubqb
+ouruapubqba ouruapubqh ouruapubqr oururapubq oururapubqb oururapubqba oururapubqh oururapubqr ourvapubq ourvapubqb
+ourvapubqba ourvapubqh ourvapubqr ouurapubq ouurapubqb ouurapubqba ouurapubqh ouurapubqr oxpq oxpubq oxpubqv oxy oxyby pubbg
+pubbgne pubbgnq pubbgvlb pubbgvlba pubbgvln pubbgvlnc pubbgvlncn pubbgvlncnagv pubbgvlncr pubbgvlnn pubbgvlr pubbpur
+pubbpurr pubbpuv pubbpuvlba pubbpuvln pubbpuvlna pubbqnnv pubbuen pubq pubqan pubqar pubqav pubqb pubqbb pubqbbatn pubqbbatv
+pubqbtr pubqbtv pubqgn pubqgr pubqgv pubqh pubqha pubqhatn pubqhatv pubqinan pubqinb pubqinln pubqjn pubqjnan pubqjnb
+pubqjngv pubqjnln pubqn pubqnf pubqnfv pubqnln pubqnlr pubqnlv pubqnn pubqnnu pubqnnv pubqnu pubqnv pubqnxxnq pubqqv pubqr
+pubqra pubqratr pubqratv pubqrtn pubqrtv pubqrva pubqv pubqvlr pubqvlrtn pubqvr pubqxne pubqxr pugln pugvln puhg puhgb
+puhgba puhggne puhggnq puhgl puhgln puhglncn puhgne puhgnq puhgnqf puhgnqq puhgrl puhgrln puhgvlb puhgvlba puhgvln puhgvlna
+puhgvlnc puhgvlncn puhgvlncnagv puhgvlncr puhgvlnn puhgvlntvev puhgvlr puhgvn puhgvr puhgznenav puhgznevav puhgznevxr puhpuh
+puhpun puhpunn puhpurr puhpuv puhpuvlba puhpuvln puhpuvlna puhq puhqan puhqar puhqav puhqbb puhqbtv puhqgv puhqh puhqin
+puhqjn puhqjnar puhqn puhqnar puhqnfv puhqnn puhqnnv puhqnv puhqnxxne puhqrtv puhuen puhuer puhuev puncev punzne punzneb
+punzneba punznev punznne punznneb purrany puuhgvln puuhgvlnc puuhgvlncn puuhgvlncnagv puuhgvlncr puuhgvlnn puuhgvlr
+puunnxxntvev puunnxxrtvev puunxxbajnyn puunxxnjnyn puunxxntvev puuvanny puuvany puvanny puvany puvanyb puvanyv puvaxl puvaxv
+puvaxvf puvaxvlb puvaxvrf puzne qnynybaxube qnynybxube taqh tbgvlb tbgvln tbgvlna tfugv tnaq tnaqbb tnaqbba tnaqcung
+tnaqcunnq tnaqh tnaqhb tnaqsng tnaqsngv tnaqsnnq tnaqsnq tnaquznen tnaqvln tnaqznejn tnaqznejnb tnaqznen tnaqznenan
+tnaqznenb tnaqznev tnaqznfgv tnfugv tnfugvln tnnaq tnnaqb tnnaqbb tnnaqbba tnnaqh tnnaqhb tnnaqq tnnaqsng tnnaqznejn
+tnnaqznen tnnaqznenb tnnaqznev tnnnaq unennzmnnqn unennzmnqn unennzmnqr unennzmnqv unennzrr unennzv unennzwnnqn unennzwnqn
+unennzwnqr unennzwnqv unenzmnnqn unenzmnnqr unenzmnnqv unenzmnqb unenzmnqn unenzmnqr unenzmnqv unenzrr unenzv unenzvlb
+unenzvlba unenzwnnqn unenzwnqn unenzwnqr unenzwnqv unenzxube unenzxubev unnenzmnnqn unnenzmnqn unnenzmnqr unnenzmnqv
+unnenzrr unnenzv unnenzwnnqn unnenzwnqn unnenzwnqr unnenzwnqv unofurr unofuv unofuvlb untan untar untqv untqvln unttb untth
+unttn unttv urrweb urrweba urrwen urrwenf urrwenn urrwer urrwqb urrwqba urrwqn urrwqnn urrwqr urrwqv uvweb uvweba uvwenn
+uvwer uvwqb uvwqba uvwqn uvwqnn uvwqr uvwqv wunag wunagb wunagba wunagbb wunagh wunagr wunagra wung wungbb wungh wunnag
+wunnagb wunnagba wunnagbb wunnagh wunnagr wunnagra wunng wunngb wunngbb wunngh wunngr wunnng wunnngb wunnngbb wunnngh
+wunnngr wuungh wvunqv wvunqvlb wvunqvlba xbbggvln xbbgvln xbgurjnyv xhggvlb xhggvln xhggvlnn xhgvln xhgvlnn xnawev xnawne
+xnawneb xnawnev xnghba xnghjn xnghjr xnghn xnghr xngin xngjb xngjba xngjn xnyhnn xnzvab xnzvan xnzvann xnzvarl yaq yaqh yaqq
+ybbaq ybbaqb ybbaqba ybbaqbben ybbaqhen ybbaqjn ybbaqounxg ybbaqr ybbaqxn ybjqb ybjqba ybjqn ybjqnn ybjqr ybjqrl ybjqv ybqh
+ybqn ybqr ybqrl yhaq yhaqb yhaqba yhaqbben yhaqhen yhaqjn yhaqounxg yhaqq yhaqr yhaqxn yhyyh yhyyn yhyyv ynaqbben ynaqhen
+ynaqjn ynaqln ynaqounxg ynaqvln ynaqvlr ynaqxn ynbjqb ynbjqba ynbjqn ynbjqnn ynbjqr ynbjqrl ynbjqv ynhaq ynhaqb ynhaqba
+ynhaqbben ynhaqhen ynhaqjn ynhaqounxg ynhaqr ynhaqxn ynhjqb ynhjqba ynhjqn ynhjqnn ynhjqr ynhjqrl ynhjqv ynhqb ynhqba ynhqh
+ynhqn ynhqnn ynhqr ynhqrl ynhqv yniqb yniqba yniqh yniqn yniqnn yniqr yniqrl yniqv ynjaq ynjaqb ynjaqba ynjaqbben ynjaqhen
+ynjaqjn ynjaqounxg ynjaqr ynjaqxn ynjjqb ynjjqba ynjjqn ynjjqnn ynjjqr ynjjqrl ynjjqv ynjqb ynjqba ynjqh ynjqn ynjqnn ynjqr
+ynjqrl zbbgan zbbgar zbbgb zbbggn zbbgqr zbbgu zhggu zhgguny zhgguzne zhgguznne zhgu zhguny zhguonm zhguonnm zhguzne
+zhguznean zhguznne zhguznnean zhyyba zhyyr zhyyrl zhyyru znnqnepubq znnqnepubqb znnqnepubqba znnqnepubqh znnqnepubqr
+znnqrepubq znqeepubq znqeepubqb znqeepubqba znqeepubqh znqeepubqr znqepubq znqneepubq znqneepubqb znqneepubqba znqneepubqh
+znqneepubqr znqnepubbq znqnepubbqb znqnepubbqba znqnepubbqh znqnepubbqr znqnepubq znqnepubqb znqnepubqba znqnepubqh
+znqnepubqr znqnepuhq znqnepuhqb znqnepuhqba znqnepuhqh znqnepuhqr znqnpubq znqnpubqb znqnpubqba znqnpubqh znqnpubqr
+znqreepubq znqreepubqb znqreepubqba znqreepubqh znqreepubqr znqrepubbq znqrepubq znqrepubqb znqrepubqba znqrepubqh
+znqrepubqr znqrepuhq znxvnaxu znxvnnaxu znxvpu znxvpuh znxvpuhg znxvpuhgg znzzr zpop zpubq zqepubq zqepuq zxp zxy

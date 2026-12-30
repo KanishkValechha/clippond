@@ -1,0 +1,1444 @@
+# How people spell Hindi words in Latin letters, written for Clippond. All others are spelled by the rules in romanize.py.
+#
+# Each line: the word as Hindi writes it, then its spellings and how common each is among them. Without numbers, each is
+# half as common as the one before. "=" means spelled like that other word.
+
+# The most common words, the most common first
+है: hai 85, h 12
+हैं: hain 55, hai 35, h 6
+में: mein 55, me 35, main 5, mei 3, m 2
+मैं: main 60, mai 22, mein 6, me 3, m 3
+के: ke 95, k 5
+से: se
+को: ko
+की: ki
+का: ka
+नहीं: nahi 52, nhi 24, nahin 10, nai 5, ni 3
+क्या: kya 94, kia 3, ky 2
+वह: woh 40, wo 40, vo 15
+वो: wo 50, woh 35, vo 15
+वे: ve 60, we 30
+यह: ye 45, yeh 45, yah 5
+ये: ye 70, yeh 28
+एक: ek
+मुझे: mujhe 89, muje 5, mjhe 3
+हो: ho
+हूं: hu 36, hoon 31, hun 22
+और: aur 82, or 8
+तुम: tum
+पर: par 85, pr 8, pe 5
+पे: pe
+था: tha
+थे: the 88, they 8
+थी: thi
+थीं: thi 70, thin 25
+कर: kar 86, kr 13
+ने: ne
+भी: bhi
+आप: aap 90, ap 8
+कि: ki 95, ke 3
+रहा: raha 82, rha 15
+रही: rahi 82, rhi 14
+रहे: rahe 82, rhe 14
+रहें: rahen 60, rahein 30, rahe 10
+तो: to 72, toh 26
+बहुत: bahut 68, bohot 12, bahot 8, bht 5, bhot 4
+गया: gaya 90, gya 8
+गई: gayi 75, gai 15, gyi 4
+गयी: gayi 92, gyi 5
+गए: gaye 85, gae 5, gye 5
+गये: gaye 92, gye 5
+ही: hi 93, hee 3
+मेरे: mere
+मेरा: mera
+मेरी: meri
+लिए: liye 92, lie 5
+लिये: liye 95
+इस: is 97, iss 3
+उस: us 88, uss 12
+कुछ: kuch 86, kuchh 9, kch 3
+हम: hum 88, ham 10
+अपने: apne
+अपनी: apni
+अपना: apna
+किया: kiya 95, kia 3
+साथ: saath 68, sath 30
+उसे: use 70, usse 8, usey 6
+इसे: ise 85, isey 8
+उसको: usko
+इसको: isko
+मैंने: maine 72, mene 12, mainne 6, meine 4
+तुम्हें: tumhe 72, tumhein 12, tumhen 8
+उसने: usne
+सकता: sakta 94, skta 5
+सकते: sakte 94, skte 5
+सकती: sakti 94, skti 5
+पास: paas 78, pas 20
+बात: baat 90, bat 6
+बातें: baatein 50, baate 25, baaten 15, batein 5
+करने: karne 90, krne 9
+कोई: koi 95, koyi 4
+पसंद: pasand 92, pasnd 3
+करना: karna 90, krna 9
+करनी: karni 91, krni 8
+चाहिए: chahiye 82, chaiye 9, chahie 3
+चाहिये: chahiye 85, chaiye 10
+दिया: diya 95, dia 3
+दी: di 90, dee 4
+जा: ja 90, jaa 9
+अभी: abhi 93, abi 3
+घर: ghar 95, ghr 3
+काम: kaam 88, kam 9
+बारे: baare 75, bare 20
+जो: jo
+कल: kal 95, kl 3
+यहां: yahan 62, yaha 28, yahaan 4, yha 4
+वहां: wahan 60, waha 26, vahan 6, vaha 3, wha 3
+कहां: kahan 62, kaha 28, kahaan 4, kha 4
+जहां: jahan 70, jaha 25
+लगता: lagta 94, lgta 4
+लगती: lagti 95, lgti 3
+करते: karte 91, krte 8
+करता: karta 91, krta 8
+करती: karti 91, krti 8
+आ: aa
+क्यों: kyu 38, kyun 30, kyon 10, kyo 10, q 2
+क्यूं: kyun 60, kyu 35
+आपको: aapko 88, apko 10
+आपका: aapka 88, apka 10
+आपकी: aapki 88, apki 10
+आपके: aapke 88, apke 10
+आपने: aapne 88, apne 8
+आपसे: aapse 88, apse 10
+मदद: madad
+देश: desh
+तरह: tarah 88, trah 6
+हमें: hume 38, humein 32, hame 12, humen 6, hamen 4, hamein 4
+हमे: hume 70, hame 20
+मत: mat 95, mt 3
+पता: pata 88, pta 10
+तक: tak 96, tk 3
+उन्हें: unhe 55, unhein 20, unhen 12
+इन्हें: inhe 55, inhein 20, inhen 12
+हुआ: hua
+हुई: hui 93, huyi 4
+हुए: hue 62, huye 28, hua 4, huwe 6
+कभी: kabhi 92, kbhi 4, kabi 3
+किसी: kisi
+तुम्हारे: tumhare 90, tumhaare 4
+तुम्हारा: tumhara 88, tumhaara 4
+तुम्हारी: tumhari 90, tumhaari 4
+होता: hota
+होती: hoti
+होते: hote
+चाहता: chahta 92, chahata 3, chata 3
+चाहती: chahti 92, chahati 3
+चाहते: chahte 92, chahate 3
+नाम: naam 90, nam 8
+उन्होंने: unhone 78, unhonne 14
+अच्छा: accha 48, acha 38, achha 10
+अच्छी: acchi 48, achi 38, achhi 10
+अच्छे: acche 48, ache 38, achhe 10
+समय: samay 92, samaye 4
+ज़्यादा: zyada 66, jyada 24, zyda 3
+ज्यादा: zyada 66, jyada 24, zyda 3
+अब: ab
+सब: sab 96, sb 3
+बस: bas 92, bus 4
+लोग: log
+लोगों: logon 55, logo 42
+साल: saal 92, sal 6
+आज: aaj 90, aj 8
+पहले: pehle 68, pahle 18, phle 5, phele 4
+पहला: pehla 70, pahla 25
+पहली: pehli 70, pahli 25
+सबसे: sabse 96, sbse 3
+चाय: chai 88, chay 8
+कौन: kaun 78, kon 18, koun 3
+कौनसा: kaunsa 70, konsa 25
+कौनसी: kaunsi 70, konsi 25
+या: ya 95, yaa 4
+देखा: dekha
+देख: dekh
+करो: karo 90, kro 9
+न: na 92, n 4
+ना: na 90, naa 9
+मना: mana 92, manaa 4
+होगा: hoga
+होगी: hogi
+होंगे: honge 88, hongey 3
+जाता: jata 80, jaata 18
+जाती: jati 80, jaati 18
+जाते: jate 80, jaate 18
+रात: raat 92, rat 6
+फिर: phir 72, fir 25
+फ़िर: phir 72, fir 25
+आया: aaya 90, aya 8
+आयी: aayi 88, ayi 8
+आई: aayi 65, aai 25, ayi 10
+आए: aaye 75, aye 10, aae 5
+आये: aaye 85, aye 10
+गाड़ी: gaadi 68, gadi 28
+वाला: wala 88, vala 6, waala 4
+वाली: wali 90, vali 6
+वाले: wale 90, vale 6
+दे: de
+जाना: jana 76, jaana 22
+जाने: jane 72, jaane 25
+जानी: jani 75, jaani 22
+बाद: baad 88, bad 8
+सभी: sabhi
+दिन: din
+हर: har
+लिया: liya 95, lia 3
+होने: hone
+होना: hona
+जब: jab 95, jb 3
+कितने: kitne
+कितना: kitna
+कितनी: kitni
+शादी: shaadi 68, shadi 30
+कैसे: kaise 90, kese 6
+कैसा: kaisa 92, kesa 6
+कैसी: kaisi 92, kesi 6
+बड़ा: bada 84, bara 5, bda 3
+बड़ी: badi 86, bari 5, bdi 3
+बड़े: bade 86, bare 4, bde 3
+समझ: samajh 80, samaj 8, smjh 5, samjh 4, samj 3
+समझा: samjha 94, smjha 4
+समझो: samjho 94, smjho 4
+समझता: samajhta 80, samjhta 16
+समझना: samajhna 84, samjhna 12
+बाहर: bahar 78, baahar 16
+दोस्त: dost
+दोस्तों: doston 60, dosto 38
+कम: kam 94, km 4
+बार: baar 85, bar 12
+अगर: agar 93, agr 4
+बजे: baje
+प्यार: pyaar 62, pyar 36
+सच: sach
+बंद: band 82, bandh 14
+बन्द: band 82, bandh 14
+कब: kab
+खाना: khana 84, khaana 14
+ठीक: theek 56, thik 28, thk 4, teek 3
+लगा: laga 95, lga 3
+लगी: lagi 95, lgi 3
+हमेशा: hamesha 84, humesha 12
+खेल: khel
+पैसे: paise 88, pese 4
+पैसा: paisa
+ऐसा: aisa 92, esa 5
+ऐसे: aise 90, ese 5
+ऐसी: aisi 92, esi 5
+वैसे: waise 78, vaise 12, wese 5
+वैसा: waisa 80, vaisa 14
+वैसी: waisi 80, vaisi 14
+जैसे: jaise 92, jese 5
+जैसा: jaisa 92, jesa 5
+जैसी: jaisi 92, jesi 5
+दुनिया: duniya 92, dunia 5
+पानी: paani 70, pani 28
+पिता: pita
+जल्दी: jaldi 95, jldi 3
+ज़रूरत: zaroorat 44, zarurat 26, jarurat 14, jaroorat 8
+ज़रूर: zaroor 52, zarur 18, jarur 14, jaroor 10
+जरूर: zaroor 52, zarur 18, jarur 14, jaroor 10
+ज़रा: zara 70, jara 24
+जरा: zara 60, jara 34
+शुरू: shuru 86, suru 8
+मिल: mil
+पूरा: pura 50, poora 48
+पूरी: puri 50, poori 48
+पूरे: pure 50, poore 48
+दोनों: dono 82, donon 14
+मां: maa 82, maan 8, ma 5
+बारिश: baarish 64, barish 34
+बच्चे: bacche 58, bache 22, bachche 16
+बच्चा: baccha 58, bacha 22, bachcha 16
+बच्चों: bacchon 48, bachchon 16, baccho 14, bachon 12
+भाई: bhai
+भैया: bhaiya 84, bhaiyya 8, bhayya 3
+बहन: behen 56, behan 20, bahan 18
+शहर: shehar 56, shahar 22, sheher 16
+सही: sahi 92, shi 6
+याद: yaad 90, yad 8
+इस्तेमाल: istemal 74, istemaal 22
+जाओ: jao 82, jaao 14
+आओ: aao 90, ao 5
+क्योंकि: kyunki 48, kyuki 29, kyonki 14, kyoki 3
+देर: der 93, dair 3
+वापस: wapas 68, vapas 14, waapas 8, wapis 6
+जाएगा: jayega 62, jaega 14, jaayega 14, jaiga 3
+जाएगी: jayegi 62, jaegi 14, jaayegi 14
+जाएंगे: jayenge 62, jaenge 14, jaayenge 14
+जायेगा: jayega 70, jaayega 16
+जाऊंगा: jaunga 66, jaaunga 12, jaoonga 8, jaonga 6
+जाऊंगी: jaungi 66, jaaungi 12, jaoongi 8, jaongi 6
+आऊंगा: aaunga 64, aunga 14, aaonga 6, aaoonga 5
+करूंगा: karunga 70, krunga 12, karoonga 10
+करूंगी: karungi 70, krungi 12, karoongi 10
+करेगा: karega 90, krega 8
+करेगी: karegi 90, kregi 8
+करेंगे: karenge 88, krenge 8
+करें: karein 50, karen 22, kare 14
+करे: kare 90, kre 8
+हाथ: haath 72, hath 26
+अंदर: andar 93, ander 4
+अन्दर: andar 93, ander 4
+दूर: door 62, dur 34
+बिलकुल: bilkul
+बिल्कुल: bilkul
+पीछे: peeche 50, piche 26, peechhe 8, pichhe 5
+नीचे: neeche 66, niche 28
+ऊपर: upar 76, uper 12, oopar 8
+सुबह: subah 84, subha 7, subeh 6
+खुश: khush 93, kush 3
+ख़ुश: khush 93, kush 3
+खुशी: khushi
+ध्यान: dhyan 74, dhyaan 18
+गलत: galat
+ग़लत: galat
+गलती: galti
+ग़लती: galti
+शायद: shayad 83, shaayad 5, shyd 4, sayad 4
+लेकिन: lekin
+मगर: magar
+थोड़ी: thodi 90, thori 4
+थोड़ा: thoda 90, thora 4
+थोड़े: thode 90, thore 4
+बीच: beech 66, bich 28
+हाल: haal 86, hal 12
+हां: haan 64, ha 18, han 8, haa 8
+जी: ji 93, jee 4
+यार: yaar 88, yar 9
+अरे: arre 48, are 46, arey 4
+पापा: papa 94, paapa 3
+मम्मी: mummy 60, mummi 12, mammi 6, mumma 5
+बेटा: beta
+दिल: dil
+मतलब: matlab 91, mtlb 5
+मज़ा: maza 68, maja 16, mazaa 8
+मज़े: maze 76, maje 16
+मजा: maza 68, maja 24
+वक़्त: waqt 56, wakt 12, vaqt 6, vakt 5
+वक्त: waqt 56, wakt 12, vaqt 6, vakt 5
+इंतज़ार: intezaar 46, intezar 24, intzaar 10, intzar 6, intejar 4, intajar 3
+कोशिश: koshish
+चलो: chalo 95, chlo 3
+चल: chal 95, chl 3
+चले: chale 95, chle 3
+आगे: aage 90, age 8
+आना: aana 86, ana 12
+आने: aane 86, ane 10
+आनी: aani 86, ani 10
+आता: aata 88, ata 9
+आती: aati 88, ati 8
+आते: aate 88, ate 9
+खुद: khud
+ख़ुद: khud
+दर्द: dard
+पीना: peena 68, pina 28
+पढ़: padh 82, parh 10, pad 5
+पढ़ना: padhna 80, parhna 8, padna 8
+पढ़ाई: padhai 82, padhaai 5, parhai 5, padai 4
+बोल: bol
+बोला: bola
+बोलो: bolo
+बोलना: bolna
+बता: bata 92, bta 6
+बताओ: batao 88, btao 6, bataao 4
+बताया: bataya 90, btaya 5
+बताना: batana 88, btana 5, bataana 4
+छोड़: chhod 74, chod 18, chhor 5, chor 3
+छोड़ो: chhodo 78, chodo 17, choro 5
+छोटा: chota 58, chhota 36
+छोटी: choti 58, chhoti 36
+छोटे: chote 58, chhote 36
+कृपया: kripya 86, krpya 6
+धन्यवाद: dhanyavaad 38, dhanyavad 28, dhanyawad 22, dhanyawaad 8
+नमस्ते: namaste 92, namastey 3
+शुक्रिया: shukriya
+इतना: itna
+इतनी: itni
+इतने: itne
+उतना: utna
+इधर: idhar 90, idhr 4, idher 3
+उधर: udhar 90, udhr 4, udher 3
+किधर: kidhar 90, kidhr 4, kidher 3
+इसलिए: isliye 86, isiliye 5, islie 4
+इसीलिए: isiliye 80, isliye 14
+हफ़्ते: hafte
+महीने: mahine 80, maheene 14
+रुपये: rupaye 60, rupees 20, rupay 8, rs 8
+रुपए: rupaye 60, rupees 20, rs 8
+लड़का: ladka 90, larka 6
+लड़की: ladki 90, larki 6
+लड़के: ladke 90, larke 6
+मुश्किल: mushkil 92, muskil 4
+खत्म: khatam 72, khatm 20, khtm 3
+ख़त्म: khatam 72, khatm 20, khtm 3
+तबियत: tabiyat 62, tabyat 16, tabiat 14
+तबीयत: tabiyat 62, tabyat 16, tabiat 14
+व: va 60, v 30
+द: the 70, da 20
+एवं: evam 80, evm 10
+सिंह: singh
+दिल्ली: delhi 72, dilli 26
+भारतीय: bharatiya 40, bhartiya 40, bhartiy 6
+भारत: bharat
+सरकार: sarkar 88, sarkaar 8
+टॉम: tom
+ऑफिस: office
+ऑफ़िस: office
+
+# More little words
+काफी: kaafi 60, kafi 40
+काफ़ी: =काफी
+उन: un
+इन: in
+उनके: unke
+इनके: inke
+उसमें: usme 62, usmein 26, usmen 8
+उसमे: =उसमें
+इसमें: isme 62, ismein 26, ismen 8
+इसमे: =इसमें
+उनमें: unme 62, unmein 26, unmen 8
+उनमे: =उनमें
+इनमें: inme 62, inmein 26, inmen 8
+जिसमें: jisme 62, jismein 26, jismen 8
+जिसमे: =जिसमें
+जिनमें: jinme 62, jinmein 26, jinmen 8
+किसमें: kisme 62, kismein 26
+हमने: humne 86, hamne 14
+हमको: humko 86, hamko 14
+हमसे: humse 86, hamse 14
+हमारा: hamara 84, humara 16
+हमारी: hamari 84, humari 16
+हमारे: hamare 84, humare 16
+हमारेको: hamareko 84, humareko 16
+हमलोग: humlog 86, hamlog 14
+हम्म: hmm 80, hmmm 12, hm 8
+तुमने: tumne
+तुमको: tumko
+तुमसे: tumse
+मुझको: mujhko 84, mujko 16
+मुझसे: mujhse 84, mujse 16
+मुझ: mujh
+तुझे: tujhe 88, tuje 12
+तुझको: tujhko
+तुझसे: tujhse
+जिन्हें: jinhe 60, jinhein 25, jinhen 15
+जिन्होंने: jinhone 80, jinhonne 20
+इन्होंने: inhone 80, inhonne 20
+इन्होने: =इन्होंने
+उन्होने: =उन्होंने
+तब: tab
+तभी: tabhi 95, tabi 5
+जभी: jabhi
+वहीं: wahin 55, wahi 40, vahin 5
+वही: wahi 85, vahi 15
+यहीं: yahin 55, yahi 45
+यही: yahi 88, yehi 12
+कहीं: kahin 60, kahi 40
+जगह: jagah 88, jagha 7, jgh 5
+सा: sa
+सी: si
+सामने: saamne 65, samne 35
+बाकी: baaki 65, baki 35
+बाक़ी: =बाकी
+बाकि: =बाकी
+दोपहर: dopahar 60, dopehar 28, dopaher 12
+छूट: chhoot 65, chhut 35
+छोड़ना: chhodna 80, chodna 15, chhorna 5
+छोड़ा: chhoda 80, choda 15, chhora 5
+छोड़ी: chhodi 85, chodi 15
+छोड़े: chhode 85, chode 15
+छोड़ने: chhodne 85, chodne 15
+छोड़कर: chhodkar 85, chodkar 15
+छोड़के: chhodke 85, chodke 15
+एकदम: ekdum 62, ekdam 38
+दूसरा: dusra 75, doosra 25
+दूसरी: dusri 75, doosri 25
+दूसरे: dusre 75, doosre 25
+दुसरे: =दूसरे
+दूसरों: dusro 45, dusron 35, doosron 20
+तीसरा: teesra 65, tisra 35
+तीसरी: teesri 65, tisri 35
+तीसरे: teesre 65, tisre 35
+घंटा: ghanta
+घंटे: ghante
+ताकि: taaki 72, taki 28
+वगैरह: wagera 45, wagairah 35, vagera 12, vagairah 8
+वगैरा: =वगैरह
+वगेरह: =वगैरह
+अलावा: alawa 75, alava 25
+आलावा: =अलावा
+बल्कि: balki
+हालांकि: halanki 70, haalanki 30
+जबकि: jabki
+जोकि: joki
+उतनी: utni
+उतने: utne
+चारों: charo 60, charon 40
+तीनों: teeno 60, teenon 25, tino 15
+सबकुछ: sabkuch 80, sab 20
+आखिर: aakhir 70, akhir 30
+आख़िर: =आखिर
+आखिरी: aakhri 45, aakhiri 35, akhri 20
+आखरी: =आखिरी
+फिलहाल: filhal 75, filhaal 25
+ओके: ok 65, okay 35
+हाँजी: haanji 70, hanji 30
+बढ़िया: badhiya 88, badiya 12
+पैदल: paidal
+पहुँच: pahunch 72, pahuch 28
+पहुँचा: pahuncha 72, pahucha 28
+पहुँचे: pahunche 72, pahuche 28
+पहुँचना: pahunchna 72, pahuchna 28
+पहुँचने: pahunchne 72, pahuchne 28
+हुये: =हुए
+जायगा: =जाएगा
+जायेगे: =जाएंगे
+नई: nayi 62, nai 30, naye 8
+नयी: nayi 88, nyi 12
+नया: naya
+नए: naye 85, nae 15
+नये: =नए
+कई: kai 70, kayi 30
+भाषा: bhasha
+उम्र: umar 60, umr 25, umra 15
+गांव: gaon 80, gaav 12, gaanv 8
+गाव: =गांव
+गाँवों: gaon
+पांव: paon 80, paanv 20
+पाँच: paanch 72, panch 28
+पाच: =पाँच
+छह: chhe 50, che 30, chah 20
+छः: =छह
+छठ: chhath 70, chath 30
+तीस: tees 80, tis 20
+बीस: bees 80, bis 20
+पचास: pachas 65, pachaas 35
+उदाहरण: udaharan 80, udahran 20
+ब्राह्मण: brahman 70, brahmin 30
+चिट्ठी: chitthi 65, chithi 35
+लिस्ट: list
+
+फायदा: fayda 85, faida 15
+ईद: eid 90, id 10
+जय: jai 90, jay 10
+तू: tu 97, too 3
+आठ: aath 88, ath 12
+चौदह: chaudah 90, choudah 10
+चोदह: =चौदह
+चोदाह: =चौदह
+
+# Words with z, f or a long vowel that nearly everybody spells one way
+चीज़: cheez 82, chiz 10, cheej 8
+चीज: =चीज़
+चीज़ें: cheeze 42, cheezein 32, cheezen 18, chize 8
+चीजें: =चीज़ें
+चीज़े: =चीज़ें
+चीजे: =चीज़ें
+चीज़ों: cheezo 50, cheezon 42, chizo 8
+चीजों: =चीज़ों
+चीजो: =चीज़ों
+चीज़ो: =चीज़ों
+जवाब: jawab 82, jawaab 18
+जवान: jawan 80, jawaan 20
+जवानी: jawani 88, jawaani 12
+आवाज़: awaaz 50, awaz 26, aawaz 16, avaaz 5, awaj 3
+आवाज: =आवाज़
+राज: raj 65, raaj 35
+राज़: raaz 85, raz 15
+इलाज: ilaaj 60, ilaj 40
+दहेज: dahej
+जहाज़: jahaz 80, jahaaz 20
+जिला: jila 65, zila 35
+जिले: jile 65, zile 35
+हवा: hawa 92, hava 8
+हवाई: hawai 88, havai 12
+बीवी: biwi 72, bivi 20, beevi 8
+वकील: wakil 45, vakil 35, wakeel 20
+वजह: wajah 78, vajah 14, wajh 8
+वजन: wajan 40, vajan 30, wazan 30
+वज़न: =वजन
+वाह: wah 65, waah 35
+वोट: vote
+वापसी: wapsi 80, vapsi 20
+दवा: dawa 88, dava 12
+दवाई: dawai 78, davai 12, dawaai 10
+दवाइयां: dawaiyan 65, dawaiya 35
+सवाल: sawal 78, sawaal 22
+सुविधा: suvidha
+सवेरे: savere 65, sawere 35
+तवज्जो: tavajjo
+दीवार: deewar 65, diwar 25, dewar 10
+दीवाली: diwali
+दिवाली: diwali
+दीपावली: deepawali 55, deepavali 45
+नवंबर: november
+विदेश: videsh
+कपड़े: kapde 90, kapre 10
+कपड़ा: kapda 90, kapra 10
+दरवाज़ा: darwaza 88, darwaja 12
+दरवाजा: =दरवाज़ा
+दरवाज़े: darwaze 88, darwaje 12
+दरवाजे: =दरवाज़े
+आशीर्वाद: aashirwad 50, ashirwad 30, aashirvaad 20
+तस्वीर: tasveer 55, tasvir 25, tasweer 20
+गर्मी: garmi
+महसूस: mehsoos 55, mehsus 30, mahsus 15
+महंगा: mehnga 45, mehenga 35, mahanga 20
+महंगी: mehngi 45, mehengi 35, mahangi 20
+महंगे: mehnge 45, mehenge 35, mahange 20
+मेहनत: mehnat 75, mehnaat 5, mehanat 20
+मेहमान: mehman 65, mehmaan 35
+माहौल: mahaul 72, mahol 28
+मोहब्बत: mohabbat 85, muhabbat 15
+पुलिस: police
+साहब: sahab 78, saheb 22
+बातचीत: baatcheet 60, batchit 25, baatchit 15
+लड़ाई: ladai 85, larai 15
+भूख: bhook 45, bhookh 30, bhukh 25
+दुख: dukh
+दुःख: dukh
+दूध: doodh 72, dudh 28
+झूठ: jhooth 45, jhuth 35, jhoot 20
+झूठा: jhootha 60, jhutha 40
+खून: khoon 80, khun 20
+ख़ून: =खून
+फूल: phool 65, ful 15, phul 20
+स्कूल: school
+जून: june
+खूब: khoob 65, khub 35
+ख़ूब: =खूब
+खूबसूरत: khoobsurat 55, khubsurat 45
+बूढ़ा: buddha 40, budha 35, boodha 25
+भूल: bhool 60, bhul 40
+भीड़: bheed 72, bhid 20, bheer 8
+नींद: neend 72, nind 28
+तीन: teen 80, tin 20
+चीन: china 70, cheen 30
+गीत: geet
+मीठा: meetha 65, mitha 35
+मीठी: meethi 65, mithi 35
+सीधा: seedha 60, sidha 40
+सीधी: seedhi 60, sidhi 40
+सीधे: seedhe 60, sidhe 40
+जीवन: jeevan 65, jivan 35
+गरीब: gareeb 60, garib 40
+तरीका: tarika 65, tareeka 35
+तरीके: tarike 65, tareeke 35
+तरिके: =तरीके
+तारीख: tareekh 60, tarikh 40
+तारीफ: tareef 65, tarif 35
+करीब: kareeb 60, karib 40
+अजीब: ajeeb 65, ajib 35
+मशीन: machine
+पसीना: paseena 60, pasina 40
+कमीज़: kameez 85, kamiz 15
+ज़मीन: zameen 62, zamin 14, jameen 16, jamin 8
+हफ्ता: hafta
+हफ्ते: hafte
+बाज़ार: bazaar 50, bazar 30, bajar 15, market 5
+बाजार: =बाज़ार
+बेज़्ज़ती: bezzati 60, beijjati 40
+इज़्ज़त: izzat 80, ijjat 20
+इज्जत: =इज़्ज़त
+बेवकूफ: bewakoof 60, bewkoof 20, bevkoof 12, bewakuf 8
+बेवकूफ़: =बेवकूफ
+शौक: shauk 75, shok 25
+मौका: mauka 82, moka 18
+मौत: maut
+औरत: aurat
+औरतें: auratein 60, auraten 25, aurate 15
+आदमी: aadmi 78, admi 22
+आदमियों: aadmiyon 65, aadmiyo 35
+इंसान: insaan 65, insan 35
+इन्सान: =इंसान
+इनसान: =इंसान
+आसान: aasan 65, asaan 25, asan 10
+आसानी: aasani 72, asani 28
+आराम: aaram 65, araam 25, aram 10
+आदत: aadat 80, adat 20
+आधा: aadha 85, adha 15
+आधी: aadhi 85, adhi 15
+आधे: aadhe 85, adhe 15
+आग: aag
+आँख: aankh 85, ankh 15
+आँखें: aankhein 50, aankhen 30, aankhe 20
+आँखों: aankhon 60, aankho 40
+आँसू: aansu 80, ansu 20
+आसमान: aasman 60, aasmaan 25, asman 15
+आखिरकार: aakhirkar 65, akhirkar 35
+आगरा: agra
+आलू: aloo 80, aalu 12, alu 8
+आम: aam
+बाप: baap
+माल: maal
+शाम: shaam 72, sham 28
+साफ: saaf 85, saf 15
+साफ़: =साफ
+राह: raah 80, rah 20
+चाँद: chaand 60, chand 40
+माफ: maaf
+माफ़: maaf
+माफी: maafi 80, mafi 20
+माफ़ी: =माफी
+नाराज़: naraz 65, naraaz 25, naraj 10
+दिमाग: dimag 65, dimaag 35
+दिमाग़: =दिमाग
+परेशान: pareshan 72, pareshaan 28
+परेशानी: pareshani 88, pareshaani 12
+बीमार: beemar 40, bimar 35, bimaar 15, beemaar 10
+बीमारी: bimari 60, beemari 40
+बुखार: bukhar 65, bukhaar 35
+मज़ाक: mazak 52, mazaak 36, majak 12
+मजाक: =मज़ाक
+इंतजार: =इंतज़ार
+इन्तज़ार: =इंतज़ार
+इंतजाम: intezam 60, intzam 40
+ख़याल: khayal 75, khyal 25
+खयाल: =ख़याल
+ख्याल: =ख़याल
+किताब: kitab 65, kitaab 35
+किताबें: kitabein 50, kitaben 30, kitabe 20
+हिसाब: hisab 65, hisaab 35
+शराब: sharab 65, sharaab 35
+खराब: kharab 72, kharaab 22, khrab 6
+ख़राब: =खराब
+जनाब: janab 65, janaab 35
+गुलाब: gulab 70, gulaab 30
+दुकान: dukan 65, dukaan 35
+मकान: makan 60, makaan 40
+सामान: saman 60, samaan 40
+समान: samaan
+ज़िंदगी: zindagi 84, jindagi 12, zindgi 4
+जिंदगी: =ज़िंदगी
+जिन्दगी: =ज़िंदगी
+ज़िन्दगी: =ज़िंदगी
+जिंदा: zinda 82, jinda 18
+ज़माना: zamana 78, jamana 14, zamaana 8
+ज़माने: zamane 78, jamane 14, zamaane 8
+हज़ार: hazaar 45, hazar 38, hajar 17
+हजार: =हज़ार
+लाख: lakh
+करोड़: crore 70, karod 30
+रुपया: rupaya 70, rupya 30
+रूपये: =रुपये
+रूपए: =रुपये
+पैसों: paiso 60, paison 40
+लोगो: =लोगों
+देखके: dekhke
+जन्मदिन: janamdin 75, janmdin 25
+जनम: janam
+जन्म: janam 70, janm 30
+धर्म: dharam 60, dharm 40
+कर्म: karam 55, karm 45
+शर्म: sharam 75, sharm 25
+गर्म: garam 85, garm 15
+गरम: garam
+नर्म: naram
+फर्क: fark 75, farak 25
+फ़र्क: =फर्क
+सब्जी: sabzi 72, sabji 28
+सब्ज़ी: =सब्जी
+सब्जियां: sabziyan 72, sabjiyan 28
+प्याज: pyaaz 55, pyaz 25, pyaj 20
+दिक्कत: dikkat 88, dikat 12
+बच्ची: bacchi 58, bachi 30, bachchi 12
+बच्चो: =बच्चों
+कच्चा: kaccha 65, kacha 35
+सच्चा: saccha 65, sacha 35
+सच्ची: sacchi 60, sachi 40
+पक्का: pakka
+गुस्सा: gussa
+अच्छाई: acchai 65, achai 35
+इच्छा: ichha 40, iccha 40, icha 20
+पूछ: puch 45, pooch 45, poochh 10
+पीछा: peecha 65, picha 35
+छुट्टी: chutti 82, chhutti 18
+छुट्टियां: chuttiyan 70, chhuttiyan 30
+इकट्ठा: ikattha 65, ikatha 35
+बड़ों: bado 60, badon 40
+लड़कियां: ladkiyan 74, ladkiya 26
+लड़कियों: ladkiyon 60, ladkiyo 40
+लड़कों: ladko 58, ladkon 42
+घोड़ा: ghoda
+पड़ोसी: padosi
+सड़क: sadak
+गुरु: guru
+हिन्दू: hindu
+हिंदू: hindu
+हिंदी: hindi
+हिन्दी: hindi
+उर्दू: urdu
+अंग्रेज़ी: angrezi 85, angreji 15
+अंग्रेजी: =अंग्रेज़ी
+ज्ञान: gyan 72, gyaan 28
+विज्ञान: vigyan
+महत्वपूर्ण: mahatvapurn 60, mahatvpurn 40
+संस्कृति: sanskriti
+स्वास्थ्य: swasthya 72, swasth 15, svasthya 13
+स्वस्थ: swasth
+स्वागत: swagat
+स्वाद: swad 65, swaad 35
+विश्वास: vishwas 78, vishvas 12, vishwaas 10
+विश्व: vishwa 80, vishva 20
+प्रधानमंत्री: pradhanmantri
+मुख्यमंत्री: mukhyamantri
+रविवार: ravivar 65, raviwar 35
+सोमवार: somvar 60, somwar 40
+मंगलवार: mangalvar 60, mangalwar 40
+बुधवार: budhvar 60, budhwar 40
+गुरुवार: guruvar 60, guruwar 40
+शुक्रवार: shukravar 60, shukrawar 40
+शनिवार: shanivar 60, shaniwar 40
+त्यौहार: tyohar 70, tyohaar 30
+त्योहार: =त्यौहार
+परिवार: parivar 78, pariwar 14, parivaar 8
+शिकायत: shikayat
+कीमत: keemat 65, kimat 35
+क़ीमत: =कीमत
+अखबार: akhbar 72, akhbaar 28
+अख़बार: =अखबार
+हालत: halat 75, haalat 25
+हालात: halaat 75, haalat 25
+बरसात: barsaat 65, barsat 35
+सलाह: salah 80, salaah 20
+तलाश: talash 65, talaash 35
+जन: jan
+नाश्ता: nashta 65, naashta 35
+माता: mata
+पिताजी: pitaji
+साँस: saans 80, sans 20
+सांप: saanp 72, saap 28
+मुँह: muh 55, munh 45
+कुआँ: kuan
+धुआँ: dhuan
+धूप: dhoop 85, dhup 15
+टूट: toot 60, tut 40
+गेंद: gend
+गेहूँ: gehu 60, gehun 40
+आंदोलन: andolan
+दिसंबर: december
+जनवरी: january
+फरवरी: february
+मार्च: march
+अप्रैल: april
+मई: may
+जुलाई: july
+अगस्त: august
+सितंबर: september
+अक्टूबर: october
+
+# Hindi as some hurry to write it
+मै: =मैं
+मे: =में
+नही: =नहीं
+नहि: =नहीं
+हे: =है
+हें: =हैं
+हू: =हूं
+हु: =हूं
+क्युकी: =क्योंकि
+क्युकि: =क्योंकि
+क्योकि: =क्योंकि
+क्योंकी: =क्योंकि
+क्यूंकि: =क्योंकि
+तुम्हे: =तुम्हें
+उन्हे: =उन्हें
+तोह: =तो
+वोह: =वो
+जेसे: =जैसे
+जेसा: =जैसा
+जेसी: =जैसी
+वेसे: =वैसे
+वेसा: =वैसा
+एसा: =ऐसा
+एसे: =ऐसे
+एसी: =ऐसी
+केसे: =कैसे
+केसा: =कैसा
+केसी: =कैसी
+मेने: =मैंने
+मैने: =मैंने
+मेको: mereko 70, meko 30
+मेरेको: mereko
+मेरको: mereko 70, merko 30
+वहा: =वहाँ
+यहा: =यहाँ
+जहा: =जहाँ
+कहा: kaha 96, kahaa 4
+वंहा: =वहाँ
+यंहा: =यहाँ
+बिच: =बीच
+निचे: =नीचे
+तिन: =तीन
+तिस: =तीस
+बहत: =बहुत
+बोहुत: =बहुत
+जादा: =ज़्यादा
+ज्यदा: =ज़्यादा
+चाइए: =चाहिए
+सुरु: =शुरू
+शुरु: =शुरू
+जरुर: =ज़रूर
+जरुरत: =ज़रूरत
+जरुरी: =ज़रूरी
+जरूरत: =ज़रूरत
+ज़रूरी: zaroori 50, zaruri 30, jaruri 12, jaroori 8
+जरूरी: =ज़रूरी
+बेठ: baith
+बड़िया: =बढ़िया
+
+# English words that Hindi writes in its own letters. Everybody writes them the English way
+फोन: phone 96, fone 4
+फ़ोन: =फोन
+मोबाइल: mobile
+टाइम: time 97, tym 3
+टीवी: tv
+वीडियो: video
+विडियो: video
+फोटो: photo
+फ़ोटो: photo
+कॉल: call
+मैसेज: message 80, msg 20
+मेसेज: =मैसेज
+नंबर: number
+नम्बर: number
+कॉलेज: college
+क्लास: class
+टीचर: teacher
+टेस्ट: test
+एग्जाम: exam
+पेपर: paper
+बुक: book
+बुक्स: books
+सर: sir 85, sar 15
+मैम: mam 60, maam 40
+मैडम: madam
+ट्रेन: train
+बाइक: bike
+कार: car
+टिकट: ticket
+स्टेशन: station
+एयरपोर्ट: airport
+होटल: hotel
+रेस्टोरेंट: restaurant
+हॉस्पिटल: hospital
+डॉक्टर: doctor
+पार्टी: party
+मूवी: movie
+मूवीज: movies
+फिल्म: film
+फ़िल्म: film
+फिल्में: filmein 50, filme 30, films 20
+फिल्मों: filmo 60, filmon 40
+गेम: game
+गेम्स: games
+मैच: match
+क्रिकेट: cricket
+फुटबॉल: football
+टेनिस: tennis
+टीम: team
+म्यूजिक: music
+सॉन्ग: song
+सॉन्ग्स: songs
+डांस: dance
+जॉब: job
+बिजनेस: business
+कंपनी: company
+कंपनियों: companies
+मीटिंग: meeting
+प्रोजेक्ट: project
+प्रॉब्लम: problem
+प्रोब्लम: problem
+टेंशन: tension
+प्लान: plan
+आइडिया: idea
+टाइप: type
+लाइफ: life
+लाइक: like
+लव: love
+फ्रेंड: friend
+फ्रेंड्स: friends
+फैमिली: family
+मम्मा: mumma 60, mamma 40
+अंकल: uncle
+आंटी: aunty
+बॉस: boss
+पुलिसवाले: policewale
+गवर्नमेंट: government
+बैंक: bank
+कार्ड: card
+बिल: bill
+रेट: rate
+परसेंट: percent
+मिनट: minute 80, min 20
+सेकंड: second
+किलो: kilo
+किलोमीटर: kilometer 75, km 25
+मीटर: meter
+लीटर: litre 70, liter 30
+इंटरनेट: internet
+कंप्यूटर: computer
+कम्प्यूटर: computer
+लैपटॉप: laptop
+ऑनलाइन: online
+ऑफलाइन: offline
+ऐप: app
+एप: app
+ब्लॉग: blog
+पोस्ट: post
+रिपोर्ट: report
+चैनल: channel
+न्यूज़: news
+न्यूज: news
+मीडिया: media
+रेडियो: radio
+कैमरा: camera
+बोर: bore
+बोरिंग: boring
+नॉर्मल: normal
+सिंपल: simple
+स्पेशल: special
+परफेक्ट: perfect
+बेस्ट: best
+फेवरेट: favourite 60, favorite 40
+इंटरेस्ट: interest
+इंटरेस्टिंग: interesting
+एक्चुअली: actually
+बेसिकली: basically
+लाइन: line
+साइड: side
+सीट: seat
+रूम: room
+गैस: gas
+साइकिल: cycle
+बोतल: bottle 75, botal 25
+कप: cup
+प्लेट: plate
+कॉफी: coffee
+कॉफ़ी: coffee
+चिकन: chicken
+केक: cake
+चॉकलेट: chocolate
+आइसक्रीम: icecream
+पिज्जा: pizza
+बर्गर: burger
+सिगरेट: cigarette
+सेक्स: sex
+वायरस: virus
+कोरोना: corona
+लॉकडाउन: lockdown
+पार्क: park
+मॉल: mall
+शॉपिंग: shopping
+मार्केट: market
+ऑर्डर: order
+डिलीवरी: delivery
+पेमेंट: payment
+सैलरी: salary
+इंटरव्यू: interview
+लेट: late
+फ्री: free
+बिजी: busy
+रेडी: ready
+हैप्पी: happy
+बर्थडे: birthday
+सॉरी: sorry
+थैंक: thank
+थैंक्यू: thankyou
+यू: you
+यस: yes
+नो: no
+हेलो: hello
+हैलो: hello
+हाय: hi 50, hey 25, haay 25
+बाय: bye
+ओह: oh
+वाओ: wow
+प्लीज: please 80, plz 12, pls 8
+प्लीज़: =प्लीज
+गुड: good
+मॉर्निंग: morning
+नाइट: night
+डे: day
+संडे: sunday
+मंडे: monday
+सैटरडे: saturday
+लास्ट: last
+फर्स्ट: first
+नेक्स्ट: next
+इंडिया: india
+इंडियन: indian
+इंग्लिश: english
+इंग्लैंड: england
+अमेरिका: america
+अमरीका: america
+ऑस्ट्रेलिया: australia
+पाकिस्तान: pakistan
+जापान: japan
+जर्मनी: germany
+जर्मन: german
+फ्रांस: france
+फ़्रांस: france
+फ्रेंच: french
+फ़्रांसीसी: french
+इटली: italy
+स्पेन: spain
+रूस: russia 70, roos 30
+यूरोप: europe
+एशिया: asia
+अफ्रीका: africa
+लंदन: london
+बॉस्टन: boston
+न्यूयॉर्क: newyork
+नेपाल: nepal
+बांग्लादेश: bangladesh
+श्रीलंका: srilanka 70, shrilanka 30
+चाइना: china
+मुंबई: mumbai
+मुम्बई: mumbai
+बम्बई: bombay 70, bambai 30
+कोलकाता: kolkata
+कलकत्ता: kolkata 60, calcutta 40
+चेन्नई: chennai
+बैंगलोर: bangalore
+बेंगलुरु: bengaluru
+हैदराबाद: hyderabad
+अहमदाबाद: ahmedabad
+इंदौर: indore
+जयपुर: jaipur
+उदयपुर: udaipur
+जोधपुर: jodhpur
+लखनऊ: lucknow
+ग्वालियर: gwalior
+उज्जैन: ujjain
+पंजाब: punjab
+गुजरात: gujarat
+राजस्थान: rajasthan
+हरियाणा: haryana
+गोवा: goa
+कर्नाटक: karnataka
+तमिलनाडु: tamilnadu
+मध्यप्रदेश: madhyapradesh
+हिमालय: himalaya
+गंगा: ganga
+ताजमहल: tajmahal
+कांग्रेस: congress
+बोर्ड: board
+कोट: coat 60, kot 40
+ब्रिटिश: british
+बजट: budget
+ड्रेस: dress
+स्टेन: stan
+टोनी: tony
+स्टेट: state
+दुबई: dubai
+बॉलीवुड: bollywood
+हॉलीवुड: hollywood
+प्राइवेट: private
+एचआईवी: hiv
+टन: ton
+सेट: set
+सूट: suit
+गिटार: guitar
+अकाउंट: account
+डॉलर: dollar
+पेट्रोल: petrol
+डीजल: diesel
+वेस्ट: west 60, waste 40
+ईस्ट: east
+साउथ: south
+नॉर्थ: north
+रोड: road
+डिग्री: degree
+मेक्सिको: mexico
+नोट: note
+प्लास्टिक: plastic
+एंड: and 90, end 10
+टोक्यो: tokyo
+टोकियो: tokyo
+सिटी: city
+ब्रिटेन: britain
+टाइगर: tiger
+वर्ल्ड: world
+यूट्यूब: youtube
+मेट्रो: metro
+मोटर: motor
+टू: to 60, two 40
+डाक्टर: doctor
+थाईलैंड: thailand
+फीस: fees
+फुल: full
+एजुकेशन: education
+सिस्टम: system
+फुट: foot
+फीट: feet
+हाई: high
+फेक: fake
+ड्यूटी: duty
+गर्लफ़्रेंड: girlfriend 80, gf 20
+बॉयफ़्रेंड: boyfriend 80, bf 20
+बॉयफ्रेंड: =बॉयफ़्रेंड
+डाउनलोड: download
+अपलोड: upload
+फ़ेसबुक: facebook
+फेसबुक: facebook
+पोलैंड: poland
+फेल: fail
+फ़ेल: fail
+फ़ैल: =फैल
+फैल: fail 50, phail 30, fel 20
+डैम: dam
+वेबसाइट: website
+वेबसाईट: website
+स्टूडेंट: student
+टैक्सी: taxi
+ब्रेड: bread
+स्टार्ट: start
+स्टार्टिंग: starting
+स्टार्टअप: startup
+बॉम्बे: bombay
+डेंगू: dengue
+माइक: mike 60, mic 40
+गेट: gate
+ऑफ़: off 70, of 30
+ऑफ: =ऑफ़
+पेंशन: pension
+मास्क: mask
+साइट: site
+साईट: site
+मास्टर: master
+टर्की: turkey
+फ़ुटबॉल: football
+फ़्रेंच: french
+सीटें: seatein 50, seats 50
+डेड: dead
+फेमस: famous
+टेक्नोलॉजी: technology
+बॉल: ball
+बॉलिंग: bowling
+बॉडी: body
+प्रोटीन: protein
+फिट: fit
+बटन: button
+विटामिन: vitamin
+स्पोर्ट्स: sports
+स्वेटर: sweater
+ईमेल: email
+ट्रैक्टर: tractor
+ट्रक: truck
+कोर्ट: court
+इंजीनियर: engineer
+इंजीनियरिंग: engineering
+जैकेट: jacket
+बेसबॉल: baseball
+गोल्फ़: golf
+हॉकी: hockey
+मूड: mood
+इंजन: engine
+कॉपी: copy
+पार्ट: part
+डच: dutch
+कार्टून: cartoon
+ट्रैवल: travel
+शर्ट: shirt
+डीजे: dj
+पेंट: paint 50, pant 50
+ट्विटर: twitter
+मटन: mutton
+ऐड: add
+टाईम: time
+पासवर्ड: password
+सैंडविच: sandwich
+पेन्सिल: pencil
+ऑक्सीजन: oxygen
+एन्जॉय: enjoy
+मॉडल: model
+ब्लॉगर: blogger
+ब्लॉगिंग: blogging
+मेडिकल: medical
+फेस: face
+मिडिल: middle
+डेली: daily
+स्मार्ट: smart
+स्मार्टफोन: smartphone
+टैक्स: tax
+रिलेटेड: related
+डोर: door
+एक्सपीरियंस: experience
+पेरेंट्स: parents
+वॉर: war
+फाइल: file
+फ़ाईल: file
+डॉक्टरों: doctoron 50, doctors 50
+रिकॉर्ड: record
+रिकार्ड: record
+डिजिटल: digital
+क्रेडिट: credit
+सेक्टर: sector
+डाटा: data
+डेटा: data
+सपोर्ट: support
+पर्स: purse
+ड्राइवर: driver
+फोकस: focus
+स्टॉप: stop
+फ्रिज: fridge
+एक्शन: action
+टेबल: table
+सीडी: cd
+पाइप: pipe
+आउट: out
+विकेट: wicket
+टॉपिक: topic
+प्राइस: price
+फील: feel
+पर्सन: person
+स्टडी: study
+एक्स्ट्रा: extra
+टीमें: teamein 40, teams 60
+रीड: read
+ऑफिसर: officer
+बास्केटबॉल: basketball
+प्रोफेसर: professor
+गाइड: guide
+हिट: hit
+नेशनल: national
+स्टार: star
+ट्यूशन: tuition
+सेंटर: center 60, centre 40
+डेट: date
+पासपोर्ट: passport
+लिफ़्ट: lift
+आयडिया: idea
+सब्जेक्ट: subject
+फ्यूचर: future
+थर्ड: third
+कॉमेडी: comedy
+इनफार्मेशन: information
+प्रोफेशनल: professional
+बैट्समैन: batsman
+पोस्टर: poster
+हॉल: hall
+सूटकेस: suitcase
+टॉप: top
+ऑटो: auto
+रेड: red
+पॉइंट: point
+शॉप: shop
+डल: dull
+इंच: inch
+ड्रीम: dream
+कोर्स: course
+ऑप्शन: option
+स्टैंड: stand
+बैंड: band
+नेट: net
+फास्ट: fast
+फॉलो: follow
+फैन: fan
+लाइट: light
+ड्रामा: drama
+स्टोरी: story
+स्कूटी: scooty
+स्किन: skin
+टेलीविजन: television
+टेलीविज़न: television
+फैक्ट्री: factory
+गारंटी: guarantee
+बैट: bat
+मिनटों: minutes 60, minuton 40
+फ्रूट: fruit
+ट्वीट: tweet
+ट्रैक: track
+ट्रैफ़िक: traffic
+ट्रैफिक: traffic
+नोटिस: notice
+कोड: code
+ग्रेट: great
+फाइनल: final
+स्कर्ट: skirt
+क्यूट: cute
+ट्रोल: troll
+चाकलेट: chocolate
+लॉटरी: lottery
+इन्टरनेट: internet
+कोविड: covid
+सोडा: soda
+सिक्यूरिटी: security
+सिचुएशन: situation
+टीचर्स: teachers
+रॉयल: royal
+ट्रिप: trip
+वेलेंटाइन: valentine
+कंट्रोल: control
+डिजाइन: design
+पाउडर: powder
+गॉड: god
+न्यूजीलैंड: newzealand
+पैकेट: packet
+टॉयलेट: toilet
+हॉट: hot
+जस्ट: just
+कम्पलीट: complete
+टैलेंट: talent
+किडनी: kidney
+साइंस: science
+एक्टर: actor
+गार्डन: garden
+एडवांस: advance
+लेटर: letter
+कंट्री: country
+टूर: tour
+शॉट: shot
+रिमोट: remote
+ऑपरेशन: operation
+मोड: mode
+रजिस्टर: register
+ड्रिंक: drink
+राइट: right
+बेड: bed
+कमेटी: committee
+फॉर्म: form
+पीरियड: period
+वेट: wait 60, weight 40
+नॉलेज: knowledge
+प्रेफर: prefer
+क्वालिटी: quality
+फील्ड: field
+डाउट: doubt
+डाउन: down
+टेस्टी: tasty
+मीडियम: medium
+टेक्नोलोजी: technology
+लैंग्वेज: language
+पॉपुलर: popular
+सोशल: social
+बैलेंस: balance
+लोन: loan
+जनरल: general
+कॉमन: common
+लोकल: local
+ग्लोबल: global
+डेल्ही: delhi
+इलाहाबाद: allahabad
+केरल: kerala
+उत्तराखंड: uttarakhand
+टेन: ten
+ट्वेंटी: twenty
+थर्टी: thirty
+फाइव: five
+वन: one 70, van 30
+फोर: four
+सिक्स: six
+सेवन: seven
+एट: eight
+नाइन: nine
+जीरो: zero

@@ -10,7 +10,9 @@ All numbers are big-endian. A "cost" is -ln(probability) in steps of 1/16.
     trie          see node()
     followers     for each word number from 0 (the start of a sentence), and then one per word: how many bytes, then
                   varints of (distance to the last word number) * 16 + cost in steps of 0.6
-    fronts        a byte that is 1 if words are often made of others, as in German. A count byte, then the u16 numbers of the words that others are joined to, such as l' in l'homme
+    fronts        a byte that is 1 if words are often made of others, as in German, and 2 if they are spelled by ear, as
+                  in Hinglish. A count byte, then the u16 numbers of the words that others are joined to, such as l' in
+                  l'homme
     seen          a Bloom filter of more words, too rare to suggest but not mistakes either. See bits_of()
 """
 
@@ -27,6 +29,7 @@ MAX_LENGTH = 24
 APOSTROPHE = 7
 SEEN_BITS = 10
 SEEN_HASHES = 6
+COMPOUNDS, BY_EAR = 1, 2
 
 
 def is_front(word):
@@ -162,9 +165,9 @@ def bloom(words):
     return bits
 
 
-def pack(words, followers, hidden, seen, compounds):
+def pack(words, followers, hidden, seen, kind):
     """words: (word, share of all words), the most common first. followers: word or "" -> {word: probability}.
-    seen: more words, in small letters."""
+    seen: more words, in small letters. kind: COMPOUNDS, BY_EAR or 0."""
     accents = accents_of(w for w, _ in words)
     number = {w: i for i, (w, _) in enumerate(words)}
     costs = [min(255, max(0, round(-math.log(share) * STEP))) for _, share in words]
@@ -194,7 +197,7 @@ def pack(words, followers, hidden, seen, compounds):
         lists += varint(len(entries)) + entries
 
     fronts = [number[w] for w in number if is_front(w)]
-    fronts = struct.pack(">BB", compounds, len(fronts)) + b"".join(struct.pack(">H", n) for n in fronts)
+    fronts = struct.pack(">BB", kind, len(fronts)) + b"".join(struct.pack(">H", n) for n in fronts)
     parts = [table, tree, lists, fronts, bloom(seen)]
     at, starts = 4 + 6 * 4, []
     for part in parts:
