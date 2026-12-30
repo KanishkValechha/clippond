@@ -26,8 +26,10 @@ interface Editor {
     fun deleteBefore(length: Int)
     /** Marks so many characters before the cursor. */
     fun selectBefore(length: Int)
-    /** Moves by characters as a reader sees them, and stays inside the text. */
-    fun moveCursor(steps: Int)
+    /** False if the cursor is at that end of the text already. */
+    fun canMove(steps: Int): Boolean
+    /** Moves by characters as a reader sees them, and stays inside the text. False if it didn't move. */
+    fun moveCursor(steps: Int): Boolean
     /** For fields that want keys. */
     fun press(keyCode: Int)
     /** The keys that type this, as far as there are any. */

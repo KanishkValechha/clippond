@@ -46,6 +46,8 @@ data class KeyboardSettings(
     val soundVolume: Int = 50,
     val popup: Boolean = true,
     val longPressMs: Int = 300,
+    val holdSpace: HoldSpace = HoldSpace.CURSOR,
+    /** Moves the cursor without holding first. */
     val slideOnSpace: Boolean = true,
     val slideOnDelete: Boolean = true,
 
@@ -91,6 +93,9 @@ internal fun KeyboardSettings.forView() = copy(language = null, keepClips = true
 
 /** How the keys are laid out on the screen. */
 @Serializable enum class Shape { FULL, LEFT, RIGHT, SPLIT, FLOATING }
+
+/** What a finger does that rests on the space bar. */
+@Serializable enum class HoldSpace { CURSOR, LANGUAGES, SPACE }
 
 @Serializable enum class Tool {
     CLIPS, EMOJI, STICKERS, EDIT, NUMBERS, VOICE, ONE_HAND, FLOAT, UNDO, REDO, SELECT_ALL, COPY, PASTE, PRIVATE,

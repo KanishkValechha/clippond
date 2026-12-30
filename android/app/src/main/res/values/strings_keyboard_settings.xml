@@ -140,8 +140,13 @@
     <string name="set_group_gestures">Hold and slide</string>
     <string name="set_long_press">Time for a long press</string>
     <string name="set_long_press_note">How long to hold a key for its accents and symbols.</string>
+    <string name="set_hold_space">Hold space</string>
+    <string name="set_hold_space_note">To move the cursor, hold and then slide left or right. With several languages, the globe key switches between them.</string>
+    <string name="set_hold_space_cursor">Move the cursor</string>
+    <string name="set_hold_space_languages">Switch language or keyboard</string>
+    <string name="set_hold_space_space">Just a space</string>
     <string name="set_slide_on_space">Slide on space</string>
-    <string name="set_slide_on_space_note">Moves the cursor.</string>
+    <string name="set_slide_on_space_note">Moves the cursor at once, without holding first.</string>
     <string name="set_slide_on_delete">Slide on delete</string>
     <string name="set_slide_on_delete_note">Deletes whole words.</string>
 
@@ -228,6 +233,7 @@
     <string name="find_vibration">haptic feedback</string>
     <string name="find_sound">click noise keypress</string>
     <string name="find_long_press">hold delay accents</string>
+    <string name="find_hold_space">spacebar trackpad scroll text change keyboard input picker long press</string>
     <string name="find_tools">bar icons tools reorder</string>
     <string name="find_send_copies">sync share devices computer</string>
     <string name="find_keep_clips">clipboard manager save</string>

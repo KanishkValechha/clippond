@@ -51,8 +51,10 @@ class KeyCommands(
         if (search.active) search.text = "" else typist.deleteSelection()
     }
 
-    override fun moveCursor(steps: Int) {
-        if (!search.active) typist.moveCursor(steps)
+    override fun moveCursor(steps: Int) = !search.active && typist.moveCursor(steps)
+
+    override fun cursorDone() {
+        if (!search.active) typist.cursorDone()
     }
 
     override fun pressShift() {

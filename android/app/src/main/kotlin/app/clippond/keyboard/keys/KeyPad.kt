@@ -4,7 +4,9 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.text.TextPaint
+import app.clippond.R
 import app.clippond.keyboard.look.Colors
+import app.clippond.keyboard.settings.HoldSpace
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Shape
 import app.clippond.keyboard.typing.Feedback
@@ -24,7 +26,10 @@ interface KeyTarget {
     fun delete(wholeWord: Boolean): Boolean
     fun selectWords(count: Int)
     fun deleteSelection()
-    fun moveCursor(steps: Int)
+    /** False if there was no way to go. */
+    fun moveCursor(steps: Int): Boolean
+    /** The finger that moved it is up. */
+    fun cursorDone()
     fun pressShift()
     fun releaseShift()
     fun swipe(path: FloatArray)
@@ -66,19 +71,20 @@ class KeyPad(
     private var spokenChoices: List<String>? = null
 
     init {
-        fingers.settings = FingerSettings(settings.longPressMs.toLong(), false, settings.slideOnSpace, settings.slideOnDelete)
         view.onSpokenTap = ::onSpokenTap
         view.onSpokenLongPress = ::onSpokenLongPress
         view.lit = { it.does == Does.Edit(EditKey.SELECT) && target.selecting }
     }
 
-    fun start(field: Field, language: Language) {
+    /** `hasCursor` is false where text can only be added at the end. */
+    fun start(field: Field, language: Language, hasCursor: Boolean = true) {
         this.field = field
         this.language = language
         fingers.settings = FingerSettings(
             settings.longPressMs.toLong(),
             swipe = settings.swipe && language.hasWords && field.suggests,
-            settings.slideOnSpace,
+            holdOnSpace = settings.holdSpace == HoldSpace.CURSOR && hasCursor,
+            slideOnSpace = settings.slideOnSpace && hasCursor,
             settings.slideOnDelete,
         )
         showFirst()
@@ -181,23 +187,27 @@ class KeyPad(
     }
 
     override fun onLongPress(key: PlacedKey): Boolean {
-        val does = key.key.does
-        if (does == Does.NextLanguage || does == Does.Space && settings.languages.size < 2) {
-            target.chooseKeyboard()
-            return true
+        if (key.key.does == Does.Space) {
+            if (settings.holdSpace != HoldSpace.LANGUAGES) return false
+            if (settings.languages.size < 2) {
+                target.chooseKeyboard()
+                return true
+            }
         }
         val (texts, action) = choicesFor(key.key) ?: return false
         feedback.longPress(view)
         above.showBubble(null, "")
         onChoice = action
-        choices = Choices(texts, key, cellWidth(texts), CELL_HEIGHT * density, width).also(above::showChoices)
+        choices = Choices(texts, key, cellWidth(texts), CELL_HEIGHT * density, width, highest = -above.keysTop).also(above::showChoices)
         return true
     }
 
     private fun choicesFor(key: Key): Pair<List<String>, (Int) -> Unit>? = when {
-        key.does == Does.Space -> {
+        key.does == Does.Space || key.does == Does.NextLanguage -> {
             val languages = settings.languages
-            languages.map { it.ownName } to { i -> target.use(languages[i]) }
+            languages.map { it.ownName } + context.getString(R.string.other_keyboards) to { i ->
+                languages.getOrNull(i)?.let(target::use) ?: target.chooseKeyboard()
+            }
         }
         key.more.isEmpty() -> null
         else -> {
@@ -208,9 +218,10 @@ class KeyPad(
     }
 
     private fun cellWidth(texts: List<String>): Float {
-        val paint = TextPaint().apply { textSize = 15 * density }
+        // The paint has a density of its own, which means something else.
+        val paint = TextPaint().also { it.textSize = 15 * density * settings.textSize / 100 }
         val widest = texts.filter { it.length > 2 }.maxOfOrNull(paint::measureText) ?: 0f
-        return maxOf(CELL_WIDTH * density, widest * 1.2f + 16 * density)
+        return maxOf(CELL_WIDTH * density, widest + 16 * density)
     }
 
     override fun onChoiceMove(x: Float, y: Float) {
@@ -230,9 +241,19 @@ class KeyPad(
         if (chosen >= 0) onChoice(chosen)
     }
 
+    override fun onCursorStart(held: Boolean) {
+        if (held) feedback.longPress(view)
+        // The keys do nothing now but tell how far the finger goes.
+        view.alpha = CURSOR_ALPHA
+    }
+
     override fun onCursor(steps: Int) {
-        feedback.step(view)
-        target.moveCursor(steps)
+        if (target.moveCursor(steps)) feedback.step(view)
+    }
+
+    override fun onCursorDone() {
+        view.alpha = 1f
+        target.cursorDone()
     }
 
     override fun onDeleteWords(words: Int) {
@@ -324,5 +345,6 @@ class KeyPad(
     private companion object {
         const val CELL_WIDTH = 40
         const val CELL_HEIGHT = 48
+        const val CURSOR_ALPHA = 0.35f
     }
 }

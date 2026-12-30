@@ -227,6 +227,13 @@ class KeyboardScreensTest {
     }
 
     @Test
+    fun `touch further down`() {
+        showPage(KeyboardPage.TOUCH)
+        compose.onNodeWithText("Slide on delete").performScrollTo()
+        picture()
+    }
+
+    @Test
     fun `touch large text`() {
         largeText()
         showPage(KeyboardPage.TOUCH)

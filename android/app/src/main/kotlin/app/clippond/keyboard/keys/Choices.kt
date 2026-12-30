@@ -8,8 +8,10 @@ class Choices(
     val texts: List<String>,
     key: PlacedKey,
     cellWidth: Float,
-    val cellHeight: Float,
+    cellHeight: Float,
     boardWidth: Float,
+    /** How far up there is room. */
+    highest: Float,
 ) {
     private val columns = when {
         texts.size <= 6 -> texts.size
@@ -17,16 +19,18 @@ class Choices(
     }.coerceAtMost((boardWidth / cellWidth).toInt().coerceAtLeast(1))
     private val rows = (texts.size + columns - 1) / columns
     val cellWidth = cellWidth.coerceAtMost(boardWidth / columns)
+    val cellHeight = cellHeight.coerceAtMost((key.bottom - highest) / rows)
     private val toRight = key.centerX < boardWidth / 2
 
     val width = columns * this.cellWidth
-    val height = rows * cellHeight
+    val height = rows * this.cellHeight
     val left = when {
         toRight -> key.centerX - this.cellWidth / 2
         else -> key.centerX + this.cellWidth / 2 - width
     }.coerceIn(0f, boardWidth - width)
-    val bottom = key.top
-    val top = bottom - height
+    /** Above the key, or over it if there are too many. */
+    val top = (key.top - height).coerceAtLeast(highest)
+    private val bottom = top + height
     private val keyBottom = key.bottom
 
     /** -1 if none is meant. */

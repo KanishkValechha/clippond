@@ -110,6 +110,42 @@ def types_on_a_web_page(phone, mac):
     keys.has("Hello there. Who\nWorld")
 
 
+def space_moves_the_cursor(phone, mac):
+    keys = Keys(phone)
+    keys.field("text")
+    keys.type("one two three")
+    # Held first, it goes just as far as the finger does.
+    keys.slide_on_space(-4, rest=0.6)
+    keys.type("x")
+    keys.has("One two txhree")
+    # Without a rest it moves as well, and stops at both ends.
+    for steps in -9, -9:
+        keys.slide_on_space(steps)
+    keys.type("a")
+    keys.has("AOne two txhree")
+    # Holding without sliding is no space, and a tap still is one.
+    keys.slide_on_space(0, rest=0.6)
+    keys.type(" ")
+    keys.has("A One two txhree")
+    keys.field("text", start="family 👨‍👩‍👧‍👦👍🏽")
+    keys.slide_on_space(-1, rest=0.6)
+    keys.type(".")
+    keys.has("family 👨‍👩‍👧‍👦.👍🏽")
+    keys.slide_on_space(-2, rest=0.6)
+    keys.type(",")
+    keys.has("family ,👨‍👩‍👧‍👦.👍🏽")
+    keys.field("password")
+    keys.type("secret")
+    keys.slide_on_space(-3, rest=0.6)
+    keys.type("x")
+    keys.has("secxret")
+    keys.field("page")
+    keys.type("one two\nthree ")
+    keys.slide_on_space(-8, rest=0.6)
+    keys.type("x")
+    keys.has("One twxo\nThree ")
+
+
 def draws_a_word(phone, mac):
     keys = Keys(phone)
     keys.field("text")
@@ -195,6 +231,57 @@ def moves_and_edits(phone, mac):
         keys.tap(key)
     time.sleep(2)
     assert phone.clipboard()["text"] == "two", "a password was copied"
+
+
+def switches_languages(phone, mac):
+    keys = Keys(phone)
+    keys.field("text")
+    keys.tap("Keyboard settings")
+    phone.tap("Languages")
+    phone.tap("Add a language")
+    phone.tap("Deutsch")
+    phone.sees("Move or remove Deutsch")
+    try:
+        keys.field("text")
+        keys.type("one two")
+        # Holding space moves the cursor here too, and leaves the language alone.
+        keys.slide_on_space(-3, rest=0.6)
+        keys.type("x")
+        keys.has("One xtwo")
+        keys.sees("Space, English")
+        keys.tap("Next language")
+        keys.sees("Space, Deutsch")
+        # Holding it offers all of them, with the first one lit.
+        keys.hold("Next language")
+        keys.sees("Space, English")
+        # The search of a panel has no cursor, whatever the language, and gets a space.
+        keys.field("text")
+        keys.tap("Emoji")
+        keys.tap("Search emoji")
+        keys.tap("Next language")
+        keys.sees("Space, Deutsch")
+        keys.type("red")
+        keys.slide_on_space(0, rest=0.6)
+        keys.type("heart")
+        keys.sees("red heart")
+        # Nor does what it finds take the place of the word that was there.
+        phone.copy("a made-up clip")
+        keys.field("text")
+        keys.type("hello")
+        keys.tap("Clipboard")
+        keys.tap("Search clips")
+        keys.tap("Next language")
+        keys.type("made")
+        keys.tap("a made-up clip")
+        keys.has("Helloa made-up clip")
+    finally:
+        # An empty one, as words take the place of the tools.
+        keys.field("text")
+        keys.tap("Keyboard settings")
+        phone.tap("Languages")
+        phone.tap("Move or remove Deutsch")
+        phone.tap("Remove")
+        phone.shell("input keyevent HOME")
 
 
 def sending_can_be_turned_off(phone, mac):
@@ -294,11 +381,13 @@ ALL = [
     types_in_every_field,
     corrects_and_takes_it_back,
     types_on_a_web_page,
+    space_moves_the_cursor,
     draws_a_word,
     pastes_what_was_copied,
     finds_an_emoji,
     fills_a_password,
     moves_and_edits,
+    switches_languages,
     sending_can_be_turned_off,
     keyboard_survives_a_crash,
     tells_nothing_on_a_locked_phone,

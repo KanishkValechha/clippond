@@ -22,6 +22,7 @@ class SettingsTest {
         assertEquals(listOf("Theme"), found("material yóu"))
         assertTrue("Swipe to type" in found("glide"))
         assertTrue("Height" in found("look height"))
+        assertEquals(listOf("Hold space"), found("switch keyboard"))
         assertEquals(emptyList<String>(), found("  "))
         assertEquals(emptyList<String>(), found("nothing like this"))
     }

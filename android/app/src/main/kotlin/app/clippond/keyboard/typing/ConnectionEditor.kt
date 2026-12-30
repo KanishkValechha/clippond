@@ -6,6 +6,7 @@ import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
+import kotlin.math.abs
 
 /** What a report of the app about its cursor means. */
 enum class Moved {
@@ -54,7 +55,8 @@ class ConnectionEditor(private val connection: () -> InputConnection?) : Editor 
 
     /** `composingEnd` is where the app ends the word that is being typed, or -1. */
     fun cursorMoved(newStart: Int, newEnd: Int, composingEnd: Int): Moved {
-        val new = Range(newStart, newEnd)
+        // Some apps name the end first if it was selected backwards.
+        val new = Range(minOf(newStart, newEnd), maxOf(newStart, newEnd))
         val isExpected = new in expected || new == selected && expected.isEmpty()
         if (!isExpected && isBehindPieces(new) && addsWords(word)) {
             putRight(word)
@@ -196,28 +198,40 @@ class ConnectionEditor(private val connection: () -> InputConnection?) : Editor 
         expect(start, end)
     }
 
-    override fun moveCursor(steps: Int) {
+    override fun canMove(steps: Int): Boolean {
+        val now = selected
+        // At the end of the text a selection still goes, or the next letter would replace it.
+        return field.keysOnly || now == null || now.start != now.end || distance(steps) != 0
+    }
+
+    override fun moveCursor(steps: Int): Boolean {
         val now = selected
         if (field.keysOnly || now == null) {
-            repeat(kotlin.math.abs(steps)) {
+            repeat(abs(steps)) {
                 press(if (steps < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT)
             }
-            return
+            return true
         }
+        val distance = distance(steps)
+        if (distance == 0 && now.start == now.end) return false
+        val to = (if (steps < 0) now.start else now.end) + distance
+        if (connection()?.setSelection(to, to) != true) return false
+        expect(to)
+        return true
+    }
+
+    /** How far so many characters reach, as far as there are any. */
+    private fun distance(steps: Int): Int {
         val left = steps < 0
         val text = if (left) before(-steps * LONGEST) else after(steps * LONGEST)
         val characters = BreakIterator.getCharacterInstance()
         characters.setText(text)
         var at = if (left) characters.last() else characters.first()
-        repeat(kotlin.math.abs(steps)) {
+        repeat(abs(steps)) {
             val next = if (left) characters.previous() else characters.next()
             if (next != BreakIterator.DONE) at = next
         }
-        val moved = if (left) at - text.length else at
-        if (moved == 0) return
-        val to = (if (left) now.start else now.end) + moved
-        connection()?.setSelection(to, to)
-        expect(to)
+        return if (left) at - text.length else at
     }
 
     override fun pressFor(text: String) {
@@ -264,6 +278,6 @@ class ConnectionEditor(private val connection: () -> InputConnection?) : Editor 
 
     private companion object {
         /** More characters than one that a reader sees is ever made of. */
-        const val LONGEST = 16
+        const val LONGEST = 64
     }
 }

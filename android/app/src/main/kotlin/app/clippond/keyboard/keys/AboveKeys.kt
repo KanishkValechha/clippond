@@ -79,7 +79,7 @@ class AboveKeys(context: Context, private val colors: Colors, private val textSc
     }
 
     private fun drawChoices(canvas: Canvas, c: Choices) {
-        val top = c.top.coerceAtLeast(-keysTop)
+        val top = c.top
         val pad = 3 * density
         box(canvas, c.left - pad, top - pad, c.left + c.width + pad, top + c.height + pad)
         c.texts.forEachIndexed { i, choice ->
@@ -88,13 +88,15 @@ class AboveKeys(context: Context, private val colors: Colors, private val textSc
             val chosen = i == c.chosen
             if (chosen) {
                 fill.color = colors.accent
+                // With many rows there is less room for each.
+                val gap = c.cellHeight / 16
                 canvas.drawRoundRect(
-                    left + pad, cellTop + pad, left + c.cellWidth - pad, cellTop + c.cellHeight - pad,
+                    left + pad, cellTop + gap, left + c.cellWidth - pad, cellTop + c.cellHeight - gap,
                     7 * density, 7 * density, fill,
                 )
             }
             text.color = if (chosen) colors.onAccent else colors.ink
-            text.textSize = (if (choice.length > 2) 15 else 22) * density * textScale
+            text.textSize = ((if (choice.length > 2) 15 else 22) * density * textScale).coerceAtMost(c.cellHeight * 0.8f)
             canvas.drawText(
                 choice, left + c.cellWidth / 2, cellTop + c.cellHeight / 2 + text.textSize * 0.35f, text,
             )
