@@ -16,7 +16,7 @@ To make the files again, in this folder:
     curl -fLo data/emoji-test.txt https://unicode.org/Public/18.0.0/emoji/emoji-test.txt
     cldr=https://raw.githubusercontent.com/unicode-org/cldr/release-49/common
     curl -fLo data/main-da.xml $cldr/main/da.xml
-    for l in en es fr de it pt nl sv fi da no pl cs ro tr ru uk el; do
+    for l in en es fr de it pt nl sv fi da no pl cs ro tr ru uk el hi_Latn; do
       for d in annotations annotationsDerived; do curl -fLo data/$d/$l.xml $cldr/$d/$l.xml; done
     done
     python3 build.py data ../app/src/main/assets/emoji
@@ -39,7 +39,7 @@ import feelings
 import unwanted
 
 # The file at CLDR, and how the app calls the language.
-LANGUAGES = {"no": "nb"}
+LANGUAGES = {"no": "nb", "hi_Latn": "hi-Latn"}
 LANGUAGES.update({tag: tag for tag in "en es fr de it pt nl sv fi da pl cs ro tr ru uk el".split()})
 
 TONES = "\U0001F3FB\U0001F3FC\U0001F3FD\U0001F3FE\U0001F3FF"
@@ -122,6 +122,9 @@ def read_words(folder, tag):
                 names["".join(chr(0x1F1E6 + ord(letter) - 65) for letter in code)] = f"flag: {country.text}"
     for kind in ("annotations", "annotationsDerived"):
         for entry in ET.parse(folder / kind / f"{tag}.xml").iter("annotation"):
+            # The same as in English.
+            if entry.text == "↑↑↑":
+                continue
             if entry.get("type") == "tts":
                 names[entry.get("cp")] = entry.text.strip()
             else:
@@ -193,10 +196,10 @@ def main(downloads, assets):
         lines.append("\t".join(filter(None, [one.text, one.one, one.two])))
     (assets / "list.txt").write_text("\n".join(lines) + "\n", "utf8")
 
-    names_in_english, _ = read_words(downloads, "en")
+    names_in_english, keywords_in_english = read_words(downloads, "en")
     for tag, ours in LANGUAGES.items():
         names, keywords = read_words(downloads, tag)
-        rows = [names[tone] for tone in TONES]
+        rows = [names.get(tone, names_in_english[tone]) for tone in TONES]
         for one in emoji:
             name = names.setdefault(plain(one.text), names_in_english[plain(one.text)])
             rows.append("|".join([name, *needed(name, keywords.get(plain(one.text), []))]))
@@ -204,6 +207,11 @@ def main(downloads, assets):
         if tag not in feelings.LANGUAGES:
             continue
         words = suggestions(tag, emoji, names, keywords)
+        if tag == "hi_Latn":
+            # Half of it is English, whose words are looked up as well.
+            english = suggestions("en", emoji, names_in_english, keywords_in_english).keys() | unwanted.words("en")
+            unneeded = english - feelings.words(tag).keys()
+            words = {word: options for word, options in words.items() if word not in unneeded}
         (assets / f"words-{ours}.txt").write_text(
             "".join(f"{word}\t{' '.join(words[word])}\n" for word in sorted(words)), "utf8"
         )

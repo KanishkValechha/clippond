@@ -84,6 +84,9 @@ LISTS = {
         sinal soco surda tacha tensão tomada torre triangular van vaso vento verde vermelha vertical voando voador volume
         água óleo índice homem pessoa pescoço peru oração cão
         """,
+    "hi_Latn": """
+        bride carpenter clock cloud frown golf horns ice kataar man mountain mute oncoming person pinata shrug walk woman
+        """,
 }
 
 

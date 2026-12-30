@@ -51,7 +51,9 @@ class EmojiFinder internal constructor(private val context: Context, private val
     }
 
     private fun readWords(language: Language) = lines("words-${language.tag}.txt")
-        .associateTo(TreeMap()) { line -> line.substringBefore('\t') to line.substringAfter('\t').split(' ') }
+        .associateTo(TreeMap()) { line ->
+            line.substringBefore('\t') to line.substringAfter('\t').split(' ').filter(String::isNotEmpty)
+        }
 
     private fun lines(file: String) = context.assets.open("emoji/$file").bufferedReader().use { it.readLines() }
 
