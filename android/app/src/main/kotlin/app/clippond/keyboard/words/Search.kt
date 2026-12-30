@@ -21,7 +21,7 @@ internal class Search(private val contexts: List<Context>, private val learned: 
     private var learnedTotal = 0
 
     /** For what comes after l' or dell' in the same word. */
-    private val joined = contexts.map { Context(it.list) }
+    private val joined = contexts.map { lazy { Context(it.list) } }
     private var front = Best.NO_FRONT
     private lateinit var context: Context
     private val nodes = Array(LONGEST + 1) { WordList.Node() }
@@ -70,10 +70,11 @@ internal class Search(private val contexts: List<Context>, private val learned: 
             val length = list.keysTo(list.place(number), path, 0)
             if (length >= touches.count || (0 until length).any { touches.letters[it] != path[it].toInt() }) continue
             front = number
-            joined[index].load(number)
-            joined[index].languageCost = contexts[index].cost(number)
+            val rest = joined[index].value
+            rest.load(number)
+            rest.languageCost = contexts[index].cost(number)
             alignment.start(length)
-            searchList(index, joined[index])
+            searchList(index, rest)
         }
         front = Best.NO_FRONT
     }

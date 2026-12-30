@@ -103,10 +103,10 @@ class Quality(private val language: String, private val engine: WordEngine, priv
 
         fun list(file: File) = WordList(ByteBuffer.allocateDirect(file.length().toInt()).apply { put(file.readBytes()).flip() })
 
-        /** The words of a line, with the first one in small letters if the list knows it that way. */
-        fun sentence(line: String, list: WordList): List<String> {
+        /** The words of a line, with the first one in small letters if a list knows it that way. */
+        fun sentence(line: String, lists: List<WordList>): List<String> {
             val words = WORD.findAll(line.split(Regex("[.!?:;]")).first()).map { it.value.replace('’', '\'') }.toMutableList()
-            if (words.isNotEmpty() && list.contains(words[0].lowercase())) words[0] = words[0].lowercase()
+            if (words.isNotEmpty() && lists.any { it.contains(words[0].lowercase()) }) words[0] = words[0].lowercase()
             return words
         }
     }

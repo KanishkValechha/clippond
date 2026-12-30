@@ -109,6 +109,9 @@ class KeyboardPicturesTest {
         picture("languages-all", plain.copy(languages = Language.entries, shape = Shape.LEFT, textSize = 150), holds = 3f)
 
     @Test fun words() = picture("words") { offer(Offer(listOf("hello", "help", "held"), typed = "helo", correction = "hello", forWord = true)) }
+    @Test fun hinglish() = picture("hinglish", plain.copy(languages = listOf(Language.ENGLISH, Language.HINGLISH))) {
+        offer(Offer(listOf("nahi", "nahin", "abhi"), typed = "nahu", correction = "nahi", forWord = true))
+    }
     @Test fun copied() = picture("copied", plain.copy(theme = Theme.DARK)) { offerCopied("A made-up address, 12 Example Street") }
 
     @Test fun forgetting() = picture("forget") {

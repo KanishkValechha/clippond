@@ -2,6 +2,7 @@ package app.clippond.keyboard.settings
 
 import android.content.Context
 import android.content.Intent
+import android.os.LocaleList
 import android.os.UserManager
 import app.clippond.keyboard.keys.Language
 import org.junit.Assert.assertEquals
@@ -61,6 +62,29 @@ class SettingsStoreTest {
         SettingsStore(context).change { copy(shortcuts = mapOf("adr" to "1 Some Street")) }
         val open = context.createDeviceProtectedStorageContext().getSharedPreferences("keyboard", Context.MODE_PRIVATE)
         assertFalse(open.getString("settings", "")!!.contains("Some Street"))
+    }
+
+    @Test
+    fun `Hinglish is never turned on by itself, but brings English words along`() {
+        LocaleList.setDefault(LocaleList.forLanguageTags("hi-IN,hi-Latn-IN"))
+        try {
+            assertEquals(listOf(Language.ENGLISH), SettingsStore(context).now.value.languages)
+        } finally {
+            LocaleList.setDefault(LocaleList.forLanguageTags("en-US"))
+        }
+        val hinglish = KeyboardSettings(languages = listOf(Language.HINGLISH), mixLanguages = false)
+        assertEquals(listOf(Language.HINGLISH, Language.ENGLISH), hinglish.wordLanguages())
+        val german = KeyboardSettings(languages = listOf(Language.GERMAN, Language.HINGLISH))
+        assertEquals(listOf(Language.GERMAN, Language.HINGLISH, Language.ENGLISH), german.wordLanguages())
+        assertEquals(listOf(Language.GERMAN), german.copy(mixLanguages = false).wordLanguages())
+    }
+
+    @Test
+    fun `Hinglish comes first in the list of languages to add in India`() {
+        val chosen = listOf(Language.ENGLISH)
+        assertEquals(Language.HINGLISH, moreLanguages(chosen, LocaleList.forLanguageTags("en-IN")).first())
+        assertEquals(Language.SPANISH, moreLanguages(chosen, LocaleList.forLanguageTags("en-US")).first())
+        assertFalse(Language.HINGLISH in moreLanguages(chosen + Language.HINGLISH, LocaleList.forLanguageTags("hi-IN")))
     }
 
     @Test

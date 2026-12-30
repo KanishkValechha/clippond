@@ -87,6 +87,14 @@ data class KeyboardSettings(
  */
 internal fun KeyboardSettings.forView() = copy(language = null, keepClips = true)
 
+/** The languages whose words are suggested. */
+internal fun KeyboardSettings.wordLanguages(): List<Language> {
+    val now = language?.takeIf { it in languages } ?: languages.first()
+    // Its own words come first.
+    val chosen = if (mixLanguages) listOf(now) + languages else listOf(now)
+    return chosen.flatMap { it.wordsFrom }.distinct()
+}
+
 @Serializable enum class Theme { SYSTEM, LIGHT, DARK, BLACK, WALLPAPER, CONTRAST }
 
 @Serializable enum class Accent { BLUE, TEAL, GREEN, ORANGE, PINK, PURPLE, GREY }

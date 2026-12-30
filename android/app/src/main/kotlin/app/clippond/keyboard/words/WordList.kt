@@ -25,6 +25,9 @@ class WordList(file: ByteBuffer) {
 
     /** Whether people make words of others all the time, as in German. */
     internal val makesCompounds: Boolean
+
+    /** Whether a word may be spelled in several ways, as in Hinglish, and stands beside English ones all the time. */
+    internal val isSpelledByEar: Boolean
     private val seen: Int
     private val seenBits: Long
     private val accents = Array(LETTERS) { CharArray(0) }
@@ -38,6 +41,7 @@ class WordList(file: ByteBuffer) {
         followersStart = base + bytes.getInt(base + 12)
         val frontsStart = base + bytes.getInt(base + 16)
         makesCompounds = byte(frontsStart) == 1
+        isSpelledByEar = byte(frontsStart) == 2
         fronts = IntArray(byte(frontsStart + 1)) { bytes.getChar(frontsStart + 2 + 2 * it).code }
         seen = base + bytes.getInt(base + 20)
         seenBits = (base + bytes.getInt(base + 24) - seen) * 8L
@@ -139,6 +143,9 @@ class WordList(file: ByteBuffer) {
 
     internal fun number(word: Int): Int = bytes.getChar(numberAt(word)).code
     internal fun isHidden(word: Int): Boolean = byte(word).let { it >= SPELLED && it and 2 != 0 }
+
+    /** Whether it has exactly this word, but never suggests it. */
+    internal fun hides(word: String): Boolean = find(word).let { it >= 0 && isHidden(place(it)) }
 
     /** The next word that the same keys spell, or 0. */
     internal fun nextWord(word: Int): Int = if (byte(word).let { it >= SPELLED && it and 1 != 0 }) numberAt(word) + 2 else 0

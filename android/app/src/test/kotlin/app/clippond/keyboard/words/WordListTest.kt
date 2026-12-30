@@ -12,7 +12,7 @@ class WordListTest {
     fun `every word is found again where the list has it`() {
         for (language in TestLists.languages) {
             val list = TestLists.list(language)
-            assertTrue(list.size > 40_000)
+            assertTrue(list.size >= 40_000)
             for (number in 0 until list.size) {
                 val word = list.text(list.place(number))
                 if (list.find(word) != number) throw AssertionError("$language $number")

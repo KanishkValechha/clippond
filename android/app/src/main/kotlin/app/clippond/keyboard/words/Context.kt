@@ -98,6 +98,9 @@ internal class Context(val list: WordList) {
 
 /** Which of the active languages somebody is writing in, judged by the last words. Without any it is the first one. */
 internal class Languages(private val contexts: List<Context>) {
+    /** Hinglish goes from one language to the other every few words, so neither is ever far away. */
+    private val leastLikely = if (contexts.any { it.list.isSpelledByEar }) LEAST_LIKELY_IN_HINGLISH else LEAST_LIKELY
+
     /** -ln of how likely each language is. */
     private val now = FloatArray(contexts.size) { if (it == 0) 0f else OTHER }
     private val atStart = FloatArray(contexts.size)
@@ -125,7 +128,7 @@ internal class Languages(private val contexts: List<Context>) {
 
     private fun settle(costs: FloatArray) {
         val least = costs.min()
-        for (i in costs.indices) costs[i] = (costs[i] - least).coerceAtMost(LEAST_LIKELY)
+        for (i in costs.indices) costs[i] = (costs[i] - least).coerceAtMost(leastLikely)
     }
 
     private companion object {
@@ -134,6 +137,7 @@ internal class Languages(private val contexts: List<Context>) {
         /** Only a word or two in another language outweigh this. */
         const val OTHER = 5f
         const val LEAST_LIKELY = 7f
+        const val LEAST_LIKELY_IN_HINGLISH = 3f
         const val WEIGHT = 0.8f
     }
 }
