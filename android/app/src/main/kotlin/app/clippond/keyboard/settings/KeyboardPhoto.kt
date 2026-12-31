@@ -2,6 +2,7 @@ package app.clippond.keyboard.settings
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import java.io.File
@@ -27,6 +28,9 @@ class KeyboardPhoto(private val context: Context) {
             new.delete()
         }
     }
+
+    /** Null if there is none. */
+    fun read(): Bitmap? = if (file.exists()) BitmapFactory.decodeFile(file.path) else null
 
     fun remove() {
         file.delete()

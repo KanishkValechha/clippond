@@ -27,7 +27,7 @@ class Autofill(private val context: Context) {
     private var turn = 0
 
     fun request(colors: Colors): InlineSuggestionsRequest {
-        val spec = InlinePresentationSpec.Builder(size(60, 32), size(240, 36)).setStyle(style(colors)).build()
+        val spec = InlinePresentationSpec.Builder(size(60, 32), size(240, 36)).setStyle(style(colors.onBackground())).build()
         return InlineSuggestionsRequest.Builder(listOf(spec)).setMaxSuggestionCount(MOST).build()
     }
 

@@ -164,7 +164,7 @@ internal fun BoxScope.OverPanel(
             Surface(
                 Modifier.semantics { paneTitle = title },
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shadowElevation = 6.dp,
                 content = content,
             )

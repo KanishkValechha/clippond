@@ -40,7 +40,7 @@ private class Preview(context: Context, settings: KeyboardSettings) : FrameLayou
     init {
         val colors = colorsFor(context, settings)
         val keys = KeyPad(context, settings, colors, AboveKeys(context, colors, settings.textSize / 100f), Nobody)
-        val photo = KeyboardPhoto(context).file.takeIf { settings.photo && it.exists() }
+        val photo = if (settings.photo) KeyboardPhoto(context).read() else null
         // A floating one needs the whole screen.
         val fits = if (settings.shape == Shape.FLOATING) settings.copy(shape = Shape.FULL) else settings
         addView(KeyboardFrame(context, fits, colors, keys, Bar(context, colors, settings.tools, Nobody), photo, FloatingPlace()) {})

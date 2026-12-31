@@ -84,12 +84,12 @@ class ClipsPanelTest {
     private var state by mutableStateOf(ClipsState(clips = clips, sync = "Sends to MacBook Air", pinned = 1))
 
     private val light = Colors(
-        dark = false, background = 0xFFE9EBEF.toInt(), key = -1, other = 0xFFD3D7DE.toInt(),
+        background = 0xFFE9EBEF.toInt(), key = -1, other = 0xFFD3D7DE.toInt(),
         pressed = 0xFFC2C7D0.toInt(), ink = 0xFF1C1D20.toInt(), quiet = 0xFF5B5E66.toInt(),
         accent = 0xFF1F5FD6.toInt(), onAccent = -1,
     )
     private val dark = Colors(
-        dark = true, background = 0xFF1B1C1F.toInt(), key = 0xFF34363B.toInt(), other = 0xFF26282C.toInt(),
+        background = 0xFF1B1C1F.toInt(), key = 0xFF34363B.toInt(), other = 0xFF26282C.toInt(),
         pressed = 0xFF4A4D54.toInt(), ink = 0xFFE6E7EA.toInt(), quiet = 0xFFA9ACB4.toInt(),
         accent = 0xFF9DBEFF.toInt(), onAccent = 0xFF062B6B.toInt(),
     )

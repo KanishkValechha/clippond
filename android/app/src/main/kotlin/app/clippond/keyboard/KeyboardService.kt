@@ -27,6 +27,8 @@ import app.clippond.keyboard.keys.KeyPad
 import app.clippond.keyboard.keys.Language
 import app.clippond.keyboard.keys.Page
 import app.clippond.keyboard.look.Colors
+import app.clippond.keyboard.look.WHITE
+import app.clippond.keyboard.look.blackOrWhite
 import app.clippond.keyboard.look.colorsFor
 import app.clippond.keyboard.panel.Panel
 import app.clippond.keyboard.panel.PanelOwner
@@ -147,7 +149,7 @@ class KeyboardService : InputMethodService() {
         val above = AboveKeys(this, colors, settings.textSize / 100f)
         val keys = KeyPad(this, settings, colors, above, commands)
         keys.onLetters = { words.use(it.letters) }
-        val photo = KeyboardPhoto(this).file.takeIf { settings.photo && it.exists() }
+        val photo = if (settings.photo) KeyboardPhoto(this).read() else null
         val bar = Bar(this, colors, settings.tools, barListener)
         val frame = KeyboardFrame(this, settings, colors, keys, bar, photo, floating) { shape ->
             app.keyboardSettings.change { copy(shape = shape) }
@@ -156,7 +158,8 @@ class KeyboardService : InputMethodService() {
         window.window?.let { window ->
             panelOwner.attachTo(window.decorView)
             window.insetsController?.setSystemBarsAppearance(
-                if (colors.dark) 0 else APPEARANCE_LIGHT_NAVIGATION_BARS,
+                // Its buttons are at the bottom.
+                if (blackOrWhite(colors.lower) == WHITE) 0 else APPEARANCE_LIGHT_NAVIGATION_BARS,
                 APPEARANCE_LIGHT_NAVIGATION_BARS,
             )
         }
