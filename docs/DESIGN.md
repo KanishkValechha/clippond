@@ -397,6 +397,8 @@ Kotlin shows the screens and speaks to Android, and the engine is the same one. 
 
 **Staying connected.** A foreground service keeps the process alive. With the screen off the engine sleeps: it says goodbye, and the others show the phone as asleep. A phone can't paste while it is locked, and an open connection would wake its radio every few seconds. Waking takes one reconnect.
 
+**Moving between pages.** Every page, pairing included, goes through `Pages` in `ui`, so that all move alike: a new one slides in over the old one, and going back slides it out again under the finger. It counts as going back if the new stack is the beginning of the old one, also if somebody turns around halfway. A page takes no touches while it moves, or the second of two quick taps would hit the next one. The camera starts once its page stands still, because starting it takes longer than a frame, and Android's question about it waits as well.
+
 **The clipboard.** Android lets an app read it only while its window has the focus, but lets it write at any time. The one exception is the keyboard in use, which may read it always and is told of every copy. So a copy on another device arrives by itself, and a copy on the phone needs a tap, unless Clippond's own keyboard is in use. Android also doesn't say when it clears the clipboard after an hour. So `Clipboard::sees_copies` is false there, and a clip is written even if the last one had the same content. Without the keyboard, a copy on the phone that nobody has sent can be replaced by one from another device, because no device knows of it.
 
 **One tap.** The tile, the share sheet and the text menu each open an activity that can't be seen. It gets the focus, reads, says what became of the clip, and is gone.

@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import app.clippond.R
 import app.clippond.setup.appSettings
 import app.clippond.setup.askPermission
@@ -65,9 +67,10 @@ fun ScanScreen(onLink: (String) -> Unit, onEnterCode: () -> Unit, onBack: () -> 
 @Composable
 private fun AskForCamera(onAnswer: () -> Unit) {
     val ask = askPermission(CAMERA, appSettings(LocalContext.current), onAnswer)
-    // Once by itself. A refusal for good must not open the settings unasked.
+    // Once by itself, when the page has slid in. A refusal for good must not open the settings unasked.
     val first = rememberLauncherForActivityResult(RequestPermission()) { onAnswer() }
-    LaunchedEffect(Unit) { first.launch(CAMERA) }
+    val page = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(page) { page.withResumed { first.launch(CAMERA) } }
     Text(stringResource(R.string.scan_needs_camera), style = MaterialTheme.typography.bodyLarge)
     MainButton(stringResource(R.string.allow_camera), onClick = ask)
 }

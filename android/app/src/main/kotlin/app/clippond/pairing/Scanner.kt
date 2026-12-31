@@ -8,6 +8,7 @@ import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceRequest
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
+import androidx.camera.viewfinder.core.ImplementationMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,16 +28,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import app.clippond.R
 import app.clippond.ui.Quiet
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.awaitCancellation
 import zxingcpp.BarcodeReader
 
-/** Shows the camera and reports the first pairing code it sees, once. */
+/** Shows the camera and reports the first pairing code it sees, once each time its page is opened or returned to. */
 @Composable
 fun Scanner(modifier: Modifier, onCode: (String) -> Unit) {
     val context = LocalContext.current
@@ -44,10 +47,18 @@ fun Scanner(modifier: Modifier, onCode: (String) -> Unit) {
     val found by rememberUpdatedState(onCode)
     var surface by remember { mutableStateOf<SurfaceRequest?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var reported by remember { mutableStateOf(false) }
+    // Turning back while the page still slides away returns to this same scanner, and not to a new one.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reported = false }
 
     LaunchedEffect(owner) {
         try {
-            scan(context, owner, onSurface = { surface = it }, onCode = { found(it) })
+            scan(context, owner, onSurface = { surface = it }) {
+                if (!reported) {
+                    reported = true
+                    found(it)
+                }
+            }
         } catch (_: IllegalArgumentException) {
             failed = true // There is no camera on the back.
         } catch (_: IllegalStateException) {
@@ -56,7 +67,8 @@ fun Scanner(modifier: Modifier, onCode: (String) -> Unit) {
     }
     val label = stringResource(R.string.camera)
     Box(modifier.semantics { contentDescription = label }.background(MaterialTheme.colorScheme.surfaceContainer), Alignment.Center) {
-        surface?.let { CameraXViewfinder(it, Modifier.fillMaxSize()) }
+        // Otherwise it is a window of its own behind ours, which is black at first and lags behind a page that slides.
+        surface?.let { CameraXViewfinder(it, Modifier.fillMaxSize(), ImplementationMode.EMBEDDED) }
         if (failed) Quiet(stringResource(R.string.no_camera), Modifier.padding(24.dp))
     }
 }
@@ -72,16 +84,18 @@ private suspend fun scan(
     val reader = BarcodeReader(
         BarcodeReader.Options(formats = setOf(BarcodeReader.Format.QR_CODE), tryHarder = true)
     )
-    val done = AtomicBoolean()
     val worker = Executors.newSingleThreadExecutor()
     val preview = Preview.Builder().build().apply { setSurfaceProvider(onSurface) }
     val analysis = ImageAnalysis.Builder().build()
     analysis.setAnalyzer(worker) { image ->
         val link = image.use(reader::read).firstNotNullOfOrNull { it.text?.takeIf(::isPairingLink) }
-        if (link != null && done.compareAndSet(false, true)) context.mainExecutor.execute { onCode(link) }
+        if (link != null) context.mainExecutor.execute { onCode(link) }
     }
     try {
-        provider.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+        // Starting the camera takes long enough to be seen, so the page slides in first.
+        owner.lifecycle.withResumed {
+            provider.bindToLifecycle(owner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+        }
         awaitCancellation()
     } finally {
         provider.unbind(preview, analysis)

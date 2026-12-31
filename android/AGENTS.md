@@ -30,7 +30,7 @@ A release build is signed if `~/.config/clippond/android-signing.properties` nam
   - `send`: the tile, the share sheet and the text menu
   - `pairing`, `home`, `settings`, `setup`: the screens
   - `update`: looks for new versions and has Android install them. `docs/DESIGN.md` says what is believed and when
-  - `ui`: the theme, shared components, and `Words`, which has every sentence about a state
+  - `ui`: the theme, shared components, `Pages`, which moves from one page to the next, and `Words`, which has every sentence about a state
   - `keyboard`: the keyboard. `KeyboardService` connects its parts, and `docs/DESIGN.md` says why they are as they are:
     - `keys`: which keys there are, drawing them, and turning touches into keys
     - `typing`: turning keys into text in a field

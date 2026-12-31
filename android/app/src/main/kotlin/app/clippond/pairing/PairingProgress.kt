@@ -1,6 +1,5 @@
 package app.clippond.pairing
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -25,7 +24,6 @@ import app.clippond.ui.words
 /** An attempt under way, or why it failed. What was open before is still behind it. */
 @Composable
 fun PairingProgress(attempt: PairingAttempt, onLeave: () -> Unit) {
-    BackHandler(onBack = onLeave)
     Page(stringResource(R.string.pairing), onLeave) {
         val aloud = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
         if (attempt is PairingAttempt.Failed) {
