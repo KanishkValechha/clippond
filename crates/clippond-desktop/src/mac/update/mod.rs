@@ -46,7 +46,7 @@ impl Outside for RealOutside {
     fn prepare(&self, file: &Path, version: Version, folder: &Path) -> Result<(), Trouble> {
         let app = this_app().ok_or(Trouble::Refused)?;
         let requirement = requirement(&app).ok_or(Trouble::Refused)?;
-        let new = new_app(folder, &app);
+        let new = new_app(folder);
         let into = new.parent().ok_or(Trouble::Refused)?;
         if !works(
             tool("/usr/bin/ditto")
@@ -90,9 +90,11 @@ fn program_in(app: &Path) -> Result<PathBuf, Trouble> {
     Ok(app.join("Contents/MacOS").join(name))
 }
 
-/// Where the new version waits, and then the old one.
-fn new_app(folder: &Path, app: &Path) -> PathBuf {
-    folder.join("new").join(app.file_name().unwrap_or_default())
+/// Where the new version waits, and then the old one. It has the name that
+/// `scripts/bundle-macos.sh` packs it with. The one in use may have another, such as
+/// "Clippond 2.app", and keeps that when the two change places.
+fn new_app(folder: &Path) -> PathBuf {
+    folder.join("new/Clippond.app")
 }
 
 fn is_replaceable(app: &Path) -> bool {

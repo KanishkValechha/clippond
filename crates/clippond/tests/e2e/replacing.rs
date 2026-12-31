@@ -69,7 +69,9 @@ impl Scene {
 
         let program = daemon_program();
         let bundle = program.ancestors().nth(3).expect("it is in a bundle");
-        let app = folder("place").join("Clippond.app");
+        // Finder calls it that if there is one already. The new version comes with the
+        // usual name.
+        let app = folder("place").join("Clippond 2.app");
         let copied = Command::new("/usr/bin/ditto")
             .arg(bundle)
             .arg(&app)

@@ -76,7 +76,7 @@ fn replace(
     let Some(profile) = folder.parent().filter(|_| folder.ends_with("update")) else {
         return;
     };
-    let new = new_app(folder, app);
+    let new = new_app(folder);
     let state = profile.join("updates.json");
     // While we hold it nobody can start the app in between.
     let Some(lock) = wait_until_unused(profile, OLD_LIMIT) else {
@@ -180,11 +180,12 @@ mod tests {
             me.updates(this_version()).installing(version(NEW)).unwrap();
             me
         }
+        /// The user may have given it another name.
         fn app(&self) -> PathBuf {
-            self.root.path().join("Clippond.app")
+            self.root.path().join("Clippond 2.app")
         }
         fn waiting(&self) -> PathBuf {
-            new_app(&self.folder(), &self.app())
+            new_app(&self.folder())
         }
         fn profile(&self) -> PathBuf {
             self.root.path().join("profile")
