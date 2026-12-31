@@ -1,6 +1,11 @@
 package app.clippond.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -28,6 +33,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -39,6 +47,9 @@ import androidx.compose.ui.unit.dp
 import app.clippond.R
 
 @Composable fun words() = Words(LocalResources.current)
+
+/** Between the parts of a page */
+val PageGap = Arrangement.spacedBy(16.dp)
 
 /** A title, a way back if there is one, and content that scrolls. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,7 +86,7 @@ fun Page(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = PageGap,
             ) {
                 if (large) {
                     Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
@@ -100,6 +111,34 @@ fun Card(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> U
     ) {
         Column(content = content)
     }
+}
+
+/**
+ * Cards that come, change and go. The old ones fade into the new ones, and what is below moves along. Nothing happens
+ * as long as `kind` is the same.
+ *
+ * A gap follows, unless there is nothing. So this belongs right above what stays, in a column without gaps.
+ */
+@Composable
+fun <T> Changing(now: T, kind: (T) -> Any?, content: @Composable (T) -> Unit) {
+    AnimatedContent(now, transitionSpec = { fadeIn() togetherWith fadeOut() }, contentKey = kind) {
+        // A second tap on a card that is fading out would do its work twice.
+        val goes = transition.targetState != EnterExitState.Visible
+        Column(Modifier.fillMaxWidth().ignoreTouches(goes).gapBelow(), PageGap) { content(it) }
+    }
+}
+
+/** For the whole of it, buttons and scrolling included. */
+fun Modifier.ignoreTouches(yes: Boolean) = if (!yes) this else pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+    }
+}
+
+private fun Modifier.gapBelow() = layout { content, room ->
+    val placed = content.measure(room)
+    val gap = if (placed.height == 0) 0 else PageGap.spacing.roundToPx()
+    layout(placed.width, placed.height + gap) { placed.place(0, 0) }
 }
 
 @Composable
