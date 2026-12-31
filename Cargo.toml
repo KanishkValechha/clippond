@@ -5,7 +5,7 @@ members = ["crates/clippond-core", "crates/clippond-update", "crates/clippond-cl
 default-members = ["crates/clippond-core", "crates/clippond-update", "crates/clippond-clipboard", "crates/clippond", "crates/clippond-desktop"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "MIT"
 publish = false

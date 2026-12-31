@@ -1035,7 +1035,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "clippond"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "clippond-clipboard",
  "clippond-core",
@@ -1048,7 +1048,7 @@ dependencies = [
 
 [[package]]
 name = "clippond-android"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "bytes",
  "clippond-clipboard",
@@ -1062,7 +1062,7 @@ dependencies = [
 
 [[package]]
 name = "clippond-clipboard"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "block2 0.6.2",
  "bytes",
@@ -1085,7 +1085,7 @@ dependencies = [
 
 [[package]]
 name = "clippond-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "blake3",
  "bytes",
@@ -1113,7 +1113,7 @@ dependencies = [
 
 [[package]]
 name = "clippond-desktop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "block2 0.6.2",
  "clippond-clipboard",
@@ -1150,7 +1150,7 @@ dependencies = [
 
 [[package]]
 name = "clippond-update"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "data-encoding",
  "ring",

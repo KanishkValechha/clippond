@@ -247,9 +247,11 @@ publish() {
     if gh release view "$tag" --repo $repository >/dev/null 2>&1; then
         fail "There is a release $tag already."
     fi
-    # Nobody sees a draft, so nobody can meet a release that is half there.
+    # Nobody sees a draft, so nobody can meet a release that is half there. The tag is
+    # for the commit that was built, whatever else has come to main since.
+    commit=$(git rev-parse HEAD)
     (cd "$dist" && gh release create "$tag" --repo $repository --draft --title "Clippond $version" \
-        --generate-notes $built $made)
+        --target "$commit" --generate-notes $built $made)
     gh release download "$tag" --repo $repository --dir "$work/draft"
     for file in $built $made; do
         cmp "$dist/$file" "$work/draft/$file" || fail "The draft is not complete. It stays a draft."
