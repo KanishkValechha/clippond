@@ -20,8 +20,8 @@ android {
         minSdk = minimum
         // From 37 on, using the local network needs one more permission.
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
         // For the tests of updates: the same app as a newer version.
         providers.gradleProperty("testVersion").orNull?.let {
             versionCode = 1000
