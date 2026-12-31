@@ -42,6 +42,7 @@ fn device(n: u8, name: &str, state: DeviceState, why: Option<Unreachable>) -> De
         has_older_clip: false,
         introduced_by: None,
         introduced: vec![],
+        version: Some("0.1.2".into()),
     }
 }
 
@@ -101,10 +102,12 @@ fn the_summary_counts_only_what_is_connected() {
 #[test]
 fn the_icon_tells_of_trouble() {
     let mut v = view(vec![device(1, "Phone", DeviceState::Connected, None)]);
-    assert_eq!(plain(&icon(&v)), "Connected to Phone");
+    assert_eq!(plain(&icon(&v, None)), "Connected to Phone");
+    let said = plain(&icon(&v, Some("0.1.2")));
+    assert_eq!(said, "Connected to Phone. Clippond 0.1.2 is out.");
     for access in [Access::Denied, Access::NeedsUser] {
         v.clipboard = access;
-        let said = plain(&icon(&v));
+        let said = plain(&icon(&v, None));
         assert!(
             said.starts_with("Connected to Phone. macOS doesn't let"),
             "{said}"

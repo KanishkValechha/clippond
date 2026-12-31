@@ -68,10 +68,27 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.engine.start()
+        app.updater.seen(true)
         lifecycleScope.launch {
             val state = app.engine.state.first { it is SyncState.Running }
             if (state.hasDevices) SyncService.start(this@MainActivity)
             app.engine.tell { probe() }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        app.updater.inFront(true)
+    }
+
+    override fun onPause() {
+        app.updater.inFront(false)
+        super.onPause()
+    }
+
+    override fun onStop() {
+        // Somebody who turns the phone is still looking.
+        if (!isChangingConfigurations) app.updater.seen(false)
+        super.onStop()
     }
 }

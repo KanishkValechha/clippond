@@ -72,6 +72,9 @@ impl RunningEngine {
     pub fn view(&self) -> watch::Receiver<Arc<View>> {
         self.engine.view()
     }
+    pub fn is_busy(&self) -> bool {
+        self.engine.is_busy()
+    }
 }
 
 impl Backend for RunningEngine {

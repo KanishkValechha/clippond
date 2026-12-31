@@ -49,6 +49,9 @@ impl Report {
     pub fn passed(&mut self, what: impl Into<String>) {
         self.push(what.into(), None, None, Verdict::Ok);
     }
+    pub fn skipped(&mut self, why: &str) {
+        self.push(format!("skipped: {why}"), None, None, Verdict::Info);
+    }
     pub fn info(&mut self, what: impl Into<String>, value: f64, unit: &'static str) {
         self.push(what.into(), Some((value, unit)), None, Verdict::Info);
     }

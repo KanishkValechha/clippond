@@ -89,6 +89,12 @@ pub fn device_detail(d: &Device, all: &[Device], now_ms: u64) -> Vec<String> {
             None => "Added by another device".into(),
         },
     });
+    lines.push(match &d.version {
+        Some(version) => format!("Clippond {version}"),
+        // It would have said so otherwise.
+        None if d.state == DeviceState::Connected => "Clippond 0.1.1 or older".into(),
+        None => String::new(),
+    });
     if d.has_older_clip {
         lines.push("Has a clip from earlier that isn't here".into());
     }
@@ -111,15 +117,17 @@ fn last_answer(d: &Device, now_ms: u64) -> String {
 }
 
 /// What the menu bar icon says for itself. Someone who never opens the popup
-/// should hear of trouble as well.
-pub fn icon(v: &View) -> String {
+/// should hear of trouble as well, and of a `new` version.
+pub fn icon(v: &View, new: Option<&str>) -> String {
     let mut all = summary(v);
-    for problem in Problem::all(v) {
+    let problems = Problem::all(v).into_iter().map(|p| p.words().to_string());
+    let new = new.map(|v| format!("Clippond {v} is out."));
+    for more in problems.chain(new) {
         if !all.ends_with('.') {
             all.push('.');
         }
         all.push(' ');
-        all.push_str(problem.words());
+        all.push_str(&more);
     }
     all
 }

@@ -19,6 +19,7 @@ fun device(
     hasOlderClip: Boolean = false,
     introducedBy: String? = null,
     introduced: List<String> = emptyList(),
+    version: String? = "0.1.2",
 ) = Device(
     id = "id of $name",
     name = name,
@@ -33,6 +34,7 @@ fun device(
     hasOlderClip = hasOlderClip,
     introducedBy = introducedBy,
     introduced = introduced,
+    version = version,
 )
 
 fun view(

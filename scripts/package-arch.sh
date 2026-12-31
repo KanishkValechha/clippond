@@ -1,10 +1,15 @@
 #!/bin/sh
 # Builds a package for Arch Linux and what is based on it, such as Omarchy, and puts
-# it into dist/. Nothing is installed. The last line says how to do that.
+# it into dist/, with the two lists that pacman wants from a repository that has it.
+# Nothing is installed. The last line says how to do that.
 set -eu
 cd "$(dirname "$0")/.."
 root=$PWD
 
+if [ -n "${CLIPPOND_TEST_UPDATES:-}" ]; then
+    echo "CLIPPOND_TEST_UPDATES is set, and an app that is built with it is nobody's." >&2
+    exit 1
+fi
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 # The name of whoever builds it would be in the program, dozens of times. The flags
 # keep it out. They need a folder of their own, or every other build would start over.
@@ -13,11 +18,21 @@ separator=$(printf '\037')
 flags="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 flags="$flags$separator--remap-path-prefix=$root=/clippond"
 packages="-p clippond-desktop -p clippond"
+# What Omarchy's stable channel has. The package doesn't ask for it, as pacman would
+# then stop a whole system update where glibc is older. So raise this only once
+# Omarchy has a newer one.
+newest_glibc=2.44
 CARGO_ENCODED_RUSTFLAGS="$flags" \
     "${CARGO:-cargo}" build --release --locked $packages --bins
 for program in clippond-desktop clippond; do
     if strings -a "$CARGO_TARGET_DIR/release/$program" | grep -q "$HOME"; then
         echo "The path of your home folder is in $program" >&2
+        exit 1
+    fi
+    needed=$(objdump -T "$CARGO_TARGET_DIR/release/$program" |
+        sed -n 's/.*(GLIBC_\([0-9.]*\)).*/\1/p' | sort -Vu | tail -1)
+    if [ "$(printf '%s\n' "$needed" $newest_glibc | sort -V | tail -1)" != $newest_glibc ]; then
+        echo "$program needs glibc $needed, which not everybody has yet" >&2
         exit 1
     fi
 done
@@ -78,4 +93,7 @@ mkdir -p dist
 (cd "$work" && BUILDDIR="$work" PKGDEST="$root/dist" SRCDEST="$work" LOGDEST="$work" \
     PACKAGER="Clippond" makepkg --force --nodeps --noconfirm)
 package=$(cd "$work" && PKGDEST="$root/dist" makepkg --packagelist)
+repo-add --quiet "$work/clippond.db.tar.gz" "$package"
+# Those are links, and only files can be attached to a release.
+cp "$work/clippond.db" "$work/clippond.files" dist/
 echo "To install it: sudo pacman -U '$package'"

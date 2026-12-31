@@ -7,6 +7,7 @@
 //! them come from other threads.
 
 mod ui;
+mod updates;
 
 use crate::{
     engine_host::{EngineEvent, EngineStopper, RunningEngine},
@@ -33,6 +34,8 @@ pub enum Message {
     Links(Vec<String>),
     /// A display came, went or changed.
     Displays,
+    /// A new version takes over once this one has ended.
+    Leave,
 }
 
 pub type Sender = mpsc::UnboundedSender<Message>;
@@ -135,8 +138,11 @@ async fn listen(
     while let Some(message) = messages.recv().await {
         match message {
             Message::Engine(EngineEvent::Stopped) => break,
-            Message::Popup(PopupEvent::Quit) | Message::MenuBar(MenuBarEvent::Quit) => {
-                quitting::begin("the user");
+            Message::Popup(PopupEvent::Quit)
+            | Message::MenuBar(MenuBarEvent::Quit)
+            | Message::Leave => {
+                let update = matches!(message, Message::Leave);
+                quitting::begin(if update { "an update" } else { "the user" });
                 if let Some(s) = &mut ui {
                     s.hide(true, cx);
                 }
@@ -148,6 +154,8 @@ async fn listen(
                     s.started(o, at_login, r, cx).await;
                 }
             }
+            // The version before knows how to start. It comes back once we have gone.
+            Message::Started(Err(_)) if updates::is_on_trial(o) => break,
             other => match (&mut ui, other) {
                 (Some(s), Message::Started(Err(why))) => s.failed(why, at_login, cx).await,
                 (Some(s), other) => s.take(other, cx).await,
@@ -158,6 +166,9 @@ async fn listen(
                 (None, _) => {}
             },
         }
+    }
+    if let Some(s) = &ui {
+        s.quits(cx);
     }
     cx.update(|cx| cx.quit());
 }

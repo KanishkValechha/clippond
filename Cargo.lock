@@ -1053,6 +1053,7 @@ dependencies = [
  "bytes",
  "clippond-clipboard",
  "clippond-core",
+ "clippond-update",
  "tempfile",
  "thiserror 2.0.24",
  "tokio",
@@ -1117,6 +1118,7 @@ dependencies = [
  "block2 0.6.2",
  "clippond-clipboard",
  "clippond-core",
+ "clippond-update",
  "futures-lite",
  "gpui",
  "gpui_platform",
@@ -1144,6 +1146,17 @@ dependencies = [
  "wayland-client",
  "wayland-protocols",
  "zbus 6.9.0",
+]
+
+[[package]]
+name = "clippond-update"
+version = "0.1.1"
+dependencies = [
+ "data-encoding",
+ "ring",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

@@ -50,12 +50,12 @@ class Phone:
             self.adb("emu", "kill", check=False)
             self.emulator.wait(60)
 
-    def install(self):
+    def install(self, *options):
         """As if for the first time."""
         for package in "app.clippond", "app.clippond.debug", "app.clippond.probe":
             self.adb("uninstall", package, check=False)
-        self.adb("install", str(self.apk), limit=120)
         self.adb("install", "-g", str(PROBE), limit=60)
+        self.adb("install", *options, str(self.apk), limit=120)
 
     def adb(self, *args, check=True, limit=30, text=True):
         done = subprocess.run([SDK / "platform-tools/adb", "-s", SERIAL, *args],
@@ -124,12 +124,23 @@ class Phone:
     def pid(self):
         return self.shell(f"pidof {self.package}", check=False)
 
-    def notification(self):
-        """The title of our notification, or None."""
+    def version(self):
+        return re.search(r"versionName=(\S+)", self.shell(f"dumpsys package {self.package}"))[1]
+
+    def jobs(self):
+        """The IDs of what Android has planned for the app."""
+        listed = self.shell(f"dumpsys jobscheduler {self.package}")
+        return {int(id) for id in re.findall(rf"JOB #u0a\d+/(\d+): \S+ {re.escape(self.package)}/", listed)}
+
+    def notification(self, channel="connection"):
+        """The title of our notification of this kind, or None."""
         listed = self.shell("dumpsys notification --noredact")
         for record in listed.split("NotificationRecord(")[1:]:
-            if f"pkg={self.package} " in record.splitlines()[0]:
-                return re.search(r"android\.title=String \((.*)\)", record).group(1).translate(ISOLATES)
+            first = record.splitlines()[0]
+            title = re.search(r"android\.title=String \((.*)\)", record)
+            # Android puts two of an app into a group, whose own notification has no title.
+            if f"pkg={self.package} " in first and f"channel={channel} " in first and title:
+                return title[1].translate(ISOLATES)
         return None
 
     # The screen
@@ -163,6 +174,16 @@ class Phone:
         if self.screenshots:
             time.sleep(0.5)
             (self.screenshots / f"{name}.png").write_bytes(self.adb("exec-out", "screencap -p", text=False))
+
+    def screenshots_of(self, name):
+        """The same by day and by night."""
+        if self.screenshots:
+            self.screenshot(name)
+            self.shell("cmd uimode night yes")
+            time.sleep(1)
+            self.screenshot(f"{name}-dark")
+            self.shell("cmd uimode night no")
+            time.sleep(1)
 
     def left_edge(self):
         """The colours down the left side of the screen, the last one first."""

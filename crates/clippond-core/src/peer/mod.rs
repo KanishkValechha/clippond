@@ -61,6 +61,7 @@ impl Peer {
             state: Mutex::new(State {
                 connections: Vec::new(),
                 session: None,
+                version: None,
                 slots: [slot(), slot(), slot()],
                 extra_dials: Vec::new(),
                 next_extra_dial: now,

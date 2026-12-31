@@ -22,6 +22,11 @@ android {
         targetSdk = 36
         versionCode = 2
         versionName = "0.1.1"
+        // For the tests of updates: the same app as a newer version.
+        providers.gradleProperty("testVersion").orNull?.let {
+            versionCode = 1000
+            versionName = it
+        }
         ndk { abiFilters += "arm64-v8a" }
     }
 
@@ -75,6 +80,7 @@ val buildRustLibrary = tasks.register<BuildRustLibrary>("buildRustLibrary") {
     )
     ndk = androidComponents.sdkComponents.ndkDirectory
     minSdk = minimum
+    testUpdates = providers.environmentVariable("CLIPPOND_TEST_UPDATES").orElse("")
 }
 val generateBindings = tasks.register<GenerateBindings>("generateBindings") {
     workspace = repository

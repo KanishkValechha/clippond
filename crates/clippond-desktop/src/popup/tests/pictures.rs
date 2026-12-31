@@ -303,6 +303,7 @@ fn pictures() {
             },
         ),
     ];
+    let scenes: Vec<_> = scenes.into_iter().chain(updates::scenes()).collect();
     for (name, scene) in &scenes {
         for (look, theme) in [
             ("light", Theme::standard(false)),

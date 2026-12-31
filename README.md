@@ -38,7 +38,7 @@ Clippond works like Apple's Universal Clipboard, for devices that aren't all mad
 - **Text and images.** Links, formatted text and pictures arrive ready to paste.
 - **Fast.** In tests on one Mac, text arrived within about 0.12 seconds of being copied, and usually sooner.
 - **Pair once.** Scan a QR code or type six digits. A new device is then introduced to all your others.
-- **Private.** What you copy is encrypted between your devices. Nothing goes through a server of ours, because there isn't one. No tracking.
+- **Private.** What you copy is encrypted between your devices. Nothing goes through a server of ours, because there isn't one. No tracking. Once a day Clippond asks GitHub [whether there is a new version](#updates), unless you turn that off. It asks nobody else for anything.
 - **Leaves passwords alone.** What an app marks as private, as password managers do, is not sent.
 - **Tells the truth.** "Received by Phone" appears only after the phone has said so, and a device that has gone away doesn't stay "Connected".
 - **Light.** The Mac app is about 12 MB and uses about 30 MB of memory.
@@ -58,7 +58,7 @@ You need a Mac with Apple silicon and macOS 13 or later.
 
 Clippond then sits in the menu bar, and its window opens below the icon. If you see no window, click the icon, and once more if nothing happens. If macOS asks whether it may find devices on your local network, allow it. If Clippond says that it can't read what you copy, click "Allow…" there and choose "Always Allow" for Clippond in System Settings.
 
-Apple describes these steps in [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). To update, quit Clippond, replace it with the new version and do the same again.
+Apple describes these steps in [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
 
 ### Android
 
@@ -69,8 +69,6 @@ You need Android 13 or later and a 64-bit ARM phone, which nearly all of them ar
 3. Tap "Install", then open Clippond and [pair it](#pair-your-devices) with a computer.
 
 On a Samsung phone, Auto Blocker may refuse the installation. Turn it off under Settings, Security and privacy, Auto Blocker, and open the file again. Turn it back on once Clippond is installed. If Android says that the developer isn't verified, [Google explains how to allow the app](https://support.google.com/android/answer/17588095). That takes a day.
-
-To update, download the next APK and open it. It is installed over the old version, and your devices stay paired.
 
 What you copy on another device is on the phone's clipboard by itself. To send from the phone, you have two choices:
 
@@ -87,7 +85,7 @@ There is a package for Arch and Omarchy, on 64-bit Intel and AMD computers. It i
 sudo pacman -U ~/Downloads/clippond-*-x86_64.pkg.tar.zst
 ```
 
-Then open Clippond from your launcher. Its icon goes into the tray, and opening it again shows its window as well. To update, install the next package in the same way, then quit Clippond and open it again.
+Then open Clippond from your launcher. Its icon goes into the tray, and opening it again shows its window as well.
 
 A firewall can keep other devices from reaching this computer. Omarchy has ufw on from the start. Run this once:
 
@@ -96,6 +94,27 @@ sudo ufw allow clippond
 ```
 
 With another firewall, open TCP port 48653. Clippond shows the ufw command when you pair a device and ufw is in the way. Without it, this computer can only pair and sync with devices that can be reached from here.
+
+### Updates
+
+Clippond keeps itself up to date. Once a day it fetches one small file from this project's releases on GitHub, and a new version comes from there too. In the settings you can turn off "Install by itself", or "Look for new versions" as well. "Check now" there looks right away.
+
+GitHub sees the internet address of your device and that it runs Clippond, and with a download also which version for which system. No name and no ID is sent. Clippond uses a new version only if it carries our signature, and your devices never pass one on to each other.
+
+- **macOS.** A new version is installed while nobody uses Clippond, and your devices stay paired. If you don't want to wait for that, click "Restart now".
+- **Android.** Tap "Update" when the first new version comes, and allow Clippond to install apps, which Android asks for once. After that new versions are installed while the screen is off. On a Samsung phone, turn Auto Blocker off for it.
+- **Arch and Omarchy.** Add our packages to your system once, and new versions come with your normal updates, such as `omarchy update`:
+
+  ```sh
+  curl -fLo /tmp/clippond.asc https://github.com/KanishkValechha/clippond/releases/latest/download/clippond.asc
+  sudo pacman-key --add /tmp/clippond.asc
+  sudo pacman-key --lsign-key E906011829C1C053374813A10632D06DA3004070
+  printf '\n[clippond]\nSigLevel = Required DatabaseOptional\nServer = https://github.com/KanishkValechha/clippond/releases/latest/download\n' | sudo tee -a /etc/pacman.conf
+  ```
+
+  From then on pacman asks GitHub with every update of your system, whatever you chose in Clippond, and it tells every server its own version and your type of processor. Clippond restarts by itself when that disturbs nobody. If GitHub is down, pacman stops until it is back, or until you put a `#` before these three lines in `/etc/pacman.conf`. `omarchy refresh pacman` and a change of Omarchy's channel write that file anew. Run the last command again after them. Without all this, Clippond still tells you about new versions, and you install the next package by hand.
+
+Versions up to 0.1.1 don't look for updates. Install the next one by hand, over the old one.
 
 ## Pair your devices
 
@@ -116,7 +135,7 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 
 ## Good to know
 
-- All devices should run the same version.
+- All devices should run the newest version. Older ones, from 0.1.0 on, still work together with it.
 - Clearing the clipboard on one device doesn't clear it on the others.
 - Files aren't synced yet, only text and images, up to 50 MB.
 - A clip that is more than five minutes old isn't sent by itself to a device that comes back. To fetch it there, open the details of the device that has the clip and choose "Get last clip". A phone that has just woken up usually gets what was copied while it slept.

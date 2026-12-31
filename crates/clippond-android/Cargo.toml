@@ -16,6 +16,7 @@ bindgen = ["uniffi/cli"]
 [dependencies]
 clippond-core.workspace = true
 clippond-clipboard.workspace = true
+clippond-update.workspace = true
 bytes.workspace = true
 tokio.workspace = true
 thiserror = "2"
@@ -23,6 +24,7 @@ uniffi = "0.33"
 
 [dev-dependencies]
 clippond-core = { workspace = true, features = ["testing"] }
+clippond-update = { workspace = true, features = ["testing"] }
 tempfile = "3"
 
 [[bin]]

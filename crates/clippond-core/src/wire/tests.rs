@@ -120,6 +120,44 @@ fn a_flood_of_devices_is_refused_before_it_is_decoded() {
     assert!(decode(empty(5).split_to(7)).is_err());
 }
 
+/// What 0.1.0 and 0.1.1 know of a greeting, as far as it matters.
+#[derive(Clone, PartialEq, Message)]
+struct OldHello {
+    #[prost(string, tag = "2")]
+    name: String,
+    #[prost(uint64, tag = "11")]
+    session: u64,
+    #[prost(bool, tag = "12")]
+    vpn: bool,
+}
+
+#[test]
+fn versions_that_say_none_and_those_that_do_understand_each_other() {
+    let new = Hello {
+        name: "alpha".into(),
+        session: 7,
+        vpn: true,
+        version: "0.1.2".into(),
+        ..Default::default()
+    };
+    let old = OldHello::decode(new.encode_to_vec().as_slice()).unwrap();
+    assert_eq!(
+        (old.name.as_str(), old.session, old.vpn),
+        ("alpha", 7, true)
+    );
+    let new = Hello::decode(old.encode_to_vec().as_slice()).unwrap();
+    assert_eq!((new.name.as_str(), new.version.as_str()), ("alpha", ""));
+}
+
+#[test]
+fn a_version_is_nothing_but_numbers() {
+    assert_eq!(clean_version("0.1.2").as_deref(), Some("0.1.2"));
+    let long = "1".repeat(21);
+    for wrong in ["", "0.1.2 is a virus", "<b>1</b>", "٣", "1\n2", &long] {
+        assert_eq!(clean_version(wrong), None, "{wrong:?}");
+    }
+}
+
 #[test]
 fn a_whole_inline_clip_fits_in_a_frame() {
     let clip = Clip {

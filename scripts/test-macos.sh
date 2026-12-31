@@ -1,19 +1,19 @@
 #!/bin/sh
 # Everything that has to pass before a release, against dist/Clippond.app.
 #
-#   scripts/test-macos.sh                 all of it, about ten minutes
+#   scripts/test-macos.sh                 all of it, about fifteen minutes
 #   scripts/test-macos.sh unit e2e        only these parts
 #
-# Parts, in this order: bundle clippy unit accessibility cost simulation e2e
+# Parts, in this order: bundle clippy unit accessibility cost simulation e2e update
 # A part that fails doesn't stop the others. What each said is in target/test-macos.
 #
-# "accessibility" puts an icon in the menu bar for a few seconds at a time. No
+# "accessibility" and "update" put an icon in the menu bar for a while. No
 # window can be seen, and nothing takes the keyboard. No part uses the clipboard
 # that people copy to, their profile, or any network but the loopback interface.
 set -u
 cd "$(dirname "$0")/.."
 
-all="bundle clippy unit accessibility cost simulation e2e"
+all="bundle clippy unit accessibility cost simulation e2e update"
 for part in "$@"; do
     case " $all " in
     *" $part "*) ;;
@@ -58,6 +58,9 @@ simulation() {
 e2e() {
     CLIPPOND_DAEMON="$app" CLIPPOND_DAEMON_ARGS=--no-window sh scripts/e2e.sh
 }
+update() {
+    sh scripts/test-update.sh
+}
 
 load() { sysctl -n vm.loadavg | tr -d '{}' | awk '{print $1}'; }
 
@@ -80,6 +83,7 @@ for part in $all; do
     if [ "$result" = FAIL ]; then
         grep -E '^error|FAILED|FAIL$|panicked at|OVER' "$logs/$part.log" | head -8 | sed 's/^/        /'
     fi
+    grep -o '[a-z-]* *skipped: .*' "$logs/$part.log" | sed 's/^/        /' | tee -a "$summary"
 done
 echo "Details are in target/test-macos."
 exit $failed

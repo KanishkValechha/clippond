@@ -18,7 +18,8 @@ class BootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         app.scope.launch {
             try {
-                val state = withTimeoutOrNull(20_000) { app.engine.state.first { it != SyncState.Starting } }
+                // After an update, Android lets us start the service for 20 seconds, and later it throws.
+                val state = withTimeoutOrNull(15_000) { app.engine.state.first { it != SyncState.Starting } }
                 if (state?.hasDevices == true) SyncService.start(app)
             } finally {
                 pending.finish()

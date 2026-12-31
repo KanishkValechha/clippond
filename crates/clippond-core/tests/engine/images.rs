@@ -53,6 +53,51 @@ async fn an_image_shows_honest_progress() {
     assert!(seen[seen.len() / 2] < 7 * MB as u64, "{seen:?}");
 }
 
+/// So that an update can wait until nothing would be broken off.
+#[tokio::test(start_paused = true)]
+async fn both_sides_are_busy_until_an_image_has_arrived() {
+    let (_lab, a, b) = pair_up().await;
+    sleep(secs(1)).await;
+    let busy = || (a.engine.is_busy(), b.engine.is_busy());
+    assert_eq!(busy(), (false, false));
+    a.host.routes().remove(0).set_rate(Some(50_000_000));
+    let image = png(10 * MB, 1);
+    a.clip.user_copy(ClipData::png(image.clone()));
+    sleep(ms(500)).await;
+    assert_eq!(busy(), (true, true));
+    until_image(&b, &image, secs(5)).await;
+    a.until_delivery(&b, Delivery::OnClipboard, secs(1)).await;
+    sleep(ms(100)).await;
+    assert_eq!(busy(), (false, false));
+    // What waits for a device that is away can wait for us as well.
+    b.host.power_off();
+    a.until_lost(&b, secs(30)).await;
+    a.copy("for later");
+    sleep(secs(1)).await;
+    assert!(!a.engine.is_busy());
+}
+
+/// Checking a large image takes a few milliseconds, and nobody has it until then.
+#[tokio::test(start_paused = true)]
+async fn an_image_that_is_being_checked_is_still_on_its_way() {
+    let (_lab, a, b) = pair_up().await;
+    sleep(secs(1)).await;
+    let image = png(10 * MB, 1);
+    let (engine, clip) = (b.engine.clone(), b.clip.clone());
+    // The time of this test, which stands still while the image is checked.
+    let time = tokio::runtime::Handle::current();
+    let watch = std::thread::spawn(move || {
+        let _time = time.enter();
+        while !engine.is_busy() {}
+        while engine.is_busy() {}
+        clip.contents()
+    });
+    a.clip.user_copy(ClipData::png(image.clone()));
+    until_image(&b, &image, secs(5)).await;
+    let when_calm = watch.join().unwrap();
+    assert!(when_calm == b.clip.contents(), "it was calm too early");
+}
+
 #[tokio::test(start_paused = true)]
 async fn text_does_not_wait_for_an_image() {
     let (_lab, a, b) = pair_up().await;

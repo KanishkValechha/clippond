@@ -63,6 +63,7 @@ pub(super) fn device(n: u8, name: &str, platform: &str, state: DeviceState) -> D
         has_older_clip: false,
         introduced_by: None,
         introduced: vec![],
+        version: Some("0.1.2".into()),
     }
 }
 

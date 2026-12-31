@@ -10,7 +10,8 @@
 set -eu
 
 # The tests run in another folder.
-for name in CLIPPOND_BIN CLIPPOND_PROXY CLIPPOND_DAEMON CLIPPOND_OTHER_APP CLIPPOND_RESULTS; do
+for name in CLIPPOND_BIN CLIPPOND_PROXY CLIPPOND_DAEMON CLIPPOND_OTHER_APP \
+    CLIPPOND_OTHER_VERSION CLIPPOND_NEXT CLIPPOND_RESULTS; do
     eval "path=\${$name:-}"
     case $path in
     "" | /*) ;;

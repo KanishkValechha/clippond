@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The tests have a server for updates on this very device. -->
+    <application android:networkSecurityConfig="@xml/test_network" />
+</manifest>

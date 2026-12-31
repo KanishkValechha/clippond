@@ -197,6 +197,10 @@ pub struct Device {
     /// What `RemoveDevice` with `and_introduced` removes besides this one.
     #[serde(default)]
     pub introduced: Vec<DeviceId>,
+    /// Of Clippond there, when it last connected. None if it hasn't since we
+    /// started, or if it is too old to say.
+    #[serde(default)]
+    pub version: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

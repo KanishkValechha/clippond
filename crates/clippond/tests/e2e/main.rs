@@ -11,6 +11,11 @@
 //!   app, instead of `clippond daemon`. docs/DESIGN.md says what it must accept
 //! - `CLIPPOND_DAEMON_ARGS`: arguments that come before all others there
 //! - `CLIPPOND_OTHER_APP`: the same for the program that plays other apps
+//! - `CLIPPOND_OTHER_VERSION`: the command line of another version, which has to
+//!   get along with this one. Without it that isn't tested
+//! - `CLIPPOND_NEXT`: a newer version of `CLIPPOND_DAEMON`, which takes its place
+//!   while it runs. On macOS a folder of those that a server can offer.
+//!   `scripts/test-update.sh` makes both
 //! - `CLIPPOND_STRESS_SECS`: how long an app copies without a break, 20 if unset
 //! - `CLIPPOND_RESULTS`: write the results here as JSON
 //! - `CLIPPOND_LOOP_SECS`: how long three devices copy at random, 20 if unset
@@ -26,8 +31,11 @@ mod faults;
 mod lab;
 mod pairing;
 mod pasteboard;
+#[cfg(target_os = "macos")]
+mod replacing;
 mod report;
 mod speed;
+mod versions;
 
 use report::{Report, Row, Verdict, as_json, load_average, print_table, show_load};
 use std::{
@@ -87,6 +95,11 @@ const ALL: &[Scenario] = &[
     together("lan-to-vpn-silent", faults::lan_goes_silent),
     together("three-devices", clips::three_devices),
     together("removal", pairing::removal_while_offline),
+    together("other-version", versions::next_to_another_one),
+    #[cfg(target_os = "linux")]
+    together("update", versions::the_next_one_takes_over),
+    #[cfg(target_os = "macos")]
+    together("update", replacing::the_app_replaces_itself),
     together("shutdown", commands::shutdown),
     together("cleanup", commands::a_panic_leaves_nothing_running),
 ];

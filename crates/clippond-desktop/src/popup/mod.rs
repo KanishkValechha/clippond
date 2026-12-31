@@ -21,6 +21,7 @@ mod settings;
 mod shared;
 #[cfg(test)]
 mod tests;
+mod updates;
 
 pub use join::is_link;
 
@@ -28,6 +29,7 @@ use crate::{
     controls::Controls,
     field::{Field, FieldEvent},
     system::{AtLogin, System},
+    updates::Updater,
     words::{self, Direction, computer, shortcut},
 };
 use clippond_clipboard::{Access, ByHand};
@@ -98,6 +100,16 @@ pub fn system_clock() -> Clock {
             .unwrap_or_default();
         since.as_millis() as u64
     })
+}
+
+/// What the icon in the bar is about.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Status {
+    /// It is dimmed.
+    pub paused: bool,
+    /// It has a dot, because there is a new version.
+    pub has_news: bool,
+    pub words: String,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -192,6 +204,9 @@ pub struct Popup {
     /// The user is allowing the clipboard in System Settings.
     waiting_for_access: Option<Task<()>>,
 
+    /// None if this run has nothing to do with updates.
+    updates: Option<Entity<Updater>>,
+
     // Focus, scrolling and height.
     controls: Controls,
     focus: FocusHandle,
@@ -270,6 +285,7 @@ impl Popup {
             licences: None,
             login_error: None,
             waiting_for_access: None,
+            updates: None,
             controls: Controls::default(),
             focus: cx.focus_handle(),
             revealed: None,
@@ -388,13 +404,23 @@ impl Popup {
         }
     }
 
-    /// Whether the menu bar icon is dimmed, and what it says for itself.
-    pub fn status(&self) -> (bool, String) {
-        match &self.engine {
+    /// What the menu bar icon shows, and what it says for itself.
+    pub fn status(&self, cx: &Context<Self>) -> Status {
+        let new = self.offered_version(cx);
+        let (paused, words) = match &self.engine {
             Engine::Starting => (false, "Starting".into()),
             Engine::Failed(why) => (false, format!("Clippond can't start. {why}")),
-            Engine::Running { view, .. } => (view.paused, words::icon(view)),
+            Engine::Running { view, .. } => (view.paused, words::icon(view, new.as_deref())),
+        };
+        Status {
+            paused,
+            has_news: new.is_some(),
+            words,
         }
+    }
+
+    pub fn is_shown(&self) -> bool {
+        self.shown
     }
 
     pub fn send(&self, command: Command) {
@@ -497,6 +523,7 @@ impl Popup {
     ) {
         let window = window.into();
         self.shown = shown;
+        self.with_updates(cx, |u, cx| u.popup_shown(shown, cx));
         self.refreshing = shown.then(|| {
             cx.spawn(async move |me, cx| {
                 loop {

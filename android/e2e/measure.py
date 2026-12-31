@@ -13,6 +13,7 @@ import sys
 import time
 
 import phone as phones
+import updates
 from keys import Keys
 
 GBOARD = "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME"
@@ -23,6 +24,7 @@ def main():
     phones.SERIAL = sys.argv[1]
     phone = phones.Phone(release=True)
     assert phone.shell("getprop ro.boot.qemu") == "1", "this is not an emulator"
+    updates.nobody_looks(phone)
     keys = Keys(phone)
     before = phone.shell("settings get secure default_input_method")
     keys.turn_on()

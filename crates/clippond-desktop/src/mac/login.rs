@@ -103,9 +103,9 @@ const fn code(name: &[u8; 4]) -> u32 {
 }
 
 /// Only while the app is being launched, which is when that event is there.
-pub fn launched_at_login(_: &Options) -> bool {
+pub fn launched_at_login(o: &Options) -> bool {
     let event = NSAppleEventManager::sharedAppleEventManager().currentAppleEvent();
-    event.is_some_and(|e| is_login(&e))
+    o.at_login || event.is_some_and(|e| is_login(&e))
 }
 
 /// `kAEOpenApplication` with `keyAELaunchedAsLogInItem` in `keyAEPropData`.

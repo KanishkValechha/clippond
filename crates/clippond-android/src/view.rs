@@ -120,6 +120,7 @@ pub struct Device {
     pub has_older_clip: bool,
     pub introduced_by: Option<DeviceId>,
     pub introduced: Vec<DeviceId>,
+    pub version: Option<String>,
 }
 
 #[uniffi::remote(Enum)]

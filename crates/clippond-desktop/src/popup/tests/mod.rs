@@ -14,14 +14,15 @@ mod pictures;
 mod screen_reader;
 mod settings;
 mod typing;
+mod updates;
 mod views;
 
-use super::{Backend, Page, Popup, PopupEvent, keys};
+use super::{Backend, Page, Popup, PopupEvent, Status, keys};
 use crate::{
     field,
     system::{AtLogin, FakeSystem},
     theme::{POPUP_WIDTH, Theme},
-    words::{Direction, computer},
+    words::{self, Direction, computer},
 };
 use bench::*;
 use clippond_clipboard::{Access, ClipData, ClipId, Clipboard, Event, fake::FakeClipboard};

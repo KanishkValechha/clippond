@@ -14,6 +14,7 @@ mod picture;
 pub mod power;
 pub mod process;
 mod sheet;
+pub mod update;
 pub mod window;
 
 pub use open::{application, open};

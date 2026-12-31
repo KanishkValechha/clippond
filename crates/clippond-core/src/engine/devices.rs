@@ -196,6 +196,7 @@ impl Core {
             clock_ms,
             session: self.session,
             vpn,
+            version: env!("CARGO_PKG_VERSION").into(),
         }
     }
 

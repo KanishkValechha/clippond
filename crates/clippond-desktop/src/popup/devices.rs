@@ -64,6 +64,7 @@ impl Popup {
     ) -> MiddleAndBelow {
         let problems = self.render_problems(view, theme, cx);
         let notices = self.render_notices(view, theme, cx);
+        let update = self.render_update(view, theme, cx);
         let summary = words::summary(view);
         let page = div()
             .flex()
@@ -75,6 +76,7 @@ impl Popup {
                 div().text_color(theme.quiet).child(summary),
             ))
             .children(notices)
+            .children(update)
             .child(self.render_devices(view, theme, cx))
             .children(view.last.as_ref().map(|c| self.render_last(c, view, theme)));
         let page = div()

@@ -33,6 +33,8 @@ pub(super) struct Scene {
     pub(super) open_link: Option<&'static str>,
     /// What there was before `view`, if it was something else.
     pub(super) before: Option<View>,
+    /// How far an update is.
+    pub(super) update: Option<updates::Stage>,
 }
 
 pub(super) fn scene(view: View) -> Scene {
@@ -46,6 +48,7 @@ pub(super) fn scene(view: View) -> Scene {
         arrived: None,
         open_link: None,
         before: None,
+        update: None,
     }
 }
 
@@ -87,6 +90,9 @@ pub(super) fn draw(cx: &mut HeadlessAppContext, s: &Scene, theme: Theme) -> imag
                 p.set_view(Arc::new(s.view), &mut *window, cx);
                 if let Some(direction) = s.arrived {
                     p.clip_delivered(DeviceId([2; 32]), direction, cx);
+                }
+                if let Some(stage) = s.update {
+                    p.use_updates(stage.pose(NOW, cx), cx);
                 }
                 if let Some(link) = s.open_link {
                     p.opened_link(link.into(), window, cx);

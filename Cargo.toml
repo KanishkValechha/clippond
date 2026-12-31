@@ -1,8 +1,8 @@
 [workspace]
 resolver = "3"
-members = ["crates/clippond-core", "crates/clippond-clipboard", "crates/clippond", "crates/clippond-desktop", "crates/clippond-android"]
+members = ["crates/clippond-core", "crates/clippond-update", "crates/clippond-clipboard", "crates/clippond", "crates/clippond-desktop", "crates/clippond-android"]
 # The Android library is built by android/, for Android only.
-default-members = ["crates/clippond-core", "crates/clippond-clipboard", "crates/clippond", "crates/clippond-desktop"]
+default-members = ["crates/clippond-core", "crates/clippond-update", "crates/clippond-clipboard", "crates/clippond", "crates/clippond-desktop"]
 
 [workspace.package]
 version = "0.1.1"
@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 clippond-core = { path = "crates/clippond-core" }
+clippond-update = { path = "crates/clippond-update" }
 clippond-clipboard = { path = "crates/clippond-clipboard" }
 bytes = "1"
 serde = { version = "1", features = ["derive"] }

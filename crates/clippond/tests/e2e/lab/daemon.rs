@@ -1,9 +1,7 @@
 //! One device: a running daemon, or what is needed to start one.
 
-use super::programs::{other_daemon, set};
-use super::{
-    ClipId, Pairing, Process, Story, binary, cli, folder, free_port, is_own_daemon, ms, secs,
-};
+use super::programs::{daemon_program, set};
+use super::{ClipId, Pairing, Process, Story, binary, cli, folder, free_port, ms, secs};
 use clippond_clipboard::conformance::OtherApp;
 use clippond_core::{
     api::{Command as Order, Stage},
@@ -27,6 +25,8 @@ pub struct Setup {
     pub more: Vec<String>,
     /// The options that say which clipboard to use.
     pub clipboard: Vec<String>,
+    /// Another program than the one under test.
+    pub program: Option<PathBuf>,
 }
 
 impl Setup {
@@ -38,7 +38,12 @@ impl Setup {
             port: free_port(),
             more: Vec::new(),
             clipboard,
+            program: None,
         }
+    }
+    pub fn run_by(mut self, program: PathBuf) -> Self {
+        self.program = Some(program);
+        self
     }
     /// With a private pasteboard. Where the system doesn't say when something is
     /// copied, it is looked at this often.
@@ -55,10 +60,12 @@ impl Setup {
         self
     }
     pub fn command(&self) -> Command {
-        let mut c = Command::new(other_daemon().unwrap_or_else(binary));
+        let program = self.program.clone().unwrap_or_else(daemon_program);
+        let is_command_line = program.file_name() == binary().file_name();
+        let mut c = Command::new(program);
         match set("CLIPPOND_DAEMON_ARGS") {
             Some(a) => c.args(a.to_str().expect("plain text").split_whitespace()),
-            None if is_own_daemon() => c.arg("daemon"),
+            None if is_command_line => c.arg("daemon"),
             None => &mut c,
         };
         c.arg("--profile")
@@ -102,6 +109,7 @@ impl Setup {
             port,
             more,
             clipboard,
+            program,
         } = self;
         Daemon {
             name,
@@ -109,6 +117,7 @@ impl Setup {
             port,
             more,
             clipboard,
+            program,
             id: view.me,
             process,
             story,
@@ -124,6 +133,7 @@ pub struct Daemon {
     pub process: Process,
     more: Vec<String>,
     clipboard: Vec<String>,
+    program: Option<PathBuf>,
     story: Shared,
 }
 
@@ -148,6 +158,7 @@ impl Daemon {
             port,
             more,
             clipboard,
+            program,
             ..
         } = self;
         Setup {
@@ -156,6 +167,7 @@ impl Daemon {
             port,
             more,
             clipboard,
+            program,
         }
     }
 

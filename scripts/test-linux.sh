@@ -4,7 +4,7 @@
 #   scripts/test-linux.sh                 all of it, about twenty minutes
 #   scripts/test-linux.sh unit e2e        only these parts
 #
-# Parts, in this order: package clippy unit hyprland cost simulation e2e
+# Parts, in this order: package clippy unit hyprland cost simulation e2e update release
 # A part that fails doesn't stop the others. What each said is in target/test-linux.
 #
 # Whatever needs a desktop gets a private one that nobody can see. No part uses the
@@ -13,7 +13,7 @@
 set -u
 cd "$(dirname "$0")/.."
 
-all="package clippy unit hyprland cost simulation e2e"
+all="package clippy unit hyprland cost simulation e2e update release"
 for part in "$@"; do
     case " $all " in
     *" $part "*) ;;
@@ -59,6 +59,12 @@ e2e() {
         # Only the command line's own daemon does some of these.
         sh scripts/e2e.sh commands pasteboard-crash
 }
+update() {
+    sh scripts/test-update.sh
+}
+release() {
+    sh scripts/test-release.sh
+}
 
 failed=0
 for part in $all; do
@@ -76,6 +82,7 @@ for part in $all; do
     if [ "$result" = FAIL ]; then
         grep -E '^error|FAILED|FAIL$|panicked at|OVER' "$logs/$part.log" | head -8 | sed 's/^/        /'
     fi
+    grep -o '[a-z-]* *skipped: .*' "$logs/$part.log" | sed 's/^/        /' | tee -a "$summary"
 done
 echo "Details are in target/test-linux."
 exit $failed

@@ -9,6 +9,7 @@ description = "Clippond's app: the menu bar icon, the popup and the pairing scre
 [dependencies]
 clippond-core.workspace = true
 clippond-clipboard.workspace = true
+clippond-update.workspace = true
 # All GPUI crates move together. Two copies would have incompatible types.
 gpui = { version = "=0.3.0", default-features = false }
 gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
@@ -43,6 +44,7 @@ wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 
 [dev-dependencies]
+clippond-update = { workspace = true, features = ["testing"] }
 clippond-clipboard = { workspace = true, features = ["testing"] }
 gpui = { version = "=0.3.0", default-features = false, features = ["test-support"] }
 gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit", "test-support"] }
