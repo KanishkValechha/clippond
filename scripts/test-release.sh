@@ -29,6 +29,7 @@ case $action in
 view) [ -e "$GITHUB/download/$tag" ] ;;
 create)
     mkdir "$GITHUB/draft"
+    echo "$*" >"$GITHUB/created"
     for file in "$@"; do [ ! -f "$file" ] || cp "$file" "$GITHUB/draft/"; done
     ;;
 download) while [ "$1" != --dir ]; do shift; done; cp -r "$GITHUB/draft" "$2" ;;
@@ -104,6 +105,7 @@ mv "$work/dist/clippond.db" "$work/away"
 refuses "publishes nothing without the list for pacman" "clippond.db is missing" scripts/release.sh publish
 mv "$work/away" "$work/dist/clippond.db"
 passes "publishes" scripts/release.sh publish
+passes "and the tag is for this commit" grep -qF -e "--target $(git rev-parse HEAD) " "$work/github/created"
 refuses "publishes nothing twice" "already" scripts/release.sh publish
 
 # From here on as on somebody's computer.
