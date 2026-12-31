@@ -1,5 +1,6 @@
 package app.clippond.update
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,10 +36,14 @@ fun UpdateSettings(view: UpdateView, actions: UpdateActions) {
     Card {
         SwitchRow(R.string.update_look, R.string.update_look_text, looks, actions.allow)
         HorizontalDivider()
-        if (looks) {
-            SwitchRow(R.string.update_by_itself, R.string.update_by_itself_text, state.byItself, actions.setByItself)
-            HorizontalDivider()
-            if (state.byItself && !view.mayInstall) {
+        AnimatedVisibility(looks) {
+            Column {
+                SwitchRow(R.string.update_by_itself, R.string.update_by_itself_text, state.byItself, actions.setByItself)
+                HorizontalDivider()
+            }
+        }
+        AnimatedVisibility(looks && state.byItself && !view.mayInstall) {
+            Column {
                 ButtonRow(stringResource(R.string.update_not_allowed_yet), R.string.allow, actions.allowInstalls)
                 HorizontalDivider()
             }

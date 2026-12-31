@@ -37,11 +37,13 @@ import app.clippond.settings.LicencesScreen
 import app.clippond.settings.SettingsScreen
 import app.clippond.sync.SyncService
 import app.clippond.sync.SyncState
+import app.clippond.ui.Changing
 import app.clippond.ui.MessageScreen
 import app.clippond.ui.Pages
 import app.clippond.ui.words
 import app.clippond.update.UpdateCard
 import app.clippond.update.UpdateSettings
+import app.clippond.update.card
 import app.clippond.update.rememberUpdateActions
 import kotlinx.serialization.Serializable
 
@@ -142,7 +144,7 @@ private fun Screens(app: ClippondApp, view: View, opened: Opened) {
                 dismissKeyboard = keyboard::dismiss,
             )
             HomeScreen(view, offer, engine.arrivals, actions) {
-                updates?.let { UpdateCard(it, updateActions) }
+                Changing(updates, { it?.card }) { now -> now?.let { UpdateCard(it, updateActions) } }
             }
         }
         entry<Settings> {

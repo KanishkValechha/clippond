@@ -23,6 +23,13 @@ import app.clippond.ui.Card
 import app.clippond.ui.SmallButton
 import app.clippond.ui.words
 
+/** The same for as long as the card is about the same thing, whatever the percent. */
+val UpdateView.card: Any?
+    get() = when (doing) {
+        is Doing.Fetching, Doing.Waiting, Doing.Installing, is Doing.Failed -> doing::class
+        else -> state.offer?.version ?: wasUpdated
+    }
+
 /** The one thing about new versions that matters right now, if any. */
 @Composable
 fun UpdateCard(view: UpdateView, actions: UpdateActions) {

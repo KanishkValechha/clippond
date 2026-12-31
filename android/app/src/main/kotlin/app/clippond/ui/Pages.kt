@@ -19,9 +19,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerInputScope
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.IntOffset
 import androidx.navigation3.runtime.NavEntry
@@ -87,12 +84,5 @@ private fun Scene<NavKey>.isAbove(other: Scene<NavKey>): Boolean {
 @Composable
 private fun IgnoresTouchesWhileMoving(page: NavEntry<NavKey>) {
     val movement = LocalNavAnimatedContentScope.current.transition
-    val moves = movement.currentState != movement.targetState
-    Box(if (moves) Modifier.pointerInput(Unit) { ignoreTouches() } else Modifier) { page.Content() }
-}
-
-private suspend fun PointerInputScope.ignoreTouches() {
-    awaitPointerEventScope {
-        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-    }
+    Box(Modifier.ignoreTouches(movement.currentState != movement.targetState)) { page.Content() }
 }

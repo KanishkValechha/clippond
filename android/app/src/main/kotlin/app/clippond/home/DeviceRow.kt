@@ -1,6 +1,7 @@
 package app.clippond.home
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -70,6 +71,7 @@ fun DeviceRow(device: Device, view: View, arrivals: Flow<Arrival>, actions: Home
     val words = words()
 
     Column {
+        val turned by animateFloatAsState(if (open) 180f else 0f)
         val label = stringResource(if (open) R.string.hide_details else R.string.show_details)
         Row(
             Modifier
@@ -96,7 +98,7 @@ fun DeviceRow(device: Device, view: View, arrivals: Flow<Arrival>, actions: Home
             Icon(
                 painterResource(R.drawable.ic_expand),
                 contentDescription = null,
-                Modifier.rotate(if (open) 180f else 0f),
+                Modifier.graphicsLayer { rotationZ = turned },
                 MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

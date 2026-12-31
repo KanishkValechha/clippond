@@ -25,10 +25,12 @@ import app.clippond.keyboard.setup.OfferCard
 import app.clippond.rust.View
 import app.clippond.sync.Arrival
 import app.clippond.ui.Card
+import app.clippond.ui.Changing
 import app.clippond.ui.Heading
 import app.clippond.ui.IconAction
 import app.clippond.ui.MainButton
 import app.clippond.ui.Page
+import app.clippond.ui.PageGap
 import app.clippond.ui.Quiet
 import app.clippond.ui.SecondButton
 import app.clippond.ui.words
@@ -53,16 +55,22 @@ fun HomeScreen(
     keyboard: KeyboardOffer,
     arrivals: Flow<Arrival>,
     actions: HomeActions,
+    /** In a `Changing`, as it comes and goes. */
     updates: @Composable () -> Unit = {},
 ) {
     Page(
         title = stringResource(R.string.app_name),
         action = { IconAction(R.drawable.ic_settings, R.string.settings, actions.settings) },
     ) {
-        if (view.devices.isEmpty()) {
-            Notices(view.notices, actions.dismiss)
+        val news = @Composable {
+            Changing(view.notices, { all -> all.map { it.id } }) { Notices(it, actions.dismiss) }
             updates()
-            Welcome(actions)
+        }
+        if (view.devices.isEmpty()) {
+            Column {
+                news()
+                Column(verticalArrangement = PageGap) { Welcome(actions) }
+            }
             if (view.paused) SyncSwitch(on = false) { actions.setPaused(!it) }
         } else {
             Text(
@@ -71,13 +79,20 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyLarge,
             )
-            Notices(view.notices, actions.dismiss)
-            updates()
-            if (view.port == null) Quiet(stringResource(R.string.no_port))
-            Devices(view, arrivals, actions)
-            OfferCard(keyboard, actions.acceptKeyboard, actions.dismissKeyboard)
-            LastCopied(view)
-            MainButton(stringResource(R.string.send_clipboard), enabled = !view.paused, onClick = actions.sendClipboard)
+            Column {
+                news()
+                Column(verticalArrangement = PageGap) {
+                    if (view.port == null) Quiet(stringResource(R.string.no_port))
+                    Devices(view, arrivals, actions)
+                }
+            }
+            Column {
+                Changing(keyboard, { it }) { OfferCard(it, actions.acceptKeyboard, actions.dismissKeyboard) }
+                Column(verticalArrangement = PageGap) {
+                    LastCopied(view)
+                    MainButton(stringResource(R.string.send_clipboard), !view.paused, actions.sendClipboard)
+                }
+            }
             SecondButton(stringResource(R.string.pair_another), onClick = actions.scan)
             SyncSwitch(!view.paused) { actions.setPaused(!it) }
         }
