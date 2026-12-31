@@ -45,6 +45,8 @@ class KeysView(context: Context, private val painter: KeyPainter, private val fi
         invalidate()
     }
 
+    fun keyAt(x: Float, y: Float) = board?.keys?.firstOrNull { it.has(x, y) }?.key
+
     fun press(key: PlacedKey?) {
         if (down === key) return
         down = key
