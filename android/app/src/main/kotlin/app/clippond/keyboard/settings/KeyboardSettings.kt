@@ -2,6 +2,7 @@ package app.clippond.keyboard.settings
 
 import app.clippond.keyboard.keys.Arrangement
 import app.clippond.keyboard.keys.Language
+import app.clippond.keyboard.look.Colors
 import kotlinx.serialization.Serializable
 
 /** Everything about the keyboard that the user can change. The defaults should suit most people. */
@@ -9,7 +10,11 @@ import kotlinx.serialization.Serializable
 data class KeyboardSettings(
     // Look
     val theme: Theme = Theme.SYSTEM,
+    val version: Version = Version.AS_PHONE,
     val accent: Accent = Accent.BLUE,
+    val ownThemes: List<OwnTheme> = emptyList(),
+    /** The number of the one that is used instead of [theme]. */
+    val ownTheme: Int? = null,
     /** Whether the user's picture is behind the keys. */
     val photo: Boolean = false,
     /** How much the picture is covered, in percent, so that the letters can be read. */
@@ -78,16 +83,41 @@ data class KeyboardSettings(
 
     /** Nothing is learned and no clip is kept until it is turned off. */
     val private: Boolean = false,
-)
+) {
+    val own get() = ownThemes.find { it.number == ownTheme }
+}
 
 /**
- * Without the language on the space bar and whether clips are kept, which change nothing about how
- * the keyboard is made. After any other change it is made anew, and that closes an open panel. The
- * history is turned on in one, which then has to stay to show that it worked.
+ * Without what changes nothing about how the keyboard is made: the language on the space bar, whether
+ * clips are kept, the names of themes, and themes not in use. After any other change it is made anew,
+ * and that closes an open panel. The history is turned on in one, which then has to stay to show that
+ * it worked. A theme can be named with this very keyboard.
  */
-internal fun KeyboardSettings.forView() = copy(language = null, keepClips = true)
+internal fun KeyboardSettings.forView() =
+    copy(language = null, keepClips = true, ownThemes = listOfNotNull(own?.copy(name = "")))
 
-@Serializable enum class Theme { SYSTEM, LIGHT, DARK, BLACK, WALLPAPER, CONTRAST }
+@Serializable enum class Theme(val group: ThemeGroup) {
+    SYSTEM(ThemeGroup.EVERYDAY), LIGHT(ThemeGroup.EVERYDAY), DARK(ThemeGroup.EVERYDAY),
+    BLACK(ThemeGroup.EVERYDAY), WALLPAPER(ThemeGroup.EVERYDAY), CONTRAST(ThemeGroup.EVERYDAY),
+
+    BLUE(ThemeGroup.COLOURS), TEAL(ThemeGroup.COLOURS), GREEN(ThemeGroup.COLOURS), SAND(ThemeGroup.COLOURS),
+    ORANGE(ThemeGroup.COLOURS), RED(ThemeGroup.COLOURS), PINK(ThemeGroup.COLOURS), PURPLE(ThemeGroup.COLOURS),
+
+    DAWN(ThemeGroup.GRADIENTS), SKY(ThemeGroup.GRADIENTS), MEADOW(ThemeGroup.GRADIENTS),
+    DUSK(ThemeGroup.GRADIENTS), LAGOON(ThemeGroup.GRADIENTS), MIDNIGHT(ThemeGroup.GRADIENTS),
+
+    MOSS(ThemeGroup.SPECIAL), CANDY(ThemeGroup.SPECIAL), PAPER(ThemeGroup.SPECIAL),
+    TYPEWRITER(ThemeGroup.SPECIAL), TERMINAL(ThemeGroup.SPECIAL), SUNNY(ThemeGroup.SPECIAL)
+}
+
+enum class ThemeGroup { EVERYDAY, COLOURS, GRADIENTS, SPECIAL }
+
+/** Which version of a theme from [ThemeGroup.COLOURS] is used. */
+@Serializable enum class Version { AS_PHONE, LIGHT, DARK }
+
+/** One that the user made. */
+@Serializable
+data class OwnTheme(val number: Int, val name: String, val colors: Colors)
 
 @Serializable enum class Accent { BLUE, TEAL, GREEN, ORANGE, PINK, PURPLE, GREY }
 

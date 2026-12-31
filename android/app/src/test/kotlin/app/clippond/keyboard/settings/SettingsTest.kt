@@ -1,5 +1,10 @@
 package app.clippond.keyboard.settings
 
+import app.clippond.keyboard.look.DUSK
+import app.clippond.keyboard.look.MOSS
+import app.clippond.keyboard.look.PAPER
+import app.clippond.keyboard.themes.save
+import app.clippond.keyboard.themes.withNewTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -50,6 +55,16 @@ class SettingsTest {
         // What shows on the keyboard still makes it anew.
         assertNotEquals(off.forView(), off.copy(numberRow = true).forView())
         assertNotEquals(off.forView(), off.copy(private = true).forView())
+    }
+
+    /** It may be the keyboard with which the name is typed. */
+    @Test
+    fun `naming a theme doesn't make the keyboard anew, and other themes don't either`() {
+        val before = KeyboardSettings().withNewTheme("One", DUSK).withNewTheme("Two", MOSS)
+        val (one, two) = before.ownThemes
+        assertEquals(before.forView(), before.save(two.copy(name = "Three")).forView())
+        assertEquals(before.forView(), before.save(one.copy(colors = PAPER)).forView())
+        assertNotEquals(before.forView(), before.save(two.copy(colors = PAPER)).forView())
     }
 
     @Test

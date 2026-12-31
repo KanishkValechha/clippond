@@ -3,6 +3,8 @@ package app.clippond.keyboard.settings
 import androidx.compose.ui.graphics.Color
 import app.clippond.R
 import app.clippond.keyboard.look.shown
+import app.clippond.keyboard.themes.label
+import app.clippond.keyboard.themes.takesAccent
 
 /** What is on each page. Pages that aren't here draw themselves. */
 val allSettings: Map<KeyboardPage, List<Group>> = mapOf(
@@ -31,7 +33,7 @@ val allSettings: Map<KeyboardPage, List<Group>> = mapOf(
                 R.string.set_accent, Accent.entries, Accent::label, KeyboardSettings::accent, { copy(accent = it) },
                 colour = { accent, dark -> Color(accent.shown(dark)) },
                 alsoCalled = R.string.find_accent,
-                works = { it.theme != Theme.WALLPAPER && it.theme != Theme.CONTRAST },
+                works = KeyboardSettings::takesAccent,
             ),
             Own(R.string.set_photo, alsoCalled = R.string.find_photo) { now, act -> PhotoSetting(now, act) },
             Slide(
@@ -254,15 +256,6 @@ val allSettings: Map<KeyboardPage, List<Group>> = mapOf(
         ),
     ),
 )
-
-private val Theme.label get() = when (this) {
-    Theme.SYSTEM -> R.string.set_theme_system
-    Theme.LIGHT -> R.string.set_theme_light
-    Theme.DARK -> R.string.set_theme_dark
-    Theme.BLACK -> R.string.set_theme_black
-    Theme.WALLPAPER -> R.string.set_theme_wallpaper
-    Theme.CONTRAST -> R.string.set_theme_contrast
-}
 
 private val Accent.label get() = when (this) {
     Accent.BLUE -> R.string.set_accent_blue

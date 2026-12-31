@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.UserManager
 import app.clippond.keyboard.keys.Language
+import app.clippond.keyboard.look.colorsFor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -41,6 +42,21 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun `keeps own themes`() {
+        val mine = OwnTheme(3, "Mine", colorsFor(context, KeyboardSettings(theme = Theme.TYPEWRITER)))
+        SettingsStore(context).change { copy(ownThemes = listOf(mine), ownTheme = 3) }
+        assertEquals(mine, SettingsStore(context).now.value.own)
+    }
+
+    @Test
+    fun `reads what was saved before there were own themes`() {
+        context.createDeviceProtectedStorageContext().getSharedPreferences("keyboard", Context.MODE_PRIVATE).edit()
+            .putString("settings", """{"theme":"BLACK","accent":"GREEN","numberRow":true,"languages":["ENGLISH"]}""").commit()
+        val now = SettingsStore(context).now.value
+        assertEquals(KeyboardSettings(Theme.BLACK, accent = Accent.GREEN, numberRow = true, languages = listOf(Language.ENGLISH)), now)
+    }
+
+    @Test
     fun `shortcuts wait for the first unlock`() {
         SettingsStore(context).change { copy(numberRow = true, shortcuts = mapOf("adr" to "1 Some Street")) }
         user.setUserUnlocked(false)
@@ -71,14 +87,15 @@ class SettingsStoreTest {
     }
 
     @Test
-    fun `a reset leaves clips, privacy and shortcuts alone`() {
+    fun `a reset leaves clips, privacy, shortcuts and own themes alone`() {
         val store = SettingsStore(context)
         val kept = KeyboardSettings(
             languages = listOf(Language.ENGLISH),
             shortcuts = mapOf("omw" to "On my way!"),
+            ownThemes = listOf(OwnTheme(1, "Mine", colorsFor(context, KeyboardSettings()))),
             sendCopies = false, keepClips = false, keepFor = KeepFor.ALWAYS, learn = false, private = true,
         )
-        store.change { kept.copy(theme = Theme.DARK, height = 120, tools = emptyList()) }
+        store.change { kept.copy(ownTheme = 1, height = 120, tools = emptyList()) }
         store.reset()
         assertEquals(kept, store.now.value)
     }

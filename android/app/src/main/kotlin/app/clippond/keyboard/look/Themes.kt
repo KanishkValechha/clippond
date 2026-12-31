@@ -5,11 +5,13 @@ import android.content.res.Configuration
 import app.clippond.keyboard.settings.Accent
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Theme
+import app.clippond.keyboard.settings.Version
 
-/** The colours for these settings, on this phone, right now. */
-fun colorsFor(context: Context, settings: KeyboardSettings): Colors {
-    val night = context.isNight
+/** The colours for these settings on this phone, right now if nothing else is asked for. */
+fun colorsFor(context: Context, settings: KeyboardSettings, night: Boolean = context.isNight): Colors {
     val accent = settings.accent
+    val dark = if (settings.version == Version.AS_PHONE) night else settings.version == Version.DARK
+    settings.own?.let { return it.colors }
     return when (settings.theme) {
         Theme.SYSTEM -> if (night) dark(accent) else light(accent)
         Theme.LIGHT -> light(accent)
@@ -17,6 +19,26 @@ fun colorsFor(context: Context, settings: KeyboardSettings): Colors {
         Theme.BLACK -> black(accent)
         Theme.CONTRAST -> if (night) CONTRAST_DARK else CONTRAST_LIGHT
         Theme.WALLPAPER -> if (night) wallpaperDark(context) else wallpaperLight(context)
+        Theme.BLUE -> tinted(258f, dark)
+        Theme.TEAL -> tinted(200f, dark)
+        Theme.GREEN -> tinted(145f, dark)
+        Theme.SAND -> tinted(88f, dark, strength = 0.7f)
+        Theme.ORANGE -> tinted(55f, dark)
+        Theme.RED -> tinted(24f, dark, strength = 1.5f)
+        Theme.PINK -> tinted(355f, dark)
+        Theme.PURPLE -> tinted(305f, dark)
+        Theme.DAWN -> DAWN
+        Theme.SKY -> SKY
+        Theme.MEADOW -> MEADOW
+        Theme.DUSK -> DUSK
+        Theme.LAGOON -> LAGOON
+        Theme.MIDNIGHT -> MIDNIGHT
+        Theme.MOSS -> MOSS
+        Theme.CANDY -> CANDY
+        Theme.PAPER -> PAPER
+        Theme.TYPEWRITER -> TYPEWRITER
+        Theme.TERMINAL -> TERMINAL
+        Theme.SUNNY -> SUNNY
     }
 }
 
@@ -130,4 +152,4 @@ private val Accent.onDark get() = when (this) {
 /** What the user picks an accent by. */
 fun Accent.shown(dark: Boolean) = color(if (dark) onDark else onLight)
 
-private fun color(rgb: Int) = rgb or (0xFF shl 24)
+internal fun color(rgb: Int) = rgb or (0xFF shl 24)

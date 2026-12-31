@@ -43,11 +43,12 @@ class SettingsStore(private val context: Context) {
         save()
     }
 
-    /** What decides about clips and privacy stays, as do the shortcuts, which the user wrote. */
+    /** What decides about clips and privacy stays, as do the shortcuts and themes, which the user made. */
     fun reset() = change {
         KeyboardSettings(
             languages = ofPhone(),
             shortcuts = shortcuts,
+            ownThemes = ownThemes,
             learn = learn,
             private = private,
             sendCopies = sendCopies,
