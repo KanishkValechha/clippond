@@ -47,6 +47,7 @@ enum class Language(
     GERMAN("de", "Deutsch", Arrangement.QWERTZ_UMLAUTS, true, "aäàáâæ oöòóôœ uüùúû sß eéèêë iíìîï cç nñ"),
     ITALIAN("it", "Italiano", Arrangement.QWERTY, true, "aàáâä eèéêë iìíîï oòóôö uùúûü cç nñ"),
     PORTUGUESE("pt", "Português", Arrangement.QWERTY_PORTUGUESE, true, "aãáàâä oõóôòö eéêèë iíìîï uúüùû cç nñ"),
+    HINGLISH("hi-Latn", "Hinglish", Arrangement.QWERTY, true, "aàáâäæãå eéèêë iíìîï oóòôöœõø uúùûü cç nñ sß"),
     DUTCH("nl", "Nederlands", Arrangement.QWERTY, false, "eëéèê iïíìî oóöòô aáäàâ uüúùû"),
     SWEDISH("sv", "Svenska", Arrangement.QWERTY_NORDIC, false, "aáàâæ eéèëê oøóò uüúù"),
     FINNISH("fi", "Suomi", Arrangement.QWERTY_NORDIC, false, "aáàâæ eéèëê oøõó sš zž"),
@@ -65,6 +66,9 @@ enum class Language(
         accents.split(' ').associate { it.take(1) to it.drop(1).map(Char::toString) }
 
     val locale: Locale get() = Locale.forLanguageTag(tag)
+
+    /** The languages to take words from. Nobody writes Hinglish without English words. */
+    val wordsFrom get() = if (this == HINGLISH) listOf(this, ENGLISH) else listOf(this)
 
     val isLatin get() = usual.rows[0] in 'a'..'z'
 

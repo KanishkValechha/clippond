@@ -216,6 +216,9 @@ class PagesTest {
         assertEquals(0f, left("settings"))
         isGone("home")
         assertEquals(2, stack.size)
+        compose.onRoot().performTouchInput { click(center) }
+        later(100)
+        assertEquals(listOf("settings"), taps)
     }
 
     @Test

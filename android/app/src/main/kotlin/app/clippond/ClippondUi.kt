@@ -137,11 +137,16 @@ private fun Screens(app: ClippondApp, view: View, opened: Opened) {
                 remove = { device, introduced -> engine.tell { removeDevice(device, introduced) } },
                 dismiss = { engine.tell { dismissNotice(it) } },
                 // One that is still turned on only has to be chosen again.
-                acceptKeyboard = {
-                    if (offer == KeyboardOffer.SWITCH_BACK && status.enabled) keyboard.choose()
-                    else open(KeyboardSetup)
+                acceptKeyboard = { card ->
+                    when {
+                        card == KeyboardOffer.HINGLISH -> keyboard.addHinglish()
+                        card == KeyboardOffer.SWITCH_BACK && status.enabled -> keyboard.choose()
+                        else -> open(KeyboardSetup)
+                    }
                 },
-                dismissKeyboard = keyboard::dismiss,
+                dismissKeyboard = { card ->
+                    if (card == KeyboardOffer.HINGLISH) keyboard.answerHinglish() else keyboard.dismiss()
+                },
             )
             HomeScreen(view, offer, engine.arrivals, actions) {
                 Changing(updates, { it?.card }) { now -> now?.let { UpdateCard(it, updateActions) } }

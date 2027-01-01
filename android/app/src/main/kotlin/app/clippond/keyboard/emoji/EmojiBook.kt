@@ -35,7 +35,9 @@ class EmojiBook internal constructor(
     /** The best emoji for one typed word, or none if it isn't clear. */
     fun forWord(word: String, languages: List<Language>): List<Emoji> {
         val typed = word.lowercase()
-        return languages.firstNotNullOfOrNull { words[it]?.meaning(typed, it) }.orEmpty().mapNotNull(::find)
+        val meanings = languages.mapNotNull { words[it]?.meaning(typed, it) }
+        // An empty one is of a word that means something else there, such as "sun" in Hinglish.
+        return if (meanings.any { it.isEmpty() }) emptyList() else meanings.firstOrNull().orEmpty().mapNotNull(::find)
     }
 
     private fun Map<String, List<String>>.meaning(word: String, language: Language): List<String>? =

@@ -1,5 +1,6 @@
 package app.clippond.keyboard.settings
 
+import android.os.LocaleList
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.DropdownMenu
@@ -75,7 +76,7 @@ private fun ArrangementMenu(language: Language, chosen: Arrangement, onChoose: (
 @Composable
 fun MoreLanguages(now: KeyboardSettings, act: PageActions, onDone: () -> Unit) {
     Card {
-        (Language.entries - now.languages.toSet()).forEachIndexed { i, language ->
+        moreLanguages(now.languages, LocaleList.getDefault()).forEachIndexed { i, language ->
             if (i > 0) HorizontalDivider()
             val note = if (language.hasWords) null else stringResource(R.string.set_no_words)
             PageRow(language.ownName, note, end = R.drawable.ic_set_add) {
@@ -84,4 +85,11 @@ fun MoreLanguages(now: KeyboardSettings, act: PageActions, onDone: () -> Unit) {
             }
         }
     }
+}
+
+/** Those that aren't `chosen` yet. In India, many look for Hinglish. */
+internal fun moreLanguages(chosen: List<Language>, phone: LocaleList): List<Language> {
+    val more = Language.entries - chosen.toSet()
+    val inIndia = List(phone.size()) { phone[it] }.any { it.country == "IN" }
+    return if (inIndia) more.sortedByDescending { it == Language.HINGLISH } else more
 }

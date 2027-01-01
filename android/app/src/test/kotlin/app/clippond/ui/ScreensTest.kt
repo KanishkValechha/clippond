@@ -1,6 +1,9 @@
 package app.clippond.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -56,8 +59,8 @@ class ScreensTest {
         getLastClip = { calls += "get $it" },
         remove = { device, introduced -> calls += "remove $device $introduced" },
         dismiss = { calls += "dismiss $it" },
-        acceptKeyboard = { calls += "keyboard" },
-        dismissKeyboard = { calls += "no keyboard" },
+        acceptKeyboard = { calls += "add $it" },
+        dismissKeyboard = { calls += "no $it" },
     )
     private val mac = device("MacBook Air")
     private val away = device("Office PC", DeviceState.NOT_REACHABLE, Unreachable.NOT_RUNNING)
@@ -114,12 +117,38 @@ class ScreensTest {
     }
 
     @Test
+    fun `home offers Hinglish`() {
+        show { HomeScreen(view(mac), KeyboardOffer.HINGLISH, arrivals, actions) }
+        picture()
+        compose.onNodeWithText("Add").performClick()
+        compose.onNodeWithText("No thanks").performClick()
+        assertEquals(listOf("add HINGLISH", "no HINGLISH"), calls)
+    }
+
+    @Test
+    fun `a second tap before the card goes still means that card`() {
+        var offer by mutableStateOf(KeyboardOffer.HINGLISH)
+        show { HomeScreen(view(mac), offer, arrivals, actions) }
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Add").performClick()
+        offer = KeyboardOffer.NONE
+        compose.onNodeWithText("Add").performClick()
+        assertEquals(listOf("add HINGLISH", "add HINGLISH"), calls)
+    }
+
+    @Test
+    fun `home offers Hinglish dark`() {
+        show(dark = true) { HomeScreen(view(mac), KeyboardOffer.HINGLISH, arrivals, actions) }
+        picture()
+    }
+
+    @Test
     fun `home offers the keyboard`() {
         show { HomeScreen(view(mac), KeyboardOffer.SET_UP, arrivals, actions) }
         picture()
         compose.onNodeWithText("Set up").performClick()
         compose.onNodeWithText("No thanks").performClick()
-        assertEquals(listOf("keyboard", "no keyboard"), calls)
+        assertEquals(listOf("add SET_UP", "no SET_UP"), calls)
     }
 
     @Test

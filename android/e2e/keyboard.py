@@ -315,6 +315,42 @@ def keyboard_survives_a_crash(phone, mac):
     arrives(mac, "copied after a crash")
 
 
+def writes_hinglish(phone, mac):
+    keys = Keys(phone)
+    # It is offered on phones set to Hindi. For the app, this one is.
+    phone.shell(f"cmd locale set-app-locales {phone.package} --locales hi-IN")
+    try:
+        # Not on the page where the last test left it.
+        phone.activity("--activity-clear-task", "-n", f"{phone.package}/app.clippond.MainActivity")
+        phone.sees("Add Hinglish to the keyboard?")
+        phone.screenshot("keyboard-hinglish-offer")
+        phone.tap("Add")
+        until("the offer is gone", 10, lambda: not phone.find("Add Hinglish to the keyboard?"))
+    finally:
+        phone.shell(f"cmd locale set-app-locales {phone.package} --locales ''")
+    keys.field("text")
+    assert "space, hinglish" in keys.places(), "the space bar names another language"
+    keys.type("mujhe nahu pata ")
+    keys.has("Mujhe nahi pata ")
+    phone.screenshot("keyboard-hinglish")
+    keys.field("text")
+    # Not "waht", which another test insists on, so that the keyboard has learned it.
+    keys.type("theek hai thik hai, becuase ")
+    keys.has("Theek hai thik hai, because ")
+    # Whoever writes "nhi" is offered it first.
+    for _ in range(3):
+        keys.field("text")
+        keys.type("abhi nhi ")
+        keys.has("Abhi nhi ")
+    keys.field("text")
+    keys.type("abhi nh")
+    # The best one is in the middle, above the g.
+    places = keys.places()
+    until("nhi comes first", 6, lambda: (at := keys.find("nhi")) and places["d"][0] < at[0] < places["j"][0])
+    keys.tap("nhi")
+    keys.has("Abhi nhi ")
+
+
 def tells_nothing_on_a_locked_phone(phone, mac):
     """And types the password that unlocks a phone after a restart, when hardly anything can be read yet."""
     keys = Keys(phone)
@@ -390,6 +426,8 @@ ALL = [
     switches_languages,
     sending_can_be_turned_off,
     keyboard_survives_a_crash,
+    # Before the restart, which it has to survive as well.
+    writes_hinglish,
     tells_nothing_on_a_locked_phone,
     # Last, because the history stays off if this fails halfway.
     history_is_turned_on_where_it_is_missing,

@@ -236,7 +236,8 @@ def build(folder, work, language):
     damp_names(pairs, shares)
     followers = choose_followers(pairs, totals, shares, dict(words))
     seen = choose_seen(language, shares, drop, dict(words), spellings)
-    data, sizes = pack.pack(words, followers, read_hidden(language, wanted), seen, language == "de")
+    kind = pack.COMPOUNDS if language == "de" else 0
+    data, sizes = pack.pack(words, followers, read_hidden(language, wanted), seen, kind)
     ASSETS.mkdir(parents=True, exist_ok=True)
     # In one step, as somebody may be building the app.
     new = work / f"{language}.bin"

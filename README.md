@@ -72,7 +72,7 @@ On a Samsung phone, Auto Blocker may refuse the installation. Turn it off under 
 
 What you copy on another device is on the phone's clipboard by itself. To send from the phone, you have two choices:
 
-- **Use Clippond's keyboard.** In the background, Android lets only the keyboard in use notice what is copied. So with it your copies go by themselves. It is a whole keyboard, with suggestions and swiping in six languages, emoji, your own stickers, and a history of what you copied. To turn it on, open Clippond's settings and tap "Keyboard", "Set up" and "Open the list". Turn on Clippond in that list and come back. Then tap "Choose keyboard" and choose Clippond. Android warns you in its list that a keyboard may collect what you type, as it does for every keyboard. What you type with this one never leaves the phone.
+- **Use Clippond's keyboard.** In the background, Android lets only the keyboard in use notice what is copied. So with it your copies go by themselves. It is a whole keyboard, with suggestions and swiping in six languages and Hinglish, emoji, your own stickers, and a history of what you copied. To turn it on, open Clippond's settings and tap "Keyboard", "Set up" and "Open the list". Turn on Clippond in that list and come back. Then tap "Choose keyboard" and choose Clippond. Android warns you in its list that a keyboard may collect what you type, as it does for every keyboard. What you type with this one never leaves the phone.
 - **Keep your keyboard and tap once.** Add the "Send clipboard" tile to Quick Settings, share to Clippond, or select text and choose "Send to computer".
 
 ### Linux
@@ -142,7 +142,7 @@ Computers announce themselves on your network with mDNS, and devices talk over T
 - If an app marks a copy as private only after a moment, Clippond may already have sent it.
 - On battery, a computer can show a device as connected for up to 17 seconds after it has vanished.
 - Android: without Clippond's keyboard, a copy that you haven't sent can be replaced by the next one from another device.
-- Android: the keyboard has suggestions and swiping in English, German, French, Spanish, Italian and Portuguese. Other languages have only their keys. A slip that makes another real word, such as "form" for "from", stays.
+- Android: the keyboard has suggestions and swiping in English, German, French, Spanish, Italian, Portuguese and Hinglish. Other languages have only their keys. A slip that makes another real word, such as "form" for "from", stays. Only with Hinglish does a rare word give way to a common one that fits far better.
 - Android: stickers and GIFs are your own pictures. There is no online search.
 - Android: some phones show their maker's keyboard for passwords, and an update may switch back to it. On Android 13 the keyboard can vanish once on the first password screen after a restart. A tap on the field brings it back.
 - Android: the keyboard has been used on a Samsung phone and tested on emulators. Phones of other makers haven't been tried.

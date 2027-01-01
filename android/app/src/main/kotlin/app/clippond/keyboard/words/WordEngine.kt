@@ -28,6 +28,7 @@ class WordEngine(private val lists: List<WordList>, private val learned: Learned
     private val unknown = UnknownWords(contexts)
     private val swipes = SwipeSearch(contexts)
     private val following = Following(contexts)
+    private val spelledByEar = lists.any { it.isSpelledByEar }
 
     init {
         learned.listed = ::listed
@@ -71,12 +72,19 @@ class WordEngine(private val lists: List<WordList>, private val learned: Learned
         val case = Case.of(typed)
         val whole = found(search.whole, typed, insideSentence)
         for (pair in spaces.find()) {
+            if (!mayShow(pair.first) || !mayShow(pair.second)) continue
             whole.merge(case.apply(pair.first) + " " + if (case == Case.ALL) pair.second.uppercase() else pair.second, pair.score, ::minOf)
         }
         val longer = found(search.longer, typed, insideSentence)
         val words = (whole + longer).entries.sortedBy { minOf(it.value, whole[it.key] ?: it.value) }.map { it.key }.take(SHOWN)
         val first = whole.entries.minByOrNull { it.value } ?: return Suggestions(words, null)
-        if (case == Case.MIXED || first.key == typed || knows(typed)) return Suggestions(words, null)
+        if (case == Case.MIXED || first.key == typed) return Suggestions(words, null)
+        if (knows(typed)) {
+            // The capital of a sentence's first word says nothing, unless a list has it as a name.
+            val isPlain = case == Case.SMALL || case == Case.FIRST && !insideSentence && lists.none { it.contains(typed) }
+            val slipped = spelledByEar && isPlain && isSlip(typed, first.key, whole)
+            return if (slipped) Suggestions(listOf(first.key) + (words - first.key), first.key) else Suggestions(words, null)
+        }
 
         val offCentre = search.touches.asTyped()
         val asTyped = offCentre + unknown.cost(typed, insideSentence)
@@ -95,8 +103,32 @@ class WordEngine(private val lists: List<WordList>, private val learned: Learned
             val others = whole.filterKeys { it != best.key }.values
             Sureness.of(best.key, best.value, others, typed, asTyped, offCentre) > Sureness.ENOUGH
         }
-        if (!sure) return Suggestions(words, null)
+        if (!sure || isOtherSpelling(typed, best.key)) return Suggestions(words, null)
         return Suggestions(listOf(best.key) + (words - best.key), best.key)
+    }
+
+    /**
+     * Whether a word that a list has is a slip all the same. With two languages and many spellings there is a rare word
+     * near every common one: "gata" beside "gaya". So the best word has to be far more likely.
+     */
+    private fun isSlip(typed: String, best: String, scores: Map<String, Float>): Boolean {
+        if (typed.length < 2 || forms(typed).any(learned::knows) || !mayShow(typed) || isOtherSpelling(typed, best)) return false
+        // It isn't among them if there are many better ones.
+        val asTyped = scores[typed] ?: Float.MAX_VALUE
+        return asTyped - scores.getValue(best) >= SLIP
+    }
+
+    /**
+     * Whoever writes "theek" or "thk" doesn't want it changed to "thik". Names only get their capital, and a word that
+     * is in another list too has a right spelling there.
+     */
+    private fun isOtherSpelling(typed: String, word: String): Boolean {
+        if (!spelledByEar || Case.of(word) != Case.of(typed) || word.equals(typed, ignoreCase = true)) return false
+        val small = word.lowercase()
+        if (soundOf(word) != soundOf(typed) && !leavesOutVowels(typed.lowercase(), small)) return false
+        // "Bas" is a name in English, but at the start of a sentence it is "bas".
+        val isName = lists.none { it.isSpelledByEar && it.contains(small) }
+        return lists.none { !it.isSpelledByEar && (it.contains(small) || isName && it.contains(word)) }
     }
 
     /** The words as they should be written, with their scores. */
@@ -125,7 +157,11 @@ class WordEngine(private val lists: List<WordList>, private val learned: Learned
     /** Not what somebody removed, nor vulgar words, not even learned ones. l' and dell' only start words. */
     private fun mayShow(word: String): Boolean {
         if (learned.isBlocked(word)) return false
-        val known = lists.mapNotNull { list -> list.find(word).takeIf { it >= 0 }?.let { list to it } }
+        // Lund is a town in English, but nobody who writes Hinglish wants to see it.
+        if (lists.any { it.isSpelledByEar && it.hides(word.lowercase()) }) return false
+        fun find(word: String) = lists.mapNotNull { list -> list.find(word).takeIf { it >= 0 }?.let { list to it } }
+        // Somebody may have taught it with capitals that no list has.
+        val known = find(word).ifEmpty { find(word.lowercase()) }
         return known.isEmpty() || known.any { (list, number) -> !list.isHidden(list.place(number)) && number !in list.fronts }
     }
 
@@ -185,5 +221,8 @@ class WordEngine(private val lists: List<WordList>, private val learned: Learned
         /** So much less likely may a word be that only needs an accent or an apostrophe. */
         const val ONLY_MARKS = 3f
         const val NO_CAPITAL = 2.5f
+
+        /** So much better must another word fit for a word of a list to be a slip. */
+        const val SLIP = 4f
     }
 }

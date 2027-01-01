@@ -1,4 +1,4 @@
-The keyboard’s word lists hold words and how often they are used, one after another too. They hold no sentence of these sources. We counted, merged and filtered the words, and added some of our own.
+The keyboard’s word lists hold words and how often they are used, one after another too. They hold no sentence of these sources. We counted, merged and filtered the words, and added some of our own. For Hinglish we also turned Hindi into Latin letters.
 
 Tatoeba, by its contributors. tatoeba.org. Creative Commons Attribution 2.0 France: creativecommons.org/licenses/by/2.0/fr
 
@@ -8,4 +8,8 @@ Wikinews in Spanish, German, Italian and Portuguese, by its contributors. wikine
 
 Common Voice, the sentences that Mozilla’s volunteers gave to read. commonvoice.mozilla.org. In the public domain, by CC0 1.0: creativecommons.org/publicdomain/zero/1.0
 
+SPRING-INX, the transcripts in Hindi, by SPRING Lab, IIT Madras, funded by the Ministry of Electronics and Information Technology, Government of India. asr.iitm.ac.in/dataset. Creative Commons Attribution 4.0: creativecommons.org/licenses/by/4.0
+
 SCOWL, by Kevin Atkinson and others, only to check how English words are spelled. wordlist.aspell.net. Its own notice is under “SCOWL”.
+
+The sources are provided as is, without warranties; see the licences. None of their authors endorses this app. Whoever passes the word lists on has to keep these notices with them.

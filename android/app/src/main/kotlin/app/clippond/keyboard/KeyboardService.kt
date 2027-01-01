@@ -32,11 +32,11 @@ import app.clippond.keyboard.panel.Panel
 import app.clippond.keyboard.panel.PanelOwner
 import app.clippond.keyboard.panel.Panels
 import app.clippond.keyboard.settings.KeyboardPhoto
-import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Shape
 import app.clippond.keyboard.settings.Tool
 import app.clippond.keyboard.settings.forView
 import app.clippond.keyboard.settings.keyboardSettingsIntent
+import app.clippond.keyboard.settings.wordLanguages
 import app.clippond.keyboard.typing.BackgroundWords
 import app.clippond.keyboard.typing.ConnectionEditor
 import app.clippond.keyboard.typing.Editing
@@ -285,7 +285,7 @@ class KeyboardService : InputMethodService() {
         val word = typist.word
         if (offer.words.isEmpty() || word.isEmpty()) return bar.offer(offer)
         val private = field.private || settings.private
-        val drawn = app.emoji.forWord(word, settings.languages) {
+        val drawn = app.emoji.forWord(word, settings.wordLanguages()) {
             if (private) it.inTone(settings.skinTone) else app.emojiHistory.formOf(it, settings.skinTone)
         }
         bar.offer(offer.copy(words = offer.words + drawn))
@@ -411,11 +411,4 @@ class KeyboardService : InputMethodService() {
 
         private val SEARCH = Field(enter = Enter.SEARCH, suggests = false, corrects = false, learns = false)
     }
-}
-
-/** The languages whose words are suggested. */
-private fun KeyboardSettings.wordLanguages(): List<Language> {
-    val now = language?.takeIf { it in languages } ?: languages.first()
-    // Its own words come first.
-    return if (mixLanguages) (listOf(now) + languages).distinct() else listOf(now)
 }

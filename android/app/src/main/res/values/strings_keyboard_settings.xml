@@ -8,6 +8,8 @@
     <string name="setup_lost">Another keyboard is in use now</string>
     <string name="setup_lost_text">So copies aren’t sent by themselves any more. An update of the phone can cause this.</string>
     <string name="setup_switch_back">Switch back</string>
+    <string name="setup_hinglish">Add Hinglish to the keyboard?</string>
+    <string name="setup_add">Add</string>
     <string name="setup_title">Clippond’s keyboard</string>
     <string name="setup_why">Android lets only the keyboard in use see what you copy. Once that is Clippond’s, every copy reaches your other devices by itself.</string>
     <string name="setup_warning">Android will warn you</string>

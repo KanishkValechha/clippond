@@ -6,6 +6,7 @@ import app.clippond.keyboard.keys.Language
 import app.clippond.keyboard.keys.Language.ENGLISH
 import app.clippond.keyboard.keys.Language.FRENCH
 import app.clippond.keyboard.keys.Language.GERMAN
+import app.clippond.keyboard.keys.Language.HINGLISH
 import app.clippond.keyboard.keys.Language.SPANISH
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -87,6 +88,18 @@ class EmojiBookTest {
             assertEquals(word, emptyList<String>(), forWord(word, ENGLISH))
         }
         assertEquals(emptyList<String>(), forWord("hund", ENGLISH))
+    }
+
+    @Test
+    fun `Hinglish has its own words, and those of English`() {
+        val book = book(HINGLISH, ENGLISH)
+        fun forWord(word: String) = finder.forWord(word, listOf(ENGLISH, HINGLISH)).firstOrNull()
+        assertEquals("😊", forWord("khush"))
+        assertEquals("☔", finder.forWord("barish", listOf(ENGLISH, HINGLISH)).last())
+        assertEquals("🍕", forWord("pizza"))
+        assertEquals("☀️", finder.forWord("sun", listOf(ENGLISH)).first())
+        assertEquals("🏠", book.search("ghar", listOf(HINGLISH, ENGLISH)).first().text)
+        for (word in "hai kya nahi main aur ek ko mein hi sun diya sari".split(' ')) assertEquals(word, null, forWord(word))
     }
 
     @Test

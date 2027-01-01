@@ -45,8 +45,9 @@ class HomeActions(
     val getLastClip: (String) -> Unit,
     val remove: (device: String, andIntroduced: Boolean) -> Unit,
     val dismiss: (ULong) -> Unit,
-    val acceptKeyboard: () -> Unit,
-    val dismissKeyboard: () -> Unit,
+    /** With the card that was tapped. By then there may be nothing to offer any more. */
+    val acceptKeyboard: (KeyboardOffer) -> Unit,
+    val dismissKeyboard: (KeyboardOffer) -> Unit,
 )
 
 @Composable
@@ -87,7 +88,9 @@ fun HomeScreen(
                 }
             }
             Column {
-                Changing(keyboard, { it }) { OfferCard(it, actions.acceptKeyboard, actions.dismissKeyboard) }
+                Changing(keyboard, { it }) { card ->
+                    OfferCard(card, { actions.acceptKeyboard(card) }, { actions.dismissKeyboard(card) })
+                }
                 Column(verticalArrangement = PageGap) {
                     LastCopied(view)
                     MainButton(stringResource(R.string.send_clipboard), !view.paused, actions.sendClipboard)

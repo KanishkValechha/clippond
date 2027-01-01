@@ -18,6 +18,7 @@ class QualityTest {
         "es" to Floor(92.3, 97.0, 21.5, 92.5),
         "it" to Floor(93.8, 96.7, 23.5, 92.5),
         "pt" to Floor(94.2, 97.6, 27.0, 94.3),
+        "hi-Latn" to Floor(91.9, 96.1, 17.5, 89.3),
     )
 
     @Test
