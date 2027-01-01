@@ -156,8 +156,9 @@ private fun HexField(colour: Int, onColour: (Int) -> Unit) {
             typed = new.take(7)
             HEX.matchEntire(typed)?.let { onColour(it.groupValues[1].toInt(16) or (0xFF shl 24)) }
         },
-        // As wide as a code is, in whatever size the phone shows text.
-        Modifier.width(with(LocalDensity.current) { 92.sp.toDp() } + 32.dp),
+        // As wide as a code is, in whatever size the phone shows text. Android enlarges small sizes more, so
+        // this starts from the size of a letter.
+        Modifier.width(with(LocalDensity.current) { 16.sp.toDp() } * 5.75f + 32.dp),
         label = { Text(stringResource(R.string.theme_hex)) },
         textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
         singleLine = true,
@@ -190,7 +191,7 @@ fun ColourTabs(colours: List<Pair<String, Int>>, chosen: Int, onChoose: (Int) ->
                     .clip(RoundedCornerShape(14.dp))
                     .background(if (i == chosen) scheme.surfaceContainerHighest else Color.Transparent)
                     .selectable(i == chosen, role = Role.Tab) { onChoose(i) }
-                    .padding(vertical = 8.dp),
+                    .padding(horizontal = 4.dp, vertical = 8.dp),
                 Arrangement.spacedBy(4.dp),
                 Alignment.CenterHorizontally,
             ) {

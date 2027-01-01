@@ -98,6 +98,28 @@ class ColoursTest {
                 check("a sign", colors.otherInk, colors.other, 4.5)
                 check("enter", colors.onEnter, colors.enter, 4.5)
             }
+            val before = listOf(theme.ink, theme.otherInk, theme.onEnter)
+            assertEquals("$name, $dim%: colours stay", before, listOf(colors.ink, colors.otherInk, colors.onEnter))
+            assertEquals("$name, $dim%: enter", theme.enter == theme.key, colors.enter == colors.key)
+        }
+    }
+
+    /** Somebody may want weak letters. A picture must not make them any weaker, nor change their colour. */
+    @Test
+    fun `a picture leaves an own theme as it is`() {
+        val random = Random(3)
+        fun any() = random.nextInt() or (0xFF shl 24)
+        repeat(500) {
+            val own = Colors(any(), any(), any(), any(), any(), any(), any(), any())
+            val dim = random.nextInt(0, 91)
+            val colors = own.onKeys(borders = true, dim = dim)
+            assertEquals(listOf(own.ink, own.otherInk, own.onEnter), listOf(colors.ink, colors.otherInk, colors.onEnter))
+            val cover = ColorUtils.setAlphaComponent(own.background, dim * 255 / 100)
+            for (picture in listOf(WHITE, BLACK)) {
+                val key = compositeColors(colors.key, compositeColors(cover, picture))
+                assertTrue("letter", contrast(own.ink, key) >= minOf(7.0, contrast(own.ink, own.key)))
+                assertTrue("hint", contrast(colors.quiet, key) >= minOf(4.5, contrast(own.quiet, own.key)))
+            }
         }
     }
 

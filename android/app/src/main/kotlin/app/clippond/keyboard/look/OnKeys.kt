@@ -38,37 +38,36 @@ private fun Colors.withoutBorders(): Colors {
 private fun Colors.overPhoto(borders: Boolean, dim: Int): Colors {
     // The end of the background where letters are easier to read.
     val behind = listOf(background, lower).maxBy { contrast(ink, compositeColors(key, it)) }
-    val solidEnter = compositeColors(enter, behind)
+    fun solid(key: Int) = compositeColors(key, behind)
+    fun least(ink: Int, key: Int, enough: Double) = minOf(enough, contrast(ink, solid(key)))
     // Without borders, only enter is left to look like a key.
     if (!borders) {
         val clear = Color.TRANSPARENT
-        return copy(key = clear, other = clear, enter = solidEnter, onEnter = readable(onEnter, solidEnter, 4.5))
+        val enters = solid(enter)
+        return copy(key = clear, other = clear, enter = enters, onEnter = readable(onEnter, enters, least(onEnter, enter, 4.5)))
     }
     val cover = setAlphaComponent(background, dim * 255 / 100)
     val pictures = listOf(WHITE, BLACK).map { compositeColors(cover, it) }
     fun on(glass: Int) = pictures.map { compositeColors(glass, it) }
-    fun written(ink: Int, key: Int, glass: Int, enough: Double) =
-        readable(ink, on(glass), minOf(enough, contrast(ink, compositeColors(key, behind))))
-    fun glass(key: Int, ink: Int, enough: Double): Int {
-        val solid = compositeColors(key, behind)
-        val least = minOf(enough, contrast(ink, solid))
-        return (CLEAREST..255 step 15).map { setAlphaComponent(solid, it) }
-            .firstOrNull { weakest(written(ink, key, it, enough), on(it)) >= least } ?: solid
-    }
-    val keys = glass(key, ink, 7.0)
-    val others = glass(other, otherInk, 4.5)
-    val same = enter == key
-    val enters = if (same) glass(enter, onEnter, 4.5) else solidEnter
+    fun hints(glass: Int) = readable(quiet, on(glass), least(quiet, key, 4.5))
+    val written = listOf(Written(key, ink, 7.0), Written(other, otherInk, 4.5), Written(enter, onEnter, 4.5))
+
+    // Keys that look the same without a picture do so with one.
+    fun glass(of: Int) = (CLEAREST..255 step 15).map { setAlphaComponent(solid(of), it) }.firstOrNull { glass ->
+        written.filter { it.key == of }.all { weakest(it.ink, on(glass)) >= least(it.ink, of, it.enough) } &&
+            (of != key || weakest(hints(glass), on(glass)) >= least(quiet, key, 4.5))
+    } ?: solid(of)
+
+    val keys = glass(key)
     return copy(
         key = keys,
-        ink = written(ink, key, keys, 7.0),
-        quiet = written(quiet, key, keys, 4.5),
-        other = others,
-        otherInk = written(otherInk, other, others, 4.5),
-        enter = enters,
-        onEnter = if (same) written(onEnter, enter, enters, 4.5) else onEnter,
+        quiet = hints(keys),
+        other = glass(other),
+        enter = if (enter == key) keys else solid(enter),
     )
 }
+
+private class Written(val key: Int, val ink: Int, val enough: Double)
 
 /** Of 255. */
 private const val CLEAREST = 150
