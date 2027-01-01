@@ -83,6 +83,8 @@ private fun Scene<NavKey>.isAbove(other: Scene<NavKey>): Boolean {
 /** The second tap of two quick ones would hit whatever is just sliding by. */
 @Composable
 private fun IgnoresTouchesWhileMoving(page: NavEntry<NavKey>) {
-    val movement = LocalNavAnimatedContentScope.current.transition
-    Box(Modifier.ignoreTouches(movement.currentState != movement.targetState)) { page.Content() }
+    // The page's own transition never ends after a back gesture that was broken off.
+    val movement = LocalNavAnimatedContentScope.current.transition.parentTransition
+    val (from, to) = listOf(movement?.currentState, movement?.targetState).map { (it as? Scene<*>)?.key }
+    Box(Modifier.ignoreTouches(from != to)) { page.Content() }
 }
