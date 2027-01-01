@@ -83,6 +83,8 @@ class KeyboardPicturesTest {
     @Test fun dark() = picture("dark", plain.copy(theme = Theme.DARK))
     @Test fun black() = picture("black", plain.copy(theme = Theme.BLACK, accent = Accent.GREEN))
     @Test fun contrast() = picture("contrast", plain.copy(theme = Theme.CONTRAST), shift = Shift.LOCKED)
+    @Test fun gradient() = picture("gradient", plain.copy(theme = Theme.DUSK), shift = Shift.ON)
+    @Test fun deepKeys() = picture("deep", plain.copy(theme = Theme.TYPEWRITER))
     @Test fun withoutBorders() = picture("no-borders", plain.copy(keyBorders = false, hints = false))
     @Test fun numberRow() = picture("number-row", plain.copy(numberRow = true))
     @Test fun symbols() = picture("symbols", page = Page.SYMBOLS)

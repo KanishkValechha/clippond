@@ -23,6 +23,8 @@ enum class KeyboardPage(
     EMOJI(R.string.set_emoji, R.drawable.ic_set_emoji, R.string.set_emoji_note),
     PRIVACY(R.string.set_privacy, R.drawable.ic_set_privacy, R.string.set_privacy_note),
 
+    THEMES(R.string.theme_title),
+    EDIT_THEME(R.string.theme_edit),
     ADD_LANGUAGE(R.string.set_add_language),
     SHORTCUTS(R.string.set_shortcuts),
     LEARNED_WORDS(R.string.set_learned_words),

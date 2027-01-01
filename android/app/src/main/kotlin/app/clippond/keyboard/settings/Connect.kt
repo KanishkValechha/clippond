@@ -31,6 +31,6 @@ fun keyboardPageActions(app: ClippondApp, open: (KeyboardPage) -> Unit, setUp: (
             app.learnedWords.eraseAll()
             app.emojiHistory.forget()
         },
-        preview = { KeyboardPreview(it) },
+        preview = { settings, onTap -> KeyboardPreview(settings, onTap = onTap) },
     )
 }

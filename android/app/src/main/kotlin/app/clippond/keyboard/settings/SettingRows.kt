@@ -58,23 +58,23 @@ fun GroupCard(group: Group, now: KeyboardSettings, act: PageActions) {
 }
 
 @Composable
-fun SettingRow(setting: Setting, now: KeyboardSettings, act: PageActions) {
+fun SettingRow(setting: Setting, now: KeyboardSettings, act: PageActions, change: Change = act.change) {
     when (setting) {
-        is Toggle -> ToggleRow(setting, now, act)
-        is Slide -> SlideRow(setting, now, act)
-        is Choice<*> -> ChoiceRow(setting, now, act)
+        is Toggle -> ToggleRow(setting, now, change)
+        is Slide -> SlideRow(setting, now, change)
+        is Choice<*> -> ChoiceRow(setting, now, change)
         is Own -> setting.content(now, act)
     }
 }
 
 @Composable
-private fun ToggleRow(setting: Toggle, now: KeyboardSettings, act: PageActions) {
+private fun ToggleRow(setting: Toggle, now: KeyboardSettings, change: Change) {
     val on = setting.get(now)
     val works = setting.works(now)
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(on, works, Role.Switch) { act.change { setting.set(this, it) } }
+            .toggleable(on, works, Role.Switch) { change { setting.set(this, it) } }
             .padding(16.dp),
         Arrangement.spacedBy(16.dp),
         Alignment.CenterVertically,
@@ -85,7 +85,7 @@ private fun ToggleRow(setting: Toggle, now: KeyboardSettings, act: PageActions) 
 }
 
 @Composable
-private fun SlideRow(setting: Slide, now: KeyboardSettings, act: PageActions) {
+private fun SlideRow(setting: Slide, now: KeyboardSettings, change: Change) {
     val at = setting.get(now)
     val works = setting.works(now)
     val range = setting.range
@@ -98,7 +98,7 @@ private fun SlideRow(setting: Slide, now: KeyboardSettings, act: PageActions) {
         NameAndNote(setting, value)
         Slider(
             at.toFloat(),
-            { new -> act.change { setting.set(this, (new / setting.step).roundToInt() * setting.step) } },
+            { new -> change { setting.set(this, (new / setting.step).roundToInt() * setting.step) } },
             Modifier.semantics {
                 contentDescription = name
                 stateDescription = value
@@ -118,11 +118,11 @@ private fun SlideRow(setting: Slide, now: KeyboardSettings, act: PageActions) {
 }
 
 @Composable
-private fun <T> ChoiceRow(setting: Choice<T>, now: KeyboardSettings, act: PageActions) {
+private fun <T> ChoiceRow(setting: Choice<T>, now: KeyboardSettings, change: Change) {
     val chosen = setting.get(now)
     val works = setting.works(now)
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val choose = { option: T -> act.change { setting.set(this, option) } }
+    val choose = { option: T -> change { setting.set(this, option) } }
     Column(
         Modifier.fillMaxWidth().padding(16.dp).greyedUnless(works),
         Arrangement.spacedBy(8.dp),
@@ -136,22 +136,26 @@ private fun <T> ChoiceRow(setting: Choice<T>, now: KeyboardSettings, act: PageAc
                 if (setting.colour != null) {
                     Patch(setting.colour(option, dark), label, option == chosen, works) { choose(option) }
                 } else {
-                    FilterChip(
-                        option == chosen,
-                        { choose(option) },
-                        { Text(label) },
-                        Modifier.semantics { role = Role.RadioButton },
-                        works,
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                        ),
-                    )
+                    ChoiceChip(label, option == chosen, works) { choose(option) }
                 }
             }
         }
     }
 }
+
+/** One of several, of which only one can be chosen. */
+@Composable
+fun ChoiceChip(label: String, chosen: Boolean, works: Boolean = true, onChoose: () -> Unit) = FilterChip(
+    chosen,
+    onChoose,
+    { Text(label) },
+    Modifier.semantics { role = Role.RadioButton },
+    works,
+    colors = FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primary,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+    ),
+)
 
 @Composable
 private fun Patch(colour: Color, name: String, chosen: Boolean, works: Boolean, onChoose: () -> Unit) {

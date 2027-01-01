@@ -23,7 +23,7 @@ val Tool.icon
         Tool.PASTE -> R.drawable.ic_tool_paste
         Tool.PRIVATE -> R.drawable.ic_tool_private
         Tool.LANGUAGE -> R.drawable.ic_key_language
-        Tool.SETTINGS -> R.drawable.ic_settings
+        Tool.SETTINGS -> R.drawable.ic_tool_settings
     }
 
 @get:StringRes

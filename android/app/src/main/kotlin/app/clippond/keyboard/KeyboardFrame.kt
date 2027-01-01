@@ -2,7 +2,7 @@ package app.clippond.keyboard
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.BitmapFactory
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Insets
 import android.graphics.Matrix
@@ -23,7 +23,6 @@ import app.clippond.keyboard.keys.KeyPad
 import app.clippond.keyboard.look.Colors
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Shape
-import java.io.File
 import kotlin.math.roundToInt
 
 /** Where a floating keyboard is, as parts of the free room. It outlives this view. */
@@ -40,12 +39,13 @@ class KeyboardFrame(
     private val colors: Colors,
     private val keys: KeyPad,
     val bar: Bar,
-    photo: File?,
+    photo: Bitmap?,
     private val floating: FloatingPlace,
     private val onShape: (Shape) -> Unit,
 ) : FrameLayout(context) {
     private val density = resources.displayMetrics.density
     private val landscape = resources.configuration.run { screenWidthDp > screenHeightDp }
+    private val onBackground = colors.onBackground()
     private val floats = settings.shape == Shape.FLOATING
     private val oneHand = !landscape && (settings.shape == Shape.LEFT || settings.shape == Shape.RIGHT)
 
@@ -187,7 +187,7 @@ class KeyboardFrame(
 
     private fun button(icon: Int, label: Int, onClick: () -> Unit) = ImageButton(context).apply {
         setImageResource(icon)
-        imageTintList = android.content.res.ColorStateList.valueOf(colors.ink)
+        imageTintList = android.content.res.ColorStateList.valueOf(onBackground.ink)
         contentDescription = resources.getString(label)
         background = null
         setOnClickListener { onClick() }
@@ -226,8 +226,7 @@ class KeyboardFrame(
 
     /** The background, with the user's picture if they chose one. */
     @SuppressLint("ViewConstructor")
-    private inner class Card(photo: File?) : FrameLayout(context) {
-        private val picture = photo?.let { BitmapFactory.decodeFile(it.path) }
+    private inner class Card(private val picture: Bitmap?) : FrameLayout(context) {
         private val matrix = Matrix()
         private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
         private val dim = Paint().apply {
@@ -239,11 +238,12 @@ class KeyboardFrame(
             setWillNotDraw(false)
             clipToOutline = floats
             background = GradientDrawable().apply {
-                setColor(this@KeyboardFrame.colors.background)
+                val top = this@KeyboardFrame.colors.background
+                colors = intArrayOf(top, this@KeyboardFrame.colors.lower)
                 if (floats) {
                     cornerRadius = 18 * density
                     // On a dark app, nobody would see its shadow.
-                    setStroke(density.roundToInt(), this@KeyboardFrame.colors.other)
+                    setStroke(density.roundToInt(), onBackground.other)
                 }
             }
             if (floats) elevation = 8 * density

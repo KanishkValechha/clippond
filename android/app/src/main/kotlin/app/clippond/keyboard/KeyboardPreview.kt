@@ -2,14 +2,20 @@ package app.clippond.keyboard
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Rect
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.viewinterop.AndroidView
 import app.clippond.keyboard.bar.Bar
@@ -19,36 +25,57 @@ import app.clippond.keyboard.keys.EditKey
 import app.clippond.keyboard.keys.KeyPad
 import app.clippond.keyboard.keys.KeyTarget
 import app.clippond.keyboard.keys.Language
+import app.clippond.keyboard.keys.Look
 import app.clippond.keyboard.look.colorsFor
 import app.clippond.keyboard.settings.KeyboardPhoto
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Shape
 import app.clippond.keyboard.settings.Tool
+import app.clippond.keyboard.themes.Part
 import app.clippond.keyboard.typing.Field
 
-/** The real keyboard with these settings, to look at. */
+/** The real keyboard with these settings, to look at. A tap types nothing, but tells what is there. */
 @Composable
-fun KeyboardPreview(settings: KeyboardSettings, modifier: Modifier = Modifier) {
+fun KeyboardPreview(settings: KeyboardSettings, modifier: Modifier = Modifier, onTap: ((Part) -> Unit)? = null) {
+    val context = LocalContext.current
+    // Every change of a theme makes a new preview, but none has to read the picture again.
+    val photo = remember(settings.photo, settings.photoNumber) { if (settings.photo) KeyboardPhoto(context).read() else null }
     key(settings, LocalConfiguration.current) {
-        AndroidView({ Preview(it, settings) }, modifier.fillMaxWidth().clearAndSetSemantics {})
+        val preview = remember { Preview(context, settings, photo) }
+        val taps = if (onTap == null) Modifier else Modifier.pointerInput(Unit) {
+            detectTapGestures { onTap(preview.partAt(it.x, it.y)) }
+        }
+        AndroidView({ preview }, modifier.fillMaxWidth().then(taps).clearAndSetSemantics {})
     }
 }
 
 /** It lets no touch through to the keys. */
 @SuppressLint("ViewConstructor")
-private class Preview(context: Context, settings: KeyboardSettings) : FrameLayout(context) {
+private class Preview(context: Context, settings: KeyboardSettings, photo: Bitmap?) : FrameLayout(context) {
+    private val colors = colorsFor(context, settings)
+    private val keys = KeyPad(context, settings, colors, AboveKeys(context, colors, settings.textSize / 100f), Nobody)
+    private val bar = Bar(context, colors, settings.tools, Nobody)
+
     init {
-        val colors = colorsFor(context, settings)
-        val keys = KeyPad(context, settings, colors, AboveKeys(context, colors, settings.textSize / 100f), Nobody)
-        val photo = KeyboardPhoto(context).file.takeIf { settings.photo && it.exists() }
         // A floating one needs the whole screen.
         val fits = if (settings.shape == Shape.FLOATING) settings.copy(shape = Shape.FULL) else settings
-        addView(KeyboardFrame(context, fits, colors, keys, Bar(context, colors, settings.tools, Nobody), photo, FloatingPlace()) {})
+        addView(KeyboardFrame(context, fits, colors, keys, bar, photo, FloatingPlace()) {})
         keys.start(Field(), settings.language ?: settings.languages.first())
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
     }
 
-    override fun onInterceptTouchEvent(event: MotionEvent) = true
+    override fun dispatchTouchEvent(event: MotionEvent) = false
+
+    fun partAt(x: Float, y: Float): Part {
+        if (y < bar.bottom) return Part.BAR
+        val at = Rect().also { offsetDescendantRectToMyCoords(keys.view, it) }
+        return when (keys.view.keyAt(x - at.left, y - at.top)?.look) {
+            Look.LETTER, Look.SPACE -> Part.LETTERS
+            Look.OTHER -> Part.OTHER
+            Look.MAIN -> Part.ENTER
+            Look.HIDDEN, null -> Part.BACKGROUND
+        }
+    }
 }
 
 internal object Nobody : KeyTarget, BarListener {

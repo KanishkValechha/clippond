@@ -5,12 +5,13 @@ import android.content.res.Configuration
 import app.clippond.keyboard.settings.Accent
 import app.clippond.keyboard.settings.KeyboardSettings
 import app.clippond.keyboard.settings.Theme
+import app.clippond.keyboard.settings.Version
 
-/** The colours for these settings, on this phone, right now. */
-fun colorsFor(context: Context, settings: KeyboardSettings): Colors {
-    val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-        Configuration.UI_MODE_NIGHT_YES
+/** The colours for these settings on this phone, right now if nothing else is asked for. */
+fun colorsFor(context: Context, settings: KeyboardSettings, night: Boolean = context.isNight): Colors {
     val accent = settings.accent
+    val dark = if (settings.version == Version.AS_PHONE) night else settings.version == Version.DARK
+    settings.own?.let { return it.colors }
     return when (settings.theme) {
         Theme.SYSTEM -> if (night) dark(accent) else light(accent)
         Theme.LIGHT -> light(accent)
@@ -18,15 +19,37 @@ fun colorsFor(context: Context, settings: KeyboardSettings): Colors {
         Theme.BLACK -> black(accent)
         Theme.CONTRAST -> if (night) CONTRAST_DARK else CONTRAST_LIGHT
         Theme.WALLPAPER -> if (night) wallpaperDark(context) else wallpaperLight(context)
+        Theme.BLUE -> tinted(258f, dark)
+        Theme.TEAL -> tinted(200f, dark)
+        Theme.GREEN -> tinted(145f, dark)
+        Theme.SAND -> tinted(88f, dark, strength = 0.7f)
+        Theme.ORANGE -> tinted(55f, dark)
+        Theme.RED -> tinted(24f, dark, strength = 1.5f)
+        Theme.PINK -> tinted(355f, dark)
+        Theme.PURPLE -> tinted(305f, dark)
+        Theme.DAWN -> DAWN
+        Theme.SKY -> SKY
+        Theme.MEADOW -> MEADOW
+        Theme.DUSK -> DUSK
+        Theme.LAGOON -> LAGOON
+        Theme.MIDNIGHT -> MIDNIGHT
+        Theme.MOSS -> MOSS
+        Theme.CANDY -> CANDY
+        Theme.PAPER -> PAPER
+        Theme.TYPEWRITER -> TYPEWRITER
+        Theme.TERMINAL -> TERMINAL
+        Theme.SUNNY -> SUNNY
     }
 }
 
+private val Context.isNight
+    get() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
 private fun light(accent: Accent) = Colors(
-    dark = false,
     background = color(0xE4E6EB),
     key = color(0xFFFFFF),
     other = color(0xCDD1D9),
-    pressed = color(0xB9C0CC),
+    pressed = color(0xABB3C1),
     ink = color(0x16181C),
     quiet = color(0x585D67),
     accent = color(accent.onLight),
@@ -34,7 +57,6 @@ private fun light(accent: Accent) = Colors(
 )
 
 private fun dark(accent: Accent) = Colors(
-    dark = true,
     background = color(0x1B1D21),
     key = color(0x3A3E45),
     other = color(0x292C32),
@@ -45,16 +67,23 @@ private fun dark(accent: Accent) = Colors(
     onAccent = color(0x10131A),
 )
 
-private fun black(accent: Accent) = dark(accent).copy(
+/** All keys look the same, also shift and enter. */
+private fun black(accent: Accent) = Colors(
     background = color(0x000000),
-    key = color(0x1F2125),
-    other = color(0x121316),
-    pressed = color(0x454A54),
+    key = color(0x111214),
+    other = color(0x111214),
+    pressed = color(0x3C4048),
+    ink = color(0xF1F2F4),
+    quiet = color(0xA6ABB5),
+    accent = color(accent.onDark),
+    onAccent = color(0x10131A),
+    enter = color(0x111214),
+    onEnter = color(accent.onDark),
+    style = KeyStyle(roundEnter = false),
 )
 
 /** Nothing here is weaker than 7 to 1. */
 private val CONTRAST_LIGHT = Colors(
-    dark = false,
     background = color(0xFFFFFF),
     key = color(0xFFFFFF),
     other = color(0xE3E3E3),
@@ -63,10 +92,10 @@ private val CONTRAST_LIGHT = Colors(
     quiet = color(0x2B2B2B),
     accent = color(0x003C9E),
     onAccent = color(0xFFFFFF),
+    style = KeyStyle(outline = 1),
 )
 
 private val CONTRAST_DARK = Colors(
-    dark = true,
     background = color(0x000000),
     key = color(0x000000),
     other = color(0x262626),
@@ -75,14 +104,14 @@ private val CONTRAST_DARK = Colors(
     quiet = color(0xE4E4E4),
     accent = color(0xFFD83D),
     onAccent = color(0x000000),
+    style = KeyStyle(outline = 1),
 )
 
 private fun wallpaperLight(context: Context) = Colors(
-    dark = false,
     background = context.getColor(android.R.color.system_neutral2_100),
     key = context.getColor(android.R.color.system_neutral1_10),
     other = context.getColor(android.R.color.system_accent2_200),
-    pressed = context.getColor(android.R.color.system_accent1_200),
+    pressed = context.getColor(android.R.color.system_accent1_300),
     ink = context.getColor(android.R.color.system_neutral1_900),
     quiet = context.getColor(android.R.color.system_neutral2_700),
     accent = context.getColor(android.R.color.system_accent1_600),
@@ -90,7 +119,6 @@ private fun wallpaperLight(context: Context) = Colors(
 )
 
 private fun wallpaperDark(context: Context) = Colors(
-    dark = true,
     background = context.getColor(android.R.color.system_neutral1_900),
     key = context.getColor(android.R.color.system_neutral2_700),
     other = context.getColor(android.R.color.system_neutral2_800),
@@ -124,4 +152,4 @@ private val Accent.onDark get() = when (this) {
 /** What the user picks an accent by. */
 fun Accent.shown(dark: Boolean) = color(if (dark) onDark else onLight)
 
-private fun color(rgb: Int) = rgb or (0xFF shl 24)
+internal fun color(rgb: Int) = rgb or (0xFF shl 24)

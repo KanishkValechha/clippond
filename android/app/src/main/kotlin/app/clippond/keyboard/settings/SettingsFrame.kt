@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,7 +48,12 @@ import kotlin.math.roundToInt
 /** Like `Page`, but the content decides how it scrolls, so that something can stay above it. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsFrame(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun SettingsFrame(
+    title: String,
+    onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable ColumnScope.() -> Unit,
+) {
     // The bar has room for one line.
     val large = LocalDensity.current.fontScale > 1.4f
     Scaffold(
@@ -55,6 +61,7 @@ fun SettingsFrame(title: String, onBack: () -> Unit, content: @Composable Column
             TopAppBar(
                 title = { if (!large) Text(title, Modifier.semantics { heading() }) },
                 navigationIcon = { IconAction(R.drawable.ic_back, R.string.back, onBack) },
+                actions = actions,
             )
         },
     ) { insets ->

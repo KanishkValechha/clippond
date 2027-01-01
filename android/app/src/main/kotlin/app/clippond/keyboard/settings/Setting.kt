@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import app.clippond.R
+import app.clippond.keyboard.themes.Part
 
 /** One thing to set. Its page and the search show the same one. */
 sealed class Setting(
@@ -68,9 +69,11 @@ class Own(
 
 class Group(@param:StringRes val heading: Int?, vararg val settings: Setting)
 
+typealias Change = (KeyboardSettings.() -> KeyboardSettings) -> Unit
+
 /** What the pages can do, and what they show of the other parts of the keyboard. */
 class PageActions(
-    val change: (KeyboardSettings.() -> KeyboardSettings) -> Unit,
+    val change: Change,
     val reset: () -> Unit,
     val open: (KeyboardPage) -> Unit,
     val setUp: () -> Unit,
@@ -81,5 +84,6 @@ class PageActions(
     val learnedWords: suspend () -> List<String>,
     val forget: (String) -> Unit,
     val forgetAll: () -> Unit,
-    val preview: @Composable (KeyboardSettings) -> Unit,
+    /** Tells which part of it is tapped. */
+    val preview: @Composable (KeyboardSettings, onTap: ((Part) -> Unit)?) -> Unit,
 )

@@ -37,11 +37,12 @@ interface BarListener {
 @SuppressLint("ViewConstructor")
 class Bar(
     context: Context,
-    private val colors: Colors,
+    colors: Colors,
     private val tools: List<Tool>,
     private val listener: BarListener,
 ) : LinearLayout(context) {
     private val density = resources.displayMetrics.density
+    private val colors = colors.onBackground()
     private var offer = Offer()
     private var copied: String? = null
     private var filled: List<View> = emptyList()
@@ -215,7 +216,7 @@ class Bar(
     private fun showTools() {
         start("tools")
         if (offer.words.isNotEmpty()) {
-            addView(button(R.drawable.ic_back, R.string.bar_words) { toolsWanted = false; show() }, square())
+            addView(button(R.drawable.ic_tool_back, R.string.bar_words) { toolsWanted = false; show() }, square())
         }
         copied?.let { addView(copiedChip(it), LayoutParams(0, px(34), 2.4f).apply { marginEnd = px(4) }) }
         if (private) {
@@ -268,7 +269,7 @@ class Bar(
 
     private fun tool(tool: Tool) = button(tool.icon, tool.label) { listener.onTool(tool) }
 
-    private fun button(@DrawableRes icon: Int, @StringRes label: Int, tint: Int = colors.quiet, onClick: () -> Unit) =
+    private fun button(@DrawableRes icon: Int, @StringRes label: Int, tint: Int = colors.icons, onClick: () -> Unit) =
         ImageButton(context).apply {
             setImageResource(icon)
             imageTintList = ColorStateList.valueOf(tint)

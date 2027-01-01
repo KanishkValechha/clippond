@@ -38,6 +38,7 @@ A release build is signed if `~/.config/clippond/android-signing.properties` nam
     - `bar`: the row above the keys, with words, tools, what was just copied and what the password manager offers
     - `panel`, `clips`, `emoji`, `stickers`: what takes the place of the keys
     - `settings`, `setup`, `look`: its settings, turning it on, and its colours
+    - `themes`: choosing a theme and making one
 - `words`, `emoji`: scripts that make the word lists and emoji data in `app/src/main/assets`, with their sources and licences. The app's build doesn't run them.
 - `e2e`: drives the app on an emulator against a real daemon with a pretend clipboard.
 - `probe`: a small app of its own that `e2e` installs on the emulator, to copy things there and to see what is on the clipboard. It is no part of Clippond.

@@ -6,13 +6,21 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.view.View
 import app.clippond.keyboard.look.Colors
+import app.clippond.keyboard.look.contrast
 
 /** What shows over the keys and the bar: the key under the finger, the choices of a long press, and the drawn line. */
 @SuppressLint("ViewConstructor")
 class AboveKeys(context: Context, private val colors: Colors, private val textScale: Float) : View(context) {
     private val density = resources.displayMetrics.density
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val text = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val text = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+        typeface = colors.style.typeface()
+    }
+    /** So that a menu is about as round as the keys. */
+    private val round = (colors.style.corner + 3).coerceAtMost(18) * density
+    private val over = colors.over
+    private val framed = contrast(over, colors.background) < 1.1
     private val trail = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -92,7 +100,7 @@ class AboveKeys(context: Context, private val colors: Colors, private val textSc
                 val gap = c.cellHeight / 16
                 canvas.drawRoundRect(
                     left + pad, cellTop + gap, left + c.cellWidth - pad, cellTop + c.cellHeight - gap,
-                    7 * density, 7 * density, fill,
+                    round - pad, round - pad, fill,
                 )
             }
             text.color = if (chosen) colors.onAccent else colors.ink
@@ -104,11 +112,10 @@ class AboveKeys(context: Context, private val colors: Colors, private val textSc
     }
 
     private fun box(canvas: Canvas, left: Float, top: Float, right: Float, bottom: Float) {
-        val round = 10 * density
-        fill.color = if (colors.key == colors.background) colors.ink else SHADOW
-        val edge = density * if (colors.key == colors.background) 1f else 1.5f
+        fill.color = if (framed) colors.ink else SHADOW
+        val edge = density * if (framed) 1f else 1.5f
         canvas.drawRoundRect(left - edge, top - edge, right + edge, bottom + edge, round, round, fill)
-        fill.color = colors.key
+        fill.color = over
         canvas.drawRoundRect(left, top, right, bottom, round, round, fill)
     }
 

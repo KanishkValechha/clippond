@@ -44,7 +44,7 @@ interface KeyTarget {
 class KeyPad(
     private val context: Context,
     private val settings: KeyboardSettings,
-    colors: Colors,
+    private val colors: Colors,
     val above: AboveKeys,
     private val target: KeyTarget,
 ) : FingerListener {
@@ -219,7 +219,10 @@ class KeyPad(
 
     private fun cellWidth(texts: List<String>): Float {
         // The paint has a density of its own, which means something else.
-        val paint = TextPaint().also { it.textSize = 15 * density * settings.textSize / 100 }
+        val paint = TextPaint().also {
+            it.textSize = 15 * density * settings.textSize / 100
+            it.typeface = colors.style.typeface()
+        }
         val widest = texts.filter { it.length > 2 }.maxOfOrNull(paint::measureText) ?: 0f
         return maxOf(CELL_WIDTH * density, widest + 16 * density)
     }

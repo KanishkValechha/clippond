@@ -19,6 +19,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import app.clippond.R
+import app.clippond.keyboard.themes.ThemeEditor
+import app.clippond.keyboard.themes.ThemeGallery
 import app.clippond.ui.Card
 import app.clippond.ui.Heading
 import app.clippond.ui.IconAction
@@ -57,8 +59,11 @@ fun KeyboardPageScreen(
     act: PageActions,
     onBack: () -> Unit,
 ) {
+    // It has buttons of its own at the top.
+    if (page == KeyboardPage.EDIT_THEME) return ThemeEditor(now, inUse, act, onBack)
     SettingsFrame(stringResource(page.title), onBack) {
         when (page) {
+            KeyboardPage.THEMES -> ThemeGallery(now, act)
             KeyboardPage.ADD_LANGUAGE -> Scrolling { MoreLanguages(now, act, onBack) }
             KeyboardPage.LEARNED_WORDS -> LearnedWordsList(act)
             KeyboardPage.SHORTCUTS -> Scrolling {
@@ -66,7 +71,7 @@ fun KeyboardPageScreen(
                 TryIt(inUse)
             }
             else -> {
-                if (page == KeyboardPage.LOOK) Preview { act.preview(now) }
+                if (page == KeyboardPage.LOOK) Preview { act.preview(now, null) }
                 Scrolling {
                     allSettings.getValue(page).forEach { GroupCard(it, now, act) }
                     TryIt(inUse)

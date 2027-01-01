@@ -7,14 +7,8 @@
     android:tint="?android:attr/colorControlNormal">
     <path
         android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2"
+        android:strokeWidth="1.35"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M4,12a8,8 0,1 0,16 0a8,8 0,1 0,-16 0z" />
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M12,7.5v4.8l3,1.8" />
+        android:pathData="M3.5,12a8.5,8.5 0,1 0,17 0a8.5,8.5 0,1 0,-17 0zM12,7.5v4.75l3,1.75" />
 </vector>

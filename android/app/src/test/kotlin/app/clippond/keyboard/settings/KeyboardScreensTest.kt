@@ -58,7 +58,7 @@ class KeyboardScreensTest {
         learnedWords = { listOf("Clippond", "Kiezspaziergang", "tschakka") },
         forget = { calls += "forget $it" },
         forgetAll = { calls += "forget all" },
-        preview = { KeyboardPreview(it) },
+        preview = { settings, onTap -> KeyboardPreview(settings, onTap = onTap) },
     )
 
     private fun show(dark: Boolean = false, screen: @Composable () -> Unit) {
@@ -175,10 +175,11 @@ class KeyboardScreensTest {
     fun look() {
         showPage(KeyboardPage.LOOK)
         picture()
-        compose.onNodeWithText("Black").performClick()
+        compose.onNodeWithText("Theme").performClick()
         compose.onNodeWithContentDescription("Pink").performScrollTo().performClick()
         compose.onNodeWithText("Left hand").performScrollTo().performClick()
-        assertEquals(Triple(Theme.BLACK, Accent.PINK, Shape.LEFT), Triple(now.theme, now.accent, now.shape))
+        assertEquals(listOf("open THEMES"), calls)
+        assertEquals(Accent.PINK to Shape.LEFT, now.accent to now.shape)
     }
 
     /** The preview follows the phone, so the phone is dark here too. */
